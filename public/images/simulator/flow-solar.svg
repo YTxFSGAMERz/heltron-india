@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <rect width="400" height="300" fill="#091b35" rx="16"/>
+  <circle cx="320" cy="60" r="35" fill="#f59e0b" opacity="0.9"/>
+  <!-- Angled Solar Panels -->
+  <polygon points="60,240 340,240 310,130 90,130" fill="#0284c7" stroke="#38bdf8" stroke-width="3"/>
+  <line x1="60" y1="185" x2="340" y2="185" stroke="#bae6fd" stroke-width="2"/>
+  <line x1="145" y1="130" x2="130" y2="240" stroke="#bae6fd" stroke-width="2"/>
+  <line x1="200" y1="130" x2="200" y2="240" stroke="#bae6fd" stroke-width="2"/>
+  <line x1="255" y1="130" x2="270" y2="240" stroke="#bae6fd" stroke-width="2"/>
+  <text x="200" y="275" font-family="system-ui" font-weight="900" font-size="14" fill="#38bdf8" text-anchor="middle">550W BIFACIAL ARRAY</text>
+</svg>

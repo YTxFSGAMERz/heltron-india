@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <rect width="400" height="300" fill="#091b35" rx="16"/>
+  <!-- Battery Case -->
+  <rect x="100" y="60" width="200" height="180" rx="14" fill="#09090b" stroke="#df041a" stroke-width="3"/>
+  <rect x="100" y="60" width="200" height="40" rx="12" fill="#df041a"/>
+  <!-- Floats -->
+  <rect x="130" y="45" width="8" height="20" fill="#22c55e"/>
+  <rect x="170" y="45" width="8" height="20" fill="#22c55e"/>
+  <rect x="220" y="45" width="8" height="20" fill="#22c55e"/>
+  <rect x="260" y="45" width="8" height="20" fill="#22c55e"/>
+  <text x="200" y="140" font-family="system-ui" font-weight="900" font-size="18" fill="#ffffff" text-anchor="middle">HELTRON</text>
+  <text x="200" y="170" font-family="system-ui" font-weight="800" font-size="15" fill="#ef4444" text-anchor="middle">150Ah TUBULAR</text>
+  <text x="200" y="275" font-family="system-ui" font-weight="900" font-size="14" fill="#38bdf8" text-anchor="middle">DEEP CYCLE STORAGE</text>
+</svg>

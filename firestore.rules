@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Products, appliances, pincodes, and dealers are publicly readable
+    match /products/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /appliances/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /pincodes/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /dealers/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Complaints and warranty registrations can be created by anyone, read only by admin
+    match /complaints/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    match /warranty_registrations/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    match /enquiries/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

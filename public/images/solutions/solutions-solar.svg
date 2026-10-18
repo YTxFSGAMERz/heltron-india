@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <linearGradient id="solGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="60%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <radialGradient id="sunSpot" cx="20%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#solGrad)"/>
+  <rect width="800" height="600" fill="url(#sunSpot)"/>
+  <polygon points="100,550 700,320 700,600 100,600" fill="#0f172a" opacity="0.8"/>
+  <!-- Solar Panels -->
+  <g fill="#0284c7" stroke="#bae6fd" stroke-width="2">
+    <polygon points="150,480 320,400 300,340 130,410"/>
+    <polygon points="340,390 510,310 490,250 320,320"/>
+    <polygon points="530,300 700,220 680,160 510,230"/>
+    <polygon points="180,550 350,470 330,410 160,480"/>
+    <polygon points="370,460 540,380 520,320 350,390"/>
+    <polygon points="560,370 730,290 710,230 540,300"/>
+  </g>
+  <circle cx="160" cy="140" r="45" fill="#fef08a"/>
+</svg>

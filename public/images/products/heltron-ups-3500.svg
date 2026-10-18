@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="invGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="320" fill="#F8FAFC" rx="16"/>
+  
+  <g transform="translate(60, 65)">
+    <!-- Main Inverter Body -->
+    <rect x="0" y="0" width="280" height="170" rx="10" fill="url(#invGrad)" stroke="#475569" stroke-width="2"/>
+    
+    <!-- Digital LCD Display -->
+    <rect x="25" y="30" width="120" height="60" rx="6" fill="#0284C7" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="85" y="55" font-family="Courier, monospace" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle">230V ~ 50Hz</text>
+    <text x="85" y="75" font-family="Courier, monospace" font-weight="700" font-size="11" fill="#BAE6FD" text-anchor="middle">DSP SINE WAVE</text>
+
+    <!-- Power Button & LEDs -->
+    <circle cx="230" cy="50" r="16" fill="#DC2626" stroke="#EF4444" stroke-width="2"/>
+    <text x="230" y="54" font-family="Arial, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF" text-anchor="middle">⏻</text>
+    
+    <circle cx="190" cy="40" r="4" fill="#22C55E"/>
+    <circle cx="190" cy="55" r="4" fill="#EAB308"/>
+    <circle cx="190" cy="70" r="4" fill="#3B82F6"/>
+
+    <!-- Bottom Brand Bar -->
+    <line x1="20" y1="115" x2="260" y2="115" stroke="#334155" stroke-width="2"/>
+    <text x="25" y="140" font-family="Arial, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF">HELTRON<tspan fill="#DF041A">.</tspan></text>
+    <text x="255" y="140" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#F59E0B" text-anchor="end">3500 VA</text>
+  </g>
+</svg>

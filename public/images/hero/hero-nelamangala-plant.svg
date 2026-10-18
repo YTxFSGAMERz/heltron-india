@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="plantAtmosphere" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="40%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="800" fill="url(#plantAtmosphere)"/>
+  <g transform="translate(1050, 220)">
+    <rect width="360" height="380" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+    <rect x="40" y="40" width="280" height="180" rx="8" fill="#0f172a" stroke="#df041a" stroke-width="2"/>
+    <text x="180" y="80" font-family="system-ui" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle">HADI 100-BAR DIE CASTING</text>
+  </g>
+</svg>

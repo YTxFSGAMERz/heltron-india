@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" fill="#0b1329"/>
+  <!-- Server Rack / Industrial Cabinet -->
+  <rect x="180" y="50" width="240" height="300" rx="12" fill="#090d16" stroke="#0052cc" stroke-width="3"/>
+  <rect x="200" y="70" width="200" height="40" rx="4" fill="#1e293b"/>
+  <rect x="200" y="120" width="200" height="40" rx="4" fill="#1e293b"/>
+  <rect x="200" y="170" width="200" height="40" rx="4" fill="#1e293b"/>
+  <rect x="200" y="220" width="200" height="40" rx="4" fill="#1e293b"/>
+  <circle cx="220" cy="90" r="4" fill="#22c55e"/>
+  <circle cx="220" cy="140" r="4" fill="#22c55e"/>
+  <circle cx="220" cy="190" r="4" fill="#22c55e"/>
+  <circle cx="220" cy="240" r="4" fill="#22c55e"/>
+  <text x="300" y="310" font-family="system-ui" font-weight="900" font-size="12" fill="#ffffff" text-anchor="middle">3.5kVA - 10kVA ONLINE UPS</text>
+</svg>
