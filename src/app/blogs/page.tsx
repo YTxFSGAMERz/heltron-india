@@ -24,6 +24,8 @@ import {
   X
 } from "lucide-react";
 import { BLOG_POSTS, BlogPost } from "@/data/blogs";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function BlogsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
@@ -67,57 +69,57 @@ export default function BlogsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900 pb-20 font-sans">
-      {/* Breadcrumb Navigation */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-2 text-xs text-gray-600">
-          <Link href="/" className="hover:text-heltron-red transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-          <span className="font-semibold text-gray-900">Knowledge Hub &amp; Technical Blogs</span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="ENGINEERING WHITE PAPERS & GUIDES"
+        title="Solar & Battery Engineering"
+        highlight="Knowledge Hub"
+        description="In-depth technical whitepapers, government DBT subsidy guides, metallurgy breakdowns, and practical homeowner sizing methodologies curated by Hetron engineers."
+        breadcrumbs={[{ label: "Knowledge Hub" }]}
+        backgroundImage="/images/corporate/solar-rooftop-residential.jpg"
+      />
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#0B1528] via-[#112240] to-[#1E3A8A] text-white py-14 lg:py-18 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-red-400 font-semibold text-xs mb-4">
-              <BookOpen className="w-4 h-4 text-red-400" />
-              <span className="text-gray-200">Heltron Engineering &amp; Consumer Knowledge Hub</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-              Solar &amp; Battery Engineering Knowledge Hub
-            </h1>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
-              In-depth technical whitepapers, government DBT subsidy guides, metallurgy breakdowns,
-              and practical homeowner sizing methodologies curated by Heltron’s electrochemical and solar engineers.
-            </p>
+      {/* Search & Filter Bar */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 -mt-8 relative z-20 mb-10">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="relative w-full md:max-w-xl">
+            <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search topics (e.g., PM Surya Ghar, tall tubular, C10 vs C20, BESCOM)..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#F0F4F9] text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#32C36C]/20 focus:border-[#32C36C]"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
 
-            {/* Quick Search Bar in Hero */}
-            <div className="relative max-w-xl">
-              <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search topics (e.g., PM Surya Ghar, tall tubular, C10 vs C20, BESCOM)..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-10 py-3 rounded-xl bg-white text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium shadow-lg focus:outline-none focus:ring-2 focus:ring-red-500"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-1 md:pb-0">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+                  selectedCategory === cat
+                    ? "bg-[#1A2A36] text-white shadow-sm"
+                    : "bg-[#F0F4F9] text-gray-600 hover:bg-gray-200"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Main Container */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-8 space-y-12">
@@ -352,6 +354,11 @@ export default function BlogsPage() {
             )}
           </div>
         </section>
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
       </div>
     </div>
   );

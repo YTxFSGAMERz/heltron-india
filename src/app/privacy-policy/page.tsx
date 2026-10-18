@@ -25,6 +25,8 @@ import {
   Check,
   Copy
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function PrivacyPolicyPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -54,63 +56,19 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    <div className="bg-[#F8F9FA] min-h-screen text-gray-800">
-      {/* Top Banner & Breadcrumb */}
-      <div className="bg-[#0B1B3D] text-white border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center space-x-2 text-gray-300">
-              <Link href="/" className="hover:text-white transition">Home</Link>
-              <span>/</span>
-              <span className="text-gray-400">Legal & Governance</span>
-              <span>/</span>
-              <span className="text-red-400 font-semibold">Privacy Policy</span>
-            </div>
-            <div className="flex items-center gap-4 text-gray-300">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-medium text-[11px]">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> DPDP Act 2023 Compliant
-              </span>
-              <span className="text-gray-400">Version 4.2 (2026 Edition)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white py-12 lg:py-16 border-b border-blue-900/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#DF041A_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-semibold mb-4 tracking-wide uppercase">
-              <Scale className="w-3.5 h-3.5" /> Corporate Governance & Data Trust
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-              Privacy Policy & <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-amber-300">Data Governance</span>
-            </h1>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-              Official statutory statement of Heltron Batteries India Pvt. Ltd. governing data fiduciary obligations, personal data collection, consent architecture, cloud security standards, and consumer rights under India&apos;s digital regulatory statutes.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-gray-300">
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Effective Date:</strong> January 1, 2026
-              </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Board Ratified:</strong> October 2026
-              </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Fiduciary:</strong> Heltron Batteries India Pvt. Ltd.
-              </span>
-              <button
-                onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-md transition font-medium cursor-pointer shadow-xs"
-              >
-                <Printer className="w-3.5 h-3.5" /> Print Policy
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans">
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="DATA PROTECTION & DPDP COMPLIANCE"
+        title="Privacy Policy &"
+        highlight="Data Governance"
+        description="Official statutory statement governing data fiduciary obligations, personal data collection, consent architecture, cloud security, and consumer rights under India's DPDP Act 2023."
+        breadcrumbs={[
+          { label: "Legal Suite", href: "/terms-and-conditions" },
+          { label: "Privacy Policy" }
+        ]}
+        backgroundImage="/images/corporate/nelamangala-plant-aerial.jpg"
+      />
 
       {/* Cross-Navigation Bar for Legal Suite */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
@@ -562,6 +520,11 @@ export default function PrivacyPolicyPage() {
 
           </main>
         </div>
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-20">
+        <SolarexCallToAction />
       </div>
     </div>
   );

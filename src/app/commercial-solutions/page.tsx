@@ -35,6 +35,8 @@ import {
 } from "lucide-react";
 import { CORPORATE_MEDIA } from "@/data/mediaAssets";
 import { B2B_PRODUCTS, B2BEnterpriseProduct } from "@/data/products";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 // Industry Verticals Data
 interface IndustryVertical {
@@ -356,44 +358,42 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
   return (
     <div className="bg-[#FAFBFD] min-h-screen font-sans text-gray-900 pb-24">
       
-      {/* ========================================================================= */}
-      {/* HERO SECTION: MISSION-CRITICAL POWER BACKUP & INDUSTRIAL CLEAN ENERGY     */}
-      {/* ========================================================================= */}
-      <section className="bg-gradient-to-br from-[#071329] via-[#0B1E3D] to-[#030914] text-white pt-16 pb-20 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
-        {/* Glow Effects */}
-        <div className="absolute -top-32 -right-32 w-[550px] h-[550px] bg-heltron-red/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 w-[550px] h-[550px] bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="ENTERPRISE & INDUSTRIAL 3-PHASE ARCHITECTURE"
+        title="Mission-Critical Power Backup &"
+        highlight="Industrial Solar EPC"
+        description="Engineered for Tier-III Data Centers, tertiary diagnostic healthcare, robotic CNC manufacturing plants, and high-footfall commercial towers. Delivering uninterrupted power availability, active harmonic filtering, and zero-downtime double-conversion online UPS systems."
+        breadcrumbs={[{ label: "Commercial Solutions" }]}
+        backgroundImage="/images/corporate/datacenter-ups-rack.jpg"
+      />
 
+      {/* Enterprise Executive Overview Strip */}
+      <section className="bg-[#1A2A36] text-white py-12 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10">
-          {/* Breadcrumb / Top Tag */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400 mb-6">
-            <Link href="/" className="hover:text-white transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-500" />
-            <span className="text-white font-medium">Commercial & Heavy Industrial Energy Solutions</span>
-          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Column: Heading & Enterprise Value Prop */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-heltron-red/20 text-heltron-red text-xs font-black uppercase tracking-wider border border-heltron-red/30">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#32C36C]/20 text-[#32C36C] text-xs font-bold uppercase tracking-wider border border-[#32C36C]/30">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Heavy Industrial Energy Engineering • 3-Phase 415V Architecture</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight leading-[1.1] text-white">
-                Mission-Critical Power Backup &amp; Industrial Clean Energy Engineering
-              </h1>
+              <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight leading-tight text-white">
+                Zero Transfer Time True Double Conversion &amp; Megawatt Rooftop Solar
+              </h2>
 
-              <p className="text-base sm:text-lg text-gray-300 font-light leading-relaxed max-w-2xl">
-                Engineered for Tier-III Data Centers, tertiary diagnostic healthcare, robotic CNC manufacturing plants, and high-footfall commercial towers. Delivering uninterrupted power availability, active harmonic filtering, and zero-downtime double-conversion online UPS systems.
+              <p className="text-sm sm:text-base text-gray-300 font-normal leading-relaxed max-w-2xl">
+                Whether powering sensitive medical MRI scanners or large automated factory assembly lines, Hetron delivers engineered turnkey power protection with high power factor (0.99 PF), N+1 modular parallel redundancy, and native SCADA/Modbus telemetry.
               </p>
 
               {/* CTAs */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#rfq-sizing-engine"
-                  className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs sm:text-sm font-black uppercase tracking-wider px-7 py-4 rounded-xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]"
+                  className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-4 rounded-xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]"
                 >
                   <span>Request for Quote (RFQ)</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -403,7 +403,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                   href="#enterprise-matrix"
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-6 py-4 rounded-xl transition flex items-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-emerald-400" />
+                  <FileText className="w-4 h-4 text-[#32C36C]" />
                   <span>Download Engineering Datasheets</span>
                 </a>
 
@@ -1465,6 +1465,9 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
           </div>
         </div>
       )}
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
 
     </div>
   );

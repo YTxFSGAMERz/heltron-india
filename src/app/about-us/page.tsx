@@ -31,6 +31,8 @@ import {
   Briefcase
 } from "lucide-react";
 import { CORPORATE_MEDIA } from "@/data/mediaAssets";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function AboutUsPage() {
   // State for interactive plant walkthrough station
@@ -248,47 +250,39 @@ export default function AboutUsPage() {
   return (
     <div className="bg-[#FAFBFD] min-h-screen font-sans text-gray-900 pb-20 selection:bg-heltron-red selection:text-white">
       
-      {/* ---------------------------------------------------- */}
-      {/* 1. EDITORIAL HERO SECTION */}
-      {/* ---------------------------------------------------- */}
-      <section className="relative bg-gradient-to-br from-[#0B1B3D] via-[#091530] to-black text-white pt-12 pb-24 px-4 sm:px-8 lg:px-12 overflow-hidden border-b border-white/10">
-        {/* Ambient lighting glows */}
-        <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-heltron-red/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute -bottom-20 left-10 w-[450px] h-[450px] bg-heltron-gold/15 rounded-full blur-[100px] pointer-events-none" />
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="ISO 9001:2015 CERTIFIED BENGALURU COMPLEX"
+        title="Pioneering Indian Energy Independence &"
+        highlight="Clean Power Storage"
+        description="From a pioneering high-torque battery engineering workshop in Bengaluru to operating India's premier automated power storage complex at KIADB Nelamangala, Hetron combines German precision Hadi casting, robotic gauntlet assembly, and solar EPC capabilities."
+        breadcrumbs={[{ label: "About Us" }]}
+        backgroundImage="/images/corporate/nelamangala-plant-aerial.jpg"
+      />
 
-        <div className="max-w-[1440px] mx-auto relative z-10 space-y-12">
-          
-          {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs text-gray-400">
-            <Link href="/" className="hover:text-white transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-            <span className="text-gray-300">Corporate</span>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-600" />
-            <span className="text-heltron-red font-semibold">About Us</span>
-          </nav>
-
-          {/* Hero Grid */}
+      {/* Editorial Corporate Intro Banner */}
+      <section className="bg-[#1A2A36] text-white py-12 px-4 sm:px-8 lg:px-12 border-t border-white/5">
+        <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
-            {/* Left Column: Headlines & Corporate Statement */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-heltron-gold text-xs font-black uppercase tracking-wider border border-white/15 backdrop-blur-md">
-                <Sparkles className="w-3.5 h-3.5 text-heltron-gold" />
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#32C36C]/20 text-[#32C36C] text-xs font-bold uppercase tracking-wider border border-[#32C36C]/30">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>Indigenous Engineering &amp; Clean Energy Storage</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight leading-[1.1] text-white">
-                Pioneering Indian Energy Independence &amp; Power Storage Since 2008
-              </h1>
+              <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight leading-tight text-white">
+                Powering Over 250,000 Homes &amp; Critical Infrastructure Across India
+              </h2>
 
-              <p className="text-sm sm:text-base lg:text-lg text-gray-300 font-light leading-relaxed max-w-2xl">
-                From a pioneering high-torque battery engineering workshop in Bengaluru to operating India&apos;s premier automated power storage complex at <strong className="text-white font-semibold">KIADB Nelamangala</strong>, Heltron combines German precision Hadi casting, robotic gauntlet assembly, and solar EPC capabilities to illuminate over 250,000 households and vital industrial enterprises.
+              <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal">
+                Heltron&apos;s 100,000 sq.ft state-of-the-art manufacturing campus at KIADB Nelamangala operates German Hadi die-casting equipment, ultrasonic gauntlet sealing, and computerized acid filling lines.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#manufacturing-scale"
-                  className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2"
+                  className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2"
                 >
                   <Factory className="w-4 h-4" />
                   <span>Explore Nelamangala Plant</span>
@@ -297,44 +291,32 @@ export default function AboutUsPage() {
                   href="#plant-visit-cta"
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2 backdrop-blur-sm"
                 >
-                  <Calendar className="w-4 h-4 text-heltron-gold" />
+                  <Calendar className="w-4 h-4 text-[#32C36C]" />
                   <span>Book Plant Tour / B2B Inquiry</span>
                 </a>
               </div>
             </div>
 
-            {/* Right Column: Hero Aerial Imagery Showcase */}
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-black/40 group">
                 <img
                   src={CORPORATE_MEDIA.plantAerial.src}
                   alt={CORPORATE_MEDIA.plantAerial.alt}
-                  className="w-full h-[360px] sm:h-[420px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-[320px] sm:h-[360px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-[11px] font-bold border border-emerald-500/30">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#32C36C]/20 text-[#32C36C] text-[11px] font-bold border border-[#32C36C]/30">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Operational Headquarters &amp; Manufacturing Complex</span>
                   </div>
-                  <h3 className="text-lg font-bold text-white font-display">
+                  <h3 className="text-base font-bold text-white font-display">
                     KIADB Industrial Area, Nelamangala, Bengaluru
                   </h3>
                   <p className="text-xs text-gray-300 line-clamp-2">
                     {CORPORATE_MEDIA.plantAerial.caption}
                   </p>
-                </div>
-              </div>
-
-              {/* Floating Floating Badge */}
-              <div className="absolute -top-4 -right-4 bg-white text-gray-900 rounded-2xl p-4 shadow-xl border border-gray-100 hidden sm:flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-red-50 text-heltron-red flex items-center justify-center font-bold">
-                  <Award className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-[10px] font-black uppercase tracking-wider text-gray-400">Make In India</div>
-                  <div className="text-xs font-black text-gray-900">100% Indigenous IP</div>
                 </div>
               </div>
             </div>
@@ -1186,6 +1168,9 @@ export default function AboutUsPage() {
         </div>
 
       </section>
+
+      {/* Solarex Global Call To Action Banner */}
+      <SolarexCallToAction />
 
     </div>
   );

@@ -20,6 +20,8 @@ import {
   Layers,
   Award
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function TermsAndConditionsPage() {
   const [activeSection, setActiveSection] = useState("acceptance");
@@ -42,63 +44,19 @@ export default function TermsAndConditionsPage() {
   ];
 
   return (
-    <div className="bg-[#F8F9FA] min-h-screen text-gray-800">
-      {/* Top Banner & Breadcrumb */}
-      <div className="bg-[#0B1B3D] text-white border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center space-x-2 text-gray-300">
-              <Link href="/" className="hover:text-white transition">Home</Link>
-              <span>/</span>
-              <span className="text-gray-400">Legal & Governance</span>
-              <span>/</span>
-              <span className="text-red-400 font-semibold">Terms & Conditions</span>
-            </div>
-            <div className="flex items-center gap-4 text-gray-300">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 font-medium text-[11px]">
-                <Scale className="w-3.5 h-3.5 text-blue-400" /> Commercial Sale & Digital Terms
-              </span>
-              <span className="text-gray-400">Version 3.8 (2026 Edition)</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white py-12 lg:py-16 border-b border-blue-900/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#DF041A_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-600/20 border border-blue-500/30 text-blue-300 text-xs font-semibold mb-4 tracking-wide uppercase">
-              <FileCheck className="w-3.5 h-3.5" /> Statutory Commercial Contract
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-              Terms & Conditions of <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-amber-300">Sale & Website Use</span>
-            </h1>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-              Standard commercial terms governing transactions, retail and enterprise bulk orders, hazardous electrochemical cargo handling, intellectual property enforcement, and warranty boundaries for Heltron Batteries India Pvt. Ltd.
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-gray-300">
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Corporate Entity:</strong> Heltron Batteries India Pvt. Ltd.
-              </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Jurisdiction:</strong> Bengaluru, Karnataka, India
-              </span>
-              <span className="bg-white/10 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10">
-                <strong>Statutory Law:</strong> Indian Contract Act, 1872
-              </span>
-              <button
-                onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-md transition font-medium cursor-pointer shadow-xs"
-              >
-                <Printer className="w-3.5 h-3.5" /> Print Terms
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans">
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="STATUTORY COMMERCIAL CONTRACT"
+        title="Terms & Conditions of"
+        highlight="Sale & Use"
+        description="Standard commercial terms governing transactions, retail and enterprise bulk orders, hazardous electrochemical cargo handling, and warranty boundaries."
+        breadcrumbs={[
+          { label: "Legal Suite", href: "/terms-and-conditions" },
+          { label: "Terms & Conditions" }
+        ]}
+        backgroundImage="/images/corporate/battery-production-line.jpg"
+      />
 
       {/* Cross-Navigation Bar for Legal Suite */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
@@ -442,6 +400,11 @@ export default function TermsAndConditionsPage() {
 
           </main>
         </div>
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-20">
+        <SolarexCallToAction />
       </div>
     </div>
   );

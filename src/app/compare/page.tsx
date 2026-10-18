@@ -15,6 +15,8 @@ import {
   Sparkles,
   Sliders
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function ComparePage() {
   const { addToCart } = useCart();
@@ -44,22 +46,19 @@ export default function ComparePage() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-2 bg-heltron-red/10 text-heltron-red px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Scale className="w-3.5 h-3.5" />
-            <span>Interactive Comparison Matrix</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 font-display">
-            Compare Heltron Batteries & Inverters
-          </h1>
-          <p className="text-xs sm:text-sm text-gray-600">
-            Select up to 3 models side-by-side to compare backup runtime, spine matrix technology, warranty, and factory-direct savings.
-          </p>
-        </div>
+    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="INTERACTIVE COMPARISON MATRIX"
+        title="Compare Hetron Batteries &"
+        highlight="Power Inverters"
+        description="Select up to 3 models side-by-side to compare backup runtime, spine matrix technology, warranty, and factory-direct savings."
+        breadcrumbs={[{ label: "Compare Models" }]}
+        backgroundImage="/images/corporate/solar-rooftop-commercial.jpg"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-8">
 
         {/* Product Selector Dropdowns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
@@ -243,22 +242,27 @@ export default function ComparePage() {
         </div>
 
         {/* Load Sizer Callout */}
-        <div className="bg-gradient-to-r from-heltron-blue-dark to-[#081226] text-white p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#1A2A36] text-white p-8 rounded-3xl solarex-shadow flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
           <div className="space-y-1">
-            <h3 className="text-xl font-bold">Still Unsure Which Capacity Fits Your House?</h3>
+            <h3 className="text-xl font-bold font-display">Still Unsure Which Capacity Fits Your House?</h3>
             <p className="text-xs text-gray-300 max-w-xl">
               Use our 29-Appliance Load Calculator to select exactly what fans, bulbs, refrigerators, and TVs you need to run during power outages.
             </p>
           </div>
           <Link
             href="/load-calculator"
-            className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold px-6 py-3.5 rounded-xl shrink-0 transition shadow-lg shadow-heltron-red/25 flex items-center gap-2"
+            className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shrink-0 transition shadow-lg flex items-center gap-2"
           >
             <span>Open Load Sizer</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
       </div>
     </div>
   );

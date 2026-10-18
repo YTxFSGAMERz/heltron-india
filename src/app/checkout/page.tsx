@@ -182,7 +182,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-10">
+    <div className="bg-[#F0F4F9] min-h-screen py-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Link */}
@@ -499,7 +499,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-heltron-red hover:bg-heltron-red-hover disabled:bg-gray-400 text-white py-4 rounded-2xl font-black text-sm transition shadow-xl shadow-heltron-red/25 flex items-center justify-center gap-2"
+                className="w-full bg-[#32C36C] hover:bg-[#28A75A] disabled:bg-gray-400 text-white py-4 rounded-xl font-black text-sm transition shadow-xl shadow-[#32C36C]/25 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Lock className="w-4 h-4" />
                 <span>

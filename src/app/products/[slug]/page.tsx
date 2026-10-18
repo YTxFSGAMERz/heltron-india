@@ -23,6 +23,7 @@ import {
   ChevronRight,
   Info
 } from "lucide-react";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -84,7 +85,7 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-8">
+    <div className="bg-[#F0F4F9] min-h-screen py-8 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb Navigation */}
@@ -168,15 +169,15 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Price Box & Scrap Battery Exchange */}
-            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm space-y-4">
+            <div className="bg-white rounded-3xl p-6 border border-gray-100 solarex-shadow space-y-4">
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl sm:text-4xl font-black text-heltron-red">
+                <span className="text-3xl sm:text-4xl font-black text-[#1A2A36]">
                   ₹{effectivePrice.toLocaleString()}
                 </span>
                 <span className="text-sm text-gray-400 line-through">
                   ₹{product.mrp.toLocaleString()}
                 </span>
-                <span className="bg-heltron-red/10 text-heltron-red text-xs font-black px-2.5 py-1 rounded-md">
+                <span className="bg-[#32C36C]/10 text-[#32C36C] text-xs font-black px-2.5 py-1 rounded-md">
                   {product.discountPercent}% OFF (Factory Direct)
                 </span>
                 <span className="text-[11px] text-gray-500 block w-full">
@@ -186,21 +187,21 @@ export default function ProductDetailPage() {
 
               {/* Scrap Battery Exchange Toggle */}
               {isBattery && (
-                <div className="border border-green-200 bg-green-50/60 rounded-2xl p-4 transition">
+                <div className="border border-[#32C36C]/30 bg-[#32C36C]/5 rounded-2xl p-4 transition">
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={exchangeScrap}
                       onChange={(e) => setExchangeScrap(e.target.checked)}
-                      className="mt-1 w-4 h-4 text-green-600 rounded border-gray-300 focus:ring-green-500"
+                      className="mt-1 w-4 h-4 text-[#32C36C] rounded border-gray-300 focus:ring-[#32C36C]"
                     />
                     <div>
-                      <div className="text-xs font-bold text-green-950 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-green-600 fill-green-600" />
+                      <div className="text-xs font-bold text-[#1A2A36] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#32C36C] fill-[#32C36C]" />
                         <span>Exchange any old inverter battery (Any Brand) and save an extra ₹{scrapDiscount.toLocaleString()}!</span>
                       </div>
-                      <p className="text-[11px] text-green-800 mt-0.5">
-                        Our Heltron delivery technician will safely collect your spent battery during delivery and recycling safely under EPR norms.
+                      <p className="text-[11px] text-gray-600 mt-0.5">
+                        Our Heltron delivery technician will safely collect your spent battery during delivery and recycle safely under EPR norms.
                       </p>
                     </div>
                   </label>
@@ -211,24 +212,24 @@ export default function ProductDetailPage() {
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={() => addToCart(product, 1)}
-                  className="flex-1 bg-white hover:bg-gray-50 border-2 border-heltron-red text-heltron-red py-3.5 px-6 rounded-2xl font-bold text-sm transition flex items-center justify-center gap-2"
+                  className="flex-1 bg-[#1A2A36] hover:bg-[#253949] text-white py-3.5 px-6 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add to Cart</span>
                 </button>
                 <button
                   onClick={handleBuyNow}
-                  className="flex-1 bg-heltron-red hover:bg-heltron-red-hover text-white py-3.5 px-6 rounded-2xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-heltron-red/25"
+                  className="flex-1 bg-[#32C36C] hover:bg-[#28A75A] text-white py-3.5 px-6 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-[#32C36C]/25"
                 >
                   <span>Buy Now</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
                   href="tel:+917975319194"
-                  className="sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-800 py-3.5 px-4 rounded-2xl font-bold text-xs transition flex items-center justify-center gap-1.5"
+                  className="sm:w-auto bg-gray-100 hover:bg-gray-200 text-gray-800 py-3.5 px-4 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
                   title="Speak to Heltron Battery Expert"
                 >
-                  <PhoneCall className="w-4 h-4 text-heltron-red" />
+                  <PhoneCall className="w-4 h-4 text-[#32C36C]" />
                   <span className="hidden sm:inline">Expert Advice</span>
                 </a>
               </div>
@@ -445,6 +446,11 @@ export default function ProductDetailPage() {
           </div>
         </div>
 
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-20">
+        <SolarexCallToAction />
       </div>
     </div>
   );

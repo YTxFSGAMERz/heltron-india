@@ -31,6 +31,8 @@ import {
   ShieldAlert,
   HelpCircle
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 interface RegionalDepot {
   id: string;
@@ -323,50 +325,36 @@ export default function ContactUsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900 pb-24 font-sans">
-      {/* Top Breadcrumb & Live Operational Badge */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-gray-500">
-            <Link href="/" className="hover:text-heltron-red transition">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="font-semibold text-gray-800">Corporate Contact & Regional Depots</span>
-          </div>
+    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-24 font-sans">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="CORPORATE HQ & REGIONAL DEPOTS"
+        title="Corporate Headquarters &"
+        highlight="Regional Depots"
+        description="Direct, enterprise-grade access to leadership, B2B procurement, dealer relations, and 24/7 technical support."
+        breadcrumbs={[{ label: "Contact Us" }]}
+        backgroundImage="/images/corporate/nelamangala-plant-aerial.jpg"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-3 text-xs mb-8">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#32C36C] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#32C36C]"></span>
             </span>
-            <span className="text-emerald-700 font-semibold tracking-wide uppercase text-[11px]">
-              Active Customer Service & Regional Depots • Live Operational Status
+            <span className="text-[#1A2A36] font-bold tracking-wide uppercase text-xs">
+              Live Operational Network: All 12 Regional Depots &amp; Nelamangala Campus Active
             </span>
+          </div>
+          <div className="text-gray-500 font-medium text-xs">
+            Standard Ticket Resolution SLA: <strong className="text-[#32C36C]">24–48 Hours Doorstep</strong>
           </div>
         </div>
-      </div>
 
-      {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-br from-[#0B1B3D] via-[#0F234D] to-[#162B5E] text-white py-16 sm:py-20 overflow-hidden">
-        {/* Subtle Ambient Background Grids */}
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-heltron-red/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-wider text-white mb-4">
-              <Building2 className="w-3.5 h-3.5 text-heltron-red" />
-              <span>Pan-India Energy Infrastructure</span>
-            </div>
-            <h1 className="text-3xl sm:text-5xl font-black font-display tracking-tight text-white leading-tight">
-              Corporate Headquarters, Manufacturing Campus &amp; Regional Service Network
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-gray-300 font-normal leading-relaxed">
-              Direct, enterprise-grade access to leadership, B2B procurement, dealer relations, and 24/7 technical support.
-            </p>
-          </div>
-
-          {/* 4 Direct Helpline Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-10">
+        {/* 4 Direct Helpline Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-12">
             {/* 1. Toll Free Consumer Care */}
             <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
               <div>
@@ -497,7 +485,6 @@ export default function ContactUsPage() {
             </div>
           </div>
         </div>
-      </section>
 
       {/* SECTION 1: PRIMARY CORPORATE LOCATIONS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
@@ -1510,6 +1497,10 @@ export default function ContactUsPage() {
           </div>
         </div>
       </section>
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
+
     </div>
   );
 }

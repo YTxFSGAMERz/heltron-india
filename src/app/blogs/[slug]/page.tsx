@@ -25,6 +25,8 @@ import {
   ChevronDown
 } from "lucide-react";
 import { BLOG_POSTS, BlogPost, BlogSection } from "@/data/blogs";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function BlogDetailPage() {
   const params = useParams();
@@ -72,25 +74,19 @@ export default function BlogDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900 pb-20 font-sans">
-      {/* Breadcrumb Navigation */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-2 text-xs text-gray-600 flex-wrap">
-          <Link href="/" className="hover:text-heltron-red transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-          <Link href="/blogs" className="hover:text-heltron-red transition-colors">
-            Knowledge Hub
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-          <span className="text-gray-500">{post.category}</span>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-          <span className="font-semibold text-gray-900 truncate max-w-[280px] sm:max-w-md">
-            {post.title}
-          </span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="KNOWLEDGE HUB & TECHNICAL INSIGHTS"
+        title="Engineering Guide &"
+        highlight="Technical Insights"
+        description="In-depth technical guides, battery maintenance protocols, and solar engineering analyses from Heltron R&D."
+        breadcrumbs={[
+          { label: "Knowledge Hub", href: "/blogs" },
+          { label: post.title }
+        ]}
+        backgroundImage={post.heroImage || "/images/corporate/solar-panel-field.jpg"}
+      />
 
       {/* Article Header & Hero */}
       <header className="bg-white border-b border-gray-200 py-10 sm:py-14">
@@ -495,6 +491,11 @@ export default function BlogDetailPage() {
             </div>
           </article>
         </div>
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-20">
+        <SolarexCallToAction />
       </div>
     </div>
   );

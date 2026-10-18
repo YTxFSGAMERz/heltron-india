@@ -35,6 +35,8 @@ import {
   Copy
 } from "lucide-react";
 import { JOB_OPENINGS, JobPosition } from "@/data/jobs";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function CareersPage() {
   // State for search and filtering
@@ -168,88 +170,46 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-[#0B1B3D] to-slate-900 text-white pt-16 pb-24 border-b border-slate-800">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#DF041A_1px,transparent_1px)] [background-size:24px_24px]"></div>
-        <div className="absolute -top-32 -right-32 w-96 h-96 bg-[#DF041A]/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 font-sans pb-16">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="ENGINEERING CAREERS 2026"
+        title="Power India's Clean Energy"
+        highlight="Future with Hetron"
+        description="Join our visionary team across the high-tech Nelamangala manufacturing complex and the JP Nagar corporate headquarters. Build engineering solutions that empower millions of homes and businesses."
+        breadcrumbs={[{ label: "Careers" }]}
+        backgroundImage="/images/corporate/factory-automated-line.jpg"
+      />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#DF041A]/20 text-red-300 border border-[#DF041A]/40 uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5" />
-              Careers @ Heltron India
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-gray-200 border border-white/10">
-              <MapPin className="w-3.5 h-3.5 text-red-400" />
-              Nelamangala &bull; JP Nagar Bengaluru
-            </span>
+      {/* Metrics Banner */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
+            <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">18+ Years</div>
+            <div className="text-xs uppercase tracking-wider text-[#32C36C] font-bold mb-1">Industrial Heritage</div>
+            <p className="text-xs text-gray-500">Continuous innovation in power backup &amp; clean electrochemical storage.</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
-                Power India&apos;s Clean Energy <br className="hidden sm:inline" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-300">
-                  Future with Us
-                </span>
-              </h1>
-              <p className="text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl">
-                Join our visionary team across the high-tech{" "}
-                <strong className="text-white font-semibold">Nelamangala manufacturing complex</strong> and the{" "}
-                <strong className="text-white font-semibold">JP Nagar corporate headquarters</strong>. From advanced{" "}
-                <span className="text-red-400 font-medium">Electrochemical R&amp;D</span> and automated Hadi spine casting
-                to megawatt-scale solar microgrids, build engineering solutions that empower millions of homes and businesses.
-              </p>
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
+            <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">850+</div>
+            <div className="text-xs uppercase tracking-wider text-[#1A2A36] font-bold mb-1">Active Workforce</div>
+            <p className="text-xs text-gray-500">Talented engineers and technicians driving India&apos;s solar manufacturing.</p>
+          </div>
 
-              <div className="flex flex-wrap gap-4 pt-2">
-                <a
-                  href="#open-roles"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#DF041A] hover:bg-[#C00316] text-white font-semibold text-sm transition-all shadow-lg shadow-red-900/30 group"
-                >
-                  <Briefcase className="w-4 h-4" />
-                  View Open Positions
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
-                <a
-                  href="#culture"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/20 transition-all backdrop-blur-sm"
-                >
-                  <Users className="w-4 h-4 text-gray-300" />
-                  Life @ Heltron Culture
-                </a>
-              </div>
-            </div>
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
+            <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">42%</div>
+            <div className="text-xs uppercase tracking-wider text-[#32C36C] font-bold mb-1">Gender Diversity</div>
+            <p className="text-xs text-gray-500">Women leading precision assembly &amp; automated cell verification lines.</p>
+          </div>
 
-            {/* Quick Metrics / Stats Grid */}
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-red-500/40 transition-colors">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">18+ Years</div>
-                <div className="text-xs uppercase tracking-wider text-red-300 font-semibold mb-2">Heritage</div>
-                <p className="text-xs text-gray-300">18+ Years of Innovation in power backup &amp; electrochemical chemistry.</p>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-red-500/40 transition-colors">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">850+</div>
-                <div className="text-xs uppercase tracking-wider text-amber-300 font-semibold mb-2">Workforce</div>
-                <p className="text-xs text-gray-300">850+ Team Members pioneering green industrial transformation.</p>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-red-500/40 transition-colors">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">42%</div>
-                <div className="text-xs uppercase tracking-wider text-emerald-300 font-semibold mb-2">Gender Diversity</div>
-                <p className="text-xs text-gray-300">42% Women in Precision Assembly &amp; automated cell verification lines.</p>
-              </div>
-
-              <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:border-red-500/40 transition-colors">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">0 LTI</div>
-                <div className="text-xs uppercase tracking-wider text-sky-300 font-semibold mb-2">Zero-Accident</div>
-                <p className="text-xs text-gray-300">Zero-Accident Safety Record maintained with strict German robotic protocols.</p>
-              </div>
-            </div>
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
+            <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">0 LTI</div>
+            <div className="text-xs uppercase tracking-wider text-[#1A2A36] font-bold mb-1">Zero-Accident Safety</div>
+            <p className="text-xs text-gray-500">Strict German robotic safety standards at the Nelamangala plant.</p>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* 2. SECTION 1: LIFE @ HELTRON & WORKPLACE CULTURE */}
       <section id="culture" className="py-20 bg-slate-50 border-b border-gray-200">
@@ -976,6 +936,11 @@ export default function CareersPage() {
           </div>
         </div>
       )}
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
+      </div>
     </div>
   );
 }

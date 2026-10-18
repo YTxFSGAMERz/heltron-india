@@ -18,6 +18,8 @@ import {
   Sparkles,
   ArrowRight
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function BecomeAPartnerPage() {
   const [formData, setFormData] = useState({
@@ -76,37 +78,49 @@ export default function BecomeAPartnerPage() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-20">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="DEALERSHIP & FRANCHISE INVITATION 2026"
+        title="Grow Your Business with India's"
+        highlight="High-Margin Battery Brand"
+        description="Join Hetron's rapidly expanding distribution network across Karnataka and South India. Enjoy up to 35% gross dealer margins, zero security deposit, factory-direct dispatch within 48 hours, and 100% on-site warranty settlement."
+        breadcrumbs={[{ label: "Become a Partner" }]}
+        backgroundImage="/images/corporate/factory-automated-line.jpg"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 -mt-8 relative z-20">
         
-        {/* Hero Section */}
-        <div className="bg-gradient-to-br from-heltron-blue-dark via-[#0d2247] to-heltron-charcoal text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-heltron-red/20 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="max-w-3xl relative z-10 space-y-4">
-            <span className="inline-flex items-center gap-1.5 bg-heltron-red text-white text-xs font-black uppercase px-3 py-1 rounded-full shadow-md">
-              <Sparkles className="w-3.5 h-3.5 fill-white" />
-              <span>Dealership & Franchise Invitation 2026</span>
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-black font-display tracking-tight leading-tight">
-              Grow Your Business with India&apos;s High-Margin Battery Brand
-            </h1>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
-              Join Heltron&apos;s rapidly expanding distribution network across Karnataka and South India. Enjoy up to 35% gross dealer margins, zero security deposit, factory-direct dispatch within 48 hours, and 100% on-site warranty settlement.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold">
-              <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur">
-                <TrendingUp className="w-4 h-4 text-heltron-gold" />
-                <span>30-35% Dealer Margins</span>
-              </div>
-              <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur">
-                <Truck className="w-4 h-4 text-green-400" />
-                <span>Direct Nelamangala Plant Supply</span>
-              </div>
-              <div className="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl backdrop-blur">
-                <ShieldCheck className="w-4 h-4 text-blue-400" />
-                <span>Zero Claim Risk on Dealers</span>
-              </div>
+        {/* Solarex Quick Stats Pill Bar */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+              <TrendingUp className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-xl font-bold text-gray-900 font-display">30-35% Margins</div>
+              <div className="text-xs text-gray-500 font-medium">Industry-Leading Dealer Gross Returns</div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#1A2A36]/10 text-[#1A2A36] flex items-center justify-center font-bold">
+              <Truck className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-xl font-bold text-gray-900 font-display">48-Hour Supply</div>
+              <div className="text-xs text-gray-500 font-medium">Direct Nelamangala Plant Logistics</div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <div className="text-xl font-bold text-gray-900 font-display">Zero Risk Policy</div>
+              <div className="text-xs text-gray-500 font-medium">100% Doorstep Warranty Handled by Factory</div>
             </div>
           </div>
         </div>
@@ -398,6 +412,11 @@ export default function BecomeAPartnerPage() {
 
         </div>
 
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
       </div>
     </div>
   );

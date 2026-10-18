@@ -38,6 +38,8 @@ import {
   BadgeCheck
 } from "lucide-react";
 import { CORPORATE_MEDIA } from "@/data/mediaAssets";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 // Scrap Battery Options for Interactive Buyback Calculator
 interface ScrapBatteryType {
@@ -417,56 +419,61 @@ export default function SustainabilityAndEprPage() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen font-sans text-gray-900 pb-24 selection:bg-heltron-red selection:text-white">
-      {/* Top Breadcrumb & Compliance Badge Bar */}
-      <div className="bg-emerald-950 text-emerald-200 border-b border-emerald-800/60 py-2.5 px-4 sm:px-8 text-xs">
-        <div className="max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-[#FAFBFD] min-h-screen font-sans text-gray-900 pb-24">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="BWMR 2022 & CPCB COMPLIANT"
+        title="Zero-Landfill Circular Battery Economy &"
+        highlight="CPCB EPR Stewardship"
+        description="At Hetron India, environmental responsibility is engineered into every ampere-hour. Under India's Battery Waste Management Rules 2022, we execute a closed-loop hydrometallurgical recycling infrastructure that recovers 99.2% of spent secondary lead with Zero Liquid Discharge (ZLD)."
+        breadcrumbs={[{ label: "Sustainability & EPR" }]}
+        backgroundImage="/images/corporate/recycling-lead-facility.jpg"
+      />
+
+      {/* Compliance Strip */}
+      <div className="bg-[#1A2A36] text-white border-b border-white/10 py-3.5 px-4 sm:px-8 text-xs">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#32C36C] animate-pulse" />
             <span className="font-bold text-white uppercase tracking-wider">CPCB Registered Producer:</span>
-            <code className="bg-emerald-900/80 px-2 py-0.5 rounded text-emerald-300 font-mono text-[11px] font-semibold border border-emerald-700/60">
+            <code className="bg-black/40 px-2.5 py-1 rounded text-[#32C36C] font-mono text-xs font-bold border border-[#32C36C]/30">
               CPCB/EPR-B/2024/HLT-0982
             </code>
           </div>
-          <div className="flex items-center gap-4 text-emerald-300/90 text-[11px]">
+          <div className="flex items-center gap-4 text-gray-300 text-xs">
             <span className="hidden sm:inline">MoEFCC Battery Waste Management Rules, 2022 (BWMR 2022)</span>
             <span className="hidden md:inline">•</span>
-            <span className="font-semibold text-emerald-200">Zero Liquid Discharge (ZLD) Certified</span>
+            <span className="font-bold text-[#32C36C]">Zero Liquid Discharge (ZLD) Certified</span>
           </div>
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-gray-950 via-slate-900 to-gray-950 text-white pt-16 pb-20 sm:pt-20 sm:pb-28">
-        {/* Subtle Background Glow */}
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-heltron-red/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-8 relative z-10">
+      {/* Hero Overview Strip */}
+      <section className="bg-white py-12 px-4 sm:px-8 border-b border-gray-100 solarex-shadow">
+        <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* Left Hero Content (7 Cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-                <Recycle className="w-4 h-4 text-emerald-400" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#32C36C]/10 border border-[#32C36C]/30 text-[#32C36C] text-xs font-bold uppercase tracking-wider">
+                <Recycle className="w-4 h-4 text-[#32C36C]" />
                 <span>Statutory Extended Producer Responsibility (EPR) Hub</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white font-display tracking-tight leading-[1.1]">
-                Zero-Landfill Circular Battery Economy & CPCB EPR Stewardship
-              </h1>
+              <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 font-display tracking-tight leading-tight">
+                99.2% Closed-Loop Lead Recovery &amp; Ethical Consumer Buyback
+              </h2>
 
-              <p className="text-base sm:text-lg text-gray-300 leading-relaxed font-normal">
-                At Heltron India, environmental responsibility is engineered into every ampere-hour. 
-                Under India&apos;s <strong className="text-white font-semibold">Battery Waste Management Rules, 2022</strong>, 
-                we execute a closed-loop hydrometallurgical recycling infrastructure that recovers 
-                <strong className="text-emerald-400 font-semibold"> 99.2% of spent secondary lead</strong>, refining it to 99.98% virgin metallurgical purity while preventing toxic soil contamination across South India.
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-normal">
+                At Hetron India, we execute a closed-loop hydrometallurgical recycling infrastructure that recovers 
+                <strong className="text-gray-900 font-semibold"> 99.2% of spent secondary lead</strong>, refining it to 99.98% virgin metallurgical purity while preventing toxic soil contamination across South India.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#buyback-calculator"
-                  className="px-6 py-3.5 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white font-bold text-sm shadow-glow transition inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#32C36C] hover:bg-[#28A75A] text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2"
                 >
                   <Scale className="w-4 h-4" />
                   <span>Instant Scrap Buyback Calculator</span>
@@ -475,10 +482,9 @@ export default function SustainabilityAndEprPage() {
 
                 <a
                   href="#regulatory-framework"
-                  className="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/20 transition inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm transition inline-flex items-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-emerald-400" />
-                  <span>CPCB Statutory Accreditations</span>
+                  <FileText className="w-4 h-4 text-[#32C36C]" />
                 </a>
               </div>
 
@@ -1638,6 +1644,10 @@ export default function SustainabilityAndEprPage() {
 
         </div>
       </section>
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
+
     </div>
   );
 }

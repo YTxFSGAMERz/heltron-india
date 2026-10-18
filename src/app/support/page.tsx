@@ -34,6 +34,8 @@ import {
   Zap,
   RotateCcw
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 type SupportTab = "warranty" | "service" | "track" | "faq";
 
@@ -267,74 +269,52 @@ function SupportContent() {
   };
 
   return (
-    <div className="bg-[#F8F9FA] min-h-screen text-gray-800 font-sans pb-16">
+    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans pb-16">
       
-      {/* Top Banner & Helplines */}
-      <div className="bg-[#0B1B3D] text-white border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center space-x-2 text-gray-300">
-              <Link href="/" className="hover:text-white transition">Home</Link>
-              <span>/</span>
-              <span className="text-gray-400">Customer Support</span>
-              <span>/</span>
-              <span className="text-red-400 font-semibold">Service Hub</span>
-            </div>
-            
-            <div className="flex items-center gap-4 text-gray-300">
-              <a
-                href="tel:1800HELTRON"
-                className="inline-flex items-center gap-1.5 text-amber-300 hover:text-white font-bold transition"
-              >
-                <Phone className="w-3.5 h-3.5 text-amber-400" />
-                <span>Toll-Free: 1800-HELTRON</span>
-              </a>
-              <span className="text-gray-600 hidden sm:inline">|</span>
-              <a
-                href="https://wa.me/917975319194?text=Hi%20HeltronCare,%20I%20need%20assistance%20with%20my%20battery/inverter"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-bold transition"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>WhatsApp Desk</span>
-              </a>
-            </div>
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="HELTRONCARE™ 24/7 SUPPORT NETWORK"
+        title="Digital Warranty & On-Site"
+        highlight="Service Hub"
+        description="Activate your manufacturer digital warranty in 60 seconds, book a certified doorstep service engineer, or track active repair tickets across India."
+        breadcrumbs={[{ label: "Support & Service" }]}
+        backgroundImage="/images/corporate/engineer-quality-testing.jpg"
+      />
+
+      {/* Support Control Bar */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-8">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4 text-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#32C36C]/10 text-[#32C36C] font-bold border border-[#32C36C]/20">
+              <Clock className="w-3.5 h-3.5" />
+              <span>24–48h Doorstep SLA</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A2A36]/10 text-[#1A2A36] font-bold">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#32C36C]" />
+              <span>100% Genuine Factory Spares</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:1800HELTRON"
+              className="bg-[#1A2A36] hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#32C36C]" />
+              <span>1800-HELTRON</span>
+            </a>
+            <a
+              href="https://wa.me/917975319194?text=Hi%20HeltronCare,%20I%20need%20assistance%20with%20my%20battery/inverter"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#32C36C] hover:bg-[#28A75A] text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>WhatsApp Desk</span>
+            </a>
           </div>
         </div>
       </div>
-
-      {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white py-12 lg:py-14 border-b border-blue-900/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#DF041A_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold mb-3 tracking-wider uppercase">
-            <ShieldCheck className="w-4 h-4 text-heltron-red" />
-            <span>#HeltronCare Enterprise Support Grid</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-3 font-display">
-            HeltronCare™ Digital Warranty & On-Site Service Hub
-          </h1>
-          <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
-            Activate your manufacturer digital warranty in 60 seconds, book a certified doorstep service engineer, or track active repair tickets across India.
-          </p>
-
-          <div className="mt-6 flex flex-wrap justify-center items-center gap-4 text-xs text-gray-300">
-            <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-              <Clock className="w-3.5 h-3.5 text-amber-400" /> 24–48h Doorstep Resolution SLA
-            </span>
-            <span className="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> 100% Genuine Factory Spares
-            </span>
-            <Link
-              href="/warranty-policy"
-              className="inline-flex items-center gap-1 text-red-300 hover:text-white underline font-bold"
-            >
-              <FileText className="w-3.5 h-3.5" /> Read Full Warranty Policy & Schedule
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Main Tabs Container */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
@@ -1249,6 +1229,9 @@ function SupportContent() {
         </div>
 
       </div>
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
     </div>
   );
 }

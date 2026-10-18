@@ -26,6 +26,8 @@ import {
   Layers,
   ArrowRight
 } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 interface WarrantyScheduleItem {
   model: string;
@@ -149,71 +151,56 @@ export default function WarrantyPolicyPage() {
   const currentCalc = getProRataDetails(selectedCalcModel, calcMonthsUsed);
 
   return (
-    <div className="bg-[#F8F9FA] min-h-screen text-gray-800 font-sans pb-16">
+    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans pb-16">
       
-      {/* Top Breadcrumb & Metadata */}
-      <div className="bg-[#0B1B3D] text-white border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex items-center space-x-2 text-gray-300">
-              <Link href="/" className="hover:text-white transition">Home</Link>
-              <span>/</span>
-              <span className="text-gray-400">Legal & Governance</span>
-              <span>/</span>
-              <span className="text-red-400 font-semibold">Warranty Policy</span>
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="BIS IS 13369:2020 COMPLIANT"
+        title="Comprehensive Warranty Policy &"
+        highlight="Digital Claim Framework"
+        description="Our statutory warranty schedule guarantees 100% on-site diagnostics, transparent Free Replacement periods, and equitable Pro-rata consumer protection backed by Hetron India's pan-India technical service grid."
+        breadcrumbs={[{ label: "Warranty Policy" }]}
+        backgroundImage="/images/corporate/engineer-quality-testing.jpg"
+      />
+
+      {/* Quick Action Control Bar */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-8">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <div className="flex items-center gap-3 text-gray-300">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-medium text-[11px]">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> BIS IS 13369:2020 Compliant
-              </span>
-              <span className="text-gray-400 hidden sm:inline">Statutory Consumer Schedule 2026</span>
+            <div>
+              <div className="text-sm font-bold text-gray-900">Certified HetronCare™ Doorstep Warranty</div>
+              <div className="text-xs text-gray-500">Statutory 2026 Schedule &bull; Zero Labor Charges on Valid Claims</div>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/support?tab=warranty"
+              className="bg-[#32C36C] hover:bg-[#28A75A] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2"
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>Register Warranty</span>
+            </Link>
+            <Link
+              href="/support?tab=service"
+              className="bg-[#1A2A36] hover:bg-black text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
+            >
+              <Wrench className="w-4 h-4 text-[#32C36C]" />
+              <span>Book Technician</span>
+            </Link>
+            <button
+              onClick={handlePrint}
+              className="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-gray-600" />
+              <span>Print Schedule</span>
+            </button>
           </div>
         </div>
       </div>
-
-      {/* Hero Header */}
-      <section className="bg-gradient-to-b from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white py-12 lg:py-16 border-b border-blue-900/40 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(#DF041A_1px,transparent_1px)] [background-size:24px_24px] opacity-10"></div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold mb-4 tracking-wider uppercase">
-              <ShieldCheck className="w-4 h-4 text-heltron-red" />
-              <span>Certified HeltronCare™ Protection</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-              Comprehensive Warranty Policy & Digital Claim Framework
-            </h1>
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed mb-6">
-              Our statutory warranty schedule guarantees 100% on-site diagnostics, transparent Free Replacement periods, and equitable Pro-rata consumer protection backed by Heltron India&apos;s pan-India technical service grid.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/support?tab=warranty"
-                className="bg-heltron-red hover:bg-heltron-red-hover text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-heltron-red/25 transition inline-flex items-center gap-2"
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>Register Warranty Now</span>
-              </Link>
-              <Link
-                href="/support?tab=service"
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold backdrop-blur-sm transition inline-flex items-center gap-2"
-              >
-                <Wrench className="w-4 h-4 text-amber-400" />
-                <span>Book Technician</span>
-              </Link>
-              <button
-                onClick={handlePrint}
-                className="bg-black/30 hover:bg-black/50 text-gray-300 hover:text-white border border-gray-700 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition inline-flex items-center gap-2 cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print Schedule</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Main Content Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
@@ -764,6 +751,9 @@ export default function WarrantyPolicyPage() {
         </div>
 
       </div>
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
     </div>
   );
 }

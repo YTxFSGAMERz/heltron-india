@@ -4,26 +4,48 @@ import React from "react";
 import Link from "next/link";
 import { PRODUCTS } from "@/data/products";
 import { Zap, ShieldCheck, Check, PhoneCall, ArrowRight, Calculator } from "lucide-react";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function InvertersPage() {
   const inverters = PRODUCTS.filter((p) => p.category === "inverters_ups");
 
   return (
-    <div className="bg-heltron-surface min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="SMART MICROCONTROLLER TECHNOLOGY"
+        title="Pure Sine Wave &"
+        highlight="Commercial UPS Systems"
+        description="Delivering clean, distortion-free grid-grade electricity. Protect your sensitive home electronics, LED TVs, and hospital equipment with zero fan humming noise and <15ms switchover."
+        breadcrumbs={[{ label: "Inverters & UPS" }]}
+        backgroundImage="/images/corporate/home-inverter-livingroom.jpg"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-10">
         
-        {/* Title */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-heltron-blue/10 text-heltron-blue text-xs font-bold uppercase tracking-wider mb-3">
-            <Zap className="w-3.5 h-3.5" />
-            <span>Smart Microcontroller Technology</span>
+        {/* Quick Intro Feature Card */}
+        <div className="bg-white rounded-2xl p-6 sm:p-8 solarex-shadow border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-1">
+            <span className="text-xs font-bold text-[#32C36C] uppercase tracking-widest">
+              Digital Signal Processor (DSP) Architecture
+            </span>
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 font-display">
+              Heavy Copper Transformers &bull; Pure Sine Wave AC Output
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 max-w-2xl">
+              Equipped with smart multi-stage battery charging (Bulk, Absorption, Float) to extend tubular battery lifespan by up to 35%.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-heltron-charcoal font-display tracking-tight">
-            Pure Sine Wave & Commercial UPS Systems
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-gray-600">
-            Delivering clean, distortion-free grid-grade electricity. Protect your sensitive home electronics, LED TVs, and hospital equipment with zero fan humming noise and &lt;15ms switchover.
-          </p>
+
+          <Link
+            href="/load-calculator"
+            className="shrink-0 bg-[#32C36C] hover:bg-[#28A75A] text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 shadow-md"
+          >
+            <Calculator className="w-4 h-4" />
+            <span>Open Sizing Calculator</span>
+          </Link>
         </div>
 
         {/* Inverter Cards */}
@@ -31,40 +53,40 @@ export default function InvertersPage() {
           {inverters.map((inv) => (
             <div
               key={inv.id}
-              className="bg-white rounded-3xl overflow-hidden border border-gray-200 hover:shadow-xl transition-all flex flex-col justify-between"
+              className="bg-white rounded-3xl overflow-hidden solarex-shadow border border-gray-100 hover:border-[#32C36C]/40 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-60 bg-gray-100 overflow-hidden">
+                <div className="relative h-64 bg-gray-100 overflow-hidden">
                   <img src={inv.image} alt={inv.name} className="w-full h-full object-cover" />
                   {inv.badge && (
-                    <div className="absolute top-3 left-3 bg-heltron-blue text-white text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+                    <div className="absolute top-3 left-3 bg-[#1A2A36] text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">
                       {inv.badge}
                     </div>
                   )}
-                  <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-mono font-bold px-2 py-0.5 rounded">
+                  <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur text-[#32C36C] text-xs font-mono font-bold px-2.5 py-1 rounded-lg">
                     {inv.capacity}
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-heltron-red">
+                <div className="p-6 sm:p-7">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#32C36C]">
                     {inv.subCategory}
                   </span>
                   <Link href={`/products/${inv.slug}`}>
-                    <h3 className="text-lg font-bold text-gray-900 mt-1 hover:text-heltron-red transition">{inv.name}</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mt-1 hover:text-[#32C36C] transition">{inv.name}</h3>
                   </Link>
                   <p className="text-xs text-gray-500 mt-2 leading-relaxed">{inv.shortDescription}</p>
 
-                  <ul className="mt-4 space-y-1.5 border-t border-gray-100 pt-3">
+                  <ul className="mt-4 space-y-2 border-t border-gray-100 pt-3">
                     {inv.keyFeatures.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-1.5 text-xs text-gray-700">
-                        <Check className="w-3.5 h-3.5 text-green-600 shrink-0 mt-0.5" />
+                      <li key={idx} className="flex items-start gap-2 text-xs text-gray-700">
+                        <Check className="w-4 h-4 text-[#32C36C] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <div className="mt-4 bg-gray-50 p-3 rounded-xl space-y-1 text-xs text-gray-700">
+                  <div className="mt-4 bg-[#F0F4F9] p-3 rounded-xl space-y-1 text-xs text-gray-700">
                     {Object.entries(inv.specs).map(([k, v]) => (
                       <div key={k} className="flex justify-between">
                         <span className="text-gray-500">{k}:</span>
@@ -75,13 +97,13 @@ export default function InvertersPage() {
                 </div>
               </div>
 
-              <div className="p-6 pt-0">
+              <div className="p-6 sm:p-7 pt-0">
                 <div className="flex items-baseline justify-between mb-4 pt-3 border-t border-gray-100">
                   <div>
                     <span className="text-xs text-gray-400 line-through mr-2">₹{inv.mrp.toLocaleString()}</span>
-                    <span className="text-2xl font-black text-gray-900">₹{inv.sellingPrice.toLocaleString()}</span>
+                    <span className="text-2xl font-bold text-gray-900">₹{inv.sellingPrice.toLocaleString()}</span>
                   </div>
-                  <span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-[#32C36C] bg-[#32C36C]/10 border border-[#32C36C]/20 px-2 py-0.5 rounded">
                     {inv.discountPercent}% OFF
                   </span>
                 </div>
@@ -89,16 +111,16 @@ export default function InvertersPage() {
                 <div className="flex gap-2">
                   <Link
                     href={`/products/${inv.slug}`}
-                    className="flex-1 bg-heltron-red hover:bg-heltron-red-hover text-white py-3 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md shadow-heltron-red/20"
+                    className="flex-1 bg-[#1A2A36] hover:bg-[#32C36C] text-white py-3 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md"
                   >
                     <span>View Specs & Order</span>
                   </Link>
                   <Link
                     href="/load-calculator"
-                    className="px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center"
+                    className="px-4 bg-[#F0F4F9] hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
                     title="Calculate connected appliances"
                   >
-                    <Calculator className="w-4 h-4" />
+                    <Calculator className="w-4 h-4 text-[#32C36C]" />
                   </Link>
                 </div>
               </div>
@@ -106,6 +128,11 @@ export default function InvertersPage() {
           ))}
         </div>
 
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
       </div>
     </div>
   );

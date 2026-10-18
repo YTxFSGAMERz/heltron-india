@@ -5,6 +5,8 @@ import Link from "next/link";
 import { PRODUCTS, Product } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import ProductCompareBar from "@/components/ProductCompareBar";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 import { 
   Star, 
   ShieldCheck, 
@@ -74,55 +76,48 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-8 font-sans">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-        
-        {/* Breadcrumb (Exact Luminous Style) */}
-        <nav className="text-xs text-gray-500 mb-6 flex items-center gap-2">
-          <Link href="/" className="hover:text-heltron-red">Home</Link>
-          <span>/</span>
-          <Link href="/products" className="text-gray-900 font-semibold">Shop Products</Link>
-          {selectedCategory !== "all" && (
-            <>
-              <span>/</span>
-              <span className="capitalize font-semibold text-heltron-red">
-                {selectedCategory.replace(/_/g, " ")}
-              </span>
-            </>
-          )}
-        </nav>
+    <div className="bg-[#F0F4F9] min-h-screen font-sans">
+      
+      {/* Solarex Photographic Page Header with Breadcrumbs */}
+      <SolarexPageHeader
+        tagline="OFFICIAL FACTORY DIRECT CATALOG"
+        title="Power Backup & Solar"
+        highlight="Energy Catalog"
+        description="Engineered in Bengaluru for erratic Indian grids. Tall tubular batteries, pure sine wave inverters, and solar energy systems with 100% doorstep warranty."
+        breadcrumbs={[{ label: "Products Catalog" }]}
+        backgroundImage="/images/corporate/solar-rooftop-commercial.jpg"
+      />
 
-        {/* Top Header Banner */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-200/80 mb-8 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
+        
+        {/* Top Control Bar */}
+        <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 mb-8 solarex-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <span className="text-[11px] font-black uppercase tracking-wider text-heltron-red">
-              Official Factory Direct
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 font-display mt-1">
-              Power Backup & Solar Energy Catalog
-            </h1>
-            <p className="text-xs text-gray-500 mt-1 max-w-xl">
-              Engineered in Bengaluru for erratic Indian grids. Tall tubular batteries, pure sine wave inverters, and solar energy systems with 100% doorstep warranty.
-            </p>
+            <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+              Showing <span className="text-[#32C36C] font-black">{filteredProducts.length}</span> Verified Energy Systems
+            </div>
+            <div className="text-sm font-semibold text-gray-700 mt-0.5">
+              Instant Bengaluru & South India Delivery with On-Site Installation Support
+            </div>
           </div>
 
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
             <button
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg text-xs font-bold text-gray-700"
+              className="lg:hidden flex items-center gap-2 bg-[#F0F4F9] hover:bg-gray-200 px-4 py-2.5 rounded-xl text-xs font-bold text-gray-700 transition"
             >
-              <SlidersHorizontal className="w-4 h-4" />
+              <SlidersHorizontal className="w-4 h-4 text-[#32C36C]" />
               <span>Filters ({filteredProducts.length})</span>
             </button>
 
             {/* Sort Dropdown */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-gray-500 hidden sm:inline">Sort by:</span>
+              <span className="text-gray-500 hidden sm:inline font-medium">Sort by:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 aria-label="Sort products by"
-                className="bg-white border border-gray-200 rounded-lg px-3 py-2 font-medium text-gray-800 text-xs focus:outline-none focus:border-heltron-red"
+                className="bg-[#F0F4F9] border border-gray-200 rounded-xl px-4 py-2.5 font-bold text-gray-800 text-xs focus:outline-none focus:border-[#32C36C]"
               >
                 <option value="featured">Featured First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -349,14 +344,14 @@ export default function ProductsPage() {
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => addToCart(p, 1)}
-                          className="w-full bg-[#FAFBFD] hover:bg-gray-100 text-gray-800 border border-gray-200 py-2.5 rounded-md font-bold text-xs transition flex items-center justify-center gap-1.5"
+                          className="w-full bg-[#F0F4F9] hover:bg-[#32C36C] hover:text-white text-gray-800 border border-gray-200 py-2.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5 text-gray-600" />
+                          <ShoppingBag className="w-3.5 h-3.5" />
                           <span>Add to Cart</span>
                         </button>
                         <Link
                           href={`/products/${p.slug}`}
-                          className="w-full bg-heltron-red hover:bg-heltron-red-hover text-white py-2.5 rounded-md font-bold text-xs text-center transition shadow-sm"
+                          className="w-full bg-[#1A2A36] hover:bg-[#32C36C] text-white py-2.5 rounded-xl font-bold text-xs text-center transition shadow-sm"
                         >
                           View Details
                         </Link>
@@ -378,6 +373,9 @@ export default function ProductsPage() {
         onRemoveProduct={(id) => setCompareList(compareList.filter((p) => p.id !== id))}
         onClearAll={() => setCompareList([])}
       />
+
+      {/* Solarex Call To Action Banner */}
+      <SolarexCallToAction />
     </div>
   );
 }

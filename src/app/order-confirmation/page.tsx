@@ -82,7 +82,7 @@ function OrderConfirmationContent() {
   };
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-12">
+    <div className="bg-[#F0F4F9] min-h-screen py-12 font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Success Banner */}

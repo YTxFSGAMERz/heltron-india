@@ -51,14 +51,14 @@ export default function CartPage() {
   const finalPayable = Math.max(0, total - scrapExchangeValue);
 
   return (
-    <div className="bg-[#FAFBFD] min-h-screen py-10">
+    <div className="bg-[#F0F4F9] min-h-screen py-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Title */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-gray-200 gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-gray-900 font-display flex items-center gap-3">
-              <ShoppingBag className="w-8 h-8 text-heltron-red" />
+            <h1 className="text-2xl sm:text-3xl font-black text-[#1A2A36] font-display flex items-center gap-3">
+              <ShoppingBag className="w-8 h-8 text-[#32C36C]" />
               <span>Your Shopping Cart</span>
             </h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -298,7 +298,7 @@ export default function CartPage() {
                   {/* Final Total */}
                   <div className="flex justify-between items-baseline pt-4 border-t border-gray-200">
                     <span className="text-sm font-bold text-gray-900">Total Payable:</span>
-                    <span className="text-2xl font-black text-heltron-red">
+                    <span className="text-2xl font-black text-[#1A2A36]">
                       ₹{finalPayable.toLocaleString()}
                     </span>
                   </div>
@@ -307,7 +307,7 @@ export default function CartPage() {
                 {/* Checkout CTA */}
                 <Link
                   href="/checkout"
-                  className="w-full bg-heltron-red hover:bg-heltron-red-hover text-white py-4 rounded-2xl font-bold text-sm transition shadow-lg shadow-heltron-red/25 flex items-center justify-center gap-2 text-center"
+                  className="w-full bg-[#32C36C] hover:bg-[#28A75A] text-white py-4 rounded-xl font-bold text-sm transition shadow-lg shadow-[#32C36C]/25 flex items-center justify-center gap-2 text-center"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="w-4 h-4" />

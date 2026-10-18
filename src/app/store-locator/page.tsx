@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { MapPin, Phone, Search, Clock, ShieldCheck, Navigation } from "lucide-react";
 import { DEALERS } from "@/data/dealers";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function StoreLocatorPage() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -24,25 +26,22 @@ export default function StoreLocatorPage() {
   });
 
   return (
-    <div className="bg-heltron-surface min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-heltron-blue/10 text-heltron-blue text-xs font-bold uppercase tracking-wider mb-3">
-            <MapPin className="w-3.5 h-3.5" />
-            <span>Pan-India Network</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-heltron-charcoal font-display tracking-tight">
-            Find an Authorized Heltron Experience Center
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-gray-600">
-            Locate verified Heltron dealers, battery health check centers, warranty replacement hubs, and solar advisors near you.
-          </p>
-        </div>
+    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+      
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="PAN-INDIA RETAIL & SERVICE NETWORK"
+        title="Find an Authorized"
+        highlight="Experience Center"
+        description="Locate verified Hetron dealers, battery health check centers, warranty replacement hubs, and solar advisors near you."
+        breadcrumbs={[{ label: "Store Locator" }]}
+        backgroundImage="/images/corporate/nelamangala-plant-aerial.jpg"
+      />
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-8">
+        
         {/* Search & Filter Bar */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 mb-8 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 solarex-shadow border border-gray-100 flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div className="relative flex-1 w-full">
             <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
@@ -50,7 +49,7 @@ export default function StoreLocatorPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by City, Pincode (e.g. 562130), or State..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red text-sm"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#32C36C]/20 focus:border-[#32C36C] text-sm"
             />
           </div>
 
@@ -63,10 +62,10 @@ export default function StoreLocatorPage() {
               <button
                 key={f.id}
                 onClick={() => setFilterType(f.id as any)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                   filterType === f.id
-                    ? "bg-heltron-charcoal text-white"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                    ? "bg-[#1A2A36] text-white shadow-sm"
+                    : "bg-[#F0F4F9] text-gray-700 hover:bg-gray-200"
                 }`}
               >
                 {f.label}
@@ -80,11 +79,11 @@ export default function StoreLocatorPage() {
           {filteredDealers.map((d) => (
             <div
               key={d.id}
-              className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md border border-gray-200 transition-all flex flex-col justify-between"
+              className="bg-white rounded-2xl p-6 solarex-shadow hover:border-[#32C36C]/40 border border-gray-100 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-heltron-blue/10 text-heltron-blue">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-[#32C36C]/10 text-[#32C36C] border border-[#32C36C]/20">
                     {d.type === "both" ? "Sales & Service Hub" : d.type === "dealer" ? "Authorized Dealer" : "Service Center"}
                   </span>
                   <span className="text-xs font-mono font-bold text-gray-400">PIN: {d.pincode}</span>
@@ -92,7 +91,7 @@ export default function StoreLocatorPage() {
 
                 <h3 className="text-base font-bold text-gray-900 leading-snug">{d.name}</h3>
                 <p className="text-xs text-gray-500 mt-2 leading-relaxed flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-heltron-red shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#32C36C] shrink-0 mt-0.5" />
                   <span>{d.address}, {d.city}, {d.state}</span>
                 </p>
 
@@ -102,7 +101,7 @@ export default function StoreLocatorPage() {
                     <span>{d.timing}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-green-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#32C36C]" />
                     <span>{d.services.join(" • ")}</span>
                   </div>
                 </div>
@@ -112,7 +111,7 @@ export default function StoreLocatorPage() {
               <div className="mt-6 pt-4 border-t border-gray-100 flex gap-2">
                 <a
                   href={`tel:${d.phone.replace(/\s+/g, "")}`}
-                  className="flex-1 bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-sm"
+                  className="flex-1 bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call {d.phone}</span>
@@ -121,16 +120,21 @@ export default function StoreLocatorPage() {
                   href={`https://maps.google.com/?q=${encodeURIComponent(`${d.name} ${d.address} ${d.city}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl flex items-center justify-center transition"
+                  className="px-3 bg-[#1A2A36] hover:bg-black text-white rounded-xl flex items-center justify-center transition"
                   title="Directions"
                 >
-                  <Navigation className="w-3.5 h-3.5" />
+                  <Navigation className="w-3.5 h-3.5 text-[#32C36C]" />
                 </a>
               </div>
             </div>
           ))}
         </div>
 
+      </div>
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-16">
+        <SolarexCallToAction />
       </div>
     </div>
   );

@@ -32,6 +32,8 @@ import {
 } from "lucide-react";
 import { PRESS_RELEASES, PRESS_KIT_ASSETS, MEDIA_CONTACTS, PressRelease } from "@/data/pressReleases";
 import { CORPORATE_MEDIA } from "@/data/mediaAssets";
+import SolarexPageHeader from "@/components/SolarexPageHeader";
+import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function MediaRoomPage() {
   const [selectedYear, setSelectedYear] = useState<number | "ALL">("ALL");
@@ -97,85 +99,38 @@ export default function MediaRoomPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900 pb-20 font-sans">
-      {/* Breadcrumb Navigation */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-2 text-xs text-gray-600">
-          <Link href="/" className="hover:text-heltron-red transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-          <Link href="/about-us" className="hover:text-heltron-red transition-colors">
-            Corporate
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-          <span className="font-semibold text-gray-900">Corporate Media Room & Press Center</span>
+    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+      {/* Solarex Photographic Page Header */}
+      <SolarexPageHeader
+        tagline="OFFICIAL PRESS & NEWSROOM"
+        title="Corporate Media Room &"
+        highlight="Press Center"
+        description="Official press announcements, verified disclosures, executive statements, and high-resolution multimedia assets from Heltron Batteries India."
+        breadcrumbs={[{ label: "Media Room" }]}
+        backgroundImage="/images/corporate/nelamangala-plant-aerial.jpg"
+      />
+
+      {/* Quick Metrics Banner Floating Strip */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 solarex-shadow">
+          <div>
+            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">2.4 Million</div>
+            <div className="text-[11px] text-gray-500 font-medium mt-0.5">Annual Tubular Capacity</div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">50 MW+</div>
+            <div className="text-[11px] text-gray-500 font-medium mt-0.5">Solar Synchronized</div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">1,200+</div>
+            <div className="text-[11px] text-gray-500 font-medium mt-0.5">Authorized Dealer Network</div>
+          </div>
+          <div>
+            <div className="text-xl sm:text-2xl font-black text-[#32C36C]">100% CPCB</div>
+            <div className="text-[11px] text-gray-500 font-medium mt-0.5">EPR Closed-Loop Certified</div>
+          </div>
         </div>
       </div>
-
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0A192F] text-white py-16 lg:py-20 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-heltron-red font-semibold text-xs mb-4">
-              <Newspaper className="w-4 h-4 text-red-400" />
-              <span className="text-gray-200">Official News & Press Center</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-5 leading-tight">
-              Corporate Media Room &amp; Press Center
-            </h1>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-8">
-              Official press announcements, executive statements, verified factual disclosures,
-              and high-resolution multimedia assets from Heltron Batteries India. For accredited
-              journalists, publications, and energy industry analysts.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 text-xs">
-              <a
-                href="#press-releases"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-heltron-red hover:bg-red-700 text-white font-semibold transition-all shadow-md shadow-red-900/30"
-              >
-                View Latest Releases
-                <ArrowRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#press-kit"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium border border-white/20 transition-all backdrop-blur-sm"
-              >
-                <Download className="w-4 h-4" />
-                Download Press Kit (Logos &amp; B-Roll)
-              </a>
-              <a
-                href="#media-inquiries"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium border border-white/20 transition-all backdrop-blur-sm"
-              >
-                <Mail className="w-4 h-4" />
-                Journalist Inquiry Desk
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Metrics Banner */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
-            <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-              <div className="text-2xl sm:text-3xl font-black text-white">2.4 Million</div>
-              <div className="text-xs text-gray-300 mt-1">Annual Tubular Battery Capacity</div>
-            </div>
-            <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-              <div className="text-2xl sm:text-3xl font-black text-white">50 MW+</div>
-              <div className="text-xs text-gray-300 mt-1">Karnataka Solar Synchronized</div>
-            </div>
-            <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-              <div className="text-2xl sm:text-3xl font-black text-white">1,200+</div>
-              <div className="text-xs text-gray-300 mt-1">Authorised Dealer Service Network</div>
-            </div>
-            <div className="bg-white/5 backdrop-blur-sm rounded-xl p-4 border border-white/10">
-              <div className="text-2xl sm:text-3xl font-black text-green-400">100% CPCB</div>
-              <div className="text-xs text-gray-300 mt-1">EPR Closed-Loop Green Certified</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Main Content Area */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-10 space-y-16">
@@ -769,6 +724,11 @@ export default function MediaRoomPage() {
           </div>
         </div>
       )}
+
+      {/* Solarex Call To Action Banner */}
+      <div className="mt-20">
+        <SolarexCallToAction />
+      </div>
     </div>
   );
 }
