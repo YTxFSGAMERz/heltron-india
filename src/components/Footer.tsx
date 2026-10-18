@@ -5,14 +5,15 @@ import {
   Linkedin, 
   Facebook, 
   Youtube, 
-  Twitter, 
   Smartphone,
   Phone,
   Mail,
   MapPin,
   ShieldCheck,
   Lock,
-  CheckCircle2
+  CheckCircle2,
+  Building2,
+  FileText
 } from "lucide-react";
 
 export default function Footer() {
@@ -24,24 +25,27 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-6 border-b border-gray-200">
           <div>
             <h4 className="font-bold text-sm text-gray-900 mb-2">Solar Solutions</h4>
-            <div className="flex gap-6 text-gray-600">
+            <div className="flex flex-wrap gap-6 text-gray-600">
               <Link href="/solar-solutions" className="hover:text-heltron-red hover:underline">
                 Home Solar
               </Link>
-              <Link href="/solar-solutions" className="hover:text-heltron-red hover:underline">
+              <Link href="/commercial-solutions" className="hover:text-heltron-red hover:underline">
                 Business Solar
               </Link>
               <Link href="/solar-solutions" className="hover:text-heltron-red hover:underline">
-                On-Grid & Hybrid Kits
+                On-Grid &amp; Hybrid Kits
+              </Link>
+              <Link href="/blogs/pm-surya-ghar-subsidy-guide-2026" className="hover:text-heltron-red hover:underline">
+                PM Surya Ghar Guide
               </Link>
             </div>
           </div>
 
           <div>
             <h4 className="font-bold text-sm text-gray-900 mb-2">Energy Solutions</h4>
-            <div className="flex gap-6 text-gray-600">
-              <Link href="/products" className="hover:text-heltron-red hover:underline">
-                Home Energy & Inverters
+            <div className="flex flex-wrap gap-6 text-gray-600">
+              <Link href="/inverters" className="hover:text-heltron-red hover:underline">
+                Home Energy &amp; Inverters
               </Link>
               <Link href="/commercial-solutions" className="hover:text-heltron-red hover:underline">
                 Commercial High-Capacity UPS
@@ -56,11 +60,11 @@ export default function Footer() {
         {/* 6 Columns Directory (Exact Luminous Layout) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 text-[11.5px] leading-relaxed">
           
-          {/* Col 1: App Download */}
+          {/* Col 1: App Download & Helpline */}
           <div className="space-y-3">
             <h5 className="font-bold text-gray-900 text-xs">Heltron Connect App</h5>
             <p className="text-gray-500 text-[11px]">
-              Monitor your battery health and solar generation in real-time.
+              Monitor battery health and solar generation in real-time.
             </p>
             <div className="space-y-2 pt-1">
               <div className="bg-black text-white p-2 rounded-lg flex items-center gap-2 cursor-pointer hover:opacity-90">
@@ -78,6 +82,12 @@ export default function Footer() {
                 </div>
               </div>
             </div>
+            <div className="pt-2">
+              <p className="text-[10px] text-gray-500 font-medium">Toll-Free 1800-HELTRON / Desk</p>
+              <a href="tel:+917975319194" className="font-bold text-[#0052CC] hover:text-heltron-red text-xs block mt-0.5">
+                +91 79753 19194
+              </a>
+            </div>
           </div>
 
           {/* Col 2: Quick Links */}
@@ -88,7 +98,8 @@ export default function Footer() {
               <li><Link href="/careers" className="hover:text-heltron-red hover:underline">Careers</Link></li>
               <li><Link href="/careers" className="hover:text-heltron-red hover:underline">Life@Heltron</Link></li>
               <li><Link href="/become-a-partner" className="font-semibold text-[#0052CC] hover:underline">Become a Partner</Link></li>
-              <li><Link href="/blogs" className="hover:text-heltron-red hover:underline">Product Blogs &amp; Guides</Link></li>
+              <li><Link href="/blogs" className="hover:text-heltron-red hover:underline">Knowledge Hub &amp; Blogs</Link></li>
+              <li><Link href="/commercial-solutions" className="hover:text-heltron-red hover:underline">Commercial RFQ</Link></li>
             </ul>
           </div>
 
@@ -96,11 +107,11 @@ export default function Footer() {
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 text-xs mb-3">About Us</h5>
             <ul className="space-y-2 text-gray-600">
-              <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Our Story</Link></li>
-              <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Nelamangala Plant</Link></li>
-              <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">CSR & Sustainability</Link></li>
-              <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Corporate Governance</Link></li>
-              <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Ethics & Compliance</Link></li>
+              <li><Link href="/about-us" className="hover:text-heltron-red hover:underline">Our Story</Link></li>
+              <li><Link href="/about-us#manufacturing" className="hover:text-heltron-red hover:underline">Nelamangala Plant</Link></li>
+              <li><Link href="/sustainability-and-epr" className="hover:text-heltron-red hover:underline">CSR &amp; Sustainability</Link></li>
+              <li><Link href="/about-us#governance" className="hover:text-heltron-red hover:underline">Corporate Governance</Link></li>
+              <li><Link href="/about-us#certifications" className="hover:text-heltron-red hover:underline">Statutory Accreditations</Link></li>
             </ul>
           </div>
 
@@ -108,12 +119,12 @@ export default function Footer() {
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 text-xs mb-3">Support</h5>
             <ul className="space-y-2 text-gray-600">
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Help & Support</Link></li>
-              <li><Link href="/contact-us" className="hover:text-heltron-red hover:underline font-semibold text-gray-900">Corporate Contact & Depots</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Register Warranty</Link></li>
+              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Help &amp; Support</Link></li>
+              <li><Link href="/support?tab=warranty" className="hover:text-heltron-red hover:underline">Register Warranty</Link></li>
+              <li><Link href="/support?tab=service" className="hover:text-heltron-red hover:underline">Book a Technician</Link></li>
               <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Service Centre Locator</Link></li>
               <li><Link href="/load-calculator" className="hover:text-heltron-red hover:underline">Load Calculator</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Get in Touch / FAQs</Link></li>
+              <li><Link href="/contact-us" className="hover:text-heltron-red hover:underline">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -122,16 +133,16 @@ export default function Footer() {
             <h5 className="font-bold text-gray-900 text-xs mb-3">Policies</h5>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link></li>
-              <li><Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms &amp; Conditions</Link></li>
               <li><Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Cancellation and Returns</Link></li>
-              <li><Link href="/warranty-policy" className="hover:text-heltron-red hover:underline">Warranty Policy & Schedule</Link></li>
-              <li><Link href="/sustainability-and-epr" className="hover:text-heltron-red hover:underline">E-Waste & EPR Compliance</Link></li>
+              <li><Link href="/warranty-policy" className="hover:text-heltron-red hover:underline">Warranty Policy</Link></li>
+              <li><Link href="/sustainability-and-epr" className="hover:text-heltron-red hover:underline">E-Waste &amp; EPR Compliance</Link></li>
             </ul>
           </div>
 
-          {/* Col 6: Head Office & Plant */}
+          {/* Col 6: Head Office & Manufacturing Plant */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">Head Office</h5>
+            <h5 className="font-bold text-gray-900 text-xs mb-3">Head Office &amp; Plant</h5>
             <div className="space-y-1.5 text-gray-600">
               <p className="font-semibold text-gray-800">
                 Heltron Batteries India Pvt. Ltd.
@@ -174,7 +185,7 @@ export default function Footer() {
             <div>
               <span className="text-[11px] font-black uppercase tracking-wider text-gray-900 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Government Accreditations & Quality Certifications</span>
+                <span>Government Accreditations &amp; Quality Certifications</span>
               </span>
               <p className="text-[11px] text-gray-500 mt-0.5">
                 Manufactured under stringent Indian statutory standards and international quality benchmarks at Nelamangala, Bengaluru.
@@ -198,25 +209,25 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* 2. ISO 9001:2015 */}
+            {/* 2. ISO 9001:2015 & ISO 14001:2015 */}
             <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-blue-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 text-[#0052CC] font-black text-xs group-hover:scale-105 transition-transform">
                 ISO
               </div>
               <div className="min-w-0">
                 <h6 className="font-bold text-gray-900 text-xs truncate">ISO 9001:2015</h6>
-                <p className="text-[10px] text-gray-500 truncate">Quality Management</p>
+                <p className="text-[10px] text-gray-500 truncate">ISO 14001:2015 EMS</p>
               </div>
             </div>
 
-            {/* 3. BIS Certified */}
+            {/* 3. BIS Certified IS 13369 / IS 16046 */}
             <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-red-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 text-heltron-red font-black text-xs group-hover:scale-105 transition-transform">
                 ISI
               </div>
               <div className="min-w-0">
                 <h6 className="font-bold text-gray-900 text-xs truncate">BIS IS 13369</h6>
-                <p className="text-[10px] text-gray-500 truncate">Bureau of Indian Stds</p>
+                <p className="text-[10px] text-gray-500 truncate">IS 16046 Standards</p>
               </div>
             </div>
 
@@ -237,7 +248,7 @@ export default function Footer() {
                 EPR
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">CPCB EPR Lead</h6>
+                <h6 className="font-bold text-gray-900 text-xs truncate">CPCB EPR Certified</h6>
                 <p className="text-[10px] text-gray-500 truncate">Green Lead Recycling</p>
               </div>
             </div>
@@ -249,7 +260,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-[11px] font-bold text-gray-700 flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-emerald-600" />
-              <span>100% Secure & Encrypted Payments:</span>
+              <span>100% Secure &amp; Encrypted Payments:</span>
             </span>
             <div className="flex flex-wrap items-center gap-2">
               <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-gray-800 shadow-xs flex items-center gap-1.5">
@@ -336,11 +347,11 @@ export default function Footer() {
             <span>•</span>
             <Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link>
             <span>•</span>
-            <Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link>
+            <Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms &amp; Conditions</Link>
             <span>•</span>
-            <Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Returns & HazMat</Link>
+            <Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Cancellation and Returns</Link>
             <span>•</span>
-            <Link href="/support" className="hover:text-heltron-red hover:underline">Warranty Policy</Link>
+            <Link href="/warranty-policy" className="hover:text-heltron-red hover:underline">Warranty Policy</Link>
           </div>
 
         </div>
