@@ -58,8 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="antialiased selection:bg-heltron-red selection:text-white">
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className="antialiased selection:bg-heltron-red selection:text-white"
+        suppressHydrationWarning
+      >
         <JsonLdSchema />
         <ClientLayout>{children}</ClientLayout>
       </body>
