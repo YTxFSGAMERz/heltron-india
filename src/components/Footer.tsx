@@ -84,11 +84,11 @@ export default function Footer() {
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 text-xs mb-3">Quick Links</h5>
             <ul className="space-y-2 text-gray-600">
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Media Room</Link></li>
+              <li><Link href="/media-room" className="hover:text-heltron-red hover:underline">Media Room</Link></li>
               <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Careers</Link></li>
               <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Life@Heltron</Link></li>
               <li><Link href="/become-a-partner" className="font-semibold text-[#0052CC] hover:underline">Become a Partner</Link></li>
-              <li><Link href="/products" className="hover:text-heltron-red hover:underline">Product Blogs</Link></li>
+              <li><Link href="/blogs" className="hover:text-heltron-red hover:underline">Product Blogs &amp; Guides</Link></li>
             </ul>
           </div>
 
