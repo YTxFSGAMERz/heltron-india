@@ -43,7 +43,7 @@ export default function Footer() {
               <Link href="/products" className="hover:text-heltron-red hover:underline">
                 Home Energy & Inverters
               </Link>
-              <Link href="/products" className="hover:text-heltron-red hover:underline">
+              <Link href="/commercial-solutions" className="hover:text-heltron-red hover:underline">
                 Commercial High-Capacity UPS
               </Link>
               <Link href="/e-ride" className="hover:text-heltron-red hover:underline">

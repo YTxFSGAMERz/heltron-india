@@ -169,9 +169,9 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                       </h5>
                       <ul className="space-y-2.5 text-gray-600">
                         <li>
-                          <Link href="/solar-solutions" className="hover:text-heltron-red block">
-                            <strong className="text-gray-900 block">Turnkey Rooftop EPC (10kW - 250kW)</strong>
-                            <span className="text-[11px] text-gray-500">For factories, hospitals, and educational hubs</span>
+                          <Link href="/commercial-solutions" className="hover:text-heltron-red block">
+                            <strong className="text-gray-900 block">Commercial &amp; Industrial Solutions</strong>
+                            <span className="text-[11px] text-gray-500">Data centers, hospitals &amp; CNC plants (10-250kVA)</span>
                           </Link>
                         </li>
                         <li>
@@ -312,9 +312,9 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                           </Link>
                         </li>
                         <li>
-                          <Link href="/inverters" className="hover:text-heltron-red block">
-                            <strong className="text-gray-900 block">Heavy Commercial UPS 3.5kVA / 48V</strong>
-                            <span className="text-[11px] text-gray-500">Runs 1.5-ton ACs, freezers, & dental clinics</span>
+                          <Link href="/commercial-solutions" className="hover:text-heltron-red block">
+                            <strong className="text-gray-900 block">3-Phase Online UPS (10kVA - 50kVA)</strong>
+                            <span className="text-[11px] text-gray-500">True Double Conversion • 0ms transfer time</span>
                           </Link>
                         </li>
                         <li>
