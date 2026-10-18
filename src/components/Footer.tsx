@@ -109,6 +109,7 @@ export default function Footer() {
             <h5 className="font-bold text-gray-900 text-xs mb-3">Support</h5>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/support" className="hover:text-heltron-red hover:underline">Help & Support</Link></li>
+              <li><Link href="/contact-us" className="hover:text-heltron-red hover:underline font-semibold text-gray-900">Corporate Contact & Depots</Link></li>
               <li><Link href="/support" className="hover:text-heltron-red hover:underline">Register Warranty</Link></li>
               <li><Link href="/store-locator" className="hover:text-heltron-red hover:underline">Service Centre Locator</Link></li>
               <li><Link href="/load-calculator" className="hover:text-heltron-red hover:underline">Load Calculator</Link></li>
@@ -153,6 +154,15 @@ export default function Footer() {
               <p className="text-gray-500 text-[10px] mt-0.5">
                 No. 82, 10th Main, JP Nagar 2nd Phase, Bengaluru, Karnataka - 560078
               </p>
+              <div className="pt-2">
+                <Link
+                  href="/contact-us"
+                  className="text-[11px] font-bold text-heltron-red hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Regional Depots &amp; Contacts</span>
+                  <span>&rarr;</span>
+                </Link>
+              </div>
             </div>
           </div>
 
