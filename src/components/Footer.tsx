@@ -120,9 +120,9 @@ export default function Footer() {
           <div className="space-y-2">
             <h5 className="font-bold text-gray-900 text-xs mb-3">Policies</h5>
             <ul className="space-y-2 text-gray-600">
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Privacy Policy</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Cancellation and Returns</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link></li>
+              <li><Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link></li>
+              <li><Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Cancellation and Returns</Link></li>
               <li><Link href="/support" className="hover:text-heltron-red hover:underline">Warranty Terms (Offer)</Link></li>
               <li><Link href="/support" className="hover:text-heltron-red hover:underline">E-Waste & EPR Compliance</Link></li>
             </ul>
@@ -324,11 +324,11 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3 text-center md:text-right">
             <span>© 2026 Heltron Batteries India Pvt. Ltd. All rights reserved.</span>
             <span>•</span>
-            <Link href="/support" className="hover:text-heltron-red hover:underline">Privacy Policy</Link>
+            <Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link>
             <span>•</span>
-            <Link href="/support" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link>
+            <Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link>
             <span>•</span>
-            <Link href="/support" className="hover:text-heltron-red hover:underline">E-Waste & EPR</Link>
+            <Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Returns & HazMat</Link>
             <span>•</span>
             <Link href="/support" className="hover:text-heltron-red hover:underline">Warranty Policy</Link>
           </div>
