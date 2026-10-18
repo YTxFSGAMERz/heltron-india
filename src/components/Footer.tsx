@@ -123,8 +123,8 @@ export default function Footer() {
               <li><Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms & Conditions</Link></li>
               <li><Link href="/cancellation-and-returns" className="hover:text-heltron-red hover:underline">Cancellation and Returns</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">Warranty Terms (Offer)</Link></li>
-              <li><Link href="/support" className="hover:text-heltron-red hover:underline">E-Waste & EPR Compliance</Link></li>
+              <li><Link href="/warranty-policy" className="hover:text-heltron-red hover:underline">Warranty Policy & Schedule</Link></li>
+              <li><Link href="/sustainability-and-epr" className="hover:text-heltron-red hover:underline">E-Waste & EPR Compliance</Link></li>
             </ul>
           </div>
 
