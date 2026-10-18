@@ -9,6 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        solarex: {
+          green: "#32C36C",
+          greenDark: "#26A65B",
+          greenLight: "#E8F8F0",
+          slate: "#2B3E4B",
+          slateDark: "#1A2A36",
+          dark: "#253745",
+          light: "#F0F4F9",
+          muted: "#757F95",
+        },
         heltron: {
           red: {
             DEFAULT: "#DF041A",
@@ -33,12 +43,14 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
+        display: ["'Rubik'", "'Plus Jakarta Sans'", "sans-serif"],
       },
       boxShadow: {
         glow: "0 0 25px rgba(223, 4, 26, 0.25)",
         card: "0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04)",
+        solarex: "0 0 40px 5px rgba(0, 0, 0, 0.05)",
+        solarexHover: "0 20px 40px -15px rgba(0, 0, 0, 0.12)",
       },
     },
   },

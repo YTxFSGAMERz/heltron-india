@@ -701,12 +701,15 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
           {/* Right Header Action Icons & CTA */}
           <div className="flex items-center gap-4 sm:gap-6">
             
-            {/* Luminous Exact Primary Button: "Enquire Now" */}
+            {/* Solarex Theme Button: "Get A Quote" */}
             <Link
-              href="/become-a-partner"
-              className="bg-[#0052CC] hover:bg-[#0747A6] text-white text-xs sm:text-[13px] font-semibold px-4 sm:px-5 py-2.5 rounded-md transition shadow-sm hover:shadow"
+              href="/solar-solutions"
+              className="group bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-2.5 rounded-md transition-all duration-300 shadow-md shadow-emerald-950/20 flex items-center gap-2 hover:-translate-y-0.5"
             >
-              Enquire Now
+              <span>Get A Quote</span>
+              <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                <ArrowRight className="w-2.5 h-2.5 text-white" />
+              </span>
             </Link>
 
             {/* Search Icon */}
