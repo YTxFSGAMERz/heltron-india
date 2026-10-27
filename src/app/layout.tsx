@@ -22,6 +22,9 @@ export const metadata: Metadata = {
     "commercial online UPS 3 phase",
   ],
   authors: [{ name: "Heltron India", url: "https://www.heltronindia.com" }],
+  alternates: {
+    canonical: "https://www.heltronindia.com",
+  },
   openGraph: {
     title: "Heltron India | High-Performance Tubular Batteries, Inverters & Solar Solutions",
     description:

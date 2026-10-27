@@ -266,13 +266,13 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#32C36C]/20 text-[#32C36C] text-xs font-bold uppercase tracking-wider border border-[#32C36C]/30">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E31B23]/20 text-[#E31B23] text-xs font-bold uppercase tracking-wider border border-[#E31B23]/30">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Indigenous Engineering &amp; Clean Energy Storage</span>
               </div>
 
               <h2 className="text-2xl sm:text-4xl font-bold font-display tracking-tight leading-tight text-white">
-                Powering Over 250,000 Homes &amp; Critical Infrastructure Across India
+                Powering Over 1,000,000 Homes &amp; Critical Infrastructure Across India
               </h2>
 
               <p className="text-sm sm:text-base text-gray-300 leading-relaxed font-normal">
@@ -282,7 +282,7 @@ export default function AboutUsPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#manufacturing-scale"
-                  className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2"
+                  className="bg-[#E31B23] hover:bg-[#C50014] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2"
                 >
                   <Factory className="w-4 h-4" />
                   <span>Explore Nelamangala Plant</span>
@@ -291,7 +291,7 @@ export default function AboutUsPage() {
                   href="#plant-visit-cta"
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2 backdrop-blur-sm"
                 >
-                  <Calendar className="w-4 h-4 text-[#32C36C]" />
+                  <Calendar className="w-4 h-4 text-[#E31B23]" />
                   <span>Book Plant Tour / B2B Inquiry</span>
                 </a>
               </div>
@@ -307,7 +307,7 @@ export default function AboutUsPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#32C36C]/20 text-[#32C36C] text-[11px] font-bold border border-[#32C36C]/30">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E31B23]/20 text-[#E31B23] text-[11px] font-bold border border-[#E31B23]/30">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Operational Headquarters &amp; Manufacturing Complex</span>
                   </div>

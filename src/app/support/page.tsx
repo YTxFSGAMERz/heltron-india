@@ -285,12 +285,12 @@ function SupportContent() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-8">
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#32C36C]/10 text-[#32C36C] font-bold border border-[#32C36C]/20">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E31B23]/10 text-[#E31B23] font-bold border border-[#E31B23]/20">
               <Clock className="w-3.5 h-3.5" />
               <span>24–48h Doorstep SLA</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A2A36]/10 text-[#1A2A36] font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#32C36C]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#E31B23]" />
               <span>100% Genuine Factory Spares</span>
             </span>
           </div>
@@ -300,14 +300,14 @@ function SupportContent() {
               href="tel:1800HELTRON"
               className="bg-[#1A2A36] hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
             >
-              <Phone className="w-3.5 h-3.5 text-[#32C36C]" />
+              <Phone className="w-3.5 h-3.5 text-[#E31B23]" />
               <span>1800-HELTRON</span>
             </a>
             <a
               href="https://wa.me/917975319194?text=Hi%20HeltronCare,%20I%20need%20assistance%20with%20my%20battery/inverter"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#32C36C] hover:bg-[#28A75A] text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
+              className="bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>WhatsApp Desk</span>

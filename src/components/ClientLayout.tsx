@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import PincodeModal from "@/components/PincodeModal";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingQuickActions from "@/components/FloatingQuickActions";
+import MobileBottomNav from "@/components/MobileBottomNav";
 import { CartProvider } from "@/context/CartContext";
 import { PincodeInfo } from "@/data/pincodes";
 
@@ -24,7 +25,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
           onOpenPincodeModal={() => setIsPincodeOpen(true)}
           currentPincode={currentPincode}
         />
-        <main className="w-full">{children}</main>
+        <main className="w-full pb-20 md:pb-0">{children}</main>
         <Footer />
         <PincodeModal
           isOpen={isPincodeOpen}
@@ -34,6 +35,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         />
         <CartDrawer />
         <FloatingQuickActions />
+        <MobileBottomNav />
       </div>
     </CartProvider>
   );

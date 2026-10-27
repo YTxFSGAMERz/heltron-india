@@ -5,39 +5,39 @@ import { ArrowRight, Sun, Factory, BatteryCharging, Zap, ArrowUpRight } from "lu
 const SERVICES = [
   {
     id: 1,
-    tag: "Govt Subsidy 2026",
-    title: "Residential Rooftop Solar",
-    description: "Custom-sized 1kW to 10kW on-grid solar packages under PM Surya Ghar. Slashing household electricity bills by up to 90% with ₹78,000 direct DBT subsidy.",
-    image: "/images/corporate/solar-rooftop-residential.jpg",
-    icon: Sun,
-    link: "/solar-solutions",
+    tag: "Hadi 100-Bar Spines",
+    title: "Tall Tubular Inverter Batteries",
+    description: "Flagship 150AH, 200AH, and 220AH Jumbo tall tubular batteries. High-pressure spine casting resisting deep discharge cycles with up to 60-month warranty.",
+    image: "/images/products/heltron-tubular-render.jpg",
+    icon: BatteryCharging,
+    link: "/products",
   },
   {
     id: 2,
-    tag: "40% Tax Write-Off",
-    title: "Commercial & Industrial EPC",
-    description: "Turnkey 10kW to 250kW rooftop solar plants for factories, hospitals, and business complexes. Includes end-to-end DISCOM net-metering approvals.",
-    image: "/images/corporate/solar-rooftop-commercial.jpg",
-    icon: Factory,
-    link: "/commercial-solutions",
+    tag: "Pure Sine Wave DSP",
+    title: "DSP Microcontroller Inverters",
+    description: "Intelligent pure sine wave inverters from 900VA to 5kVA with adaptive battery charging, zero hum, and instant switchover protection for delicate appliances.",
+    image: "/images/products/heltron-inverter-1100.jpg",
+    icon: Zap,
+    link: "/inverters",
   },
   {
     id: 3,
-    tag: "Hadi 100-Bar Spines",
-    title: "Tall Tubular Batteries",
-    description: "Flagship 150Ah & 200Ah heavy-duty tall tubular batteries built in Bengaluru. 5+ hours of full backup during peak load shedding with 60-month warranty.",
-    image: "/images/corporate/home-inverter-livingroom.jpg",
-    icon: BatteryCharging,
-    link: "/products/heltron-150ah-tall-tubular",
+    tag: "High Mileage Cycles",
+    title: "E-Ride & Traction Batteries",
+    description: "Heavy-duty deep cycle batteries designed specifically for commercial electric rickshaws and industrial material handling with robust vibration resistance.",
+    image: "/images/products/heltron-eride-120.jpg",
+    icon: Factory,
+    link: "/e-ride",
   },
   {
     id: 4,
-    tag: "Zero Switchover Time",
-    title: "Pure Sine Wave Hybrid UPS",
-    description: "Advanced DSP microcontroller inverters engineered to shield sensitive home appliances and hospital medical equipment from voltage spikes.",
-    image: "/images/corporate/datacenter-ups-rack.jpg",
-    icon: Zap,
-    link: "/products/heltron-inverter-pure-sine-1100va",
+    tag: "Heavy-Duty Storage",
+    title: "Commercial & Solar Energy Storage",
+    description: "High-capacity C10 rated tubular battery banks for hospital ICU backups, bank ATMs, telecom towers, and off-grid solar storage installations.",
+    image: "/images/corporate/heltron-commercial-ups-room.jpg",
+    icon: Sun,
+    link: "/commercial-solutions",
   },
 ];
 
@@ -48,15 +48,15 @@ export default function SolarexServicesSection() {
         
         {/* Section Header (Exact Solarex Header Format) */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#32C36C] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
-            Services & Solutions
+          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+            Our Core Solutions
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
-            What We <span className="text-[#32C36C]">Offer</span>
+            Engineered Power <span className="text-[#E31B23]">Solutions</span>
           </h2>
-          <div className="w-14 h-1 bg-[#32C36C] mx-auto rounded-full" />
+          <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
           <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
-            Engineered in Bengaluru for enduring Indian climates. From residential rooftop solar to industrial heavy-duty backup power.
+            Manufactured in our automated Nelamangala plant. Providing uninterrupted power backup across homes, commercial clinics, and industrial facilities.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export default function SolarexServicesSection() {
                   </span>
 
                   {/* Circular Icon Overlapping Photo */}
-                  <div className="absolute -bottom-5 right-6 w-12 h-12 rounded-full bg-[#32C36C] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                  <div className="absolute -bottom-5 right-6 w-12 h-12 rounded-full bg-[#E31B23] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
                 </div>
@@ -92,7 +92,7 @@ export default function SolarexServicesSection() {
                 {/* Card Body */}
                 <div className="p-6 pt-8 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold text-[#253745] group-hover:text-[#32C36C] transition-colors font-display">
+                    <h3 className="text-lg font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors font-display">
                       <Link href={service.link}>{service.title}</Link>
                     </h3>
                     <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed">
@@ -104,13 +104,13 @@ export default function SolarexServicesSection() {
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                     <Link
                       href={service.link}
-                      className="text-xs font-bold text-[#253745] group-hover:text-[#32C36C] transition-colors flex items-center gap-1.5"
+                      className="text-xs font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors flex items-center gap-1.5"
                     >
                       <span>Explore Solution</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </Link>
 
-                    <div className="w-8 h-8 rounded-full bg-[#F0F4F9] group-hover:bg-[#32C36C] group-hover:text-white text-[#253745] flex items-center justify-center transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full bg-[#F0F4F9] group-hover:bg-[#E31B23] group-hover:text-white text-[#253745] flex items-center justify-center transition-all duration-300">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>

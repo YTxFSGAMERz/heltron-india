@@ -187,7 +187,7 @@ export default function CareersPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
             <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">18+ Years</div>
-            <div className="text-xs uppercase tracking-wider text-[#32C36C] font-bold mb-1">Industrial Heritage</div>
+            <div className="text-xs uppercase tracking-wider text-[#E31B23] font-bold mb-1">Industrial Heritage</div>
             <p className="text-xs text-gray-500">Continuous innovation in power backup &amp; clean electrochemical storage.</p>
           </div>
 
@@ -199,7 +199,7 @@ export default function CareersPage() {
 
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
             <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">42%</div>
-            <div className="text-xs uppercase tracking-wider text-[#32C36C] font-bold mb-1">Gender Diversity</div>
+            <div className="text-xs uppercase tracking-wider text-[#E31B23] font-bold mb-1">Gender Diversity</div>
             <p className="text-xs text-gray-500">Women leading precision assembly &amp; automated cell verification lines.</p>
           </div>
 

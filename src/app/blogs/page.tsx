@@ -91,7 +91,7 @@ export default function BlogsPage() {
               placeholder="Search topics (e.g., PM Surya Ghar, tall tubular, C10 vs C20, BESCOM)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#F0F4F9] text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#32C36C]/20 focus:border-[#32C36C]"
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#F0F4F9] text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23]"
             />
             {searchQuery && (
               <button

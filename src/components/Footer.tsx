@@ -18,7 +18,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#F5F6FA] text-[#1A202C] pt-12 pb-8 border-t border-gray-200 font-sans text-xs">
+    <footer className="bg-[#F5F6FA] text-[#1A202C] pt-12 pb-20 sm:pb-8 border-t border-gray-200 font-sans text-xs">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
         
         {/* Top Categorized Highlight Row (Exact Luminous Structure) */}

@@ -34,22 +34,22 @@ export default function ProductCompareBar({
 
   return (
     <>
-      {/* Sticky Bottom Comparison Floating Bar */}
-      <aside aria-label="Product comparison toolbar" className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-2xl py-3 px-4 sm:px-8 font-sans transition-all duration-300">
-        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* Sticky Bottom Comparison Floating Bar (Offset above Mobile Bottom Nav on small screens) */}
+      <aside aria-label="Product comparison toolbar" className="fixed bottom-14 md:bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-2xl py-2 sm:py-3 px-3 sm:px-8 font-sans transition-all duration-300">
+        <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4">
           
           {/* Left: Selected count & items preview */}
-          <div className="flex items-center gap-4 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-3 w-full sm:w-auto overflow-x-auto no-scrollbar pb-1 sm:pb-0">
             <div className="shrink-0">
-              <span className="text-[10px] font-black uppercase tracking-wider text-heltron-red block">
-                Side-by-Side Analysis
+              <span className="text-[9px] font-black uppercase tracking-wider text-heltron-red block">
+                Side-by-Side
               </span>
-              <p className="text-xs font-bold text-gray-900">
+              <p className="text-xs font-bold text-gray-900 whitespace-nowrap">
                 Compare ({selectedProducts.length}/3)
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {selectedProducts.map((p) => (
                 <div
                   key={p.id}

@@ -24,7 +24,7 @@ export default function SolarexPageHeader({
   titleSuffix,
   description,
   breadcrumbs,
-  backgroundImage = "/images/corporate/solar-rooftop-commercial.jpg",
+  backgroundImage = "/images/hero/heltron-hero-dark-stage.jpg",
 }: SolarexPageHeaderProps) {
   return (
     <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#1A2A36] text-white font-sans overflow-hidden">
@@ -45,15 +45,15 @@ export default function SolarexPageHeader({
         {/* Title & Tagline */}
         <div className="max-w-3xl space-y-4">
           {tagline && (
-            <div className="inline-flex items-center gap-2 bg-[#32C36C]/20 text-[#32C36C] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#32C36C]/30 backdrop-blur-sm">
-              <Sun className="w-3.5 h-3.5 text-[#32C36C]" />
+            <div className="inline-flex items-center gap-2 bg-[#E31B23]/20 text-[#FFC107] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#E31B23]/40 backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-[#E31B23] inline-block animate-pulse" />
               <span>{tagline}</span>
             </div>
           )}
 
           <h1 className="text-3xl sm:text-5xl lg:text-5xl font-bold text-white font-display tracking-tight leading-tight">
             {title}{" "}
-            {highlight && <span className="text-[#32C36C]">{highlight}</span>}{" "}
+            {highlight && <span className="text-[#E31B23]">{highlight}</span>}{" "}
             {titleSuffix}
           </h1>
 
@@ -67,7 +67,7 @@ export default function SolarexPageHeader({
         {/* Solarex Clean Breadcrumb Box */}
         <div className="bg-black/40 backdrop-blur-md px-5 py-2.5 rounded-full border border-white/10 text-xs text-gray-300 flex items-center gap-2 shrink-0">
           <Link href="/" className="hover:text-white flex items-center gap-1 transition">
-            <Home className="w-3.5 h-3.5 text-[#32C36C]" />
+            <Home className="w-3.5 h-3.5 text-[#E31B23]" />
             <span>Home</span>
           </Link>
 
@@ -79,7 +79,7 @@ export default function SolarexPageHeader({
                   {b.label}
                 </Link>
               ) : (
-                <span className="text-[#32C36C] font-semibold">{b.label}</span>
+                <span className="text-[#E31B23] font-semibold">{b.label}</span>
               )}
             </React.Fragment>
           ))}

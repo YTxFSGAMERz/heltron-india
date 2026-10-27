@@ -24,12 +24,12 @@ interface ScrapOption {
 }
 
 const SCRAP_OPTIONS: ScrapOption[] = [
-  { id: "150ah-tubular", label: "150 Ah Tall Tubular Battery (Any Brand)", scrapValue: 2500, weightEst: "~50-55 kg lead", image: "/images/exchange/scrap-150.svg" },
-  { id: "200ah-tubular", label: "200 Ah Heavy-Duty Tubular (Any Brand)", scrapValue: 3200, weightEst: "~62-65 kg lead", image: "/images/exchange/scrap-200.svg" },
-  { id: "100ah-tubular", label: "100 Ah Compact Tubular / Flat Plate", scrapValue: 1800, weightEst: "~38-42 kg lead", image: "/images/exchange/scrap-100.svg" },
-  { id: "220ah-tubular", label: "220 Ah Jumbo Tubular Battery", scrapValue: 3600, weightEst: "~68-72 kg lead", image: "/images/exchange/scrap-200.svg" },
-  { id: "car-battery", label: "Car / Automotive Battery (35Ah - 65Ah)", scrapValue: 800, weightEst: "~12-16 kg lead", image: "/images/exchange/scrap-car.svg" },
-  { id: "old-inverter", label: "Old Non-Working Inverter / UPS unit", scrapValue: 600, weightEst: "Copper transformer scrap", image: "/images/exchange/scrap-ups.svg" },
+  { id: "150ah-tubular", label: "150 Ah Tall Tubular Battery (Any Brand)", scrapValue: 2500, weightEst: "~50-55 kg lead", image: "/images/products/heltron-tubular-150.jpg" },
+  { id: "200ah-tubular", label: "200 Ah Heavy-Duty Tubular (Any Brand)", scrapValue: 3200, weightEst: "~62-65 kg lead", image: "/images/products/heltron-tubular-200.jpg" },
+  { id: "100ah-tubular", label: "100 Ah Compact Tubular / Flat Plate", scrapValue: 1800, weightEst: "~38-42 kg lead", image: "/images/products/heltron-tubular-100.jpg" },
+  { id: "220ah-tubular", label: "220 Ah Jumbo Tubular Battery", scrapValue: 3600, weightEst: "~68-72 kg lead", image: "/images/products/heltron-tubular-220.jpg" },
+  { id: "car-battery", label: "Automotive / E-Ride Battery", scrapValue: 1200, weightEst: "~25-30 kg lead", image: "/images/products/heltron-eride-120.jpg" },
+  { id: "old-inverter", label: "Old Non-Working Inverter / UPS unit", scrapValue: 600, weightEst: "Copper transformer scrap", image: "/images/products/heltron-inverter-1100.jpg" },
 ];
 
 export default function BatteryExchangeCalculator() {

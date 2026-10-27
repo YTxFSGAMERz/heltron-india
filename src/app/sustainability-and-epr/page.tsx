@@ -435,16 +435,16 @@ export default function SustainabilityAndEprPage() {
       <div className="bg-[#1A2A36] text-white border-b border-white/10 py-3.5 px-4 sm:px-8 text-xs">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#32C36C] animate-pulse" />
+            <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E31B23] animate-pulse" />
             <span className="font-bold text-white uppercase tracking-wider">CPCB Registered Producer:</span>
-            <code className="bg-black/40 px-2.5 py-1 rounded text-[#32C36C] font-mono text-xs font-bold border border-[#32C36C]/30">
+            <code className="bg-black/40 px-2.5 py-1 rounded text-[#E31B23] font-mono text-xs font-bold border border-[#E31B23]/30">
               CPCB/EPR-B/2024/HLT-0982
             </code>
           </div>
           <div className="flex items-center gap-4 text-gray-300 text-xs">
             <span className="hidden sm:inline">MoEFCC Battery Waste Management Rules, 2022 (BWMR 2022)</span>
             <span className="hidden md:inline">•</span>
-            <span className="font-bold text-[#32C36C]">Zero Liquid Discharge (ZLD) Certified</span>
+            <span className="font-bold text-[#E31B23]">Zero Liquid Discharge (ZLD) Certified</span>
           </div>
         </div>
       </div>
@@ -456,8 +456,8 @@ export default function SustainabilityAndEprPage() {
             
             {/* Left Hero Content (7 Cols) */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#32C36C]/10 border border-[#32C36C]/30 text-[#32C36C] text-xs font-bold uppercase tracking-wider">
-                <Recycle className="w-4 h-4 text-[#32C36C]" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E31B23]/10 border border-[#E31B23]/30 text-[#E31B23] text-xs font-bold uppercase tracking-wider">
+                <Recycle className="w-4 h-4 text-[#E31B23]" />
                 <span>Statutory Extended Producer Responsibility (EPR) Hub</span>
               </div>
 
@@ -473,7 +473,7 @@ export default function SustainabilityAndEprPage() {
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#buyback-calculator"
-                  className="px-6 py-3.5 rounded-xl bg-[#32C36C] hover:bg-[#28A75A] text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#E31B23] hover:bg-[#C50014] text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2"
                 >
                   <Scale className="w-4 h-4" />
                   <span>Instant Scrap Buyback Calculator</span>
@@ -484,7 +484,7 @@ export default function SustainabilityAndEprPage() {
                   href="#regulatory-framework"
                   className="px-6 py-3.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm transition inline-flex items-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-[#32C36C]" />
+                  <FileText className="w-4 h-4 text-[#E31B23]" />
                 </a>
               </div>
 

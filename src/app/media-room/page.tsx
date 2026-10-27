@@ -126,7 +126,7 @@ export default function MediaRoomPage() {
             <div className="text-[11px] text-gray-500 font-medium mt-0.5">Authorized Dealer Network</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-black text-[#32C36C]">100% CPCB</div>
+            <div className="text-xl sm:text-2xl font-black text-[#E31B23]">100% CPCB</div>
             <div className="text-[11px] text-gray-500 font-medium mt-0.5">EPR Closed-Loop Certified</div>
           </div>
         </div>

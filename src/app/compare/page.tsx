@@ -251,7 +251,7 @@ export default function ComparePage() {
           </div>
           <Link
             href="/load-calculator"
-            className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shrink-0 transition shadow-lg flex items-center gap-2"
+            className="bg-[#E31B23] hover:bg-[#C50014] text-white text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded-xl shrink-0 transition shadow-lg flex items-center gap-2"
           >
             <span>Open Load Sizer</span>
             <ArrowRight className="w-4 h-4" />

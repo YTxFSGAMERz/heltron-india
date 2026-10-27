@@ -341,15 +341,15 @@ export default function ContactUsPage() {
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-3 text-xs mb-8">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#32C36C] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#32C36C]"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E31B23] opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E31B23]"></span>
             </span>
             <span className="text-[#1A2A36] font-bold tracking-wide uppercase text-xs">
               Live Operational Network: All 12 Regional Depots &amp; Nelamangala Campus Active
             </span>
           </div>
           <div className="text-gray-500 font-medium text-xs">
-            Standard Ticket Resolution SLA: <strong className="text-[#32C36C]">24–48 Hours Doorstep</strong>
+            Standard Ticket Resolution SLA: <strong className="text-[#E31B23]">24–48 Hours Doorstep</strong>
           </div>
         </div>
 

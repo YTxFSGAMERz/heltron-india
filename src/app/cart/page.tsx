@@ -51,14 +51,14 @@ export default function CartPage() {
   const finalPayable = Math.max(0, total - scrapExchangeValue);
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen py-10 font-sans">
+    <div className="bg-[#F0F4F9] min-h-screen py-6 sm:py-10 pb-28 md:pb-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Title */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-gray-200 gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-black text-[#1A2A36] font-display flex items-center gap-3">
-              <ShoppingBag className="w-8 h-8 text-[#32C36C]" />
+              <ShoppingBag className="w-8 h-8 text-[#E31B23]" />
               <span>Your Shopping Cart</span>
             </h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1">
@@ -107,7 +107,7 @@ export default function CartPage() {
               {items.map((item) => (
                 <div
                   key={item.product.id}
-                  className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm flex flex-col sm:flex-row items-center gap-6"
+                  className="bg-white rounded-3xl p-4 sm:p-6 border border-gray-100 shadow-sm flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
                 >
                   <img
                     src={item.product.image}
@@ -145,7 +145,7 @@ export default function CartPage() {
                   </div>
 
                   {/* Quantity & Remove Buttons */}
-                  <div className="flex sm:flex-col items-center justify-between gap-4 shrink-0">
+                  <div className="flex sm:flex-col items-center justify-between w-full sm:w-auto pt-3 sm:pt-0 border-t sm:border-t-0 border-gray-100 gap-4 shrink-0">
                     <div className="flex items-center gap-2 bg-gray-50 rounded-xl p-1.5 border border-gray-200">
                       <button
                         onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
@@ -307,7 +307,7 @@ export default function CartPage() {
                 {/* Checkout CTA */}
                 <Link
                   href="/checkout"
-                  className="w-full bg-[#32C36C] hover:bg-[#28A75A] text-white py-4 rounded-xl font-bold text-sm transition shadow-lg shadow-[#32C36C]/25 flex items-center justify-center gap-2 text-center"
+                  className="w-full bg-[#E31B23] hover:bg-[#C50014] text-white py-4 rounded-xl font-bold text-sm transition shadow-lg shadow-[#E31B23]/25 flex items-center justify-center gap-2 text-center"
                 >
                   <span>Proceed to Checkout</span>
                   <ArrowRight className="w-4 h-4" />

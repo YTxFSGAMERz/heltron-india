@@ -1,70 +1,76 @@
 import React from "react";
 import Link from "next/link";
-import { Check, Star, ArrowRight, ShieldCheck } from "lucide-react";
+import { Check, Star, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 
 const PACKAGES = [
   {
-    id: "3kw",
-    name: "Starter On-Grid Package",
-    capacity: "3 kW System",
-    idealFor: "Ideal for 2-3 BHK independent houses & villas",
-    effectivePrice: "₹1,35,000",
-    originalPrice: "₹2,13,000",
-    subsidyText: "After ₹78,000 PM Surya Ghar Central Subsidy",
+    id: "150ah",
+    name: "150 AH Tall Tubular",
+    capacity: "Up to 800 Watts",
+    badgeLabel: "Standard Residential",
+    idealFor: "Ideal for 1-2 BHK flats: 2-3 Fans, 5 LED Bulbs, TV, Wi-Fi & Laptop Charging",
+    effectivePrice: "₹14,499",
+    originalPrice: "₹19,999",
+    warrantyTag: "60 Months Warranty (36M Replacement + 24M Pro-rata)",
     popular: false,
-    monthlySavings: "Saves ~₹3,200 / month",
+    backupHours: "5-7 Hours continuous backup at typical load",
+    image: "/images/brand/heltron-banner-150ah.jpg",
     features: [
-      "6x 550W Tier-1 Mono PERC Bifacial Modules",
-      "3kW Pure Sine Wave On-Grid Solar Inverter",
-      "100% DISCOM Net-Metering Approval Guaranteed",
-      "Galvanized Rust-Proof Rooftop Mounting Structure",
-      "25-Year Linear Power Output Warranty",
-      "5-Year Full Comprehensive System Warranty",
+      "Hadi 100-bar high-pressure spine casting for low corrosion",
+      "Special selenium-low antimony alloy minimizing top-up intervals",
+      "6 Ceramic float indicators for instant electrolyte monitoring",
+      "Superior charge acceptance under intermittent Indian grid power",
+      "High thermal stability engineered for 45°C+ summer peaks",
+      "Free doorstep delivery & certified installation across Bengaluru",
     ],
-    ctaText: "Book 3kW Installation",
-    ctaLink: "/solar-solutions",
+    ctaText: "Order 150 AH Battery",
+    ctaLink: "/products/heltron-150ah-tall-tubular",
   },
   {
-    id: "5kw",
-    name: "Hybrid Storage Power Package",
-    capacity: "5 kW Hybrid System",
-    idealFor: "For 3-4 BHK villas with frequent power cuts",
-    effectivePrice: "₹2,45,000",
-    originalPrice: "₹3,23,000",
-    subsidyText: "After ₹78,000 PM Surya Ghar Central Subsidy",
+    id: "200ah",
+    name: "200 AH Heavy-Duty Tubular",
+    capacity: "800 – 1500 Watts",
+    badgeLabel: "Most Popular Choice",
+    idealFor: "Ideal for 3-4 BHK villas & clinics: Refrigerator, Multiple TVs, Fans & Medical Devices",
+    effectivePrice: "₹18,499",
+    originalPrice: "₹24,999",
+    warrantyTag: "60 Months Warranty (36M Replacement + 24M Pro-rata)",
     popular: true,
-    monthlySavings: "Saves ~₹5,800 / month + 24/7 Backup",
+    backupHours: "6-8 Hours extended backup at 1000W+ load",
+    image: "/images/brand/heltron-banner-200ah.jpg",
     features: [
-      "10x 550W High-Efficiency Mono PERC Panels",
-      "5kW Hybrid Inverter with Advanced MPPT Tracking",
-      "4x Heltron Solar C10 150Ah Tubular Batteries",
-      "Zero Switchover Interruption (Runs AC & Fridge)",
-      "Smart Mobile App for Real-Time Solar Analytics",
-      "25-Year Panel Warranty + 60M Battery Warranty",
+      "Extra electrolyte reservoir preventing dry-out during heavy cycles",
+      "Heavy-duty spine geometry resisting plate shedding & shedding",
+      "Compatible with all DSP pure sine wave & solar hybrid inverters",
+      "Factory charged & ready to deliver instantaneous peak current",
+      "Micro-porous ceramic filter plugs preventing hazardous acid fumes",
+      "Direct factory exchange discount with old battery trade-in",
     ],
-    ctaText: "Book 5kW Hybrid Package",
-    ctaLink: "/solar-solutions",
+    ctaText: "Order 200 AH Battery",
+    ctaLink: "/products/heltron-200ah-tall-tubular",
   },
   {
-    id: "10kw",
-    name: "Commercial & Industrial EPC",
-    capacity: "10kW to 250kW+",
-    idealFor: "For factories, schools, hospitals & offices",
-    effectivePrice: "Custom Turnkey",
-    originalPrice: "ROI in 3.2 Years",
-    subsidyText: "40% Accelerated Depreciation Tax Shield",
+    id: "220ah",
+    name: "220 AH Jumbo Tall Tubular",
+    capacity: "1500 & Above Watts",
+    badgeLabel: "Heavy Commercial & Villas",
+    idealFor: "Ideal for Deep Freezers, 1.5-Ton Inverter ACs, Petrol Pumps, Clinics & Offices",
+    effectivePrice: "₹21,999",
+    originalPrice: "₹28,999",
+    warrantyTag: "60 Months Warranty (36M Replacement + 24M Pro-rata)",
     popular: false,
-    monthlySavings: "Slashing corporate power tariffs by 85%",
+    backupHours: "8-10+ Hours high-demand industrial backup",
+    image: "/images/brand/heltron-banner-220ah.jpg",
     features: [
-      "Custom 3-Phase Industrial String Inverters",
-      "40% Tax Write-Off in Year 1 Under Sec 32",
-      "Remote IoT SCADA Cloud Performance Monitoring",
-      "HT/LT Transformer Liaisoning & Approvals",
-      "Elevated Rooftop Shed Structures Included",
-      "Dedicated Enterprise Account Manager & SLA",
+      "Jumbo container volume with ultra-thick positive tubular spines",
+      "Engineered for deep 80% discharge depth with 1500+ life cycles",
+      "Handles heavy surge inductive currents from compressor motors",
+      "Automated curing & plate formation at Nelamangala robotics plant",
+      "Zero maintenance requirement with annual electrolyte inspection",
+      "Free same-day express dispatch & priority HeltronCare warranty",
     ],
-    ctaText: "Request Enterprise Proposal",
-    ctaLink: "/commercial-solutions",
+    ctaText: "Order 220 AH Jumbo",
+    ctaLink: "/products/heltron-220ah-jumbo-tubular",
   },
 ];
 
@@ -75,47 +81,56 @@ export default function SolarexPricingPackages() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#32C36C] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
-            Transparent Sizing & Pricing
+          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+            Official Heltron Selection Guide
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
-            Rooftop Solar <span className="text-[#32C36C]">Packages</span>
+            Battery Capacity <span className="text-[#E31B23]">By Wattage</span>
           </h2>
-          <div className="w-14 h-1 bg-[#32C36C] mx-auto rounded-full" />
-          <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
-            No hidden costs. 100% transparent pricing with subsidized bank financing and hassle-free net-metering.
+          <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed pt-2">
+            Ghar ki Roshni, Bina Rukavat. Select the exact battery capacity engineered to handle your connected power load without strain.
           </p>
         </div>
 
-        {/* 3 Pricing Cards */}
+        {/* 3 Battery Wattage Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {PACKAGES.map((pkg) => (
             <div
               key={pkg.id}
-              className={`relative bg-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-300 ${
+              className={`relative bg-white rounded-2xl p-5 sm:p-10 flex flex-col justify-between transition-all duration-300 ${
                 pkg.popular
-                  ? "border-2 border-[#32C36C] shadow-2xl scale-105 z-10"
+                  ? "border-2 border-[#E31B23] shadow-2xl lg:scale-105 z-10"
                   : "border border-gray-200 solarex-shadow hover:border-gray-300"
               }`}
             >
-              {/* Popular Badge */}
+              {/* Popular / Best Seller Badge */}
               {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#32C36C] text-white text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#E31B23] text-white text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow flex items-center gap-1.5">
                   <Star className="w-3.5 h-3.5 fill-white" />
-                  <span>Most Popular Choice</span>
+                  <span>{pkg.badgeLabel}</span>
                 </div>
               )}
 
               {/* Package Header */}
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#32C36C]">
-                    {pkg.capacity}
-                  </span>
-                  <h3 className="text-2xl font-bold text-[#253745] font-display">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-3 py-1 rounded bg-[#FFC107] text-[#1A2A36]">
+                      <Zap className="w-3.5 h-3.5 fill-[#1A2A36]" />
+                      {pkg.capacity}
+                    </span>
+                    {!pkg.popular && (
+                      <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">
+                        {pkg.badgeLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-[#253745] font-display pt-2">
                     {pkg.name}
                   </h3>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 leading-relaxed">
                     {pkg.idealFor}
                   </p>
                 </div>
@@ -130,23 +145,24 @@ export default function SolarexPricingPackages() {
                       {pkg.originalPrice}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-emerald-600 mt-1">
-                    {pkg.subsidyText}
+                  <p className="text-xs font-bold text-[#E31B23] mt-1 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-[#E31B23]" />
+                    {pkg.warrantyTag}
                   </p>
-                  <p className="text-[11px] text-gray-500 mt-0.5">
-                    {pkg.monthlySavings}
+                  <p className="text-[11px] font-medium text-gray-500 mt-1">
+                    {pkg.backupHours}
                   </p>
                 </div>
 
                 {/* Feature Checklist */}
                 <div className="space-y-3 pt-2">
                   <p className="text-xs font-bold text-gray-700 uppercase tracking-wider">
-                    Package Inclusions:
+                    Engineering Highlights:
                   </p>
                   <ul className="space-y-2.5">
                     {pkg.features.map((feat, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-xs text-gray-600">
-                        <Check className="w-4 h-4 text-[#32C36C] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#E31B23] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -160,7 +176,7 @@ export default function SolarexPricingPackages() {
                   href={pkg.ctaLink}
                   className={`group w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-lg text-sm font-bold transition-all duration-300 shadow ${
                     pkg.popular
-                      ? "bg-[#32C36C] hover:bg-[#28A75A] text-white shadow-emerald-900/20"
+                      ? "bg-[#E31B23] hover:bg-[#C50014] text-white shadow-red-900/20"
                       : "bg-[#253745] hover:bg-[#1A2A36] text-white"
                   }`}
                 >

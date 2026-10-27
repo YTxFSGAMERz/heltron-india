@@ -95,7 +95,7 @@ export default function BecomeAPartnerPage() {
         {/* Solarex Quick Stats Pill Bar */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-[#E31B23]/10 text-[#E31B23] flex items-center justify-center font-bold">
               <TrendingUp className="w-6 h-6" />
             </div>
             <div>
@@ -115,7 +115,7 @@ export default function BecomeAPartnerPage() {
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-[#E31B23]/10 text-[#E31B23] flex items-center justify-center font-bold">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>

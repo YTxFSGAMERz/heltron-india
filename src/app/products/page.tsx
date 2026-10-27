@@ -81,11 +81,11 @@ export default function ProductsPage() {
       {/* Solarex Photographic Page Header with Breadcrumbs */}
       <SolarexPageHeader
         tagline="OFFICIAL FACTORY DIRECT CATALOG"
-        title="Power Backup & Solar"
+        title="Tall Tubular & Power Backup"
         highlight="Energy Catalog"
-        description="Engineered in Bengaluru for erratic Indian grids. Tall tubular batteries, pure sine wave inverters, and solar energy systems with 100% doorstep warranty."
+        description="Engineered in Bengaluru for erratic Indian grids. Heavy-duty tall tubular batteries (150AH, 200AH, 220AH Jumbo) and pure sine wave inverters with doorstep HeltronCare warranty."
         breadcrumbs={[{ label: "Products Catalog" }]}
-        backgroundImage="/images/corporate/solar-rooftop-commercial.jpg"
+        backgroundImage="/images/corporate/battery-production-line.jpg"
       />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10">
@@ -94,7 +94,7 @@ export default function ProductsPage() {
         <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-100 mb-8 solarex-shadow flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <div className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-              Showing <span className="text-[#32C36C] font-black">{filteredProducts.length}</span> Verified Energy Systems
+              Showing <span className="text-[#E31B23] font-black">{filteredProducts.length}</span> Verified Energy Systems
             </div>
             <div className="text-sm font-semibold text-gray-700 mt-0.5">
               Instant Bengaluru & South India Delivery with On-Site Installation Support
@@ -106,7 +106,7 @@ export default function ProductsPage() {
               onClick={() => setMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-2 bg-[#F0F4F9] hover:bg-gray-200 px-4 py-2.5 rounded-xl text-xs font-bold text-gray-700 transition"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#32C36C]" />
+              <SlidersHorizontal className="w-4 h-4 text-[#E31B23]" />
               <span>Filters ({filteredProducts.length})</span>
             </button>
 
@@ -117,7 +117,7 @@ export default function ProductsPage() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 aria-label="Sort products by"
-                className="bg-[#F0F4F9] border border-gray-200 rounded-xl px-4 py-2.5 font-bold text-gray-800 text-xs focus:outline-none focus:border-[#32C36C]"
+                className="bg-[#F0F4F9] border border-gray-200 rounded-xl px-4 py-2.5 font-bold text-gray-800 text-xs focus:outline-none focus:border-[#E31B23]"
               >
                 <option value="featured">Featured First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -344,14 +344,14 @@ export default function ProductsPage() {
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => addToCart(p, 1)}
-                          className="w-full bg-[#F0F4F9] hover:bg-[#32C36C] hover:text-white text-gray-800 border border-gray-200 py-2.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
+                          className="w-full bg-[#F0F4F9] hover:bg-[#E31B23] hover:text-white text-gray-800 border border-gray-200 py-2.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>Add to Cart</span>
                         </button>
                         <Link
                           href={`/products/${p.slug}`}
-                          className="w-full bg-[#1A2A36] hover:bg-[#32C36C] text-white py-2.5 rounded-xl font-bold text-xs text-center transition shadow-sm"
+                          className="w-full bg-[#1A2A36] hover:bg-[#E31B23] text-white py-2.5 rounded-xl font-bold text-xs text-center transition shadow-sm"
                         >
                           View Details
                         </Link>

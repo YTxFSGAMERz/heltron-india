@@ -182,7 +182,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen py-10 font-sans">
+    <div className="bg-[#F0F4F9] min-h-screen py-6 sm:py-10 pb-28 md:pb-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Link */}
@@ -247,11 +247,13 @@ export default function CheckoutPage() {
                       </span>
                       <input
                         type="tel"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
                         maxLength={10}
                         required
                         placeholder="9876543210"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
                         className="w-full px-4 py-2.5 bg-gray-50 rounded-r-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
                       />
                     </div>
@@ -291,11 +293,13 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
                       maxLength={6}
                       required
                       placeholder="562130"
                       value={formData.pincode}
-                      onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
+                      onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, "") })}
                       className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
                     />
                   </div>
@@ -405,7 +409,7 @@ export default function CheckoutPage() {
                 <div className="space-y-3">
                   {/* COD */}
                   <label
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between ${
+                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                       formData.paymentMethod === "cod"
                         ? "border-heltron-red bg-red-50/40"
                         : "border-gray-200 hover:border-gray-300"
@@ -429,14 +433,14 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold uppercase bg-green-100 text-green-800 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold uppercase bg-green-100 text-green-800 px-2 py-0.5 rounded self-start sm:self-auto shrink-0">
                       Zero Advance
                     </span>
                   </label>
 
                   {/* UPI */}
                   <label
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between ${
+                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
                       formData.paymentMethod === "upi"
                         ? "border-heltron-red bg-red-50/40"
                         : "border-gray-200 hover:border-gray-300"
@@ -460,7 +464,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded self-start sm:self-auto shrink-0">
                       Instant Confirmation
                     </span>
                   </label>
@@ -499,7 +503,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-[#32C36C] hover:bg-[#28A75A] disabled:bg-gray-400 text-white py-4 rounded-xl font-black text-sm transition shadow-xl shadow-[#32C36C]/25 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full bg-[#E31B23] hover:bg-[#C50014] disabled:bg-gray-400 text-white py-4 rounded-xl font-black text-sm transition shadow-xl shadow-[#E31B23]/25 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Lock className="w-4 h-4" />
                 <span>

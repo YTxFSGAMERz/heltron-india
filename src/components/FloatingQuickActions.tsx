@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { usePathname } from "next/navigation";
 import { 
   MessageCircle, 
   PhoneCall, 
@@ -13,6 +14,8 @@ import {
 } from "lucide-react";
 
 export default function FloatingQuickActions() {
+  const pathname = usePathname();
+  const isPdp = pathname?.startsWith("/products/") && pathname !== "/products";
   const [isOpen, setIsOpen] = useState(false);
   const [callbackModalOpen, setCallbackModalOpen] = useState(false);
   const [callbackSubmitted, setCallbackSubmitted] = useState(false);
@@ -36,8 +39,16 @@ export default function FloatingQuickActions() {
 
   return (
     <>
-      {/* Floating Speed Dial Anchor (Bottom-Right) */}
-      <div className="fixed bottom-6 right-6 z-40 font-sans flex flex-col items-end gap-3">
+      {/* Backdrop for mobile to dismiss speed dial when clicking outside */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/20 backdrop-blur-[2px] transition-opacity md:hidden"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+
+      {/* Floating Speed Dial Anchor (Hidden on mobile to eliminate clutter with Bottom Nav & Screen Content) */}
+      <div className="hidden md:flex fixed bottom-6 right-6 z-40 font-sans flex-col items-end gap-3">
         
         {/* Expanded Speed-Dial Options */}
         {isOpen && (
@@ -47,7 +58,7 @@ export default function FloatingQuickActions() {
             <button
               type="button"
               onClick={handleWhatsAppClick}
-              className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105"
+              className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105 active:scale-95"
             >
               <MessageCircle className="w-4 h-4 fill-white" />
               <span>Chat on WhatsApp</span>
@@ -57,7 +68,7 @@ export default function FloatingQuickActions() {
             <button
               type="button"
               onClick={() => { setCallbackModalOpen(true); setIsOpen(false); }}
-              className="bg-[#0052CC] hover:bg-[#0747A6] text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105"
+              className="bg-[#0052CC] hover:bg-[#0747A6] text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105 active:scale-95"
             >
               <Calendar className="w-4 h-4" />
               <span>Instant Call Back</span>
@@ -66,7 +77,7 @@ export default function FloatingQuickActions() {
             {/* 3. Direct Phone Call */}
             <a
               href="tel:+917975319194"
-              className="bg-gray-900 hover:bg-black text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105"
+              className="bg-gray-900 hover:bg-black text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold transition hover:scale-105 active:scale-95"
             >
               <PhoneCall className="w-4 h-4 text-heltron-red" />
               <span>Call: +91 79753 19194</span>
@@ -80,15 +91,15 @@ export default function FloatingQuickActions() {
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Quick Support Menu"
-          className="relative group bg-heltron-red hover:bg-heltron-red-hover text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110"
+          className="relative group bg-heltron-red hover:bg-heltron-red-hover text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
         >
           {/* Subtle pulse ring */}
           <span className="absolute -inset-1 rounded-full bg-heltron-red/40 animate-ping opacity-75 pointer-events-none" />
           
           {isOpen ? (
-            <X className="w-6 h-6 transition-transform rotate-90" />
+            <X className="w-5 h-5 md:w-6 md:h-6 transition-transform rotate-90" />
           ) : (
-            <Headphones className="w-6 h-6 transition-transform group-hover:scale-110" />
+            <Headphones className="w-5 h-5 md:w-6 md:h-6 transition-transform group-hover:scale-110" />
           )}
         </button>
 

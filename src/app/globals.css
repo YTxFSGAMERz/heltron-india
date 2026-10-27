@@ -10,7 +10,7 @@
   --secondary: #0048A8;
   --navy: #0B1B3D;
   --gold: #F59E0B;
-  --theme-color: #32C36C;
+  --theme-color: #E31B23;
   --theme-slate: #2B3E4B;
   --theme-dark: #253745;
   --theme-footer: #1A2A36;
@@ -40,11 +40,11 @@ html {
   background: #f1f1f1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #32C36C;
+  background: #E31B23;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #26A65B;
+  background: #C50014;
 }
 
 /* Solarex Card & Button Utilities */
@@ -60,4 +60,34 @@ html {
   transform: translateY(-8px);
   box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.12);
 }
+
+/* Mobile & Touch Responsive Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.touch-action-manipulation {
+  touch-action: manipulation;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Prevent text overflow jitter on narrow devices */
+@media (max-width: 640px) {
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 

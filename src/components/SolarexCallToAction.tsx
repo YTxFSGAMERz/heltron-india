@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { PhoneCall, ArrowRight, ShieldCheck, Sun } from "lucide-react";
+import { PhoneCall, ArrowRight, ShieldCheck, Battery, Zap } from "lucide-react";
 
 export default function SolarexCallToAction() {
   return (
@@ -9,63 +9,63 @@ export default function SolarexCallToAction() {
       {/* Background Photograph with Dark Vignette */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/images/corporate/solar-rooftop-commercial.jpg"
-          alt="Heltron Solar Infrastructure"
-          className="w-full h-full object-cover opacity-20"
+          src="/images/corporate/nelamangala-automated-assembly.jpg"
+          alt="Heltron Automated Battery Manufacturing Plant Nelamangala"
+          className="w-full h-full object-cover opacity-25"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1A2A36] via-[#1A2A36]/95 to-[#1A2A36]/80" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-8">
         
-        <div className="inline-flex items-center gap-2 bg-[#32C36C]/20 text-[#32C36C] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-[#32C36C]/30">
-          <Sun className="w-3.5 h-3.5 text-[#32C36C]" />
-          <span>Unlock Central Govt Subsidy 2026</span>
+        <div className="inline-flex items-center gap-2 bg-[#E31B23]/20 text-[#FFC107] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-[#E31B23]/40">
+          <Zap className="w-3.5 h-3.5 text-[#FFC107]" />
+          <span>India&apos;s Heavy-Duty Tubular Battery Network</span>
         </div>
 
         <div className="max-w-3xl mx-auto space-y-4">
-          <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-white font-display leading-[1.14]">
-            Energize Your Home & Enterprise <span className="text-[#32C36C]">With Solar Power</span>
+          <h2 className="text-3xl sm:text-5xl lg:text-[50px] font-bold text-white font-display leading-[1.15]">
+            Ghar ki Roshni, <span className="text-[#E31B23]">Bina Rukavat.</span>
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-            Speak directly with our senior renewable energy engineers in Bengaluru. Get your doorstep drone survey scheduled and lock in ₹78,000 direct bank transfer subsidy.
+            We&apos;re committed to transforming the way India stores energy. With heavy-duty tall tubular batteries, we ensure long-lasting power, reliable backup, and a future where homes and businesses never stop moving forward.
           </p>
         </div>
 
         {/* Dual Actions */}
-        <div className="flex flex-wrap items-center justify-center gap-5 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 pt-2 max-w-xl mx-auto">
           <a
-            href="tel:+917975319194"
-            className="group inline-flex items-center gap-3 bg-[#32C36C] hover:bg-[#28A75A] text-white text-sm sm:text-base font-semibold px-8 py-4 rounded-md transition-all duration-300 shadow-xl shadow-emerald-950/40 hover:-translate-y-0.5"
+            href="tel:18004358766"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#E31B23] hover:bg-[#C50014] text-white text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 shadow-xl shadow-red-950/40 hover:-translate-y-0.5 text-center"
           >
-            <PhoneCall className="w-4 h-4" />
-            <span>Call +91 79753 19194</span>
-            <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+            <PhoneCall className="w-4 h-4 shrink-0" />
+            <span>Call Toll-Free: 1800-HELTRON</span>
+            <span className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-1 transition-transform shrink-0">
               <ArrowRight className="w-3.5 h-3.5 text-white" />
             </span>
           </a>
 
           <Link
-            href="/solar-solutions"
-            className="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#1A2A36] text-sm sm:text-base font-semibold px-8 py-4 rounded-md transition-all duration-300 border border-white/25 backdrop-blur-sm hover:-translate-y-0.5"
+            href="/products"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#1A2A36] text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/25 backdrop-blur-sm hover:-translate-y-0.5 text-center"
           >
-            <span>Book Free Drone Site Survey</span>
+            <span>Explore 150Ah, 200Ah &amp; 220Ah Tubulars</span>
           </Link>
         </div>
 
         {/* Trust Badges Bar */}
-        <div className="pt-8 flex flex-wrap items-center justify-center gap-8 text-xs text-gray-400">
+        <div className="pt-6 sm:pt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs text-gray-400">
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#32C36C]" />
-            <span>100% DISCOM Net-Metering Compliance</span>
+            <ShieldCheck className="w-4 h-4 text-[#E31B23]" />
+            <span>German Hadi High-Pressure Casting</span>
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#32C36C]" />
+            <ShieldCheck className="w-4 h-4 text-[#E31B23]" />
             <span>Nelamangala Factory Direct Dispatch</span>
           </span>
           <span className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#32C36C]" />
-            <span>Doorstep Warranty Support</span>
+            <ShieldCheck className="w-4 h-4 text-[#E31B23]" />
+            <span>100% Doorstep Replacement Guarantee</span>
           </span>
         </div>
 

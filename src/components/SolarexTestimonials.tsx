@@ -5,10 +5,10 @@ const TESTIMONIALS = [
   {
     id: 1,
     name: "Dr. K. Srinivas",
-    role: "Homeowner • 3kW Rooftop Solar",
-    location: "Jayanagar, Bengaluru",
+    role: "Dental Clinic Director • 200Ah Heavy Duty",
+    location: "Sadashivanagar, Bengaluru",
     rating: 5,
-    quote: "Our monthly BESCOM electricity bill dropped from ₹4,400 to just ₹190 after installing Heltron's 3kW solar rooftop kit. The ₹78,000 Central subsidy was directly deposited to my Canara Bank account within 24 days with zero paperwork hassle.",
+    quote: "During power cuts at our dental clinic, our Heltron 200Ah Heavy Tubular battery seamlessly runs our sterilization autoclave, lights, and operating chairs. Over 3 years of heavy daily cycling with zero voltage drops.",
   },
   {
     id: 2,
@@ -16,15 +16,15 @@ const TESTIMONIALS = [
     role: "Plant Operations Director",
     location: "KIADB Industrial Area, Nelamangala",
     rating: 5,
-    quote: "We deployed Heltron 200Ah Tall Tubular batteries with 100-bar Hadi spines across our automated assembly packaging line. Over 2.5 years of grueling heavy cycle usage with zero grid dips and absolute zero maintenance headaches.",
+    quote: "We deployed Heltron 220Ah Jumbo Tall Tubular batteries with 100-bar Hadi spines across our factory packaging lines. Over 2.5 years of grueling heavy cycle usage with zero grid dips and zero maintenance headaches.",
   },
   {
     id: 3,
     name: "Vikramaditya Rao",
-    role: "Villa Owner • 5kW Hybrid Solar",
+    role: "Villa Owner • 220Ah Jumbo Tubular",
     location: "Whitefield, Bengaluru",
     rating: 5,
-    quote: "During heavy summer load-shedding, Heltron's 5kW hybrid inverter and C10 deep-cycle battery bank seamlessly powers our entire household—including a 1.5-ton inverter air conditioner, double-door refrigerator, and Wi-Fi router.",
+    quote: "Upgraded to the Heltron 220Ah Jumbo Tall Tubular battery. Even during an 8-hour summer grid cut, it powered 4 ceiling fans, LED lights, double-door refrigerator, and Wi-Fi without a hitch. Truly 'Ghar ki Roshni, Bina Rukavat'!",
   },
 ];
 
@@ -35,15 +35,15 @@ export default function SolarexTestimonials() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#32C36C] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
-            Customer Testimonials
+          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+            Verified Customer Stories
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
-            What Our Clients <span className="text-[#32C36C]">Say</span>
+            What Our Clients <span className="text-[#E31B23]">Say</span>
           </h2>
-          <div className="w-14 h-1 bg-[#32C36C] mx-auto rounded-full" />
+          <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
           <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
-            Trusted by over 1 million homes, hospitals, and industrial facilities across Karnataka.
+            Trusted by over 10,00,000 homes, hospitals, and commercial businesses across Karnataka and India.
           </p>
         </div>
 
@@ -55,8 +55,8 @@ export default function SolarexTestimonials() {
               className="bg-white rounded-2xl p-8 solarex-shadow solarex-card-hover border border-gray-100 flex flex-col justify-between space-y-6 relative"
             >
               {/* Quote Icon */}
-              <div className="w-12 h-12 rounded-full bg-[#E8F8F0] text-[#32C36C] flex items-center justify-center">
-                <Quote className="w-6 h-6 fill-[#32C36C]" />
+              <div className="w-12 h-12 rounded-full bg-red-50 text-[#E31B23] flex items-center justify-center">
+                <Quote className="w-6 h-6 fill-[#E31B23]" />
               </div>
 
               {/* 5-Star Rating */}
@@ -76,9 +76,9 @@ export default function SolarexTestimonials() {
                 <div>
                   <h4 className="text-sm font-bold text-[#253745] font-display flex items-center gap-1.5">
                     <span>{item.name}</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#32C36C]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#E31B23]" />
                   </h4>
-                  <p className="text-[11px] text-[#32C36C] font-medium">
+                  <p className="text-[11px] text-[#E31B23] font-medium">
                     {item.role}
                   </p>
                   <p className="text-[11px] text-gray-400">

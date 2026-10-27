@@ -5,39 +5,39 @@ import { ArrowRight, MapPin, Zap, ExternalLink } from "lucide-react";
 const PROJECTS = [
   {
     id: 1,
-    title: "50kW Industrial Rooftop EPC",
-    category: "Commercial",
-    location: "KIADB Industrial Area, Nelamangala",
-    capacity: "50 kW On-Grid",
-    annualSavings: "₹6,80,000 / year",
-    image: "/images/corporate/solar-rooftop-commercial.jpg",
+    title: "220AH Jumbo Hospital ICU Power Bank",
+    category: "Commercial UPS",
+    location: "Super Speciality Hospital, Mysuru",
+    capacity: "20x 220AH Jumbo Banks",
+    metric: "Zero Outage Tolerant",
+    image: "/images/corporate/datacenter-ups-rack.jpg",
   },
   {
     id: 2,
-    title: "3kW Residential PM Surya Ghar",
-    category: "Residential",
+    title: "150AH Residential Inverter Setup",
+    category: "Residential Backup",
     location: "Sadashivanagar, Bengaluru",
-    capacity: "3 kW System",
-    annualSavings: "₹38,400 / year",
-    image: "/images/corporate/solar-rooftop-residential.jpg",
+    capacity: "150AH Tall Tubular",
+    metric: "6+ Hours Continuous Backup",
+    image: "/images/corporate/home-inverter-livingroom.jpg",
   },
   {
     id: 3,
-    title: "Nelamangala Battery Manufacturing Plant",
+    title: "Nelamangala Automated Robotics Plant",
     category: "Manufacturing",
     location: "Nelamangala, Bengaluru Rural",
     capacity: "100-Bar Hadi Spine Plant",
-    annualSavings: "Automated Assembly Line",
-    image: "/images/corporate/factory-automated-line.jpg",
+    metric: "ISO 9001:2015 Facility",
+    image: "/images/corporate/nelamangala-automated-assembly.jpg",
   },
   {
     id: 4,
-    title: "20kW Healthcare Emergency Backup",
-    category: "Healthcare",
-    location: "Super Speciality Hospital, Mysuru",
-    capacity: "20 kW Hybrid + Storage",
-    annualSavings: "Zero Outage Risk",
-    image: "/images/corporate/datacenter-ups-rack.jpg",
+    title: "200AH Diagnostic Lab Power Protection",
+    category: "Commercial UPS",
+    location: "Indiranagar, Bengaluru",
+    capacity: "4x 200AH Heavy-Duty",
+    metric: "Shields Delicate Analyzers",
+    image: "/images/corporate/heltron-commercial-ups-room.jpg",
   },
 ];
 
@@ -55,27 +55,27 @@ export default function SolarexProjectsSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <span className="text-[#32C36C] font-bold text-xs sm:text-sm uppercase tracking-widest flex items-center gap-2">
-              <span className="w-6 h-0.5 bg-[#32C36C] inline-block" />
-              Featured Projects
+            <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest flex items-center gap-2">
+              <span className="w-6 h-0.5 bg-[#E31B23] inline-block" />
+              Field Deployments
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
-              Our Recent <span className="text-[#32C36C]">Installations</span>
+              Proven Power <span className="text-[#E31B23]">Installations</span>
             </h2>
             <p className="text-sm text-gray-500 max-w-xl">
-              Over 1,500 commissioned solar rooftops and industrial battery installations across Karnataka and India.
+              Powering over 10,00,000 Indian households, retail businesses, and hospitals with unbroken backup energy.
             </p>
           </div>
 
           {/* Filter Pills */}
           <div className="flex items-center gap-2 bg-[#F0F4F9] p-1.5 rounded-lg border border-gray-200">
-            {["All", "Residential", "Commercial", "Healthcare"].map((tab) => (
+            {["All", "Residential Backup", "Commercial UPS", "Manufacturing"].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-2 rounded-md text-xs font-bold transition-all ${
                   activeTab === tab
-                    ? "bg-[#32C36C] text-white shadow-sm"
+                    ? "bg-[#E31B23] text-white shadow-sm"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
               >
@@ -102,7 +102,7 @@ export default function SolarexProjectsSection() {
 
               {/* Top Category Badge */}
               <div className="relative z-10 p-5 flex items-center justify-between">
-                <span className="bg-[#32C36C] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
+                <span className="bg-[#E31B23] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
                   {project.category}
                 </span>
                 <span className="text-[11px] font-bold text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded border border-white/20">
@@ -112,18 +112,18 @@ export default function SolarexProjectsSection() {
 
               {/* Bottom Card Content */}
               <div className="relative z-10 p-5 space-y-2">
-                <div className="flex items-center gap-1.5 text-xs text-emerald-300 font-medium">
+                <div className="flex items-center gap-1.5 text-xs text-red-300 font-medium">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{project.location}</span>
                 </div>
 
-                <h3 className="text-base font-bold text-white group-hover:text-[#32C36C] transition-colors font-display">
+                <h3 className="text-base font-bold text-white group-hover:text-[#E31B23] transition-colors font-display">
                   {project.title}
                 </h3>
 
                 <div className="pt-2 flex items-center justify-between border-t border-white/15 text-xs text-gray-200">
-                  <span>Savings: {project.annualSavings}</span>
-                  <div className="w-7 h-7 rounded-full bg-white/20 group-hover:bg-[#32C36C] group-hover:text-white flex items-center justify-center transition-colors">
+                  <span>Performance: {project.metric}</span>
+                  <div className="w-7 h-7 rounded-full bg-white/20 group-hover:bg-[#E31B23] group-hover:text-white flex items-center justify-center transition-colors">
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>

@@ -49,7 +49,7 @@ export default function StoreLocatorPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by City, Pincode (e.g. 562130), or State..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#32C36C]/20 focus:border-[#32C36C] text-sm"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23] text-sm"
             />
           </div>
 
@@ -79,11 +79,11 @@ export default function StoreLocatorPage() {
           {filteredDealers.map((d) => (
             <div
               key={d.id}
-              className="bg-white rounded-2xl p-6 solarex-shadow hover:border-[#32C36C]/40 border border-gray-100 transition-all duration-300 flex flex-col justify-between"
+              className="bg-white rounded-2xl p-6 solarex-shadow hover:border-[#E31B23]/40 border border-gray-100 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-[#32C36C]/10 text-[#32C36C] border border-[#32C36C]/20">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-[#E31B23]/10 text-[#E31B23] border border-[#E31B23]/20">
                     {d.type === "both" ? "Sales & Service Hub" : d.type === "dealer" ? "Authorized Dealer" : "Service Center"}
                   </span>
                   <span className="text-xs font-mono font-bold text-gray-400">PIN: {d.pincode}</span>
@@ -91,7 +91,7 @@ export default function StoreLocatorPage() {
 
                 <h3 className="text-base font-bold text-gray-900 leading-snug">{d.name}</h3>
                 <p className="text-xs text-gray-500 mt-2 leading-relaxed flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#32C36C] shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#E31B23] shrink-0 mt-0.5" />
                   <span>{d.address}, {d.city}, {d.state}</span>
                 </p>
 
@@ -101,7 +101,7 @@ export default function StoreLocatorPage() {
                     <span>{d.timing}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#32C36C]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#E31B23]" />
                     <span>{d.services.join(" • ")}</span>
                   </div>
                 </div>
@@ -111,7 +111,7 @@ export default function StoreLocatorPage() {
               <div className="mt-6 pt-4 border-t border-gray-100 flex gap-2">
                 <a
                   href={`tel:${d.phone.replace(/\s+/g, "")}`}
-                  className="flex-1 bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-sm"
+                  className="flex-1 bg-[#E31B23] hover:bg-[#C50014] text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-sm"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call {d.phone}</span>
@@ -123,7 +123,7 @@ export default function StoreLocatorPage() {
                   className="px-3 bg-[#1A2A36] hover:bg-black text-white rounded-xl flex items-center justify-center transition"
                   title="Directions"
                 >
-                  <Navigation className="w-3.5 h-3.5 text-[#32C36C]" />
+                  <Navigation className="w-3.5 h-3.5 text-[#E31B23]" />
                 </a>
               </div>
             </div>

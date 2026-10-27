@@ -94,13 +94,13 @@ export default function EnergyFlowSimulator() {
           </p>
         </div>
 
-        {/* Scenario Switcher Tabs */}
-        <div className="flex flex-wrap justify-center gap-3">
+        {/* Scenario Switcher Tabs (Horizontal swipeable on mobile) */}
+        <div className="flex items-center sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-1 max-w-full">
           {[
-            { id: "sunny", label: "☀️ Peak Sunlight (Export)", icon: Sun },
-            { id: "outage", label: "⚡ Grid Outage (Instant Backup)", icon: ShieldAlert },
-            { id: "night", label: "🌙 Night-Time Battery Run", icon: Moon },
-            { id: "heavy", label: "❄️ Heavy Peak Load (AC + Pump)", icon: Zap },
+            { id: "sunny", label: "☀️ Peak Sunlight", icon: Sun },
+            { id: "outage", label: "⚡ Grid Outage", icon: ShieldAlert },
+            { id: "night", label: "🌙 Night-Time Battery", icon: Moon },
+            { id: "heavy", label: "❄️ Heavy Peak Load", icon: Zap },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = scenario === tab.id;
@@ -109,9 +109,9 @@ export default function EnergyFlowSimulator() {
                 key={tab.id}
                 type="button"
                 onClick={() => setScenario(tab.id as ScenarioType)}
-                className={`px-4 sm:px-6 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm ${
+                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm whitespace-nowrap shrink-0 ${
                   isActive
-                    ? "bg-heltron-red text-white ring-2 ring-white/20 shadow-lg scale-105"
+                    ? "bg-heltron-red text-white ring-2 ring-white/20 shadow-lg scale-102"
                     : "bg-white/10 text-gray-200 hover:bg-white/20"
                 }`}
               >
@@ -123,7 +123,7 @@ export default function EnergyFlowSimulator() {
         </div>
 
         {/* Simulator Graphical Circuit Canvas */}
-        <div className="bg-gray-900/80 rounded-3xl border border-gray-700 p-6 sm:p-10 shadow-2xl space-y-8 backdrop-blur">
+        <div className="bg-gray-900/80 rounded-2xl sm:rounded-3xl border border-gray-700 p-4 sm:p-8 lg:p-10 shadow-2xl space-y-6 sm:space-y-8 backdrop-blur">
           
           {/* Active Scenario Banner */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-gray-800">
@@ -158,7 +158,7 @@ export default function EnergyFlowSimulator() {
             }`}>
               <div className="h-28 w-full overflow-hidden bg-black/40 border-b border-gray-800">
                 <img
-                  src="/images/simulator/flow-solar.svg"
+                  src="/images/corporate/solar-rooftop-residential.jpg"
                   alt="Rooftop Solar Array"
                   className="w-full h-full object-cover"
                 />
@@ -181,11 +181,11 @@ export default function EnergyFlowSimulator() {
 
             {/* Node 2: Heltron Battery Storage */}
             <div className="rounded-2xl bg-blue-950/20 border border-blue-500/40 shadow-lg shadow-blue-500/10 flex flex-col justify-between overflow-hidden">
-              <div className="h-28 w-full overflow-hidden bg-black/40 border-b border-gray-800">
+              <div className="h-28 w-full overflow-hidden bg-gray-900/60 border-b border-gray-800 flex items-center justify-center p-2">
                 <img
-                  src="/images/simulator/flow-battery.svg"
+                  src="/images/products/heltron-tubular-150.jpg"
                   alt="Heltron 150Ah Tubular"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between">
@@ -219,7 +219,7 @@ export default function EnergyFlowSimulator() {
             <div className="rounded-2xl bg-emerald-950/20 border border-emerald-500/40 shadow-lg shadow-emerald-500/10 flex flex-col justify-between overflow-hidden">
               <div className="h-28 w-full overflow-hidden bg-black/40 border-b border-gray-800">
                 <img
-                  src="/images/simulator/flow-home.svg"
+                  src="/images/corporate/home-inverter-livingroom.jpg"
                   alt="Home Electrical Load"
                   className="w-full h-full object-cover"
                 />
@@ -248,7 +248,7 @@ export default function EnergyFlowSimulator() {
             }`}>
               <div className="h-28 w-full overflow-hidden bg-black/40 border-b border-gray-800">
                 <img
-                  src="/images/simulator/flow-grid.svg"
+                  src="/images/corporate/heltron-commercial-ups-room.jpg"
                   alt="DISCOM Net-Meter"
                   className="w-full h-full object-cover"
                 />

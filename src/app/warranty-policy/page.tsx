@@ -167,7 +167,7 @@ export default function WarrantyPolicyPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 mb-8">
         <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-100 solarex-shadow flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#32C36C]/10 text-[#32C36C] flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-[#E31B23]/10 text-[#E31B23] flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -179,7 +179,7 @@ export default function WarrantyPolicyPage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/support?tab=warranty"
-              className="bg-[#32C36C] hover:bg-[#28A75A] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2"
+              className="bg-[#E31B23] hover:bg-[#C50014] text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition inline-flex items-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Register Warranty</span>
@@ -188,7 +188,7 @@ export default function WarrantyPolicyPage() {
               href="/support?tab=service"
               className="bg-[#1A2A36] hover:bg-black text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
             >
-              <Wrench className="w-4 h-4 text-[#32C36C]" />
+              <Wrench className="w-4 h-4 text-[#E31B23]" />
               <span>Book Technician</span>
             </Link>
             <button

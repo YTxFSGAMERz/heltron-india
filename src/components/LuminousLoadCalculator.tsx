@@ -150,14 +150,14 @@ export default function LuminousLoadCalculator() {
   }, [activeTab, subCategory]);
 
   return (
-    <section className="bg-[#7A8188] py-12 sm:py-16 px-4 sm:px-8 font-sans">
+    <section className="bg-[#7A8188] py-8 sm:py-16 px-3 sm:px-8 font-sans">
       <div className="max-w-[1240px] mx-auto space-y-4">
         
         {/* Main 2-Panel Card (Exact Luminous Frame from luminous_calculator.png) */}
         <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-gray-100">
           
           {/* Left Column: Appliance & Property Picker (8 cols) */}
-          <div className="lg:col-span-8 p-6 sm:p-10 space-y-6">
+          <div className="lg:col-span-8 p-4 sm:p-8 lg:p-10 space-y-5 sm:space-y-6">
             
             {/* Title */}
             <div>
@@ -166,12 +166,12 @@ export default function LuminousLoadCalculator() {
               </h2>
             </div>
 
-            {/* Choose Your Property Type */}
-            <div className="space-y-3">
+            {/* Choose Your Property Type (Horizontal swipeable on phone) */}
+            <div className="space-y-2.5">
               <span className="text-xs font-bold text-gray-800">
                 Choose Your Property Type
               </span>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 max-w-full">
                 {[
                   { id: "2bhk", label: "2 BHK" },
                   { id: "3bhk", label: "3 BHK" },
@@ -181,7 +181,7 @@ export default function LuminousLoadCalculator() {
                   <button
                     key={prop.id}
                     onClick={() => applyPreset(prop.id as any)}
-                    className={`px-5 py-2 rounded-md text-xs font-semibold transition ${
+                    className={`px-4 sm:px-5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition ${
                       propertyType === prop.id
                         ? "bg-[#0052CC] text-white shadow-sm"
                         : "bg-white text-gray-800 border border-gray-300 hover:border-gray-400"
@@ -194,7 +194,7 @@ export default function LuminousLoadCalculator() {
             </div>
 
             {/* Filter Tabs: All Device | Essential Load | Heavy Load */}
-            <div className="flex items-center gap-6 border-b border-gray-200 text-xs font-semibold pt-2">
+            <div className="flex items-center gap-4 sm:gap-6 border-b border-gray-200 text-xs font-semibold pt-1 overflow-x-auto no-scrollbar whitespace-nowrap">
               {[
                 { id: "all", label: "All Device" },
                 { id: "essential", label: "Essential Load" },
@@ -203,7 +203,7 @@ export default function LuminousLoadCalculator() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`pb-3 transition relative ${
+                  className={`pb-2.5 transition relative shrink-0 ${
                     activeTab === tab.id
                       ? "text-[#0052CC] border-b-2 border-[#0052CC] font-bold"
                       : "text-gray-500 hover:text-gray-900"
@@ -215,7 +215,7 @@ export default function LuminousLoadCalculator() {
             </div>
 
             {/* Subcategories Row: Lights | Home Appliances | Kitchen | Heavy | Accessories */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-[11px] font-medium text-gray-500 pt-1">
+            <div className="flex items-center gap-3 sm:gap-5 text-[11px] font-medium text-gray-500 pt-0.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
               {[
                 { id: "all", label: "All" },
                 { id: "lights", label: "Lights" },
@@ -226,7 +226,7 @@ export default function LuminousLoadCalculator() {
                 <button
                   key={cat.id}
                   onClick={() => setSubCategory(cat.id)}
-                  className={`hover:text-[#0052CC] transition ${
+                  className={`hover:text-[#0052CC] transition shrink-0 ${
                     subCategory === cat.id ? "text-[#0052CC] font-bold underline" : ""
                   }`}
                 >
@@ -235,15 +235,15 @@ export default function LuminousLoadCalculator() {
               ))}
             </div>
 
-            {/* Appliances Grid (Exact Luminous Card Design) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 max-h-[380px] overflow-y-auto pr-1">
+            {/* Appliances Grid (Responsive touch cards) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3.5 max-h-[420px] sm:max-h-[380px] overflow-y-auto no-scrollbar pr-0.5">
               {filteredAppliances.map((app) => {
                 const count = quantities[app.id] || 0;
                 return (
                   <div
                     key={app.id}
-                    className={`rounded-xl p-3.5 border transition flex flex-col justify-between h-[105px] ${
-                      count > 0 ? "border-[#0052CC] bg-blue-50/20" : "border-gray-200 bg-white"
+                    className={`rounded-xl p-3 border transition flex items-center justify-between sm:flex-col sm:items-stretch sm:justify-between min-h-[64px] sm:h-[105px] ${
+                      count > 0 ? "border-[#0052CC] bg-blue-50/30" : "border-gray-200 bg-white"
                     }`}
                   >
                     <div>
@@ -256,22 +256,22 @@ export default function LuminousLoadCalculator() {
                     </div>
 
                     {/* Counter Controls: (-) count (+) */}
-                    <div className="flex items-center justify-end gap-2.5">
+                    <div className="flex items-center justify-end gap-2 shrink-0">
                       <button
                         onClick={() => handleQuantityChange(app.id, -1)}
                         disabled={count === 0}
-                        className="w-6 h-6 rounded-full border border-gray-300 hover:border-gray-500 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center text-gray-700 transition"
+                        className="w-7 h-7 sm:w-6 sm:h-6 rounded-full border border-gray-300 hover:border-gray-500 disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center text-gray-700 transition active:scale-90" aria-label="Decrease quantity"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
 
-                      <span className="text-xs font-bold text-gray-900 w-4 text-center">
+                      <span className="text-xs font-bold text-gray-900 w-5 text-center font-mono">
                         {count}
                       </span>
 
                       <button
                         onClick={() => handleQuantityChange(app.id, 1)}
-                        className="w-6 h-6 rounded-full border border-gray-300 hover:border-[#0052CC] hover:text-[#0052CC] flex items-center justify-center text-gray-700 transition"
+                        className="w-7 h-7 sm:w-6 sm:h-6 rounded-full border border-gray-300 hover:border-[#0052CC] hover:text-[#0052CC] flex items-center justify-center text-gray-700 transition active:scale-90" aria-label="Increase quantity"
                       >
                         <Plus className="w-3 h-3" />
                       </button>
@@ -284,7 +284,7 @@ export default function LuminousLoadCalculator() {
           </div>
 
           {/* Right Column: Running Watts & Solution Finder (4 cols) */}
-          <div className="lg:col-span-4 bg-[#EDF2F7] p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gray-200">
+          <div className="lg:col-span-4 bg-[#EDF2F7] p-5 sm:p-8 lg:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-gray-200">
             
             <div className="space-y-6">
               <div>

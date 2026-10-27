@@ -376,7 +376,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
             
             {/* Left Column: Heading & Enterprise Value Prop */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#32C36C]/20 text-[#32C36C] text-xs font-bold uppercase tracking-wider border border-[#32C36C]/30">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E31B23]/20 text-[#E31B23] text-xs font-bold uppercase tracking-wider border border-[#E31B23]/30">
                 <ShieldCheck className="w-4 h-4" />
                 <span>Heavy Industrial Energy Engineering • 3-Phase 415V Architecture</span>
               </div>
@@ -393,7 +393,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
                   href="#rfq-sizing-engine"
-                  className="bg-[#32C36C] hover:bg-[#28A75A] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-4 rounded-xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]"
+                  className="bg-[#E31B23] hover:bg-[#C50014] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-4 rounded-xl shadow-xl transition-all flex items-center gap-2 group hover:scale-[1.02]"
                 >
                   <span>Request for Quote (RFQ)</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -403,7 +403,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                   href="#enterprise-matrix"
                   className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold px-6 py-4 rounded-xl transition flex items-center gap-2"
                 >
-                  <FileText className="w-4 h-4 text-[#32C36C]" />
+                  <FileText className="w-4 h-4 text-[#E31B23]" />
                   <span>Download Engineering Datasheets</span>
                 </a>
 

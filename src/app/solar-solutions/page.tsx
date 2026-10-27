@@ -63,13 +63,13 @@ export default function SolarSolutionsPage() {
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12">
         <div className="bg-white rounded-2xl p-8 sm:p-12 solarex-shadow border border-gray-100 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#32C36C]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#E31B23]">
               Engineering Superiority
             </span>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#253745] font-display">
-              Why Solar Demands <span className="text-[#32C36C]">C10 Rated Chemistry</span> (Not C20)
+              Why Solar Demands <span className="text-[#E31B23]">C10 Rated Chemistry</span> (Not C20)
             </h2>
-            <div className="w-12 h-1 bg-[#32C36C] mx-auto rounded-full" />
+            <div className="w-12 h-1 bg-[#E31B23] mx-auto rounded-full" />
             <p className="text-xs sm:text-sm text-gray-500 pt-2">
               Ordinary home backup batteries are C20 rated (designed to be discharged gently over 20 hours). Solar cycles demand rapid, high-current daytime charging and intense evening discharge.
             </p>
@@ -77,7 +77,7 @@ export default function SolarSolutionsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#32C36C] shadow-sm flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-[#253745] font-display">Rapid C10 Discharge Rating</h3>
@@ -87,7 +87,7 @@ export default function SolarSolutionsPage() {
             </div>
 
             <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#32C36C] shadow-sm flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
                 <Layers className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-[#253745] font-display">100-Bar Hadi High-Pressure Spines</h3>
@@ -97,7 +97,7 @@ export default function SolarSolutionsPage() {
             </div>
 
             <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#32C36C] shadow-sm flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
                 <Award className="w-6 h-6" />
               </div>
               <h3 className="text-base font-bold text-[#253745] font-display">60-Month Doorstep Guarantee</h3>
