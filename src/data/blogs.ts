@@ -168,7 +168,7 @@ export const BLOG_POSTS: BlogPost[] = [
       mrp: 23999,
       sellingPrice: 11999,
       description: "India's highest reliability 150Ah tall tubular battery. Engineered for heavy cyclic solar discharge and 5+ hours backup.",
-      image: "/images/corporate/solar-rooftop-residential.jpg",
+      image: "/images/products/heltron-tubular-150.jpg",
       link: "/products/heltron-150ah-tall-tubular"
     }
   },
@@ -267,7 +267,7 @@ export const BLOG_POSTS: BlogPost[] = [
       mrp: 23999,
       sellingPrice: 11999,
       description: "Engineered with 100-bar Hadi spines and 30L electrolyte volume for 1800+ cycles life.",
-      image: "/images/corporate/factory-spine-casting.jpg",
+      image: "/images/products/heltron-tubular-150.jpg",
       link: "/products/heltron-150ah-tall-tubular"
     }
   },
@@ -356,7 +356,7 @@ export const BLOG_POSTS: BlogPost[] = [
       mrp: 29999,
       sellingPrice: 15499,
       description: "Massive 200Ah capacity for long 8+ hour outages with extra heavy electrolyte reservoir.",
-      image: "/images/corporate/factory-automated-line.jpg",
+      image: "/images/products/heltron-tubular-200.jpg",
       link: "/products/heltron-200ah-tall-tubular"
     }
   },
@@ -445,7 +445,7 @@ export const BLOG_POSTS: BlogPost[] = [
       mrp: 26999,
       sellingPrice: 13999,
       description: "High charge acceptance solar battery with 60-month warranty and rapid replenishment.",
-      image: "/images/corporate/solar-rooftop-commercial.jpg",
+      image: "/images/products/heltron-solar-c10.jpg",
       link: "/products/heltron-150ah-tall-tubular"
     }
   },
@@ -563,7 +563,7 @@ export const BLOG_POSTS: BlogPost[] = [
       mrp: 23999,
       sellingPrice: 11999,
       description: "Our flagship 150Ah tall tubular battery providing 5+ hours continuous backup for 2-3 BHK homes.",
-      image: "/images/corporate/home-inverter-livingroom.jpg",
+      image: "/images/products/heltron-tubular-150.jpg",
       link: "/products/heltron-150ah-tall-tubular"
     }
   }

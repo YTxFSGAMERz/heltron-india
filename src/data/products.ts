@@ -62,13 +62,13 @@ export const PRODUCTS: Product[] = [
       "Dimensions (L x W x H)": "505 x 190 x 412 mm",
       "Terminal Type": "L-Type Lead Terminals"
     },
-    image: "/images/products/heltron-tubular-150.svg"
+    image: "/images/products/heltron-tubular-150.jpg"
   },
   {
-    id: "heltron-200ah-heavy-tubular",
+    id: "heltron-200ah-tall-tubular",
     name: "Heltron 200Ah Heavy-Duty Tall Tubular Battery",
     sku: "HTB-200TT",
-    slug: "heltron-200ah-heavy-tubular",
+    slug: "heltron-200ah-tall-tubular",
     category: "tubular_batteries",
     subCategory: "Heavy Tall Tubular",
     capacity: "200 Ah",
@@ -79,16 +79,17 @@ export const PRODUCTS: Product[] = [
     mrp: 29999,
     sellingPrice: 15999,
     discountPercent: 47,
-    badge: "HEAVY COMMERCIAL GRADE",
+    badge: "⚡ 800W–1500W BESTSELLER",
     featured: true,
     heroBenchmark: false,
     inStock: true,
-    shortDescription: "Engineered for prolonged power outages in clinics, shops, corporate offices, and heavy residential loads.",
+    shortDescription: "Engineered for 800W to 1500W power loads. Ideal for villas, clinics, shops, corporate offices, refrigerators, and multiple ceiling fans.",
     keyFeatures: [
-      "7.0+ Hours Backup on 365W load",
-      "Extended 60-Month Warranty",
+      "7.0+ Hours Backup on 365W benchmark load",
+      "Extended 60-Month Warranty with free doorstep replacement",
       "Thick tubular positive spine for 1800+ deep discharge cycles",
-      "Designed for extreme Indian summer temperatures"
+      "Designed for extreme Indian summer temperatures and low-frequency power cuts",
+      "Ceramic micro-porous float indicators for effortless maintenance"
     ],
     specs: {
       "Technology": "Heavy-Duty Tall Tubular",
@@ -98,7 +99,46 @@ export const PRODUCTS: Product[] = [
       "Filled Weight": "64.0 kg",
       "Dimensions (L x W x H)": "505 x 190 x 440 mm"
     },
-    image: "/images/products/heltron-tubular-200.svg"
+    image: "/images/products/heltron-tubular-200.jpg"
+  },
+  {
+    id: "heltron-220ah-jumbo-tubular",
+    name: "Heltron 220Ah Jumbo Tall Tubular Inverter Battery",
+    sku: "HTB-220JT",
+    slug: "heltron-220ah-jumbo-tubular",
+    category: "tubular_batteries",
+    subCategory: "Jumbo Tall Tubular",
+    capacity: "220 Ah",
+    capacityValue: 220,
+    voltage: 12,
+    warranty: "60 Months (36 Free + 24 Pro-rata)",
+    warrantyMonths: 60,
+    mrp: 33999,
+    sellingPrice: 17999,
+    discountPercent: 47,
+    badge: "⚡ 1500W+ JUMBO HEAVY COMMERCIAL",
+    featured: true,
+    heroBenchmark: false,
+    inStock: true,
+    shortDescription: "Engineered for 1500 Watts and above high-load homes, deep freezers, 1.5-Ton Inverter ACs, commercial clinics, and petrol pumps. Extra tall spine container with 1500+ deep cycles.",
+    keyFeatures: [
+      "8.5+ Hours continuous backup on 365W benchmark load",
+      "Massive 220Ah capacity handling heavy compressor startup surges",
+      "German Hadi 100-bar high-pressure spine casting for low corrosion",
+      "Extra electrolyte volume minimizing top-up intervals to once a year",
+      "Zero sulphation risk with high active material density"
+    ],
+    specs: {
+      "Technology": "Jumbo Tall Tubular Spine",
+      "Nominal Voltage": "12 V",
+      "Capacity @ C20": "220 Ah",
+      "Energy Storage": "2640 Wh (2.64 kWh)",
+      "Filled Weight": "69.5 kg",
+      "Electrolyte Volume": "22 Litres",
+      "Dimensions (L x W x H)": "505 x 190 x 465 mm",
+      "Terminal Type": "Heavy-Duty Brass Inserted Terminals"
+    },
+    image: "/images/products/heltron-tubular-220.jpg"
   },
   {
     id: "heltron-100ah-compact-tubular",
@@ -132,7 +172,7 @@ export const PRODUCTS: Product[] = [
       "Energy Storage": "1200 Wh (1.2 kWh)",
       "Filled Weight": "41.0 kg"
     },
-    image: "/images/products/heltron-tubular-100.svg"
+    image: "/images/products/heltron-tubular-100.jpg"
   },
 
   // 2. Solar C10 Batteries & Systems
@@ -169,7 +209,7 @@ export const PRODUCTS: Product[] = [
       "Efficiency": "> 92% Ampere-Hour Efficiency",
       "Filled Weight": "55.0 kg"
     },
-    image: "/images/products/heltron-solar-c10.svg"
+    image: "/images/products/heltron-solar-c10.jpg"
   },
   {
     id: "heltron-rooftop-solar-3kw",
@@ -204,7 +244,7 @@ export const PRODUCTS: Product[] = [
       "Annual Generation": "~4,500 Units",
       "Inverter": "Heltron 3kW Single Phase On-Grid with Net Metering"
     },
-    image: "/images/products/heltron-solar-kit.svg"
+    image: "/images/products/heltron-solar-c10.jpg"
   },
 
   // 3. Inverters & Home UPS
@@ -241,7 +281,7 @@ export const PRODUCTS: Product[] = [
       "Battery Support": "1x 12V Battery",
       "Switchover Time": "< 12 ms"
     },
-    image: "/images/products/heltron-inverter-1100.svg"
+    image: "/images/products/heltron-inverter-1100.jpg"
   },
   {
     id: "heltron-commercial-ups-3500va",
@@ -273,7 +313,7 @@ export const PRODUCTS: Product[] = [
       "Battery Bank": "48V (4 Batteries)",
       "Peak Surge": "7000 VA"
     },
-    image: "/images/products/heltron-ups-3500.svg"
+    image: "/images/products/heltron-inverter-1100.jpg"
   },
 
   // 4. E-Ride Mobility Traction
@@ -307,7 +347,7 @@ export const PRODUCTS: Product[] = [
       "Nominal Voltage": "12 V (Used in 48V/60V sets of 4 or 5)",
       "Weight": "38.5 kg"
     },
-    image: "/images/products/heltron-eride-120.svg"
+    image: "/images/products/heltron-eride-120.jpg"
   }
 ];
 

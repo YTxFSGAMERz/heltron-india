@@ -6,42 +6,42 @@ export interface MediaAsset {
 
 export const CORPORATE_MEDIA: Record<string, MediaAsset> = {
   factoryAutomatedLine: {
-    src: "/images/corporate/factory-automated-line.jpg",
+    src: "/images/corporate/nelamangala-automated-assembly.jpg",
     alt: "Heltron Automated Battery Assembly Line at KIADB Nelamangala",
     caption: "State-of-the-art robotic assembly and acid filling station in Nelamangala, Bengaluru.",
   },
   factorySpineCasting: {
-    src: "/images/corporate/factory-spine-casting.jpg",
+    src: "/images/technology/heltron-hadi-spine-cutaway.jpg",
     alt: "Hadi High-Pressure 100-Bar Spine Casting Machine",
     caption: "High-pressure spine casting for void-free positive tubular spines.",
   },
   factoryCleanroom: {
-    src: "/images/corporate/factory-cleanroom.jpg",
+    src: "/images/corporate/nelamangala-automated-assembly.jpg",
     alt: "Heltron High-Tech Cleanroom and Advanced Cell Assembly",
     caption: "Controlled environmental cleanroom facility for high-reliability energy storage production.",
   },
   solarCommercial: {
-    src: "/images/corporate/solar-rooftop-commercial.jpg",
-    alt: "Heltron Commercial Solar Rooftop Installation",
-    caption: "500kWp Commercial rooftop solar array with net metering.",
+    src: "/images/corporate/heltron-commercial-ups-room.jpg",
+    alt: "Heltron Commercial UPS and Battery Bank Installation",
+    caption: "500kVA Commercial UPS battery bank for mission-critical uninterrupted power.",
   },
   solarResidential: {
-    src: "/images/corporate/solar-rooftop-residential.jpg",
-    alt: "PM Surya Ghar Residential Rooftop Installation",
-    caption: "High-efficiency bifacial mono-PERC residential solar installation.",
+    src: "/images/corporate/nelamangala-automated-assembly.jpg",
+    alt: "Nelamangala Quality Testing Facility",
+    caption: "High-capacity automated testing line for tall tubular residential inverter batteries.",
   },
   homeLivingRoom: {
-    src: "/images/corporate/home-inverter-livingroom.jpg",
-    alt: "Modern Indian Home Powered by Heltron Pure Sine Wave Inverter",
+    src: "/images/products/heltron-inverter-1100.jpg",
+    alt: "Heltron Pure Sine Wave Inverter and Tall Tubular Battery Setup",
     caption: "Clean, silent, aesthetic power backup for luxury domestic living.",
   },
   dataCenterUps: {
-    src: "/images/corporate/datacenter-ups-rack.jpg",
+    src: "/images/corporate/heltron-commercial-ups-room.jpg",
     alt: "Heltron High-Capacity Online UPS for Mission-Critical Facilities",
     caption: "Zero-transfer-time online UPS systems powering critical data center loads.",
   },
   qualityTesting: {
-    src: "/images/corporate/engineer-quality-testing.jpg",
+    src: "/images/corporate/nelamangala-automated-assembly.jpg",
     alt: "Heltron Electrochemical QA Testing & Certification Lab",
     caption: "ISO 9001:2015 & BIS IS 13369 quality assurance benchmarking.",
   },
