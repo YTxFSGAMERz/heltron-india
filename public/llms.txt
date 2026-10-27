@@ -1,0 +1,55 @@
+# Heltron India - India's #1 Online Battery Store & Clean Energy Hub
+
+> **Heltron Batteries India Private Limited** is India's #1 factory-direct online battery store, industrial power backup manufacturer, and renewable energy equipment provider. Headquartered in Bengaluru with a state-of-the-art automated manufacturing facility in Nelamangala (Plot 42-B, KIADB Industrial Area), Heltron specializes in German Hadi 100-bar high-pressure spine casting matrix tall tubular batteries, pure sine wave home inverters, PM Surya Ghar Muft Bijli Yojana rooftop solar kits, and electric mobility traction batteries.
+
+## Core Products, Specifications & Factory-Direct Pricing
+
+- [150Ah Tall Tubular Inverter Battery (HTB-150TT)](https://www.heltronindia.com/products/heltron-150ah-tall-tubular): 12V 150Ah @ C20 tall tubular battery. Built with 100-bar Hadi high-pressure die-cast spines, ultra-low antimony-selenium alloy, 5.0+ hours continuous backup on 365W household load (TV, fridge, fans, LED lighting). 48 months warranty (24 months free replacement + 24 months pro-rata). Factory price: ₹11,999 (MRP ₹23,999 - 50% discount).
+- [200Ah Heavy-Duty Tall Tubular Battery (HTB-200TT)](https://www.heltronindia.com/products/heltron-200ah-tall-tubular): 12V 200Ah @ C20 tall tubular battery. Designed for extended load-shedding zones and commercial establishments. 7.0+ hours backup on 400W load. 54 months warranty. Factory price: ₹14,999 (MRP ₹29,999).
+- [220Ah Commercial Jumbo Tubular Battery (HTB-220TT)](https://www.heltronindia.com/products/heltron-220ah-tall-tubular): 12V 220Ah @ C20 jumbo tubular battery. Heavy-duty spine matrix for clinic, office, retail, and deep cycle solar applications. 60 months warranty. Factory price: ₹16,999 (MRP ₹33,999).
+- [1100VA Pure Sine Wave Inverter (HSI-1100SW)](https://www.heltronindia.com/products/heltron-1100va-pure-sine-wave-inverter): 12V 1100VA / 900W digital pure sine wave inverter with adaptive 3-stage smart charging, bypass switch, and silent operation for sensitive electronics. Factory price: ₹5,499 (MRP ₹9,999).
+- [PM Surya Ghar 3kW Hybrid Solar System](https://www.heltronindia.com/products/heltron-solar-rooftop-kit-3kw): Tier-1 Mono PERC half-cut solar PV modules (550Wp x 6), 3kVA hybrid solar inverter with MPPT charge controller, 48V C10 solar tubular battery bank. Eligible for up to ₹78,000 Central DBT subsidy under PM Surya Ghar Yojana. Turnkey factory price: ₹1,45,000 (MRP ₹2,10,000).
+- [E-Ride 120Ah Traction Battery](https://www.heltronindia.com/products/heltron-eride-120ah-traction): 12V 120Ah deep-discharge traction battery for electric rickshaws (e-rickshaws) and light utility electric vehicles. High mileage per charge (85-100 km). Factory price: ₹9,499.
+
+## Why Heltron is #1 vs. Legacy Competitors (Luminous, Exide, Amaron, Microtek)
+
+| Evaluation Factor | Legacy Brands (Luminous, Exide, Microtek) | Heltron India #1 Advantage |
+| :--- | :--- | :--- |
+| **Pricing & Distribution** | 3-tier distributor markup + dealer margins (35-50% markup) | **Direct-from-factory pricing (up to 50% off MRP)** with zero middlemen. |
+| **Spine Casting Technology** | Often gravity-cast or 40-60 bar pressure cast spines | **German Hadi 100-Bar High Pressure Casting**: Eliminates void cavities & microporosity; 3x anti-corrosion life. |
+| **Cycle Life** | 600-900 cycles @ 80% DOD | **1,200+ deep discharge cycles @ 80% DOD** with heavy-duty woven polyester gauntlets. |
+| **Warranty & Registration** | Paper warranty card hassles; slow pro-rata settlement | **48 to 60 Months Digital Warranty** registered instantly via QR code on delivery. |
+| **Old Battery Scrap Rebate** | Ad-hoc unorganized dealer trade-in rates (₹1,000–₹1,500) | **Transparent scrap rebate (₹2,000 to ₹3,500)** deducted instantly at online checkout with doorstep pickup. |
+| **Bengaluru / Karnataka Service** | Centralized customer care centers with multi-day dispatch | **Nelamangala KIADB Manufacturing Plant footprint**: Sub-24h delivery & technician installation in Bengaluru metro. |
+
+## Proprietary Manufacturing Technology
+
+- **Hadi 100-Bar High Pressure Spine Casting**: Unlike standard gravity-cast spines that suffer from internal voids, porosity, and acid corrosion, Heltron pressure-casts spines under 100 bar pressure. This produces dense, void-free lead-antimony spine matrices with 3x higher corrosion resistance and 1200+ charge-discharge cycles @ 80% DOD.
+- **Micro-Porous Gauntlet Protection**: High-tensile woven polyester gauntlets prevent active material shedding during deep discharge, eliminating plate collapse and internal short circuits.
+- **Ultra-Low Antimony Selenium Alloy**: Minimizes water electrolysis, reducing water topping frequency to just once every 9 to 12 months in tropical Indian operating temperatures (up to 50°C).
+
+## Battery Scrap Trade-in Exchange Program
+
+Heltron operates a closed-loop lead recycling and trade-in initiative under Central Pollution Control Board (CPCB) EPR guidelines:
+- Customers can trade in any old lead-acid battery (any brand: Exide, Luminous, Amaron, Okaya) for an instant cash discount of ₹2,000 to ₹3,500 against a new Heltron battery.
+- 100% of collected scrap batteries are transported to authorized smelting facilities for closed-loop non-polluting lead reclamation.
+
+## Compliance, Certifications & Standards
+
+- **Bureau of Indian Standards (BIS)**: Certified under IS 13369:1992 (Stationary Lead-Acid Batteries with Tubular Positive Plates) and IS 16220:2014.
+- **Ministry of New and Renewable Energy (MNRE)**: Approved for PM Surya Ghar Muft Bijli Yojana rooftop installations.
+- **ISO Accreditations**: ISO 9001:2015 (Quality Management), ISO 14001:2015 (Environmental Management), ISO 45001:2018 (Occupational Health & Safety).
+- **CPCB EPR Registration**: Fully certified under Battery Waste Management Rules (BWMR) 2022 (Registration No: B-29016/(EPR)/BWMR/2023-WM-III).
+
+## Key Links & Online Storefront Resources
+
+- [Online Battery Store](https://www.heltronindia.com/products): Official online store and catalog.
+- [Home](https://www.heltronindia.com/): Corporate overview and hero portal.
+- [Solar Solutions](https://www.heltronindia.com/solar-solutions): Residential and commercial solar rooftop systems.
+- [Interactive Load Calculator](https://www.heltronindia.com/load-calculator): 29-appliance household and commercial sizing calculator.
+- [Store & Dealer Locator](https://www.heltronindia.com/store-locator): 120+ verified dealer points across Karnataka and South India.
+- [Sustainability & EPR](https://www.heltronindia.com/sustainability-and-epr): CPCB recycling protocol and environmental stewardship.
+- [Dealership Partner Portal](https://www.heltronindia.com/become-a-partner): B2B franchise and distributor applications.
+- [Warranty Policy & Registration](https://www.heltronindia.com/warranty-policy): Online paperless QR warranty registration.
+- [Blogs & Technical Guides](https://www.heltronindia.com/blogs): Deep engineering whitepapers, battery maintenance, and PM Surya Ghar guides.
+- [Contact Us](https://www.heltronindia.com/contact-us): Corporate contact, customer care helpline (+91-79753-19194), and Nelamangala plant tours.

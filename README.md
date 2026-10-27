@@ -1,0 +1,281 @@
+# Heltron India ⚡
+### India's #1 Factory-Direct Battery Store, Inverters & Clean Energy Systems
+
+[![Next.js](https://img.shields.io/badge/Next.js-15.1.7-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.0-blue?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-11.3-orange?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
+[![SEO Ready](https://img.shields.io/badge/SEO-Enterprise%20Grade-success?style=for-the-badge&logo=google)](https://www.heltronindia.com)
+[![BIS Certified](https://img.shields.io/badge/BIS-IS%2013369:1992-red?style=for-the-badge)](https://www.bis.gov.in)
+
+> **Official Web Platform:** [https://www.heltronindia.com](https://www.heltronindia.com)  
+> **Corporate Identity:** Heltron Batteries India Private Limited  
+> **Manufacturing Plant:** Plot 42-B, KIADB Industrial Area, Nelamangala, Bengaluru Rural, Karnataka 562130  
+> **Helpline:** +91-79753-19194 | contact@heltronindia.com
+
+---
+
+## 📖 Table of Contents
+
+- [Executive Overview](#-executive-overview)
+- [Why Heltron is #1 (Core USPs)](#-why-heltron-is-1-core-usps)
+- [Product Portfolio](#-product-portfolio)
+- [Interactive Customer Tools](#-interactive-customer-tools)
+- [Technical Architecture](#-technical-architecture)
+- [SEO & Generative Engine Optimization (GEO)](#-seo--generative-engine-optimization-geo)
+- [Directory Structure](#-directory-structure)
+- [Getting Started & Local Development](#-getting-started--local-development)
+- [Available Scripts](#-available-scripts)
+- [Compliance & Certifications](#-compliance--certifications)
+- [Documentation Index](#-documentation-index)
+
+---
+
+## ⚡ Executive Overview
+
+**Heltron India** is a premier manufacturer and direct-to-consumer (D2C) power backup leader engineered to disrupt the conventional multi-tier battery distribution model. Headquartered in Bengaluru with a state-of-the-art automated manufacturing facility in Nelamangala, Heltron delivers heavy-duty **tall tubular inverter batteries**, **pure sine wave home UPS systems**, **PM Surya Ghar rooftop solar solutions**, and **e-mobility traction batteries** straight from the factory floor to homeowners, enterprises, and institutions across India.
+
+By eliminating 3-tier distributor layers and dealer cuts, Heltron provides industrial-grade energy storage at **up to 50% below traditional retail MRP**, paired with transparent doorstep old battery scrap trade-in discounts and guaranteed 24-hour delivery and installation.
+
+---
+
+## 🏆 Why Heltron is #1 (Core USPs)
+
+| Feature | Legacy Competitors (Luminous, Exide, Microtek) | Heltron India #1 Advantage |
+| :--- | :--- | :--- |
+| **Pricing Model** | 3-tier distributor markup + dealer margins (35–50% markup) | **Direct-from-factory pricing (up to 50% off MRP)** with zero intermediaries. |
+| **Spine Casting Technology** | Conventional gravity casting or 40–60 bar pressure | **German Hadi 100-Bar High Pressure Casting**: Eliminates void cavities and micro-porosity; delivers 3x anti-corrosion life. |
+| **Cycle Life** | 600–900 cycles @ 80% DOD | **1,200+ deep discharge cycles @ 80% DOD** with heavy-duty woven polyester gauntlets. |
+| **Scrap Battery Buyback** | Ad-hoc unorganized dealer trade-in (₹1,000–₹1,500) | **Transparent scrap rebate (₹2,000 to ₹3,500)** instantly deducted at checkout with free doorstep scrap pickup. |
+| **Warranty & Registration** | Paper warranty card hassles; slow pro-rata settlement | **48 to 60 Months Digital Warranty** registered instantly via QR code on delivery with paperless tracking. |
+| **Service & Dispatch** | Centralized customer care centers with multi-day turnaround | **Nelamangala KIADB Manufacturing Hub**: Sub-24h delivery and certified technician installation in Bengaluru metro. |
+
+---
+
+## 🔋 Product Portfolio
+
+### 1. Tall Tubular Inverter Batteries
+- **HTB-150TT (12V 150Ah @ C20)**: Flagship residential backup battery. 5.0+ hours continuous backup on 365W load (fans, TV, lights, refrigerator). 48 Months Warranty (24 free replacement + 24 pro-rata).
+- **HTB-200TT (12V 200Ah @ C20)**: Extended-duration backup for frequent load-shedding zones and villas. 7.0+ hours backup on 400W load. 54 Months Warranty.
+- **HTB-220TT (12V 220Ah @ C20 Jumbo)**: Heavy-duty commercial-grade tubular battery for clinics, offices, and deep-cycle off-grid systems. 60 Months Warranty.
+
+### 2. Pure Sine Wave Inverters
+- **HSI-1100SW (12V 1100VA / 900W)**: Digital micro-controller pure sine wave inverter with adaptive 3-stage smart charging, bypass switch, and zero hum on sensitive electronics.
+- **HSI-3500SW (48V 3500VA / 2800W)**: Heavy-duty commercial UPS for servers, petrol pumps, diagnostic centers, and luxury homes.
+
+### 3. Solar Solutions & PM Surya Ghar Kits
+- **PM Surya Ghar 3kW Hybrid Solar System**: Tier-1 Mono PERC half-cut PV modules (550Wp x 6), 3kVA MPPT hybrid inverter, and 48V C10 solar tubular battery bank. Eligible for up to ₹78,000 Central DBT government subsidy.
+- **Heltron C10 Solar Tubular Batteries**: Fast-charging low internal resistance plates designed specifically for cyclical solar charging.
+
+### 4. E-Ride Traction Batteries
+- **HTB-120ER (12V 120Ah Traction)**: Deep-discharge traction battery for electric rickshaws (e-rickshaws) and light utility commercial EVs, delivering 85–100 km per charge.
+
+---
+
+## 🧮 Interactive Customer Tools
+
+1. **29-Appliance Interactive Load Calculator (`/load-calculator`)**:
+   - Dynamic real-time wattage simulator across living room, kitchen, bedroom, and office appliances.
+   - Computes total running wattage, recommended inverter kVA rating, battery Ah capacity, and expected backup runtime.
+2. **Battery Scrap Trade-In Estimator (`/`)**:
+   - Calculates scrap credit value (₹2,000 to ₹3,500) based on scrap Ah capacity (100Ah, 150Ah, 200Ah, Car/Truck battery).
+   - Instantly applies cash discount to the new battery order with doorstep pickup.
+3. **Product Comparison Matrix (`/compare`)**:
+   - Side-by-side technical comparison across any 3 models simultaneously (warranty, dimensions, spine tech, cycle life, prices).
+4. **Pincode Delivery & Serviceability Checker (`/api/pincode`)**:
+   - Validates serviceability across 19,000+ Indian postal codes with delivery timeframe estimation.
+
+---
+
+## 🏗 Technical Architecture
+
+```mermaid
+graph TD
+    User([Customer / B2B Partner]) --> CDN[Cloudflare / Global CDN Edge]
+    CDN --> NextServer[Next.js 15 Server - SSR & App Router]
+    
+    subgraph Frontend Architecture
+        NextServer --> Layout[Server Layouts with Dynamic Metadata]
+        Layout --> ClientBoundary[Client Components: Framer Motion / UI]
+        ClientBoundary --> Cart[CartContext & LocalStorage Persistence]
+        ClientBoundary --> Calc[Interactive Load & Scrap Calculators]
+    end
+    
+    subgraph Data & SEO Layer
+        NextServer --> JsonLD[Schema.org Engine: AutoPartsStore, Product, Org]
+        NextServer --> Sitemap[Dynamic sitemap.xml & robots.ts]
+        NextServer --> LLMs[GEO public/llms.txt & llms-full.txt]
+        NextServer --> API[Route Handlers: /api/pincode, /api/orders, /api/products]
+    end
+    
+    subgraph Backend & Services
+        API --> Firestore[(Cloud Firestore Database)]
+        API --> Storage[(Firebase Cloud Storage - CDN Assets)]
+    end
+```
+
+### Key Technical Specs:
+- **Framework**: Next.js 15.1.7 (App Router with Server Components & Turbopack)
+- **Runtime**: React 19.0.0
+- **Type Safety**: TypeScript 5.7.3 strict mode
+- **Styling**: Tailwind CSS 3.4.17 with custom Heltron brand design tokens
+- **Animations**: Framer Motion 12.4.7 for smooth interactive state transitions
+- **Icons**: Lucide React 0.475.0
+- **Database**: Cloud Firestore 11.3.1 (Order pipeline, B2B partner leads, customer support)
+
+---
+
+## 🚀 SEO & Generative Engine Optimization (GEO)
+
+Heltron India is engineered from the foundation up to dominate both traditional Google Search Engine Results Pages (SERPs) and next-generation AI Search Engines:
+
+### 1. Google Technical SEO & Core Web Vitals (2026 Standards)
+- **Largest Contentful Paint (LCP)**: ≤ 1.8s achieved via next/image WebP/AVIF asset optimization and localized preconnect hints.
+- **Interaction to Next Paint (INP)**: ≤ 120ms through lightweight client state isolation.
+- **Cumulative Layout Shift (CLS)**: ≤ 0.02 using strict reservation boxes for all media, sliders, and calculators.
+- **Canonicalization**: Explicit server-rendered canonical tags on all static and dynamic paths (`alternates.canonical`).
+- **Dynamic Sitemap**: Automatically generated `sitemap.xml` listing static pages, product catalog, and blog articles with update frequency and priority tagging.
+
+### 2. Comprehensive Schema.org Structured Data
+Rendered directly in initial SSR HTML via JSON-LD:
+- `AutoPartsStore` & `Store`: Identifies Heltron as India's premier online battery store with opening hours, geolocation, price range, and offer catalogs.
+- `Organization` & `LocalBusiness`: Details Nelamangala manufacturing facilities, customer service telephone, CPCB EPR license, and social proofs.
+- `Product`, `Offer` & `AggregateRating`: Google Merchant & shopping rich snippets with real pricing, stock availability, and verified ratings.
+- `BreadcrumbList`: Enhanced navigational breadcrumb display in search results.
+- `WebSite` with `SearchAction`: Enables sitelinks search box in Google SERPs.
+
+### 3. Generative Engine Optimization (GEO) for AI Search
+- `/public/llms.txt` and `/public/llms-full.txt`: Purpose-built structured Markdown feeds formatted for ChatGPT Search, Perplexity AI, Google AI Overviews, Gemini, and Claude.
+- **Entity & Technical Density**: Clear tabular benchmark data, composition chemistry (Hadi 100-bar spine matrix, antimony-selenium alloy), and verifiable regulatory credentials.
+
+---
+
+## 📁 Directory Structure
+
+```
+heltron-india/
+├── README.md                                 # Primary root documentation (this file)
+├── SEO-STRATEGY.md                           # Master Organic SEO Strategic Plan
+├── SITE-STRUCTURE.md                         # Complete route hierarchy & URL mapping
+├── COMPETITOR-ANALYSIS.md                    # In-depth benchmark vs Luminous, Exide & Amaron
+├── CONTENT-CALENDAR.md                       # Editorial roadmap & technical blog calendar
+├── IMPLEMENTATION-ROADMAP.md                 # Sprint milestones and rollout phases
+├── docs/                                     # Comprehensive Technical Documentation
+│   ├── README.md                             # Documentation Portal
+│   ├── architecture/
+│   │   └── system-architecture.md            # System C4 models & component architecture
+│   ├── seo/
+│   │   ├── seo-master-guide.md               # Complete SEO & GEO engineering guide
+│   │   └── keyword-matrix.md                 # SERP keyword clusters & intent mapping
+│   ├── engineering/
+│   │   ├── hadi-spine-technology.md          # 100-Bar Pressure Casting Whitepaper
+│   │   └── cpcb-epr-circular-economy.md      # Battery Waste Recycling & Scrap Buyback
+│   ├── api/
+│   │   └── api-reference.md                  # REST Route Handlers Specification
+│   └── operations/
+│       └── deployment-and-runbook.md         # Production deployment & monitoring manual
+├── public/
+│   ├── images/                               # Brand, factory, product & diagram assets
+│   ├── llms.txt                              # Standard GEO knowledge feed
+│   └── llms-full.txt                         # Full technical GEO corpus
+├── src/
+│   ├── app/                                  # Next.js 15 App Router routes
+│   │   ├── layout.tsx                        # Global root layout with Base Metadata
+│   │   ├── page.tsx                          # Cinematic Homepage
+│   │   ├── robots.ts                         # Dynamic robots.txt generator
+│   │   ├── sitemap.ts                        # Dynamic XML sitemap generator
+│   │   ├── products/                         # Catalog & Product detail dynamic routes
+│   │   ├── solar-solutions/                  # PM Surya Ghar solar rooftop hub
+│   │   ├── inverters/                        # Home & Commercial UPS solutions
+│   │   ├── commercial-solutions/             # Heavy industrial & data center backup
+│   │   ├── e-ride/                           # EV Traction batteries
+│   │   ├── load-calculator/                  # 29-appliance battery sizing simulator
+│   │   ├── compare/                          # Product comparison tool
+│   │   ├── store-locator/                    # Interactive dealer & store finder
+│   │   ├── become-a-partner/                 # B2B dealership onboarding portal
+│   │   ├── blogs/                            # Technical blog & SEO articles
+│   │   └── api/                              # Backend Route Handlers
+│   ├── components/                           # Reusable UI & Interactive widgets
+│   │   ├── JsonLdSchema.tsx                  # Global Schema.org JSON-LD injector
+│   │   ├── Header.tsx / Footer.tsx           # Navigation & Global Layout
+│   │   ├── LuminousHeroCarousel.tsx          # High-impact cinematic showcase
+│   │   ├── LuminousLoadCalculator.tsx        # Load calculation engine
+│   │   ├── BatteryExchangeCalculator.tsx     # Doorstep scrap valuation engine
+│   │   └── SpineTechnologyVisualizer.tsx     # 3D interactive spine matrix explorer
+│   ├── data/                                 # Static data dictionaries (products, blogs, etc.)
+│   └── scripts/                              # Automated testing & verification suites
+└── tailwind.config.ts                        # Tailwind theme & design tokens
+```
+
+---
+
+## 🛠 Getting Started & Local Development
+
+### Prerequisites
+- **Node.js**: v18.18.0 or v20+ recommended
+- **npm**: v9+ or **pnpm** / **yarn**
+
+### 1. Installation
+Clone the repository and install dependencies:
+```bash
+git clone https://github.com/YTxFSGAMERz/Heltron-India.git
+cd "Heltron India"
+npm install
+```
+
+### 2. Run the Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application with hot module reloading.
+
+### 3. Build for Production
+```bash
+npm run build
+npm run start
+```
+
+---
+
+## 🧪 Available Scripts
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Starts Next.js development server at `http://localhost:3000`. |
+| `npm run build` | Compiles production-optimized server and static assets. |
+| `npm run start` | Runs the production-built Next.js application. |
+| `npm run lint` | Executes ESLint validation across all code files. |
+| `node src/scripts/test-seo-architecture.mjs` | Automated assertion of all SEO routes, metadata layouts, schema, and deliverables. |
+| `node src/scripts/test-seo-engine.mjs` | Verifies dynamic sitemaps, robots.txt, and meta tags. |
+| `node src/scripts/test-e2e-routes.mjs` | Validates end-to-end responsiveness of all application pages. |
+
+---
+
+## 📜 Compliance & Certifications
+
+- **BIS IS 13369:1992**: Certified for Stationary Lead-Acid Batteries with Tubular Positive Plates.
+- **BIS IS 16220:2014**: Certified for Inverter and UPS Secondary Battery applications.
+- **MNRE Approved**: Fully compliant for Central Financial Assistance (CFA) DBT subsidy under PM Surya Ghar Muft Bijli Yojana.
+- **ISO 9001:2015**: Quality Management System certified manufacturing.
+- **ISO 14001:2015**: Environmental Management System accredited cleanroom production.
+- **ISO 45001:2018**: Occupational Health and Safety Management Systems.
+- **CPCB EPR Registered**: Fully compliant with Battery Waste Management Rules (BWMR) 2022 for 100% closed-loop lead recycling.
+
+---
+
+## 📚 Documentation Index
+
+Detailed engineering, operational, and architectural documentation is available in the [`docs/`](./docs) folder:
+
+- 🏛 **[System Architecture](./docs/architecture/system-architecture.md)**: C4 diagrams, state management, and SSR boundaries.
+- 🎯 **[SEO & GEO Master Guide](./docs/seo/seo-master-guide.md)**: On-page SEO, technical rules, and AI search citability.
+- 🔑 **[Keyword Matrix & SERP Strategy](./docs/seo/keyword-matrix.md)**: Query clusters, search volume, and intent mapping.
+- 🔬 **[Hadi 100-Bar Spine Technology](./docs/engineering/hadi-spine-technology.md)**: High-pressure casting and metallurgical breakdown.
+- ♻️ **[CPCB EPR & Circular Economy](./docs/engineering/cpcb-epr-circular-economy.md)**: Battery recycling logistics and scrap trade-in model.
+- 🔌 **[REST API Specification](./docs/api/api-reference.md)**: Complete route handler contract and data schemas.
+- 🚢 **[Deployment & Operations Runbook](./docs/operations/deployment-and-runbook.md)**: CI/CD, Firebase, and GSC indexing.
+
+---
+
+*© 2026 Heltron Batteries India Private Limited. All rights reserved.*
