@@ -151,7 +151,7 @@ export default function WarrantyPolicyPage() {
   const currentCalc = getProRataDetails(selectedCalcModel, calcMonthsUsed);
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen text-gray-800 font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -186,7 +186,7 @@ export default function WarrantyPolicyPage() {
             </Link>
             <Link
               href="/support?tab=service"
-              className="bg-[#1A2A36] hover:bg-black text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
+              className="bg-solarex-slateDark hover:bg-black text-white px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition inline-flex items-center gap-2"
             >
               <Wrench className="w-4 h-4 text-[#E31B23]" />
               <span>Book Technician</span>
@@ -272,7 +272,7 @@ export default function WarrantyPolicyPage() {
                 className="bg-white rounded-2xl border border-gray-200/90 hover:border-heltron-red/40 hover:shadow-card transition duration-200 flex flex-col justify-between overflow-hidden group"
               >
                 <div>
-                  <div className="p-6 border-b border-gray-100 bg-gradient-to-b from-gray-50/50 to-white">
+                  <div className="p-6 border-b border-gray-100 bg-linear-to-b from-gray-50/50 to-white">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
                         {schedule.category}
@@ -340,7 +340,7 @@ export default function WarrantyPolicyPage() {
         </section>
 
         {/* Section 2: Interactive Pro-Rata Calculator & Schedule Breakdown */}
-        <section className="mb-14 bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-sm" id="pro-rata-framework">
+        <section className="mb-14 bg-white rounded-3xl p-6 sm:p-10 border border-gray-200/90 shadow-xs" id="pro-rata-framework">
           <div className="max-w-3xl mb-8">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 uppercase tracking-wider mb-2">
               <Calculator className="w-4 h-4 text-amber-600" />
@@ -355,7 +355,7 @@ export default function WarrantyPolicyPage() {
           </div>
 
           {/* Formula Display Box */}
-          <div className="bg-gradient-to-r from-blue-900 via-[#0B1B3D] to-gray-900 text-white rounded-2xl p-6 mb-8 shadow-inner">
+          <div className="bg-linear-to-r from-blue-900 via-[#0B1B3D] to-gray-900 text-white rounded-2xl p-6 mb-8 shadow-inner">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
@@ -393,7 +393,7 @@ export default function WarrantyPolicyPage() {
                   <select
                     value={selectedCalcModel}
                     onChange={(e) => setSelectedCalcModel(e.target.value)}
-                    className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-gray-800 focus:outline-none focus:border-heltron-red"
+                    className="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-gray-800 focus:outline-hidden focus:border-heltron-red"
                   >
                     <option value="HTB-150TT Tall Tubular">HTB-150TT Tall Tubular (48 Months: 24 Free + 24 Pro-rata)</option>
                     <option value="HTB-200TT Heavy Tubular">HTB-200TT Heavy Tubular (60 Months: 36 Free + 24 Pro-rata)</option>
@@ -406,7 +406,7 @@ export default function WarrantyPolicyPage() {
                     <label className="text-xs font-bold text-gray-700 uppercase">
                       Months Elapsed Since Purchase
                     </label>
-                    <span className="text-xs font-mono font-bold text-heltron-red bg-red-50 px-2 py-0.5 rounded border border-red-200">
+                    <span className="text-xs font-mono font-bold text-heltron-red bg-red-50 px-2 py-0.5 rounded-sm border border-red-200">
                       {calcMonthsUsed} Months
                     </span>
                   </div>
@@ -528,7 +528,7 @@ export default function WarrantyPolicyPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             
             {/* Step 1 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-xs hover:shadow-card transition">
+            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-2xs hover:shadow-card transition">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-red-100 text-heltron-red flex items-center justify-center font-black text-lg mb-4">
                   01
@@ -547,7 +547,7 @@ export default function WarrantyPolicyPage() {
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-xs hover:shadow-card transition">
+            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-2xs hover:shadow-card transition">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-blue-100 text-heltron-blue flex items-center justify-center font-black text-lg mb-4">
                   02
@@ -566,7 +566,7 @@ export default function WarrantyPolicyPage() {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-xs hover:shadow-card transition">
+            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-2xs hover:shadow-card transition">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-lg mb-4">
                   03
@@ -585,7 +585,7 @@ export default function WarrantyPolicyPage() {
             </div>
 
             {/* Step 4 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-xs hover:shadow-card transition">
+            <div className="bg-white rounded-2xl p-6 border border-gray-200/90 relative flex flex-col justify-between shadow-2xs hover:shadow-card transition">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-lg mb-4">
                   04
@@ -624,8 +624,8 @@ export default function WarrantyPolicyPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             
             {/* What Is Covered */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-50 rounded-bl-full -z-0"></div>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-200 shadow-xs relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-50 rounded-bl-full z-0"></div>
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-4">
                   <Check className="w-4 h-4 text-emerald-600" />
@@ -661,8 +661,8 @@ export default function WarrantyPolicyPage() {
             </div>
 
             {/* What Is Not Covered */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-red-200 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-red-50 rounded-bl-full -z-0"></div>
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-red-200 shadow-xs relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-28 h-28 bg-red-50 rounded-bl-full z-0"></div>
               <div className="relative z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-100 text-red-800 text-xs font-bold mb-4">
                   <X className="w-4 h-4 text-red-600" />
@@ -701,7 +701,7 @@ export default function WarrantyPolicyPage() {
         </section>
 
         {/* Section 5: Statutory Rights & Consumer Guidelines */}
-        <section className="mb-14 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm">
+        <section className="mb-14 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-xs">
           <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
             <Info className="w-5 h-5 text-heltron-blue" />
             <span>Statutory Consumer Guidance & Terms of Claim Settlement</span>
@@ -723,7 +723,7 @@ export default function WarrantyPolicyPage() {
         </section>
 
         {/* Call to Action Banner */}
-        <div className="bg-gradient-to-r from-heltron-red to-red-700 rounded-3xl p-8 sm:p-12 text-white shadow-glow flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-linear-to-r from-heltron-red to-red-700 rounded-3xl p-8 sm:p-12 text-white shadow-glow flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-center md:text-left">
             <h3 className="text-2xl sm:text-3xl font-black font-display">
               Need to Activate Your Warranty or Request On-Site Service?

@@ -90,7 +90,7 @@ export default function SpineTechnologyVisualizer() {
         </div>
 
         {/* Interactive Technology Cutaway */}
-        <div className="bg-[#FAFBFD] rounded-3xl border border-gray-200 p-4 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div className="bg-[#FAFBFD] rounded-3xl border border-gray-200 p-4 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
           {/* Left Column: Layer Navigation (5 Cols) */}
           <div className="lg:col-span-5 space-y-3">
@@ -114,7 +114,7 @@ export default function SpineTechnologyVisualizer() {
                   onClick={() => setActiveLayerId(layer.id)}
                   className={`shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 border whitespace-nowrap ${
                     activeLayerId === layer.id
-                      ? "bg-heltron-red text-white border-heltron-red shadow-sm scale-[1.02]"
+                      ? "bg-heltron-red text-white border-heltron-red shadow-xs scale-[1.02]"
                       : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -228,7 +228,7 @@ export default function SpineTechnologyVisualizer() {
           {/* 1. Mobile Native Comparison Cards (No horizontal scroll, native card-stack UX) */}
           <div className="md:hidden space-y-3">
             {/* Card 1: Cycle Life */}
-            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-900">Deep Discharge Cycle Life (@ 80% DoD)</span>
                 <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">2.5x Longevity</span>
@@ -256,7 +256,7 @@ export default function SpineTechnologyVisualizer() {
             </div>
 
             {/* Card 2: Continuous Backup */}
-            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-900">Backup Time (365W Household Load)</span>
                 <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">2x Backup</span>
@@ -282,7 +282,7 @@ export default function SpineTechnologyVisualizer() {
             </div>
 
             {/* Card 3: Heat Tolerance */}
-            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-900">Summer Heat Tolerance (45°C - 50°C)</span>
                 <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">Zero Grid Burst</span>
@@ -308,7 +308,7 @@ export default function SpineTechnologyVisualizer() {
             </div>
 
             {/* Card 4: Topping Frequency */}
-            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-900">Distilled Water Topping Frequency</span>
                 <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">Lowest Maintenance</span>
@@ -334,7 +334,7 @@ export default function SpineTechnologyVisualizer() {
             </div>
 
             {/* Card 5: Warranty */}
-            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-gray-900">Doorstep Replacement Warranty</span>
                 <span className="text-[10px] font-black uppercase text-heltron-red bg-red-50 px-2 py-0.5 rounded-full border border-red-100">Factory Care</span>
@@ -361,7 +361,7 @@ export default function SpineTechnologyVisualizer() {
           </div>
 
           {/* 2. Desktop Benchmark Comparison Table */}
-          <div className="hidden md:block overflow-x-auto no-scrollbar rounded-2xl border border-gray-200 shadow-sm">
+          <div className="hidden md:block overflow-x-auto no-scrollbar rounded-2xl border border-gray-200 shadow-xs">
             <table className="w-full min-w-[580px] text-left text-xs bg-white">
               <thead className="bg-[#FAFBFD] border-b border-gray-200 text-gray-700 uppercase font-black tracking-wider text-[10px]">
                 <tr>

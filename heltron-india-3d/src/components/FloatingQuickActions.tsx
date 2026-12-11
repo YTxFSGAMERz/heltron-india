@@ -107,7 +107,7 @@ export default function FloatingQuickActions() {
 
       {/* Callback Request Modal */}
       {callbackModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-6">
             <button
               type="button"
@@ -150,7 +150,7 @@ export default function FloatingQuickActions() {
                       value={nameInput}
                       onChange={(e) => setNameInput(e.target.value)}
                       placeholder="e.g. Anand Kumar"
-                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none"
+                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden"
                     />
                   </div>
 
@@ -162,13 +162,13 @@ export default function FloatingQuickActions() {
                       value={phoneInput}
                       onChange={(e) => setPhoneInput(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none"
+                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden"
                     />
                   </div>
 
                   <div>
                     <label className="text-xs font-bold text-gray-700 block mb-1">Inquiry Topic</label>
-                    <select className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none bg-white">
+                    <select className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden bg-white">
                       <option>Home Inverter & Battery (150Ah / 200Ah)</option>
                       <option>PM Surya Ghar Rooftop Solar</option>
                       <option>Commercial Heavy UPS (3.5kVA - 10kVA)</option>

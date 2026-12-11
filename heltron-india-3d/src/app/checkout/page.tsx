@@ -65,7 +65,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="bg-[#FAFBFD] min-h-screen py-20">
-        <div className="max-w-lg mx-auto px-4 text-center bg-white p-10 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+        <div className="max-w-lg mx-auto px-4 text-center bg-white p-10 rounded-3xl border border-gray-100 shadow-xs space-y-4">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto text-gray-400">
             <Truck className="w-8 h-8" />
           </div>
@@ -182,7 +182,7 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen py-6 sm:py-10 pb-28 md:pb-10 font-sans">
+    <div className="bg-solarex-light min-h-screen py-6 sm:py-10 pb-28 md:pb-10 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Link */}
@@ -211,7 +211,7 @@ export default function CheckoutPage() {
               )}
 
               {/* 1. Contact Details */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
                   <div className="w-8 h-8 rounded-full bg-heltron-red text-white flex items-center justify-center text-xs font-black">
                     1
@@ -233,7 +233,7 @@ export default function CheckoutPage() {
                       placeholder="e.g. Rajesh Kumar"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -254,7 +254,7 @@ export default function CheckoutPage() {
                         placeholder="9876543210"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
-                        className="w-full px-4 py-2.5 bg-gray-50 rounded-r-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                        className="w-full px-4 py-2.5 bg-gray-50 rounded-r-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                       />
                     </div>
                   </div>
@@ -268,14 +268,14 @@ export default function CheckoutPage() {
                       placeholder="rajesh.kumar@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
                 </div>
               </div>
 
               {/* 2. Delivery Address */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
                   <div className="w-8 h-8 rounded-full bg-heltron-red text-white flex items-center justify-center text-xs font-black">
                     2
@@ -300,7 +300,7 @@ export default function CheckoutPage() {
                       placeholder="562130"
                       value={formData.pincode}
                       onChange={(e) => setFormData({ ...formData, pincode: e.target.value.replace(/\D/g, "") })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -332,7 +332,7 @@ export default function CheckoutPage() {
                       placeholder="e.g. #45, 2nd Main, Garden Villas"
                       value={formData.addressLine1}
                       onChange={(e) => setFormData({ ...formData, addressLine1: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -343,14 +343,14 @@ export default function CheckoutPage() {
                       placeholder="e.g. Near Nelamangala Tollgate / Metro Pillar 210"
                       value={formData.landmark}
                       onChange={(e) => setFormData({ ...formData, landmark: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
                 </div>
               </div>
 
               {/* 3. Doorstep Installation Slot */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
                   <div className="w-8 h-8 rounded-full bg-heltron-red text-white flex items-center justify-center text-xs font-black">
                     3
@@ -395,7 +395,7 @@ export default function CheckoutPage() {
               </div>
 
               {/* 4. Payment Method Selection */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-4">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-4">
                 <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
                   <div className="w-8 h-8 rounded-full bg-heltron-red text-white flex items-center justify-center text-xs font-black">
                     4
@@ -433,7 +433,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold uppercase bg-green-100 text-green-800 px-2 py-0.5 rounded self-start sm:self-auto shrink-0">
+                    <span className="text-[10px] font-bold uppercase bg-green-100 text-green-800 px-2 py-0.5 rounded-sm self-start sm:self-auto shrink-0">
                       Zero Advance
                     </span>
                   </label>
@@ -464,7 +464,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                     </div>
-                    <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded self-start sm:self-auto shrink-0">
+                    <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded-sm self-start sm:self-auto shrink-0">
                       Instant Confirmation
                     </span>
                   </label>
@@ -515,7 +515,7 @@ export default function CheckoutPage() {
 
           {/* Right Summary: Sticky Cart & Bill Overview (5 cols) */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-6">
               <h3 className="text-base font-bold text-gray-900 pb-3 border-b border-gray-100">
                 Items in Your Order ({items.length})
               </h3>

@@ -11,16 +11,16 @@ export default function LuminousSolutionSwitcher() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           
           {/* Card 1: Solar Solutions */}
-          <div className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between min-h-[440px] bg-gray-900">
+          <div className="group relative rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between min-h-[440px] bg-gray-900">
             <img
               src="/images/solutions/solutions-solar.svg"
               alt="Heltron Solar Solutions"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent" />
             
             <div className="relative z-10 p-8">
-              <span className="inline-block bg-[#F59E0B] text-gray-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded">
+              <span className="inline-block bg-heltron-gold text-gray-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm">
                 Sustainable Power
               </span>
             </div>
@@ -35,7 +35,7 @@ export default function LuminousSolutionSwitcher() {
               <div className="pt-2">
                 <Link
                   href="/solar-solutions"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-heltron-red hover:bg-heltron-red-hover px-5 py-2.5 rounded-md transition shadow"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-heltron-red hover:bg-heltron-red-hover px-5 py-2.5 rounded-md transition shadow-sm"
                 >
                   <span>Explore Solar Solutions</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -45,16 +45,16 @@ export default function LuminousSolutionSwitcher() {
           </div>
 
           {/* Card 2: Energy Solutions */}
-          <div className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between min-h-[440px] bg-gray-900">
+          <div className="group relative rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 border border-gray-100 flex flex-col justify-between min-h-[440px] bg-gray-900">
             <img
               src="/images/solutions/solutions-energy.svg"
               alt="Heltron Energy Solutions"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/95 via-black/40 to-transparent" />
             
             <div className="relative z-10 p-8">
-              <span className="inline-block bg-heltron-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded">
+              <span className="inline-block bg-heltron-red text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm">
                 Heavy-Duty Backup
               </span>
             </div>
@@ -69,7 +69,7 @@ export default function LuminousSolutionSwitcher() {
               <div className="pt-2">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#0052CC] hover:bg-[#0747A6] px-5 py-2.5 rounded-md transition shadow"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#0052CC] hover:bg-[#0747A6] px-5 py-2.5 rounded-md transition shadow-sm"
                 >
                   <span>Explore Energy Solutions</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -94,7 +94,7 @@ export default function LuminousSolutionSwitcher() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             {/* Card 1: Solar Solution For Business */}
-            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition space-y-4">
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-lg transition space-y-4">
               <div className="h-48 w-full overflow-hidden bg-gray-900">
                 <img
                   src="/images/solutions/b2b-solar.svg"
@@ -127,7 +127,7 @@ export default function LuminousSolutionSwitcher() {
             </div>
 
             {/* Card 2: Energy Solution For Business */}
-            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-lg transition space-y-4">
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-lg transition space-y-4">
               <div className="h-48 w-full overflow-hidden bg-gray-900">
                 <img
                   src="/images/solutions/b2b-energy.svg"

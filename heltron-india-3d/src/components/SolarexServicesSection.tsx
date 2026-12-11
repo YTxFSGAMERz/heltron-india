@@ -43,7 +43,7 @@ const SERVICES = [
 
 export default function SolarexServicesSection() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F0F4F9] font-sans">
+    <section className="py-20 lg:py-28 bg-solarex-light font-sans">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Section Header (Exact Solarex Header Format) */}
@@ -51,7 +51,7 @@ export default function SolarexServicesSection() {
           <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Our Core Solutions
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-solarex-dark font-display">
             Engineered Power <span className="text-[#E31B23]">Solutions</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
@@ -76,10 +76,10 @@ export default function SolarexServicesSection() {
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
                   
                   {/* Floating Tag */}
-                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#253745] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
+                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-solarex-dark text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-sm">
                     {service.tag}
                   </span>
 
@@ -92,7 +92,7 @@ export default function SolarexServicesSection() {
                 {/* Card Body */}
                 <div className="p-6 pt-8 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
-                    <h3 className="text-lg font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors font-display">
+                    <h3 className="text-lg font-bold text-solarex-dark group-hover:text-[#E31B23] transition-colors font-display">
                       <Link href={service.link}>{service.title}</Link>
                     </h3>
                     <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed">
@@ -104,13 +104,13 @@ export default function SolarexServicesSection() {
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                     <Link
                       href={service.link}
-                      className="text-xs font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors flex items-center gap-1.5"
+                      className="text-xs font-bold text-solarex-dark group-hover:text-[#E31B23] transition-colors flex items-center gap-1.5"
                     >
                       <span>Explore Solution</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </Link>
 
-                    <div className="w-8 h-8 rounded-full bg-[#F0F4F9] group-hover:bg-[#E31B23] group-hover:text-white text-[#253745] flex items-center justify-center transition-all duration-300">
+                    <div className="w-8 h-8 rounded-full bg-solarex-light group-hover:bg-[#E31B23] group-hover:text-white text-solarex-dark flex items-center justify-center transition-all duration-300">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>

@@ -432,12 +432,12 @@ export default function SustainabilityAndEprPage() {
       />
 
       {/* Compliance Strip */}
-      <div className="bg-[#1A2A36] text-white border-b border-white/10 py-3.5 px-4 sm:px-8 text-xs">
+      <div className="bg-solarex-slateDark text-white border-b border-white/10 py-3.5 px-4 sm:px-8 text-xs">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#E31B23] animate-pulse" />
             <span className="font-bold text-white uppercase tracking-wider">CPCB Registered Producer:</span>
-            <code className="bg-black/40 px-2.5 py-1 rounded text-[#E31B23] font-mono text-xs font-bold border border-[#E31B23]/30">
+            <code className="bg-black/40 px-2.5 py-1 rounded-sm text-[#E31B23] font-mono text-xs font-bold border border-[#E31B23]/30">
               CPCB/EPR-B/2024/HLT-0982
             </code>
           </div>
@@ -513,7 +513,7 @@ export default function SustainabilityAndEprPage() {
                   alt={CORPORATE_MEDIA.recyclingFacility.alt}
                   className="w-full h-80 sm:h-96 object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-gray-950 via-gray-950/40 to-transparent" />
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2">
                   <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/90 text-white text-[10px] font-bold uppercase tracking-wider">
@@ -623,7 +623,7 @@ export default function SustainabilityAndEprPage() {
         {/* Official Statutory Dossier Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
           
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm space-y-4 hover:border-emerald-300 transition">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-xs space-y-4 hover:border-emerald-300 transition">
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
               <Building2 className="w-6 h-6" />
             </div>
@@ -656,7 +656,7 @@ export default function SustainabilityAndEprPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm space-y-4 hover:border-blue-300 transition">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-xs space-y-4 hover:border-blue-300 transition">
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold">
               <FileText className="w-6 h-6" />
             </div>
@@ -687,7 +687,7 @@ export default function SustainabilityAndEprPage() {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-sm space-y-4 hover:border-amber-300 transition">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/90 shadow-xs space-y-4 hover:border-amber-300 transition">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold">
               <Droplets className="w-6 h-6" />
             </div>
@@ -721,7 +721,7 @@ export default function SustainabilityAndEprPage() {
         </div>
 
         {/* Detailed Statutory Commitments Table */}
-        <div className="mt-8 bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm">
+        <div className="mt-8 bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-xs">
           <div className="p-6 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-4">
             <div>
               <h3 className="font-bold text-base sm:text-lg">Statutory EPR Compliance Obligations & Heltron Operational Implementation</h3>
@@ -846,7 +846,7 @@ export default function SustainabilityAndEprPage() {
           const current = RECYCLING_STEPS[activeCycleStep];
           const Icon = current.icon;
           return (
-            <div className="mt-6 bg-white rounded-3xl border border-gray-200/90 shadow-sm p-6 sm:p-10 space-y-8">
+            <div className="mt-6 bg-white rounded-3xl border border-gray-200/90 shadow-xs p-6 sm:p-10 space-y-8">
               
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gray-100">
                 <div className="space-y-1">
@@ -939,7 +939,7 @@ export default function SustainabilityAndEprPage() {
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left: Battery Selector & Details (7 Cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-gray-200/90 p-6 sm:p-8 shadow-xs space-y-6">
             
             <div>
               <label className="text-xs font-bold uppercase tracking-wider text-gray-700 block mb-3">
@@ -959,7 +959,7 @@ export default function SustainabilityAndEprPage() {
                       }}
                       className={`p-4 rounded-2xl border text-left transition relative flex flex-col justify-between ${
                         isSelected
-                          ? "border-emerald-600 bg-emerald-50/40 ring-2 ring-emerald-500/40 shadow-sm"
+                          ? "border-emerald-600 bg-emerald-50/40 ring-2 ring-emerald-500/40 shadow-xs"
                           : "border-gray-200 bg-white hover:border-gray-300"
                       }`}
                     >
@@ -1003,7 +1003,7 @@ export default function SustainabilityAndEprPage() {
                       }}
                       className={`flex-1 py-2 rounded-xl text-xs font-bold border transition ${
                         batteryQty === qty
-                          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                          ? "bg-slate-900 text-white border-slate-900 shadow-xs"
                           : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50"
                       }`}
                     >
@@ -1022,13 +1022,13 @@ export default function SustainabilityAndEprPage() {
                   value={citizenName}
                   onChange={(e) => setCitizenName(e.target.value)}
                   placeholder="e.g. Ramesh Kumar"
-                  className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
 
             {/* Guaranteed Impact Banner */}
-            <div className="bg-gradient-to-r from-emerald-950 to-slate-900 rounded-2xl p-5 text-white space-y-3">
+            <div className="bg-linear-to-r from-emerald-950 to-slate-900 rounded-2xl p-5 text-white space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                   Total Scrap Buyback Valuation:
@@ -1059,7 +1059,7 @@ export default function SustainabilityAndEprPage() {
               <button
                 type="button"
                 onClick={() => setShowCertificate(true)}
-                className="flex-1 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm"
+                className="flex-1 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-xs"
               >
                 <Award className="w-4 h-4" />
                 <span>Generate Green Certificate</span>
@@ -1185,7 +1185,7 @@ export default function SustainabilityAndEprPage() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-3xl border border-gray-200/90 p-8 shadow-sm text-center space-y-4">
+              <div className="bg-white rounded-3xl border border-gray-200/90 p-8 shadow-xs text-center space-y-4">
                 <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
                   <Award className="w-8 h-8" />
                 </div>
@@ -1233,7 +1233,7 @@ export default function SustainabilityAndEprPage() {
 
         {/* Modal for Booking Doorstep Pickup */}
         {pickupFormOpen && (
-          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider">
@@ -1266,7 +1266,7 @@ export default function SustainabilityAndEprPage() {
                     required
                     value={citizenName}
                     onChange={(e) => setCitizenName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1278,7 +1278,7 @@ export default function SustainabilityAndEprPage() {
                     placeholder="+91 98765 43210"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1288,7 +1288,7 @@ export default function SustainabilityAndEprPage() {
                     <select
                       value={customerCity}
                       onChange={(e) => setCustomerCity(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 bg-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                     >
                       <option value="Bengaluru">Bengaluru</option>
                       <option value="Mysuru">Mysuru</option>
@@ -1305,7 +1305,7 @@ export default function SustainabilityAndEprPage() {
                       type="text"
                       required
                       placeholder="560078"
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -1318,7 +1318,7 @@ export default function SustainabilityAndEprPage() {
                     placeholder="House/Flat No., Street, Landmark"
                     value={customerAddress}
                     onChange={(e) => setCustomerAddress(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
 
@@ -1368,14 +1368,14 @@ export default function SustainabilityAndEprPage() {
                 placeholder="Search depot or pincode..."
                 value={depotSearchQuery}
                 onChange={(e) => setDepotSearchQuery(e.target.value)}
-                className="pl-9 pr-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-60"
+                className="pl-9 pr-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-emerald-500 w-full sm:w-60"
               />
             </div>
 
             <select
               value={depotCityFilter}
               onChange={(e) => setDepotCityFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-700 focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
             >
               <option value="All">All Cities ({DROP_OFF_DEPOTS.length})</option>
               <option value="Bengaluru">Bengaluru (3 Depots)</option>
@@ -1394,7 +1394,7 @@ export default function SustainabilityAndEprPage() {
           {filteredDepots.map((depot) => (
             <div
               key={depot.id}
-              className="bg-white rounded-3xl p-6 border border-gray-200/90 shadow-sm hover:border-emerald-300 hover:shadow-md transition space-y-4 flex flex-col justify-between"
+              className="bg-white rounded-3xl p-6 border border-gray-200/90 shadow-xs hover:border-emerald-300 hover:shadow-md transition space-y-4 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -1485,7 +1485,7 @@ export default function SustainabilityAndEprPage() {
 
       {/* SECTION 5: Corporate Carbon Offset & Solar Alignment */}
       <section className="max-w-[1240px] mx-auto px-4 sm:px-8 pt-24">
-        <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-gray-950 rounded-3xl text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl space-y-12">
+        <div className="bg-linear-to-br from-slate-950 via-slate-900 to-gray-950 rounded-3xl text-white p-8 sm:p-12 lg:p-16 border border-white/10 shadow-2xl space-y-12">
           
           <div className="space-y-4 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
@@ -1600,7 +1600,7 @@ export default function SustainabilityAndEprPage() {
 
       {/* Corporate Compliance Contact & Bulk Enterprise Disposal */}
       <section className="max-w-[1240px] mx-auto px-4 sm:px-8 pt-20">
-        <div className="bg-white rounded-3xl border border-gray-200 p-8 sm:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-white rounded-3xl border border-gray-200 p-8 sm:p-12 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-8 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider">
@@ -1628,7 +1628,7 @@ export default function SustainabilityAndEprPage() {
           <div className="lg:col-span-4 flex flex-col gap-3">
             <a
               href="mailto:epr-compliance@heltronindia.com?subject=Bulk%20Enterprise%20Battery%20Scrap%20Disposal%20Inquiry"
-              className="w-full px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm text-center transition shadow-sm flex items-center justify-center gap-2"
+              className="w-full px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm text-center transition shadow-xs flex items-center justify-center gap-2"
             >
               <FileText className="w-4 h-4 text-emerald-400" />
               <span>Request Corporate EPR Proposal</span>

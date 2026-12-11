@@ -27,7 +27,7 @@ export default function SolarexPageHeader({
   backgroundImage = "/images/hero/heltron-hero-dark-stage.jpg",
 }: SolarexPageHeaderProps) {
   return (
-    <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-[#1A2A36] text-white font-sans overflow-hidden">
+    <section className="relative w-full py-16 sm:py-20 lg:py-24 bg-solarex-slateDark text-white font-sans overflow-hidden">
       
       {/* Background Photographic Atmosphere with Dark Gradient */}
       <div className="absolute inset-0 z-0">
@@ -36,8 +36,8 @@ export default function SolarexPageHeader({
           alt={title}
           className="w-full h-full object-cover opacity-25 object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1A2A36] via-[#1A2A36]/90 to-[#1A2A36]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1A2A36] via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#1A2A36] via-[#1A2A36]/90 to-[#1A2A36]/60" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#1A2A36] via-transparent to-black/30" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
@@ -45,7 +45,7 @@ export default function SolarexPageHeader({
         {/* Title & Tagline */}
         <div className="max-w-3xl space-y-4">
           {tagline && (
-            <div className="inline-flex items-center gap-2 bg-[#E31B23]/20 text-[#FFC107] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#E31B23]/40 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 bg-[#E31B23]/20 text-[#FFC107] px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#E31B23]/40 backdrop-blur-xs">
               <span className="w-2 h-2 rounded-full bg-[#E31B23] inline-block animate-pulse" />
               <span>{tagline}</span>
             </div>

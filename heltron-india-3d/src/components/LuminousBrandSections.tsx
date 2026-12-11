@@ -92,7 +92,7 @@ export default function LuminousBrandSections() {
                 { img: "/images/badges/badge-c10.svg", title: "C10 Solar Rated", desc: "1500+ Cycles" },
                 { img: "/images/badges/badge-epr.svg", title: "CPCB EPR", desc: "Eco Lead Recycled" },
               ].map((badge, idx) => (
-                <div key={idx} className="bg-white rounded-2xl border border-gray-200/80 p-3 flex flex-col items-center text-center shadow-sm hover:shadow-md transition">
+                <div key={idx} className="bg-white rounded-2xl border border-gray-200/80 p-3 flex flex-col items-center text-center shadow-xs hover:shadow-md transition">
                   <img src={badge.img} alt={badge.title} className="w-16 h-16 object-contain mb-2" />
                   <span className="text-[11px] font-black text-gray-900">{badge.title}</span>
                   <span className="text-[9px] text-gray-500">{badge.desc}</span>
@@ -170,7 +170,7 @@ export default function LuminousBrandSections() {
             ].map((inst, i) => (
               <div
                 key={i}
-                className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-3xl overflow-hidden border border-gray-200/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="h-52 w-full overflow-hidden bg-gray-900 relative">
@@ -185,7 +185,7 @@ export default function LuminousBrandSections() {
                     </div>
                   </div>
                   <div className="p-6 space-y-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 inline-block">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-sm border border-emerald-200 inline-block">
                       {inst.type}
                     </span>
                     <h3 className="text-sm font-bold text-gray-900">
@@ -255,13 +255,13 @@ export default function LuminousBrandSections() {
                 desc: "High-rate discharge and extreme vibration shake tests guaranteeing transit safety across India.",
               },
             ].map((fac, idx) => (
-              <div key={idx} className="bg-white rounded-3xl border border-gray-200/80 overflow-hidden shadow-sm hover:shadow-lg transition space-y-4">
+              <div key={idx} className="bg-white rounded-3xl border border-gray-200/80 overflow-hidden shadow-xs hover:shadow-lg transition space-y-4">
                 <div className="h-44 w-full overflow-hidden bg-gray-950">
                   <img src={fac.img} alt={fac.title} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div className="p-5 pt-0 space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black bg-heltron-red text-white px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-black bg-heltron-red text-white px-2 py-0.5 rounded-sm">
                       STEP {fac.step}
                     </span>
                     <h3 className="text-xs font-bold text-gray-900">{fac.title}</h3>
@@ -280,9 +280,9 @@ export default function LuminousBrandSections() {
       {/* 4. "Partner With Heltron" Dealership Opportunity Banner */}
       <section className="bg-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="bg-gradient-to-r from-gray-900 via-[#0B1B3D] to-gray-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+          <div className="bg-linear-to-r from-gray-900 via-[#0B1B3D] to-gray-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="space-y-3 max-w-2xl text-center md:text-left">
-              <span className="inline-block bg-[#F59E0B] text-gray-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded">
+              <span className="inline-block bg-heltron-gold text-gray-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-sm">
                 Dealership Opportunity 2026
               </span>
               <h3 className="text-2xl sm:text-3xl font-black font-display">

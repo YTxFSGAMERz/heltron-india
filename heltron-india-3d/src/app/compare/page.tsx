@@ -46,7 +46,7 @@ export default function ComparePage() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -61,7 +61,7 @@ export default function ComparePage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-8">
 
         {/* Product Selector Dropdowns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-6 rounded-3xl border border-gray-100 shadow-xs">
           {[0, 1, 2].map((slotIdx) => (
             <div key={slotIdx} className="space-y-1.5">
               <label className="text-xs font-bold text-gray-500 uppercase tracking-wider">
@@ -70,7 +70,7 @@ export default function ComparePage() {
               <select
                 value={selectedIds[slotIdx] || ""}
                 onChange={(e) => handleProductChange(slotIdx, e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
+                className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-hidden focus:border-heltron-red"
               >
                 {PRODUCTS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -83,7 +83,7 @@ export default function ComparePage() {
         </div>
 
         {/* Comparison Matrix Table */}
-        <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-x-auto">
+        <div className="bg-white rounded-3xl border border-gray-100 shadow-xs overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[700px]">
             {/* 1. Header with Product Images & CTAs */}
             <thead>
@@ -242,7 +242,7 @@ export default function ComparePage() {
         </div>
 
         {/* Load Sizer Callout */}
-        <div className="bg-[#1A2A36] text-white p-8 rounded-3xl solarex-shadow flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
+        <div className="bg-solarex-slateDark text-white p-8 rounded-3xl solarex-shadow flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
           <div className="space-y-1">
             <h3 className="text-xl font-bold font-display">Still Unsure Which Capacity Fits Your House?</h3>
             <p className="text-xs text-gray-300 max-w-xl">

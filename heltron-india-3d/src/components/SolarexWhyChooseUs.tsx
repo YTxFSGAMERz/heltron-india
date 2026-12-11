@@ -15,11 +15,11 @@ import {
 
 export default function SolarexWhyChooseUs() {
   return (
-    <section className="bg-[#1A2A36] text-white font-sans py-20 lg:py-28 relative overflow-hidden">
+    <section className="bg-solarex-slateDark text-white font-sans py-20 lg:py-28 relative overflow-hidden">
       
       {/* Decorative Solarex Background Ambient Lights */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#E31B23]/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#0048A8]/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-heltron-blue/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10 space-y-16">
         
@@ -171,7 +171,7 @@ export default function SolarexWhyChooseUs() {
                 alt="Heltron German Hadi 100-Bar Spine Internal Cutaway Engineering"
                 className="w-full h-[400px] sm:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A2A36]/90 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#1A2A36]/90 via-black/40 to-transparent" />
 
               {/* Pulsing Play Button */}
               <div className="absolute inset-0 flex items-center justify-center">

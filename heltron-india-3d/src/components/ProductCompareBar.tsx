@@ -58,7 +58,7 @@ export default function ProductCompareBar({
                   <img
                     src={p.image}
                     alt={p.name}
-                    className="w-10 h-10 object-contain bg-white rounded p-0.5 border border-gray-100"
+                    className="w-10 h-10 object-contain bg-white rounded-sm p-0.5 border border-gray-100"
                   />
                   <div className="max-w-[120px]">
                     <p className="text-[11px] font-bold text-gray-900 truncate">{p.name}</p>
@@ -107,7 +107,7 @@ export default function ProductCompareBar({
 
       {/* Full Comparison Matrix Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
             
             {/* Header */}
@@ -160,7 +160,7 @@ export default function ProductCompareBar({
                               addToCart(p, 1);
                               setIsModalOpen(false);
                             }}
-                            className="w-full bg-heltron-red hover:bg-heltron-red-hover text-white text-[11px] font-bold py-2 rounded-md shadow transition flex items-center justify-center gap-1.5"
+                            className="w-full bg-heltron-red hover:bg-heltron-red-hover text-white text-[11px] font-bold py-2 rounded-md shadow-sm transition flex items-center justify-center gap-1.5"
                           >
                             <ShoppingBag className="w-3 h-3" />
                             <span>Add to Cart</span>
@@ -196,7 +196,7 @@ export default function ProductCompareBar({
                     <td className="p-4 font-bold text-gray-600 bg-gray-50/50">Warranty Support</td>
                     {selectedProducts.map((p) => (
                       <td key={p.id} className="p-4">
-                        <span className="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded text-[11px] border border-emerald-200">
+                        <span className="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded-sm text-[11px] border border-emerald-200">
                           {p.warranty}
                         </span>
                       </td>

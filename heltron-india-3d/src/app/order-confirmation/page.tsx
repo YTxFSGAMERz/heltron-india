@@ -82,12 +82,12 @@ function OrderConfirmationContent() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen py-12 font-sans">
+    <div className="bg-solarex-light min-h-screen py-12 font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Success Banner */}
-        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-sm text-center space-y-4">
-          <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 shadow-xs text-center space-y-4">
+          <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
             <CheckCircle2 className="w-12 h-12" />
           </div>
           <div>
@@ -117,7 +117,7 @@ function OrderConfirmationContent() {
         </div>
 
         {/* Live Delivery Progress Tracker */}
-        <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm space-y-6">
+        <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xs space-y-6">
           <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
             <Truck className="w-5 h-5 text-heltron-red" />
             <span>Order & Installation Tracker</span>
@@ -172,7 +172,7 @@ function OrderConfirmationContent() {
         </div>
 
         {/* Order Details & Invoice Receipt */}
-        <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm space-y-6">
+        <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 gap-4">
             <div>
               <h3 className="text-base font-bold text-gray-900">Tax Invoice & Delivery Summary</h3>

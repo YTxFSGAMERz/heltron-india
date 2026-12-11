@@ -62,8 +62,8 @@ export default function MobileBottomNav() {
         >
           <div className={`w-13 h-13 rounded-full flex items-center justify-center shadow-[0_8px_20px_rgba(227,27,35,0.35)] border-[3.5px] border-white transition-all ${
             isCalculator
-              ? "bg-gradient-to-tr from-[#99000F] to-[#E31B23] ring-2 ring-[#E31B23]"
-              : "bg-gradient-to-tr from-[#C50014] to-[#E31B23] group-hover:scale-105"
+              ? "bg-linear-to-tr from-[#99000F] to-[#E31B23] ring-2 ring-[#E31B23]"
+              : "bg-linear-to-tr from-[#C50014] to-[#E31B23] group-hover:scale-105"
           }`}>
             <Calculator className="w-6 h-6 text-white stroke-[2.2]" />
           </div>
@@ -100,7 +100,7 @@ export default function MobileBottomNav() {
           <div className="p-1 rounded-xl relative">
             <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-2 bg-[#E31B23] text-white text-[9px] font-black min-w-4 h-4 px-1 rounded-full flex items-center justify-center shadow-sm animate-in zoom-in-75">
+              <span className="absolute -top-1 -right-2 bg-[#E31B23] text-white text-[9px] font-black min-w-4 h-4 px-1 rounded-full flex items-center justify-center shadow-xs animate-in zoom-in-75">
                 {totalItems > 99 ? "99+" : totalItems}
               </span>
             )}

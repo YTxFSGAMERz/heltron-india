@@ -78,7 +78,7 @@ export default function BecomeAPartnerPage() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-20">
+    <div className="bg-solarex-light min-h-screen font-sans pb-20">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -105,7 +105,7 @@ export default function BecomeAPartnerPage() {
           </div>
 
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#1A2A36]/10 text-[#1A2A36] flex items-center justify-center font-bold">
+            <div className="w-12 h-12 rounded-xl bg-solarex-slateDark/10 text-solarex-slateDark flex items-center justify-center font-bold">
               <Truck className="w-6 h-6" />
             </div>
             <div>
@@ -127,7 +127,7 @@ export default function BecomeAPartnerPage() {
 
         {/* 3 Partnership Tracks */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm space-y-3">
+          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs space-y-3">
             <div className="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-heltron-red font-bold">
               1
             </div>
@@ -160,7 +160,7 @@ export default function BecomeAPartnerPage() {
             </ul>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm space-y-3">
+          <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs space-y-3">
             <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-heltron-gold font-bold">
               3
             </div>
@@ -180,7 +180,7 @@ export default function BecomeAPartnerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Left Form (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-8 border border-gray-100 shadow-xs">
             {isSubmitted ? (
               <div className="text-center py-12 space-y-4">
                 <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto">
@@ -225,7 +225,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="e.g. Sri Balaji Battery World"
                       value={formData.businessName}
                       onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -237,7 +237,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="e.g. Ramesh Gowda"
                       value={formData.contactPerson}
                       onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -250,7 +250,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="9876543210"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -261,7 +261,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="ramesh@balajibatteries.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -273,7 +273,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="e.g. Mysuru / Hubballi / Bengaluru"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -282,7 +282,7 @@ export default function BecomeAPartnerPage() {
                     <select
                       value={formData.state}
                       onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     >
                       <option value="Karnataka">Karnataka</option>
                       <option value="Tamil Nadu">Tamil Nadu</option>
@@ -300,7 +300,7 @@ export default function BecomeAPartnerPage() {
                     <select
                       value={formData.partnerType}
                       onChange={(e) => setFormData({ ...formData, partnerType: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     >
                       <option value="retail_dealer">Authorised Retail Dealer (Counter Sales)</option>
                       <option value="city_distributor">City / District Distributor (Wholesale)</option>
@@ -313,7 +313,7 @@ export default function BecomeAPartnerPage() {
                     <select
                       value={formData.monthlyVolume}
                       onChange={(e) => setFormData({ ...formData, monthlyVolume: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     >
                       <option value="5-20">5 - 20 Units / month</option>
                       <option value="25-50">25 - 50 Units / month</option>
@@ -329,7 +329,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="e.g. Luminous, Exide, Microtek"
                       value={formData.existingBrands}
                       onChange={(e) => setFormData({ ...formData, existingBrands: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -340,7 +340,7 @@ export default function BecomeAPartnerPage() {
                       placeholder="Tell us about your showroom, service infrastructure, or target sales territory..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-semibold text-gray-900 focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
                 </div>
@@ -359,7 +359,7 @@ export default function BecomeAPartnerPage() {
 
           {/* Right Info Box (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs space-y-6">
               <h3 className="text-base font-bold text-gray-900 pb-3 border-b border-gray-100">
                 Heltron Dealer Support Desk
               </h3>

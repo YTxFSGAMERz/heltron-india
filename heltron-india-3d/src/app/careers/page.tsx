@@ -30,10 +30,10 @@ import {
   Calendar,
   Zap,
   Phone,
-  Linkedin,
   FileCheck2,
   Copy
 } from "lucide-react";
+import { Linkedin } from "@/components/SocialIcons";
 import { JOB_OPENINGS, JobPosition } from "@/data/jobs";
 import SolarexPageHeader from "@/components/SolarexPageHeader";
 import SolarexCallToAction from "@/components/SolarexCallToAction";
@@ -170,7 +170,7 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 font-sans pb-16">
+    <div className="min-h-screen bg-solarex-light text-gray-900 font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -193,7 +193,7 @@ export default function CareersPage() {
 
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
             <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">850+</div>
-            <div className="text-xs uppercase tracking-wider text-[#1A2A36] font-bold mb-1">Active Workforce</div>
+            <div className="text-xs uppercase tracking-wider text-solarex-slateDark font-bold mb-1">Active Workforce</div>
             <p className="text-xs text-gray-500">Talented engineers and technicians driving India&apos;s solar manufacturing.</p>
           </div>
 
@@ -205,7 +205,7 @@ export default function CareersPage() {
 
           <div className="bg-white rounded-2xl p-5 border border-gray-100 solarex-shadow">
             <div className="text-2xl sm:text-3xl font-bold text-gray-900 font-display">0 LTI</div>
-            <div className="text-xs uppercase tracking-wider text-[#1A2A36] font-bold mb-1">Zero-Accident Safety</div>
+            <div className="text-xs uppercase tracking-wider text-solarex-slateDark font-bold mb-1">Zero-Accident Safety</div>
             <p className="text-xs text-gray-500">Strict German robotic safety standards at the Nelamangala plant.</p>
           </div>
         </div>
@@ -215,7 +215,7 @@ export default function CareersPage() {
       <section id="culture" className="py-20 bg-slate-50 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-red-100 text-[#DF041A] uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-red-100 text-heltron-red uppercase tracking-wider mb-3">
               <Award className="w-4 h-4" />
               Workplace Culture &amp; Values
             </div>
@@ -231,8 +231,8 @@ export default function CareersPage() {
           {/* 4 Pillars of Workplace Culture */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
             {/* Pillar 1 */}
-            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-red-300 transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-red-50 text-[#DF041A] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-xs hover:shadow-md hover:border-red-300 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-red-50 text-heltron-red flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Safety &amp; Automation First</h3>
@@ -243,8 +243,8 @@ export default function CareersPage() {
             </div>
 
             {/* Pillar 2 */}
-            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group">
-              <div className="w-12 h-12 rounded-xl bg-blue-50 text-[#0048A8] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-xs hover:shadow-md hover:border-blue-300 transition-all group">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 text-heltron-blue flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Continuous Upskilling</h3>
@@ -255,7 +255,7 @@ export default function CareersPage() {
             </div>
 
             {/* Pillar 3 */}
-            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all group">
+            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all group">
               <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <Users className="w-6 h-6" />
               </div>
@@ -267,7 +267,7 @@ export default function CareersPage() {
             </div>
 
             {/* Pillar 4 */}
-            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md hover:border-amber-300 transition-all group">
+            <div className="bg-white p-7 rounded-2xl border border-gray-200 shadow-xs hover:shadow-md hover:border-amber-300 transition-all group">
               <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
                 <HeartPulse className="w-6 h-6" />
               </div>
@@ -280,7 +280,7 @@ export default function CareersPage() {
           </div>
 
           {/* Plant & Campus Life Feature Banner */}
-          <div className="bg-gradient-to-r from-slate-900 via-[#0B1B3D] to-slate-900 rounded-2xl p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
+          <div className="bg-linear-to-r from-slate-900 via-[#0B1B3D] to-slate-900 rounded-2xl p-8 sm:p-10 text-white shadow-xl relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold text-red-400 uppercase tracking-wider">
@@ -339,7 +339,7 @@ export default function CareersPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-gray-200 gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-[#0048A8] uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-heltron-blue uppercase tracking-wider mb-2">
                 <Briefcase className="w-3.5 h-3.5" />
                 Current Vacancies
               </div>
@@ -365,7 +365,7 @@ export default function CareersPage() {
                 placeholder="Search by job title, skill (e.g. Hadi, Electrochemical, Solar, PLC), or location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A] focus:border-transparent transition-all"
+                className="w-full pl-12 pr-4 py-3.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A] focus:border-transparent transition-all"
               />
               {searchTerm && (
                 <button
@@ -390,7 +390,7 @@ export default function CareersPage() {
                     onClick={() => setSelectedDepartment(dept)}
                     className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                       isActive
-                        ? "bg-[#DF041A] text-white shadow-sm"
+                        ? "bg-heltron-red text-white shadow-xs"
                         : "bg-gray-100 hover:bg-gray-200 text-gray-700"
                     }`}
                   >
@@ -407,12 +407,12 @@ export default function CareersPage() {
               {filteredJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="flex flex-col justify-between bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:border-red-400 transition-all group"
+                  className="flex flex-col justify-between bg-white border border-gray-200 rounded-2xl p-6 shadow-xs hover:shadow-lg hover:border-red-400 transition-all group"
                 >
                   <div>
                     {/* Header: Dept Badge & Type */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-[#DF041A] border border-red-100">
+                      <span className="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-red-50 text-heltron-red border border-red-100">
                         {job.department}
                       </span>
                       <span className="text-xs font-medium text-gray-500 flex items-center gap-1">
@@ -422,7 +422,7 @@ export default function CareersPage() {
                     </div>
 
                     {/* Job Title */}
-                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#DF041A] transition-colors leading-snug mb-2">
+                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-heltron-red transition-colors leading-snug mb-2">
                       {job.title}
                     </h3>
 
@@ -471,7 +471,7 @@ export default function CareersPage() {
                     </button>
                     <button
                       onClick={() => handleOpenJob(job, "apply")}
-                      className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#DF041A] hover:bg-[#C00316] text-white transition-all shadow-sm shadow-red-900/20 whitespace-nowrap"
+                      className="px-4 py-2.5 rounded-lg text-xs font-semibold bg-heltron-red hover:bg-heltron-red-hover text-white transition-all shadow-xs shadow-red-900/20 whitespace-nowrap"
                     >
                       Apply Now
                     </button>
@@ -501,10 +501,10 @@ export default function CareersPage() {
       </section>
 
       {/* 4. SECTION 3 & 4: GENERAL TALENT POOL / SPONTANEOUS APPLICATION */}
-      <section className="py-16 bg-gradient-to-b from-slate-50 to-gray-100 border-t border-gray-200">
+      <section className="py-16 bg-linear-to-b from-slate-50 to-gray-100 border-t border-gray-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 sm:p-10 shadow-sm text-center">
-            <div className="w-14 h-14 bg-red-50 text-[#DF041A] rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8 sm:p-10 shadow-xs text-center">
+            <div className="w-14 h-14 bg-red-50 text-heltron-red rounded-2xl flex items-center justify-center mx-auto mb-4">
               <Mail className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-bold text-gray-900 mb-2">
@@ -515,7 +515,7 @@ export default function CareersPage() {
               Submit your profile to our talent pool or email us directly at{" "}
               <a
                 href="mailto:careers@heltronindia.com"
-                className="font-bold text-[#DF041A] hover:underline"
+                className="font-bold text-heltron-red hover:underline"
               >
                 careers@heltronindia.com
               </a>
@@ -535,18 +535,18 @@ export default function CareersPage() {
                   placeholder="Enter your email address"
                   value={spontaneousEmail}
                   onChange={(e) => setSpontaneousEmail(e.target.value)}
-                  className="flex-1 px-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                  className="flex-1 px-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                 />
                 <input
                   type="text"
                   placeholder="Target Role / Domain"
                   value={spontaneousRole}
                   onChange={(e) => setSpontaneousRole(e.target.value)}
-                  className="sm:w-44 px-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                  className="sm:w-44 px-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 rounded-xl bg-[#DF041A] hover:bg-[#C00316] text-white font-semibold text-sm transition-all shadow-sm shrink-0"
+                  className="px-6 py-3 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white font-semibold text-sm transition-all shadow-xs shrink-0"
                 >
                   Join Pool
                 </button>
@@ -558,12 +558,12 @@ export default function CareersPage() {
 
       {/* 5. INTERACTIVE JOB APPLICATION & DETAILS MODAL */}
       {activeModalJob && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 animate-fadeIn">
           <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
             {/* Modal Header */}
             <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between z-10">
               <div>
-                <span className="text-xs font-bold text-[#DF041A] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-heltron-red uppercase tracking-wider block">
                   {activeModalJob.department}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight">
@@ -604,7 +604,7 @@ export default function CareersPage() {
                       </span>
                       <button
                         onClick={handleCopyTicket}
-                        className="inline-flex items-center gap-1 text-xs text-[#DF041A] font-semibold hover:underline"
+                        className="inline-flex items-center gap-1 text-xs text-heltron-red font-semibold hover:underline"
                       >
                         {copiedTicket ? (
                           <>
@@ -617,7 +617,7 @@ export default function CareersPage() {
                         )}
                       </button>
                     </div>
-                    <div className="text-xl font-mono font-bold text-gray-900 tracking-wide text-center py-1 bg-white rounded border border-gray-200">
+                    <div className="text-xl font-mono font-bold text-gray-900 tracking-wide text-center py-1 bg-white rounded-sm border border-gray-200">
                       {applicationTicketId}
                     </div>
 
@@ -663,7 +663,7 @@ export default function CareersPage() {
                       onClick={() => setModalMode("apply")}
                       className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
                         modalMode === "apply"
-                          ? "border-[#DF041A] text-[#DF041A]"
+                          ? "border-heltron-red text-heltron-red"
                           : "border-transparent text-gray-500 hover:text-gray-800"
                       }`}
                     >
@@ -673,7 +673,7 @@ export default function CareersPage() {
                       onClick={() => setModalMode("details")}
                       className={`pb-3 px-4 text-sm font-semibold border-b-2 transition-all ${
                         modalMode === "details"
-                          ? "border-[#DF041A] text-[#DF041A]"
+                          ? "border-heltron-red text-heltron-red"
                           : "border-transparent text-gray-500 hover:text-gray-800"
                       }`}
                     >
@@ -721,7 +721,7 @@ export default function CareersPage() {
                         <ul className="space-y-2">
                           {activeModalJob.requirements.map((req, i) => (
                             <li key={i} className="flex items-start gap-2">
-                              <Check className="w-4 h-4 text-[#DF041A] shrink-0 mt-0.5" />
+                              <Check className="w-4 h-4 text-heltron-red shrink-0 mt-0.5" />
                               <span>{req}</span>
                             </li>
                           ))}
@@ -731,7 +731,7 @@ export default function CareersPage() {
                       <div className="pt-4 border-t border-gray-200 flex justify-end">
                         <button
                           onClick={() => setModalMode("apply")}
-                          className="px-6 py-2.5 rounded-lg bg-[#DF041A] hover:bg-[#C00316] text-white font-semibold text-xs transition-all shadow-md"
+                          className="px-6 py-2.5 rounded-lg bg-heltron-red hover:bg-heltron-red-hover text-white font-semibold text-xs transition-all shadow-md"
                         >
                           Proceed to Apply Now
                         </button>
@@ -757,7 +757,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, fullName: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           />
                         </div>
 
@@ -773,7 +773,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, email: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           />
                         </div>
                       </div>
@@ -791,7 +791,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, phone: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           />
                         </div>
 
@@ -806,7 +806,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, currentCompany: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           />
                         </div>
                       </div>
@@ -821,7 +821,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, experience: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           >
                             <option value="1-2 years">1-2 years</option>
                             <option value="3-5 years">3-5 years</option>
@@ -839,7 +839,7 @@ export default function CareersPage() {
                             onChange={(e) =>
                               setCandidateForm({ ...candidateForm, noticePeriod: e.target.value })
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                            className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                           >
                             <option value="Immediate">Immediate / Serving Notice</option>
                             <option value="15 Days">15 Days</option>
@@ -860,7 +860,7 @@ export default function CareersPage() {
                           onChange={(e) =>
                             setCandidateForm({ ...candidateForm, linkedinUrl: e.target.value })
                           }
-                          className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                          className="w-full px-3.5 py-2.5 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                         />
                       </div>
 
@@ -908,7 +908,7 @@ export default function CareersPage() {
                           onChange={(e) =>
                             setCandidateForm({ ...candidateForm, coverNote: e.target.value })
                           }
-                          className="w-full px-3.5 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#DF041A]"
+                          className="w-full px-3.5 py-2 text-xs bg-gray-50 border border-gray-300 rounded-lg focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#DF041A]"
                         />
                       </div>
 
@@ -923,7 +923,7 @@ export default function CareersPage() {
                         </button>
                         <button
                           type="submit"
-                          className="px-6 py-2.5 rounded-lg bg-[#DF041A] hover:bg-[#C00316] text-white font-semibold text-xs transition-all shadow-md shadow-red-900/20"
+                          className="px-6 py-2.5 rounded-lg bg-heltron-red hover:bg-heltron-red-hover text-white font-semibold text-xs transition-all shadow-md shadow-red-900/20"
                         >
                           Submit Application
                         </button>

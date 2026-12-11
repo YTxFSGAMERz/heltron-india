@@ -26,7 +26,7 @@ export default function StoreLocatorPage() {
   });
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -49,7 +49,7 @@ export default function StoreLocatorPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search by City, Pincode (e.g. 562130), or State..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23] text-sm"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23] text-sm"
             />
           </div>
 
@@ -64,8 +64,8 @@ export default function StoreLocatorPage() {
                 onClick={() => setFilterType(f.id as any)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                   filterType === f.id
-                    ? "bg-[#1A2A36] text-white shadow-sm"
-                    : "bg-[#F0F4F9] text-gray-700 hover:bg-gray-200"
+                    ? "bg-solarex-slateDark text-white shadow-xs"
+                    : "bg-solarex-light text-gray-700 hover:bg-gray-200"
                 }`}
               >
                 {f.label}
@@ -83,7 +83,7 @@ export default function StoreLocatorPage() {
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded bg-[#E31B23]/10 text-[#E31B23] border border-[#E31B23]/20">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-sm bg-[#E31B23]/10 text-[#E31B23] border border-[#E31B23]/20">
                     {d.type === "both" ? "Sales & Service Hub" : d.type === "dealer" ? "Authorized Dealer" : "Service Center"}
                   </span>
                   <span className="text-xs font-mono font-bold text-gray-400">PIN: {d.pincode}</span>
@@ -111,7 +111,7 @@ export default function StoreLocatorPage() {
               <div className="mt-6 pt-4 border-t border-gray-100 flex gap-2">
                 <a
                   href={`tel:${d.phone.replace(/\s+/g, "")}`}
-                  className="flex-1 bg-[#E31B23] hover:bg-[#C50014] text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-sm"
+                  className="flex-1 bg-[#E31B23] hover:bg-[#C50014] text-white text-xs font-bold py-2.5 rounded-xl transition text-center flex items-center justify-center gap-1.5 shadow-xs"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call {d.phone}</span>
@@ -120,7 +120,7 @@ export default function StoreLocatorPage() {
                   href={`https://maps.google.com/?q=${encodeURIComponent(`${d.name} ${d.address} ${d.city}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 bg-[#1A2A36] hover:bg-black text-white rounded-xl flex items-center justify-center transition"
+                  className="px-3 bg-solarex-slateDark hover:bg-black text-white rounded-xl flex items-center justify-center transition"
                   title="Directions"
                 >
                   <Navigation className="w-3.5 h-3.5 text-[#E31B23]" />

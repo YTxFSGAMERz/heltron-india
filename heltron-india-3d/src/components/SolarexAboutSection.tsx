@@ -16,7 +16,7 @@ export default function SolarexAboutSection() {
                 alt="Heltron Automated Battery Assembly Line in Nelamangala"
                 className="w-full h-[460px] sm:h-[540px] object-cover hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A2A36]/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#1A2A36]/60 via-transparent to-transparent" />
             </div>
 
             {/* Overlapping Floating Experience Badge (Solarex Signature) */}
@@ -41,7 +41,7 @@ export default function SolarexAboutSection() {
                 <span className="w-6 h-0.5 bg-[#E31B23] inline-block" />
                 About Heltron Batteries India
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#253745] font-display leading-[1.18]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-bold text-solarex-dark font-display leading-[1.18]">
                 India&apos;s Heavy-Duty Tubular <span className="text-[#E31B23]">Energy Storage</span> Solutions
               </h2>
             </div>
@@ -53,12 +53,12 @@ export default function SolarexAboutSection() {
             {/* Two Key Feature Points */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
               
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F0F4F9] border border-gray-100">
-                <div className="w-12 h-12 rounded-lg bg-white text-[#E31B23] shadow-sm flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-solarex-light border border-gray-100">
+                <div className="w-12 h-12 rounded-lg bg-white text-[#E31B23] shadow-xs flex items-center justify-center shrink-0">
                   <BatteryCharging className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-[#253745]">
+                  <h4 className="text-sm font-bold text-solarex-dark">
                     Hadi 100-Bar Spine
                   </h4>
                   <p className="text-xs text-gray-500 leading-relaxed">
@@ -67,12 +67,12 @@ export default function SolarexAboutSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#F0F4F9] border border-gray-100">
-                <div className="w-12 h-12 rounded-lg bg-white text-[#E31B23] shadow-sm flex items-center justify-center shrink-0">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-solarex-light border border-gray-100">
+                <div className="w-12 h-12 rounded-lg bg-white text-[#E31B23] shadow-xs flex items-center justify-center shrink-0">
                   <Award className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-[#253745]">
+                  <h4 className="text-sm font-bold text-solarex-dark">
                     Ghar Ki Roshni
                   </h4>
                   <p className="text-xs text-gray-500 leading-relaxed">

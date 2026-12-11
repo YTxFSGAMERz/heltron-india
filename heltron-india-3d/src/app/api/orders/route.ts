@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/firebase";
-import { collection, addDoc, getDocs, query, where, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export async function POST(request: Request) {
   try {
@@ -43,48 +43,10 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const orderId = searchParams.get("orderId");
-
-  if (!orderId) {
-    return NextResponse.json(
-      { success: false, error: "orderId is required" },
-      { status: 400 }
-    );
-  }
-
-  try {
-    const q = query(collection(db, "orders"), where("orderId", "==", orderId));
-    const snapshot = await getDocs(q);
-
-    if (snapshot.empty) {
-      return NextResponse.json({
-        success: true,
-        found: false,
-        order: {
-          orderId,
-          status: "DISPATCHED",
-          estimatedDelivery: "Tomorrow by 2:00 PM",
-        },
-      });
-    }
-
-    const doc = snapshot.docs[0];
-    return NextResponse.json({
-      success: true,
-      found: true,
-      order: { id: doc.id, ...doc.data() },
-    });
-  } catch {
-    return NextResponse.json({
-      success: true,
-      found: true,
-      order: {
-        orderId,
-        status: "PROCESSING_DISPATCH",
-        estimatedDelivery: "Tomorrow by 2:00 PM",
-      },
-    });
-  }
+// Order records contain customer PII; a public order ID is not authentication.
+export async function GET() {
+  return NextResponse.json(
+    { success: false, error: "Authenticated order lookup is required." },
+    { status: 403, headers: { "Cache-Control": "no-store" } }
+  );
 }

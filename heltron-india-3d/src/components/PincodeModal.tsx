@@ -39,7 +39,7 @@ export default function PincodeModal({ isOpen, onClose, onSelectPincode, current
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-fadeIn">
       <div className="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-gray-100 max-h-[90vh] overflow-y-auto pb-safe animate-in slide-in-from-bottom duration-300">
         {/* iOS Native Bottom Sheet Drag Handle */}
         <div className="w-12 h-1.5 bg-gray-300 rounded-full mx-auto my-2.5 sm:hidden" />
@@ -78,7 +78,7 @@ export default function PincodeModal({ isOpen, onClose, onSelectPincode, current
                 value={inputPin}
                 onChange={(e) => setInputPin(e.target.value.replace(/\D/g, ""))}
                 placeholder="e.g. 560082"
-                className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-heltron-red/30 focus:border-heltron-red text-sm font-semibold tracking-wider"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-hidden focus:ring-2 focus:ring-heltron-red/30 focus:border-heltron-red text-sm font-semibold tracking-wider"
               />
               <button
                 type="submit"
@@ -130,7 +130,7 @@ export default function PincodeModal({ isOpen, onClose, onSelectPincode, current
               {result.isServiceable && (
                 <button
                   onClick={handleApply}
-                  className="w-full mt-2 bg-heltron-charcoal hover:bg-black text-white py-2.5 rounded-xl text-xs font-bold transition shadow-sm"
+                  className="w-full mt-2 bg-heltron-charcoal hover:bg-black text-white py-2.5 rounded-xl text-xs font-bold transition shadow-xs"
                 >
                   Deliver to this Location
                 </button>

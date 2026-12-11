@@ -69,7 +69,7 @@ export default function BlogsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+    <div className="min-h-screen bg-solarex-light text-gray-900 pb-20 font-sans">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -91,7 +91,7 @@ export default function BlogsPage() {
               placeholder="Search topics (e.g., PM Surya Ghar, tall tubular, C10 vs C20, BESCOM)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-10 py-3 rounded-xl bg-[#F0F4F9] text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23]"
+              className="w-full pl-11 pr-10 py-3 rounded-xl bg-solarex-light text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-medium border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-[#E31B23]/20 focus:border-[#E31B23]"
             />
             {searchQuery && (
               <button
@@ -110,8 +110,8 @@ export default function BlogsPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${
                   selectedCategory === cat
-                    ? "bg-[#1A2A36] text-white shadow-sm"
-                    : "bg-[#F0F4F9] text-gray-600 hover:bg-gray-200"
+                    ? "bg-solarex-slateDark text-white shadow-xs"
+                    : "bg-solarex-light text-gray-600 hover:bg-gray-200"
                 }`}
               >
                 {cat}
@@ -131,7 +131,7 @@ export default function BlogsPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 selectedCategory === cat
-                  ? "bg-heltron-red text-white shadow-sm"
+                  ? "bg-heltron-red text-white shadow-xs"
                   : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
               }`}
             >
@@ -142,7 +142,7 @@ export default function BlogsPage() {
 
         {/* Featured Article Hero Banner (Shown when no search query and on ALL or Solar) */}
         {!searchQuery && (selectedCategory === "ALL" || selectedCategory === "Solar Energy") && (
-          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs hover:shadow-md transition-shadow">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               <div className="lg:col-span-7 relative h-72 lg:h-auto min-h-[320px] bg-gray-100">
                 <img
@@ -246,7 +246,7 @@ export default function BlogsPage() {
               {filteredPosts.map((post) => (
                 <article
                   key={post.slug}
-                  className="bg-white rounded-2xl border border-gray-200 hover:border-red-300 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden group"
+                  className="bg-white rounded-2xl border border-gray-200 hover:border-red-300 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group"
                 >
                   <Link href={`/blogs/${post.slug}`} className="relative h-48 w-full bg-gray-100 overflow-hidden block">
                     <img
@@ -286,7 +286,7 @@ export default function BlogsPage() {
                         {post.tags.slice(0, 3).map((tag, i) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600"
+                            className="px-2 py-0.5 rounded-sm text-[10px] font-medium bg-gray-100 text-gray-600"
                           >
                             #{tag}
                           </span>
@@ -315,7 +315,7 @@ export default function BlogsPage() {
         </section>
 
         {/* Newsletter Subscription Box */}
-        <section className="bg-gradient-to-br from-gray-900 to-[#1E293B] rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
+        <section className="bg-linear-to-br from-gray-900 to-[#1E293B] rounded-2xl p-8 sm:p-12 text-white relative overflow-hidden">
           <div className="max-w-2xl relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 text-red-400 font-bold text-xs mb-3">
               <Mail className="w-3.5 h-3.5" />
@@ -342,7 +342,7 @@ export default function BlogsPage() {
                   placeholder="Enter your email address..."
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 text-white placeholder-gray-400 border border-white/20 text-xs focus:outline-none focus:ring-2 focus:ring-red-500 flex-1"
+                  className="px-4 py-2.5 rounded-xl bg-white/10 text-white placeholder-gray-400 border border-white/20 text-xs focus:outline-hidden focus:ring-2 focus:ring-red-500 flex-1"
                 />
                 <button
                   type="submit"

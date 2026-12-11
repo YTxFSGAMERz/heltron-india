@@ -1,6 +1,59 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-solarex-green: #32c36c;
+  --color-solarex-greenDark: #26a65b;
+  --color-solarex-greenLight: #e8f8f0;
+  --color-solarex-slate: #2b3e4b;
+  --color-solarex-slateDark: #1a2a36;
+  --color-solarex-dark: #253745;
+  --color-solarex-light: #f0f4f9;
+  --color-solarex-muted: #757f95;
+
+  --color-heltron-red: #df041a;
+  --color-heltron-red-dark: #a80000;
+  --color-heltron-red-hover: #c00316;
+  --color-heltron-red-light: #fff1f2;
+
+  --color-heltron-blue: #0048a8;
+  --color-heltron-blue-dark: #0b1b3d;
+  --color-heltron-blue-light: #e0edff;
+
+  --color-heltron-gold: #f59e0b;
+  --color-heltron-gold-light: #fef3c7;
+
+  --color-heltron-charcoal: #1f2428;
+  --color-heltron-charcoal-light: #4b5563;
+
+  --color-heltron-surface: #f8f9fa;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Rubik', 'Plus Jakarta Sans', sans-serif;
+
+  --shadow-glow: 0 0 25px rgba(223, 4, 26, 0.25);
+  --shadow-card:
+    0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
+  --shadow-solarex: 0 0 40px 5px rgba(0, 0, 0, 0.05);
+  --shadow-solarexHover: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 :root {
   --primary: #DF041A;

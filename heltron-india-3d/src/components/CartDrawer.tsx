@@ -23,7 +23,7 @@ export default function CartDrawer() {
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
         onClick={() => setIsCartDrawerOpen(false)}
       />
 
@@ -101,14 +101,14 @@ export default function CartDrawer() {
                       <div className="flex items-center gap-2 bg-white rounded-lg p-1 border border-gray-200">
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                          className="w-6 h-6 rounded hover:bg-gray-100 flex items-center justify-center text-gray-600"
+                          className="w-6 h-6 rounded-sm hover:bg-gray-100 flex items-center justify-center text-gray-600"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
                         <span className="text-xs font-bold px-1">{item.quantity}</span>
                         <button
                           onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                          className="w-6 h-6 rounded hover:bg-gray-100 flex items-center justify-center text-gray-600"
+                          className="w-6 h-6 rounded-sm hover:bg-gray-100 flex items-center justify-center text-gray-600"
                         >
                           <Plus className="w-3 h-3" />
                         </button>

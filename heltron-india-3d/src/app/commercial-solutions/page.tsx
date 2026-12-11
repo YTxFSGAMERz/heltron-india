@@ -369,7 +369,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
       />
 
       {/* Enterprise Executive Overview Strip */}
-      <section className="bg-[#1A2A36] text-white py-12 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
+      <section className="bg-solarex-slateDark text-white py-12 px-4 sm:px-8 border-b border-white/10 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto relative z-10">
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -428,9 +428,9 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     alt={CORPORATE_MEDIA.dataCenterUps.alt}
                     className="w-full h-48 sm:h-52 object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 text-left">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-[#0052CC] text-white uppercase tracking-wider mb-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold bg-[#0052CC] text-white uppercase tracking-wider mb-1">
                       Online UPS High-Density Rack
                     </span>
                     <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
@@ -446,9 +446,9 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     alt={CORPORATE_MEDIA.solarCommercial.alt}
                     className="w-full h-48 sm:h-52 object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
                   <div className="absolute bottom-3 left-3 right-3 text-left">
-                    <span className="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-600 text-white uppercase tracking-wider mb-1">
+                    <span className="inline-block px-2 py-0.5 rounded-sm text-[10px] font-bold bg-amber-600 text-white uppercase tracking-wider mb-1">
                       Commercial Solar EPC
                     </span>
                     <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
@@ -464,7 +464,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
 
           {/* Trust Stats Bar */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
-            <div className="bg-white/5 backdrop-blur border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
               <div className="flex items-center gap-2 text-heltron-red text-xs font-black uppercase tracking-wider mb-1">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <span>Availability SLA</span>
@@ -475,7 +475,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <p className="text-[11px] text-gray-400 mt-1">Zero downtime for critical mission compute</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
               <div className="flex items-center gap-2 text-emerald-400 text-xs font-black uppercase tracking-wider mb-1">
                 <Zap className="w-4 h-4 shrink-0" />
                 <span>3-Phase Topology</span>
@@ -486,7 +486,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <p className="text-[11px] text-gray-400 mt-1">N+1 parallel modular scalable architecture</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
               <div className="flex items-center gap-2 text-amber-400 text-xs font-black uppercase tracking-wider mb-1">
                 <Sun className="w-4 h-4 shrink-0" />
                 <span>Solar C&I Turnkey</span>
@@ -497,7 +497,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <p className="text-[11px] text-gray-400 mt-1">Bifacial Tier-1 arrays with CAPEX & OPEX models</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-5 rounded-2xl hover:border-heltron-red/40 transition">
               <div className="flex items-center gap-2 text-blue-400 text-xs font-black uppercase tracking-wider mb-1">
                 <Cpu className="w-4 h-4 shrink-0" />
                 <span>Telemetry Control</span>
@@ -558,7 +558,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
         <div className="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden transition-all duration-300">
           
           {/* Top Banner of Selected Vertical */}
-          <div className="bg-gradient-to-r from-[#0B1E3D] via-[#11294F] to-[#0B1E3D] text-white p-6 sm:p-10 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="bg-linear-to-r from-[#0B1E3D] via-[#11294F] to-[#0B1E3D] text-white p-6 sm:p-10 border-b border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 bg-emerald-500/20 px-3 py-1 rounded-md border border-emerald-500/30">
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -652,7 +652,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <div className="lg:col-span-6 bg-slate-900 text-white rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">Recommended Topology</span>
-                  <span className="text-[10px] px-2 py-0.5 bg-white/10 rounded text-gray-300">BIS IS 13369 / IEC 62040</span>
+                  <span className="text-[10px] px-2 py-0.5 bg-white/10 rounded-sm text-gray-300">BIS IS 13369 / IEC 62040</span>
                 </div>
                 <div className="space-y-1">
                   <div className="text-xs text-gray-400">Power Architecture:</div>
@@ -700,7 +700,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
             </div>
             <a
               href="tel:18004257890"
-              className="bg-white border border-gray-300 hover:border-heltron-red text-gray-900 hover:text-heltron-red px-4 py-3 rounded-xl font-bold text-xs flex items-center gap-2 shadow-sm transition"
+              className="bg-white border border-gray-300 hover:border-heltron-red text-gray-900 hover:text-heltron-red px-4 py-3 rounded-xl font-bold text-xs flex items-center gap-2 shadow-xs transition"
             >
               <PhoneCall className="w-4 h-4 text-heltron-red" />
               <span>1800-425-7890</span>
@@ -717,12 +717,12 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
             >
               <div>
                 {/* Product Header */}
-                <div className="p-6 sm:p-7 border-b border-gray-100 bg-gradient-to-b from-gray-50 to-white">
+                <div className="p-6 sm:p-7 border-b border-gray-100 bg-linear-to-b from-gray-50 to-white">
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded bg-[#0B1E3D] text-white">
+                    <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-sm bg-[#0B1E3D] text-white">
                       {prod.series}
                     </span>
-                    <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-sm border border-emerald-200">
                       {prod.warranty}
                     </span>
                   </div>
@@ -783,7 +783,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <div className="p-6 sm:p-7 pt-0 space-y-3">
                 <button
                   onClick={() => handleDownloadDatasheet(prod)}
-                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-xs"
                 >
                   <Download className="w-4 h-4 text-emerald-400" />
                   <span>Download Engineering Datasheet (PDF)</span>
@@ -848,7 +848,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                 id={`${compId}-sector-select`}
                 value={sector}
                 onChange={(e) => setSector(e.target.value)}
-                className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#0052CC] shadow-sm"
+                className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-[#0052CC] shadow-xs"
               >
                 <option>Data Centers & Server Infrastructure</option>
                 <option>Healthcare & Diagnostic Imaging</option>
@@ -861,7 +861,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
             </div>
 
             {/* 2. Facility Connected Load Slider (10 kVA to 250 kVA) */}
-            <div className="space-y-3 bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+            <div className="space-y-3 bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
               <div className="flex items-center justify-between">
                 <label htmlFor={`${compId}-load-slider`} className="text-xs font-black text-gray-700 uppercase tracking-wider">
                   Facility Connected Load:
@@ -942,7 +942,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold">3-Phase 415V AC</span>
                     {loadKVA > 15 && (
-                      <span className="text-[9px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded">
+                      <span className="text-[9px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded-sm">
                         Recommended
                       </span>
                     )}
@@ -983,7 +983,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     type="checkbox"
                     checked={needSnmp}
                     onChange={(e) => setNeedSnmp(e.target.checked)}
-                    className="rounded text-heltron-red focus:ring-heltron-red"
+                    className="rounded-sm text-heltron-red focus:ring-heltron-red"
                   />
                   <div>
                     <span className="font-bold text-gray-800">SNMP Web Card &amp; Modbus BMS Telemetry</span>
@@ -996,7 +996,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     type="checkbox"
                     checked={needIsolation}
                     onChange={(e) => setNeedIsolation(e.target.checked)}
-                    className="rounded text-heltron-red focus:ring-heltron-red"
+                    className="rounded-sm text-heltron-red focus:ring-heltron-red"
                   />
                   <div>
                     <span className="font-bold text-gray-800">Built-in Galvanic Medical Isolation Transformer</span>
@@ -1009,7 +1009,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     type="checkbox"
                     checked={needDgSync}
                     onChange={(e) => setNeedDgSync(e.target.checked)}
-                    className="rounded text-heltron-red focus:ring-heltron-red"
+                    className="rounded-sm text-heltron-red focus:ring-heltron-red"
                   />
                   <div>
                     <span className="font-bold text-gray-800">Automated Diesel Generator AMF Synchronizer</span>
@@ -1022,7 +1022,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                     type="checkbox"
                     checked={needSolarTieIn}
                     onChange={(e) => setNeedSolarTieIn(e.target.checked)}
-                    className="rounded text-heltron-red focus:ring-heltron-red"
+                    className="rounded-sm text-heltron-red focus:ring-heltron-red"
                   />
                   <div>
                     <span className="font-bold text-gray-800">Commercial Solar DC Bus Hybrid Integration</span>
@@ -1090,7 +1090,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               </div>
 
               {/* Financial & Environmental ROI Banner */}
-              <div className="bg-gradient-to-r from-emerald-900 to-slate-900 text-white p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="bg-linear-to-r from-emerald-900 to-slate-900 text-white p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="text-[10px] text-emerald-400 uppercase font-black tracking-wider">
                     Estimated Budget Investment
@@ -1134,7 +1134,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="e.g. Wipro Infrastructure Ltd."
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1149,7 +1149,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       title="Enter a valid 15-character Indian GSTIN"
                       value={gstin}
                       onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-mono uppercase focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 font-mono uppercase focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1162,7 +1162,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="e.g. Rajesh Nair"
                       value={contactPerson}
                       onChange={(e) => setContactPerson(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1174,7 +1174,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="e.g. Chief Electrical Engineer / GM Projects"
                       value={designation}
                       onChange={(e) => setDesignation(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1187,7 +1187,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="name@company.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1200,7 +1200,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="+91 98765 43210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
                 </div>
@@ -1215,7 +1215,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="e.g. Peenya, Bengaluru - 560058"
                       value={cityPincode}
                       onChange={(e) => setCityPincode(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
 
@@ -1227,7 +1227,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
                       placeholder="e.g. Existing 125kVA Kirloskar DG sync required"
                       value={projectNotes}
                       onChange={(e) => setProjectNotes(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0052CC]"
+                      className="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-900 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#0052CC]"
                     />
                   </div>
                 </div>
@@ -1255,7 +1255,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
               <div className="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-6 sm:p-8 space-y-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>RFQ Successfully Registered</span>
                     </div>
@@ -1269,7 +1269,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
 
                   <button
                     onClick={() => window.print()}
-                    className="p-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white text-gray-700 flex items-center gap-1 text-xs font-bold shrink-0 shadow-sm"
+                    className="p-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white text-gray-700 flex items-center gap-1 text-xs font-bold shrink-0 shadow-xs"
                     title="Print Docket"
                   >
                     <Printer className="w-4 h-4" />
@@ -1333,7 +1333,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
       {/* SECTION 4: INDUSTRIAL COMPLIANCE & MANUFACTURING CREDENTIALS              */}
       {/* ========================================================================= */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-24">
-        <div className="bg-gradient-to-r from-slate-900 via-[#0B1E3D] to-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl space-y-8">
+        <div className="bg-linear-to-r from-slate-900 via-[#0B1E3D] to-slate-900 text-white rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl space-y-8">
           <div className="max-w-2xl space-y-2">
             <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Manufacturing Quality Standards</span>
             <h3 className="text-2xl sm:text-3xl font-black font-display text-white">
@@ -1370,7 +1370,7 @@ Website: https://heltronindia.com | Direct B2B Line: 1800-425-7890
       {/* TECHNICAL DATASHEET MODAL (ON-SCREEN INSPECTOR)                            */}
       {/* ========================================================================= */}
       {activeDatasheetProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200 p-6 sm:p-8 space-y-6">
             
             <div className="flex items-start justify-between border-b border-gray-100 pb-4">

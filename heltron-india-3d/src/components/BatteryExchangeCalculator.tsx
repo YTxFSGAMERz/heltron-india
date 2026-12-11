@@ -68,7 +68,7 @@ export default function BatteryExchangeCalculator() {
         </div>
 
         {/* Interactive Exchange Card */}
-        <div className="bg-[#FAFBFD] rounded-3xl border border-gray-200 p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-[#FAFBFD] rounded-3xl border border-gray-200 p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left: Battery Picker (7 Cols) */}
           <div className="lg:col-span-7 space-y-6">
@@ -84,7 +84,7 @@ export default function BatteryExchangeCalculator() {
                     onClick={() => setSelectedScrapId(opt.id)}
                     className={`p-3.5 rounded-2xl border text-left transition flex items-center gap-3 ${
                       selectedScrapId === opt.id
-                        ? "border-emerald-600 bg-emerald-50/50 shadow-sm ring-1 ring-emerald-600"
+                        ? "border-emerald-600 bg-emerald-50/50 shadow-xs ring-1 ring-emerald-600"
                         : "border-gray-200 bg-white hover:border-gray-300"
                     }`}
                   >

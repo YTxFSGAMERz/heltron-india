@@ -1,10 +1,7 @@
 import React from "react";
 import Link from "next/link";
+import { Instagram, Linkedin, Facebook, Youtube } from "./SocialIcons";
 import { 
-  Instagram, 
-  Linkedin, 
-  Facebook, 
-  Youtube, 
   Smartphone,
   Phone,
   Mail,
@@ -199,7 +196,7 @@ export default function Footer() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {/* 1. Make in India */}
-            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-emerald-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-2xs hover:border-emerald-500/60 hover:shadow-xs transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                 <span className="text-xl">🇮🇳</span>
               </div>
@@ -210,7 +207,7 @@ export default function Footer() {
             </div>
 
             {/* 2. ISO 9001:2015 & ISO 14001:2015 */}
-            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-blue-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-2xs hover:border-blue-500/60 hover:shadow-xs transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 text-[#0052CC] font-black text-xs group-hover:scale-105 transition-transform">
                 ISO
               </div>
@@ -221,7 +218,7 @@ export default function Footer() {
             </div>
 
             {/* 3. BIS Certified IS 13369 / IS 16046 */}
-            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-red-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-2xs hover:border-red-500/60 hover:shadow-xs transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-red-50 border border-red-100 flex items-center justify-center shrink-0 text-heltron-red font-black text-xs group-hover:scale-105 transition-transform">
                 ISI
               </div>
@@ -232,7 +229,7 @@ export default function Footer() {
             </div>
 
             {/* 4. MNRE Approved */}
-            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-amber-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-2xs hover:border-amber-500/60 hover:shadow-xs transition-all duration-200 flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-600 font-black text-xs group-hover:scale-105 transition-transform">
                 MNRE
               </div>
@@ -243,7 +240,7 @@ export default function Footer() {
             </div>
 
             {/* 5. CPCB EPR Certified */}
-            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-teal-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group col-span-2 sm:col-span-1">
+            <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-2xs hover:border-teal-500/60 hover:shadow-xs transition-all duration-200 flex items-center gap-3 group col-span-2 sm:col-span-1">
               <div className="w-10 h-10 rounded-lg bg-teal-50 border border-teal-100 flex items-center justify-center shrink-0 text-teal-700 font-black text-xs group-hover:scale-105 transition-transform">
                 EPR
               </div>
@@ -263,33 +260,33 @@ export default function Footer() {
               <span>100% Secure &amp; Encrypted Payments:</span>
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-gray-800 shadow-xs flex items-center gap-1.5">
+              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-gray-800 shadow-2xs flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse" />
                 UPI (GPay • PhonePe • Paytm)
               </span>
-              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-[#0052CC] shadow-xs">
+              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-[#0052CC] shadow-2xs">
                 RuPay
               </span>
-              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-[#1A1F71] shadow-xs">
+              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-[#1A1F71] shadow-2xs">
                 VISA
               </span>
-              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-gray-800 shadow-xs flex items-center gap-1.5">
+              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-extrabold text-gray-800 shadow-2xs flex items-center gap-1.5">
                 <span className="flex -space-x-1">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#EB001B] inline-block opacity-90" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F79E1B] inline-block opacity-90" />
                 </span>
                 MasterCard
               </span>
-              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-semibold text-gray-700 shadow-xs">
+              <span className="bg-white px-2.5 py-1.5 rounded-lg border border-gray-200 text-[10px] font-semibold text-gray-700 shadow-2xs">
                 NetBanking (50+ Banks)
               </span>
-              <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-[10px] font-bold shadow-xs">
+              <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-[10px] font-bold shadow-2xs">
                 No-Cost EMI Available
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-gray-600 bg-white px-3 py-1.5 rounded-lg border border-gray-200 shadow-xs shrink-0">
+          <div className="flex items-center gap-2 text-[11px] text-gray-600 bg-white px-3 py-1.5 rounded-lg border border-gray-200 shadow-2xs shrink-0">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span className="font-medium">256-Bit SSL Encrypted Checkout</span>
           </div>
@@ -307,7 +304,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Heltron on LinkedIn"
-                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#0077B5] hover:border-[#0077B5] transition shadow-xs hover:scale-105"
+                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#0077B5] hover:border-[#0077B5] transition shadow-2xs hover:scale-105"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -316,7 +313,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Heltron on Instagram (@heltron.india)"
-                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:border-transparent transition shadow-xs hover:scale-105"
+                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-linear-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:border-transparent transition shadow-2xs hover:scale-105"
               >
                 <Instagram className="w-4 h-4" />
               </a>
@@ -325,7 +322,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Heltron on Facebook"
-                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition shadow-xs hover:scale-105"
+                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition shadow-2xs hover:scale-105"
               >
                 <Facebook className="w-4 h-4" />
               </a>
@@ -334,7 +331,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Heltron on YouTube"
-                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition shadow-xs hover:scale-105"
+                className="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-white hover:bg-[#FF0000] hover:border-[#FF0000] transition shadow-2xs hover:scale-105"
               >
                 <Youtube className="w-4 h-4" />
               </a>

@@ -4,7 +4,7 @@ import { PhoneCall, ArrowRight, ShieldCheck, Battery, Zap } from "lucide-react";
 
 export default function SolarexCallToAction() {
   return (
-    <section className="relative py-20 lg:py-24 bg-[#1A2A36] text-white font-sans overflow-hidden">
+    <section className="relative py-20 lg:py-24 bg-solarex-slateDark text-white font-sans overflow-hidden">
       
       {/* Background Photograph with Dark Vignette */}
       <div className="absolute inset-0 z-0">
@@ -13,7 +13,7 @@ export default function SolarexCallToAction() {
           alt="Heltron Automated Battery Manufacturing Plant Nelamangala"
           className="w-full h-full object-cover opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1A2A36] via-[#1A2A36]/95 to-[#1A2A36]/80" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#1A2A36] via-[#1A2A36]/95 to-[#1A2A36]/80" />
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-8">
@@ -47,7 +47,7 @@ export default function SolarexCallToAction() {
 
           <Link
             href="/products"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#1A2A36] text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/25 backdrop-blur-sm hover:-translate-y-0.5 text-center"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-solarex-slateDark text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/25 backdrop-blur-xs hover:-translate-y-0.5 text-center"
           >
             <span>Explore 150Ah, 200Ah &amp; 220Ah Tubulars</span>
           </Link>

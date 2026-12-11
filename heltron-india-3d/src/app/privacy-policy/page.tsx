@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
   ];
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans">
+    <div className="bg-solarex-light min-h-screen text-gray-800 font-sans">
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
         tagline="DATA PROTECTION & DPDP COMPLIANCE"
@@ -71,7 +71,7 @@ export default function PrivacyPolicyPage() {
       />
 
       {/* Cross-Navigation Bar for Legal Suite */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
+      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-1 sm:space-x-4 overflow-x-auto py-2.5 text-xs sm:text-sm font-medium scrollbar-none">
             <Link
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
           
           {/* Left Column: Sticky Section Navigation */}
           <aside className="lg:col-span-4 sticky top-16 hidden lg:block">
-            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs space-y-4">
               <div className="border-b border-gray-100 pb-3">
                 <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Document Index</span>
                 <h2 className="text-sm font-bold text-gray-900 mt-0.5">Policy Clauses</h2>
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
                   Statutory Grievance Officer
                 </div>
                 <p className="text-[11px] text-gray-500">Mr. S. Raghavan (Chief Legal & Compliance Officer)</p>
-                <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-gray-200 text-[11px]">
+                <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-sm border border-gray-200 text-[11px]">
                   <span className="truncate">grievance@heltronindia.com</span>
                   <button
                     onClick={() => handleCopyEmail("grievance@heltronindia.com")}
@@ -155,7 +155,7 @@ export default function PrivacyPolicyPage() {
           <main className="lg:col-span-8 space-y-10">
 
             {/* Preamble & Regulatory Framework */}
-            <section id="preamble" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="preamble" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Scale className="w-4 h-4" /> Section 1
               </div>
@@ -178,7 +178,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Categories of Data Collected */}
-            <section id="categories" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="categories" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Database className="w-4 h-4" /> Section 2
               </div>
@@ -239,7 +239,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Legal Basis & Consent Architecture */}
-            <section id="legal-basis" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="legal-basis" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <FileText className="w-4 h-4" /> Section 3
               </div>
@@ -282,7 +282,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Data Security & Cloud Storage Standards */}
-            <section id="security" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="security" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Lock className="w-4 h-4" /> Section 4
               </div>
@@ -316,7 +316,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Data Retention & Erasure Protocols */}
-            <section id="retention" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="retention" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Clock className="w-4 h-4" /> Section 5
               </div>
@@ -370,7 +370,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Rights of Data Principals */}
-            <section id="rights" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="rights" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <UserCheck className="w-4 h-4" /> Section 6
               </div>
@@ -414,7 +414,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Battery & IoT Telemetry Governance */}
-            <section id="telemetry" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="telemetry" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Server className="w-4 h-4" /> Section 7
               </div>
@@ -433,7 +433,7 @@ export default function PrivacyPolicyPage() {
             </section>
 
             {/* Statutory Grievance Redressal Officer */}
-            <section id="grievance" className="bg-white rounded-xl border-2 border-red-100 p-6 sm:p-8 shadow-sm scroll-mt-20 relative overflow-hidden">
+            <section id="grievance" className="bg-white rounded-xl border-2 border-red-100 p-6 sm:p-8 shadow-xs scroll-mt-20 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-bl-full pointer-events-none"></div>
 
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">

@@ -261,7 +261,7 @@ export default function AboutUsPage() {
       />
 
       {/* Editorial Corporate Intro Banner */}
-      <section className="bg-[#1A2A36] text-white py-12 px-4 sm:px-8 lg:px-12 border-t border-white/5">
+      <section className="bg-solarex-slateDark text-white py-12 px-4 sm:px-8 lg:px-12 border-t border-white/5">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
@@ -289,7 +289,7 @@ export default function AboutUsPage() {
                 </a>
                 <a
                   href="#plant-visit-cta"
-                  className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2 backdrop-blur-sm"
+                  className="bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2 backdrop-blur-xs"
                 >
                   <Calendar className="w-4 h-4 text-[#E31B23]" />
                   <span>Book Plant Tour / B2B Inquiry</span>
@@ -304,7 +304,7 @@ export default function AboutUsPage() {
                   alt={CORPORATE_MEDIA.plantAerial.alt}
                   className="w-full h-[320px] sm:h-[360px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent" />
                 
                 <div className="absolute bottom-0 left-0 right-0 p-6 space-y-2">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E31B23]/20 text-[#E31B23] text-[11px] font-bold border border-[#E31B23]/30">
@@ -330,7 +330,7 @@ export default function AboutUsPage() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
               
               {/* Stat 1 */}
-              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-sm space-y-1">
+              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-xs space-y-1">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
                   18+ Years
                 </div>
@@ -343,7 +343,7 @@ export default function AboutUsPage() {
               </div>
 
               {/* Stat 2 */}
-              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-sm space-y-1">
+              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-xs space-y-1">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
                   150,000 sq.ft
                 </div>
@@ -356,7 +356,7 @@ export default function AboutUsPage() {
               </div>
 
               {/* Stat 3 */}
-              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-sm space-y-1">
+              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-xs space-y-1">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
                   2.4 Million
                 </div>
@@ -369,7 +369,7 @@ export default function AboutUsPage() {
               </div>
 
               {/* Stat 4 */}
-              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-sm space-y-1">
+              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-xs space-y-1">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
                   250,000+
                 </div>
@@ -382,7 +382,7 @@ export default function AboutUsPage() {
               </div>
 
               {/* Stat 5 */}
-              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-sm space-y-1 col-span-2 md:col-span-1">
+              <div className="bg-white/5 hover:bg-white/10 transition rounded-2xl p-5 border border-white/10 backdrop-blur-xs space-y-1 col-span-2 md:col-span-1">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
                   1,200+
                 </div>
@@ -444,7 +444,7 @@ export default function AboutUsPage() {
                   onClick={() => setActiveStationIndex(idx)}
                   className={`text-left p-4 rounded-2xl border transition-all ${
                     isSelected
-                      ? "bg-[#0B1B3D] text-white border-[#0B1B3D] shadow-md shadow-blue-950/20"
+                      ? "bg-heltron-blue-dark text-white border-heltron-blue-dark shadow-md shadow-blue-950/20"
                       : "bg-[#FAFBFD] text-gray-700 border-gray-200 hover:border-gray-400"
                   }`}
                 >
@@ -478,7 +478,7 @@ export default function AboutUsPage() {
                     alt={currentStation.media.alt}
                     className="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white text-xs">
+                  <div className="absolute bottom-0 inset-x-0 bg-linear-to-t from-black/80 via-black/40 to-transparent p-4 text-white text-xs">
                     <p className="font-semibold">{currentStation.media.caption}</p>
                   </div>
                 </div>
@@ -528,7 +528,7 @@ export default function AboutUsPage() {
         {/* ---------------------------------------------------- */}
         {/* TECHNICAL DEEP DIVE: HADI 100-BAR HIGH-PRESSURE SPINE */}
         {/* ---------------------------------------------------- */}
-        <div className="bg-gradient-to-br from-[#0B1B3D] to-[#040C1E] text-white rounded-3xl p-6 sm:p-12 border border-white/10 shadow-2xl space-y-10">
+        <div className="bg-linear-to-br from-[#0B1B3D] to-[#040C1E] text-white rounded-3xl p-6 sm:p-12 border border-white/10 shadow-2xl space-y-10">
           
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-heltron-red/20 text-red-300 text-xs font-black uppercase tracking-wider border border-heltron-red/30">
@@ -667,7 +667,7 @@ export default function AboutUsPage() {
                   
                   {/* Top Avatar / Initial Emblem */}
                   <div className="flex items-center justify-between">
-                    <div className="w-14 h-14 rounded-2xl bg-[#0B1B3D] text-white flex items-center justify-center font-black text-lg group-hover:bg-heltron-red transition-colors shadow-sm">
+                    <div className="w-14 h-14 rounded-2xl bg-heltron-blue-dark text-white flex items-center justify-center font-black text-lg group-hover:bg-heltron-red transition-colors shadow-xs">
                       {member.name.split(" ").map(n => n[0]).join("")}
                     </div>
                     <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#0052CC] border border-blue-100">
@@ -722,7 +722,7 @@ export default function AboutUsPage() {
             <div className="shrink-0 flex flex-col sm:flex-row gap-3">
               <Link
                 href="/become-a-partner"
-                className="bg-[#0B1B3D] hover:bg-black text-white text-xs font-bold px-5 py-3 rounded-xl transition text-center"
+                className="bg-heltron-blue-dark hover:bg-black text-white text-xs font-bold px-5 py-3 rounded-xl transition text-center"
               >
                 Partner Governance Portal
               </Link>
@@ -768,11 +768,11 @@ export default function AboutUsPage() {
                 className={`relative group transition-all duration-300 ${isHovered ? "translate-x-1" : ""}`}
               >
                 {/* Timeline Node Bullet */}
-                <div className={`absolute -left-[35px] sm:-left-[51px] top-1.5 w-6 h-6 rounded-full border-4 border-white transition-all ${
-                  isHovered ? "bg-heltron-red scale-125 shadow-md shadow-red-500/30" : "bg-[#0B1B3D]"
+                <div className={`absolute left-[-35px] sm:left-[-51px] top-1.5 w-6 h-6 rounded-full border-4 border-white transition-all ${
+                  isHovered ? "bg-heltron-red scale-125 shadow-md shadow-red-500/30" : "bg-heltron-blue-dark"
                 }`} />
 
-                <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-sm hover:shadow-card hover:border-gray-300 transition space-y-2 max-w-4xl">
+                <div className="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-xs hover:shadow-card hover:border-gray-300 transition space-y-2 max-w-4xl">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
                       <span className="text-xl sm:text-2xl font-black text-heltron-red font-display">
@@ -861,7 +861,7 @@ export default function AboutUsPage() {
           </div>
 
           {/* Laboratory Testing Callout */}
-          <div className="bg-gradient-to-r from-[#0B1B3D] to-[#122A5E] text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+          <div className="bg-linear-to-r from-[#0B1B3D] to-[#122A5E] text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
             <div className="space-y-3 max-w-2xl">
               <span className="text-xs font-black uppercase tracking-wider text-heltron-gold">
                 In-House Electrochemical Laboratory
@@ -874,11 +874,11 @@ export default function AboutUsPage() {
               </p>
             </div>
             <div className="shrink-0 flex items-center gap-4">
-              <div className="text-center px-4 py-3 bg-white/10 rounded-xl border border-white/15 backdrop-blur-sm">
+              <div className="text-center px-4 py-3 bg-white/10 rounded-xl border border-white/15 backdrop-blur-xs">
                 <div className="text-2xl font-black text-emerald-400">99.98%</div>
                 <div className="text-[10px] uppercase font-bold text-gray-300">Lead Purity Rating</div>
               </div>
-              <div className="text-center px-4 py-3 bg-white/10 rounded-xl border border-white/15 backdrop-blur-sm">
+              <div className="text-center px-4 py-3 bg-white/10 rounded-xl border border-white/15 backdrop-blur-xs">
                 <div className="text-2xl font-black text-heltron-gold">100%</div>
                 <div className="text-[10px] uppercase font-bold text-gray-300">Cell Discharge Tested</div>
               </div>
@@ -1037,7 +1037,7 @@ export default function AboutUsPage() {
                       onClick={() => setVisitType("plant_visit")}
                       className={`py-3 px-4 rounded-xl text-xs font-bold border transition ${
                         visitType === "plant_visit"
-                          ? "bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          ? "bg-heltron-blue-dark text-white border-heltron-blue-dark"
                           : "bg-gray-50 text-gray-700 border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -1048,7 +1048,7 @@ export default function AboutUsPage() {
                       onClick={() => setVisitType("b2b_inquiry")}
                       className={`py-3 px-4 rounded-xl text-xs font-bold border transition ${
                         visitType === "b2b_inquiry"
-                          ? "bg-[#0B1B3D] text-white border-[#0B1B3D]"
+                          ? "bg-heltron-blue-dark text-white border-heltron-blue-dark"
                           : "bg-gray-50 text-gray-700 border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -1067,7 +1067,7 @@ export default function AboutUsPage() {
                       placeholder="e.g. Ramesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
 
@@ -1079,7 +1079,7 @@ export default function AboutUsPage() {
                       placeholder="e.g. Apex Solar EPC Ltd."
                       value={formData.organization}
                       onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
 
@@ -1091,7 +1091,7 @@ export default function AboutUsPage() {
                       placeholder="ramesh@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
 
@@ -1103,7 +1103,7 @@ export default function AboutUsPage() {
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
 
@@ -1115,7 +1115,7 @@ export default function AboutUsPage() {
                       type="date"
                       value={formData.preferredDate}
                       onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
 
@@ -1126,7 +1126,7 @@ export default function AboutUsPage() {
                       placeholder="e.g. Bengaluru, Hubli, Mysuru"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                     />
                   </div>
                 </div>
@@ -1140,7 +1140,7 @@ export default function AboutUsPage() {
                     placeholder="Tell us about your battery volume requirements, OEM specifications, or visitor party size..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-heltron-red"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-heltron-red"
                   />
                 </div>
 

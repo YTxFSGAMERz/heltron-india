@@ -11,7 +11,7 @@ export default function InvertersPage() {
   const inverters = PRODUCTS.filter((p) => p.category === "inverters_ups");
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -59,11 +59,11 @@ export default function InvertersPage() {
                 <div className="relative h-64 bg-white border-b border-gray-100 flex items-center justify-center p-4 overflow-hidden">
                   <img src={inv.image} alt={inv.name} className="max-h-full max-w-full object-contain hover:scale-105 transition-transform duration-300" />
                   {inv.badge && (
-                    <div className="absolute top-3 left-3 bg-[#1A2A36] text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">
+                    <div className="absolute top-3 left-3 bg-solarex-slateDark text-white text-[10px] font-bold uppercase px-3 py-1 rounded-full">
                       {inv.badge}
                     </div>
                   )}
-                  <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur text-[#E31B23] text-xs font-mono font-bold px-2.5 py-1 rounded-lg">
+                  <div className="absolute bottom-3 right-3 bg-black/70 backdrop-blur-sm text-[#E31B23] text-xs font-mono font-bold px-2.5 py-1 rounded-lg">
                     {inv.capacity}
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export default function InvertersPage() {
                     ))}
                   </ul>
 
-                  <div className="mt-4 bg-[#F0F4F9] p-3 rounded-xl space-y-1 text-xs text-gray-700">
+                  <div className="mt-4 bg-solarex-light p-3 rounded-xl space-y-1 text-xs text-gray-700">
                     {Object.entries(inv.specs).map(([k, v]) => (
                       <div key={k} className="flex justify-between">
                         <span className="text-gray-500">{k}:</span>
@@ -103,7 +103,7 @@ export default function InvertersPage() {
                     <span className="text-xs text-gray-400 line-through mr-2">₹{inv.mrp.toLocaleString()}</span>
                     <span className="text-2xl font-bold text-gray-900">₹{inv.sellingPrice.toLocaleString()}</span>
                   </div>
-                  <span className="text-xs font-bold text-[#E31B23] bg-[#E31B23]/10 border border-[#E31B23]/20 px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold text-[#E31B23] bg-[#E31B23]/10 border border-[#E31B23]/20 px-2 py-0.5 rounded-sm">
                     {inv.discountPercent}% OFF
                   </span>
                 </div>
@@ -111,13 +111,13 @@ export default function InvertersPage() {
                 <div className="flex gap-2">
                   <Link
                     href={`/products/${inv.slug}`}
-                    className="flex-1 bg-[#1A2A36] hover:bg-[#E31B23] text-white py-3 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md"
+                    className="flex-1 bg-solarex-slateDark hover:bg-[#E31B23] text-white py-3 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-md"
                   >
                     <span>View Specs & Order</span>
                   </Link>
                   <Link
                     href="/load-calculator"
-                    className="px-4 bg-[#F0F4F9] hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
+                    className="px-4 bg-solarex-light hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-bold flex items-center justify-center transition"
                     title="Calculate connected appliances"
                   >
                     <Calculator className="w-4 h-4 text-[#E31B23]" />

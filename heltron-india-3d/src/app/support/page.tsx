@@ -269,7 +269,7 @@ function SupportContent() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen text-gray-800 font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -289,7 +289,7 @@ function SupportContent() {
               <Clock className="w-3.5 h-3.5" />
               <span>24–48h Doorstep SLA</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A2A36]/10 text-[#1A2A36] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-solarex-slateDark/10 text-solarex-slateDark font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-[#E31B23]" />
               <span>100% Genuine Factory Spares</span>
             </span>
@@ -298,7 +298,7 @@ function SupportContent() {
           <div className="flex items-center gap-3">
             <a
               href="tel:1800HELTRON"
-              className="bg-[#1A2A36] hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
+              className="bg-solarex-slateDark hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition inline-flex items-center gap-1.5"
             >
               <Phone className="w-3.5 h-3.5 text-[#E31B23]" />
               <span>1800-HELTRON</span>
@@ -349,7 +349,7 @@ function SupportContent() {
             onClick={() => setActiveTab("track")}
             className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${
               activeTab === "track"
-                ? "bg-[#0B1B3D] text-white shadow-md"
+                ? "bg-heltron-blue-dark text-white shadow-md"
                 : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
             }`}
           >
@@ -372,7 +372,7 @@ function SupportContent() {
 
         {/* TAB 1: Digital Warranty Registration */}
         {activeTab === "warranty" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-200">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-gray-200">
             {warrantySubmitted ? (
               <div className="space-y-6">
                 <div className="text-center">
@@ -391,7 +391,7 @@ function SupportContent() {
                 </div>
 
                 {/* Digital Warranty Certificate Card with QR Code */}
-                <div className="bg-gradient-to-br from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-900/50 relative overflow-hidden">
+                <div className="bg-linear-to-br from-[#0B1B3D] via-[#10244F] to-[#162D63] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-900/50 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-60 h-60 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
                   
                   {/* Certificate Header */}
@@ -399,7 +399,7 @@ function SupportContent() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-red-500 font-black text-xl tracking-wider">HELTRON</span>
-                        <span className="text-xs font-bold px-2 py-0.5 rounded bg-red-600/30 border border-red-500/40 text-red-300 uppercase">
+                        <span className="text-xs font-bold px-2 py-0.5 rounded-sm bg-red-600/30 border border-red-500/40 text-red-300 uppercase">
                           Official Certificate
                         </span>
                       </div>
@@ -476,7 +476,7 @@ function SupportContent() {
                           <rect x="60" y="80" width="15" height="10" />
                         </svg>
                         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <span className="bg-white px-1.5 py-0.5 rounded text-[8px] font-black text-heltron-red border border-heltron-red">
+                          <span className="bg-white px-1.5 py-0.5 rounded-sm text-[8px] font-black text-heltron-red border border-heltron-red">
                             HELTRON
                           </span>
                         </div>
@@ -544,7 +544,7 @@ function SupportContent() {
                       placeholder="e.g. HTB-150-2026-9842"
                       value={serialNumber}
                       onChange={(e) => setSerialNumber(e.target.value.toUpperCase())}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-mono font-bold focus:outline-none focus:border-heltron-red uppercase"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-mono font-bold focus:outline-hidden focus:border-heltron-red uppercase"
                     />
                     <span className="text-[10px] text-gray-400 mt-1 block">
                       Printed on the top barcode label of your battery container or inverter rear panel.
@@ -558,7 +558,7 @@ function SupportContent() {
                     <select
                       value={productModel}
                       onChange={(e) => setProductModel(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-none focus:border-heltron-red bg-white"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-hidden focus:border-heltron-red bg-white"
                     >
                       <option value="HTB-150TT Tall Tubular 150Ah">HTB-150TT Tall Tubular 150Ah (48M Warranty: 24 Free + 24 Pro-rata)</option>
                       <option value="HTB-200TT Heavy Tubular 200Ah">HTB-200TT Heavy Tubular 200Ah (60M Warranty: 36 Free + 24 Pro-rata)</option>
@@ -581,7 +581,7 @@ function SupportContent() {
                       placeholder="e.g. Anand Kumar"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -595,7 +595,7 @@ function SupportContent() {
                       placeholder="10-digit mobile number"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-red"
                     />
                     <span className="text-[10px] text-gray-400 mt-1 block">
                       Digital warranty card and SMS confirmation will be sent here.
@@ -611,7 +611,7 @@ function SupportContent() {
                       placeholder="e.g. anand@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -624,7 +624,7 @@ function SupportContent() {
                       required
                       value={purchaseDate}
                       onChange={(e) => setPurchaseDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
                 </div>
@@ -640,7 +640,7 @@ function SupportContent() {
                       placeholder="e.g. Sri Balaji Battery World, Bengaluru or Heltron Official"
                       value={dealerName}
                       onChange={(e) => setDealerName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-red"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-red"
                     />
                   </div>
 
@@ -691,7 +691,7 @@ function SupportContent() {
 
         {/* TAB 2: Book a Service Engineer */}
         {activeTab === "service" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-200">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-gray-200">
             {serviceSubmitted ? (
               <div className="text-center py-6 space-y-5">
                 <div className="w-16 h-16 bg-blue-100 text-heltron-blue rounded-full flex items-center justify-center mx-auto">
@@ -704,7 +704,7 @@ function SupportContent() {
                   <h3 className="text-2xl font-black text-gray-900">
                     Service Ticket Booked Successfully!
                   </h3>
-                  <div className="inline-block bg-gray-100 px-5 py-2.5 rounded-xl text-base font-mono font-black text-[#0B1B3D] mt-3 border border-gray-200">
+                  <div className="inline-block bg-gray-100 px-5 py-2.5 rounded-xl text-base font-mono font-black text-heltron-blue-dark mt-3 border border-gray-200">
                     Booking Ticket ID: {serviceTicketId}
                   </div>
                 </div>
@@ -780,7 +780,7 @@ function SupportContent() {
                       maxLength={6}
                       value={servicePincode}
                       onChange={(e) => setServicePincode(e.target.value.replace(/\D/g, ""))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-mono focus:outline-none focus:border-heltron-blue"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-mono focus:outline-hidden focus:border-heltron-blue"
                     />
                     <span className="text-[10px] text-emerald-600 font-medium mt-1 block">
                       ✓ Pan-India Coverage: 24–48 Hours Doorstep SLA
@@ -794,7 +794,7 @@ function SupportContent() {
                     <select
                       value={issueType}
                       onChange={(e) => setIssueType(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-none focus:border-heltron-blue bg-white"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-hidden focus:border-heltron-blue bg-white"
                     >
                       <option value="Backup dropping / Low duration">Backup dropping / Low duration</option>
                       <option value="Inverter beep/fault code">Inverter beep/fault code</option>
@@ -815,7 +815,7 @@ function SupportContent() {
                       placeholder="e.g. Anand Kumar"
                       value={serviceCustomerName}
                       onChange={(e) => setServiceCustomerName(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-blue"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-blue"
                     />
                   </div>
 
@@ -829,7 +829,7 @@ function SupportContent() {
                       placeholder="10-digit mobile number"
                       value={servicePhone}
                       onChange={(e) => setServicePhone(e.target.value.replace(/\D/g, ""))}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-blue"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-blue"
                     />
                   </div>
 
@@ -841,7 +841,7 @@ function SupportContent() {
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-blue"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-blue"
                     />
                   </div>
 
@@ -852,7 +852,7 @@ function SupportContent() {
                     <select
                       value={preferredTimeSlot}
                       onChange={(e) => setPreferredTimeSlot(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-none focus:border-heltron-blue bg-white"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-hidden focus:border-heltron-blue bg-white"
                     >
                       <option value="09:00 AM – 01:00 PM">Morning (09:00 AM – 01:00 PM)</option>
                       <option value="01:00 PM – 05:00 PM">Afternoon (01:00 PM – 05:00 PM)</option>
@@ -871,7 +871,7 @@ function SupportContent() {
                     placeholder="House/Flat No, Apartment/Building Name, Street, Landmark, City, State"
                     value={serviceAddress}
                     onChange={(e) => setServiceAddress(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-blue"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-blue"
                   />
                 </div>
 
@@ -884,7 +884,7 @@ function SupportContent() {
                     placeholder="e.g. Battery backup dropped from 4 hours to 30 mins after mains failure"
                     value={serviceNotes}
                     onChange={(e) => setServiceNotes(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-heltron-blue"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-hidden focus:border-heltron-blue"
                   />
                 </div>
 
@@ -912,9 +912,9 @@ function SupportContent() {
 
         {/* TAB 3: Track Service Request */}
         {activeTab === "track" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-200">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-gray-200">
             <div className="border-b border-gray-100 pb-4 mb-6">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1B3D] uppercase tracking-wider mb-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-heltron-blue-dark uppercase tracking-wider mb-1">
                 <Search className="w-4 h-4" />
                 <span>Live Status Tracker</span>
               </div>
@@ -938,13 +938,13 @@ function SupportContent() {
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleTrackLookup();
                   }}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-none focus:border-heltron-blue"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-300 text-sm font-medium focus:outline-hidden focus:border-heltron-blue"
                 />
               </div>
               <button
                 onClick={() => handleTrackLookup()}
                 disabled={isSearchingTrack}
-                className="bg-[#0B1B3D] hover:bg-black text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-75"
+                className="bg-heltron-blue-dark hover:bg-black text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer shrink-0 disabled:opacity-75"
               >
                 {isSearchingTrack ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                 <span>Track Status</span>
@@ -981,7 +981,7 @@ function SupportContent() {
               <div className="border border-gray-200 rounded-2xl p-6 bg-gray-50/50 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-200 gap-2">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded border border-blue-200">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-sm border border-blue-200">
                       {trackedTicket.type}
                     </span>
                     <h3 className="text-lg font-black text-gray-900 mt-1">
@@ -1000,7 +1000,7 @@ function SupportContent() {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
                   
                   {/* Step 1 */}
-                  <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-xs">
+                  <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-2xs">
                     <div className="flex items-center gap-2 mb-2">
                       <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">
                         ✓
@@ -1011,7 +1011,7 @@ function SupportContent() {
                   </div>
 
                   {/* Step 2 */}
-                  <div className="bg-white rounded-xl p-4 border border-blue-400 shadow-sm relative ring-2 ring-blue-500/20">
+                  <div className="bg-white rounded-xl p-4 border border-blue-400 shadow-xs relative ring-2 ring-blue-500/20">
                     <div className="flex items-center gap-2 mb-2">
                       <div className="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold animate-pulse">
                         2
@@ -1078,7 +1078,7 @@ function SupportContent() {
 
         {/* TAB 4: Frequently Asked Questions */}
         {activeTab === "faq" && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-gray-200">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-gray-200">
             <div className="border-b border-gray-100 pb-4 mb-6">
               <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
                 <HelpCircle className="w-4 h-4" />
@@ -1101,7 +1101,7 @@ function SupportContent() {
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                   faqCategory === "battery"
-                    ? "bg-heltron-red text-white shadow-xs"
+                    ? "bg-heltron-red text-white shadow-2xs"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -1116,7 +1116,7 @@ function SupportContent() {
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                   faqCategory === "inverter"
-                    ? "bg-heltron-blue text-white shadow-xs"
+                    ? "bg-heltron-blue text-white shadow-2xs"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -1131,7 +1131,7 @@ function SupportContent() {
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                   faqCategory === "solar"
-                    ? "bg-amber-600 text-white shadow-xs"
+                    ? "bg-amber-600 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -1146,7 +1146,7 @@ function SupportContent() {
                 }}
                 className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                   faqCategory === "recycling"
-                    ? "bg-emerald-700 text-white shadow-xs"
+                    ? "bg-emerald-700 text-white shadow-2xs"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
@@ -1188,7 +1188,7 @@ function SupportContent() {
         )}
 
         {/* Helplines Callout & Contact Grid */}
-        <div className="mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-10 bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-2xl bg-red-50 text-heltron-red flex items-center justify-center shrink-0">
               <Phone className="w-6 h-6" />
@@ -1238,7 +1238,7 @@ function SupportContent() {
 
 export default function SupportPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center text-sm font-bold text-gray-500">Loading HeltronCare Support...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-heltron-surface flex items-center justify-center text-sm font-bold text-gray-500">Loading HeltronCare Support...</div>}>
       <SupportContent />
     </Suspense>
   );

@@ -111,10 +111,10 @@ export default function MobileStoryShortcuts() {
             >
               {/* Squircle Avatar Container with Top Badge */}
               <div className="relative pt-1">
-                <span className={`absolute -top-1 left-1/2 -translate-x-1/2 text-[8px] font-black uppercase px-1.5 py-0.2 rounded-full shadow-xs whitespace-nowrap z-10 ${item.badgeColor}`}>
+                <span className={`absolute -top-1 left-1/2 -translate-x-1/2 text-[8px] font-black uppercase px-1.5 py-0.2 rounded-full shadow-2xs whitespace-nowrap z-10 ${item.badgeColor}`}>
                   {item.badge}
                 </span>
-                <div className={`w-13 h-13 rounded-2xl border flex items-center justify-center transition-all shadow-xs group-hover:scale-105 ${item.iconBg}`}>
+                <div className={`w-13 h-13 rounded-2xl border flex items-center justify-center transition-all shadow-2xs group-hover:scale-105 ${item.iconBg}`}>
                   <Icon className={`w-6 h-6 ${item.iconColor} stroke-[2.2]`} />
                 </div>
               </div>

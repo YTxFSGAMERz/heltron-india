@@ -106,8 +106,8 @@ export default function LuminousHeroCarousel() {
             className="w-full h-full object-cover object-center opacity-40 mix-blend-screen scale-100"
           />
           {/* Multi-Stop Depth Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1118] via-[#0A1118]/85 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A1118] via-transparent to-[#0A1118]/70" />
+          <div className="absolute inset-0 bg-linear-to-r from-[#0A1118] via-[#0A1118]/85 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#0A1118] via-transparent to-[#0A1118]/70" />
           {/* Subtle Ambient Red Glow */}
           <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#E31B23]/15 rounded-full blur-[120px]" />
         </div>
@@ -205,7 +205,7 @@ export default function LuminousHeroCarousel() {
 
                 <Link
                   href="/load-calculator"
-                  className="group inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#0A1118] text-sm sm:text-[15px] font-bold px-6 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/20 backdrop-blur-sm hover:-translate-y-0.5 w-full sm:w-auto text-center"
+                  className="group inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#0A1118] text-sm sm:text-[15px] font-bold px-6 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/20 backdrop-blur-xs hover:-translate-y-0.5 w-full sm:w-auto text-center"
                 >
                   <span>29-Appliance Load Sizer</span>
                   <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -234,7 +234,7 @@ export default function LuminousHeroCarousel() {
             <div className="lg:col-span-5 relative flex justify-center">
               
               {/* Product Showcase Card */}
-              <div className="relative w-full max-w-[460px] bg-gradient-to-b from-white/10 via-white/5 to-white/[0.02] border border-white/20 backdrop-blur-xl rounded-3xl p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5">
+              <div className="relative w-full max-w-[460px] bg-linear-to-b from-white/10 via-white/5 to-white/2 border border-white/20 backdrop-blur-xl rounded-3xl p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5">
                 
                 {/* Top Card Badge & Price Header */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -270,7 +270,7 @@ export default function LuminousHeroCarousel() {
                     />
 
                     {/* Floating Spec Badge (Bottom Center) */}
-                    <div className="absolute bottom-2.5 inset-x-2.5 z-20 bg-[#1A2A36]/95 backdrop-blur-md rounded-lg py-1 px-2 border border-white/10 text-center shadow-sm">
+                    <div className="absolute bottom-2.5 inset-x-2.5 z-20 bg-solarex-slateDark/95 backdrop-blur-md rounded-lg py-1 px-2 border border-white/10 text-center shadow-xs">
                       <span className="text-[11px] font-bold text-white tracking-wide">
                         ★ {tier.cycles} • 99.99% Electrolytic Lead
                       </span>
@@ -363,11 +363,11 @@ export default function LuminousHeroCarousel() {
           {/* Card 1: 150Ah / 200Ah / 220Ah Tubular Range */}
           <div className="relative bg-white rounded-2xl p-5 sm:p-7 solarex-shadow border-l-4 border-[#E31B23] solarex-card-hover group">
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-xs">
                 <BatteryCharging className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h3 className="text-base sm:text-lg font-bold text-solarex-dark font-display">
                   150Ah, 200Ah &amp; 220Ah
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
@@ -387,11 +387,11 @@ export default function LuminousHeroCarousel() {
           {/* Card 2: German Hadi Spine Matrix */}
           <div className="relative bg-white rounded-2xl p-5 sm:p-7 solarex-shadow border-l-4 border-[#E31B23] solarex-card-hover group">
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-xs">
                 <Zap className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h3 className="text-base sm:text-lg font-bold text-solarex-dark font-display">
                   German Hadi Spine Matrix
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
@@ -411,11 +411,11 @@ export default function LuminousHeroCarousel() {
           {/* Card 3: Direct Factory Care */}
           <div className="relative bg-white rounded-2xl p-5 sm:p-7 solarex-shadow border-l-4 border-[#E31B23] solarex-card-hover group">
             <div className="flex items-start gap-4 sm:gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-red-50 text-[#E31B23] group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300 flex items-center justify-center shrink-0 shadow-xs">
                 <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h3 className="text-base sm:text-lg font-bold text-solarex-dark font-display">
                   Toll-Free 1800-HELTRON
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">

@@ -76,7 +76,7 @@ const PACKAGES = [
 
 export default function SolarexPricingPackages() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F0F4F9] font-sans">
+    <section className="py-20 lg:py-28 bg-solarex-light font-sans">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Section Header */}
@@ -84,7 +84,7 @@ export default function SolarexPricingPackages() {
           <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Official Heltron Selection Guide
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-solarex-dark font-display">
             Battery Capacity <span className="text-[#E31B23]">By Wattage</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
@@ -106,7 +106,7 @@ export default function SolarexPricingPackages() {
             >
               {/* Popular / Best Seller Badge */}
               {pkg.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#E31B23] text-white text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#E31B23] text-white text-[11px] font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-sm flex items-center gap-1.5">
                   <Star className="w-3.5 h-3.5 fill-white" />
                   <span>{pkg.badgeLabel}</span>
                 </div>
@@ -116,8 +116,8 @@ export default function SolarexPricingPackages() {
               <div className="space-y-4">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-3 py-1 rounded bg-[#FFC107] text-[#1A2A36]">
-                      <Zap className="w-3.5 h-3.5 fill-[#1A2A36]" />
+                    <span className="inline-flex items-center gap-1 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-sm bg-[#FFC107] text-solarex-slateDark">
+                      <Zap className="w-3.5 h-3.5 fill-solarex-slateDark" />
                       {pkg.capacity}
                     </span>
                     {!pkg.popular && (
@@ -127,7 +127,7 @@ export default function SolarexPricingPackages() {
                     )}
                   </div>
 
-                  <h3 className="text-2xl font-bold text-[#253745] font-display pt-2">
+                  <h3 className="text-2xl font-bold text-solarex-dark font-display pt-2">
                     {pkg.name}
                   </h3>
                   <p className="text-xs text-gray-500 leading-relaxed">
@@ -138,7 +138,7 @@ export default function SolarexPricingPackages() {
                 {/* Price Box */}
                 <div className="pt-2 pb-4 border-b border-gray-100">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl sm:text-4xl font-black text-[#253745] font-display">
+                    <span className="text-3xl sm:text-4xl font-black text-solarex-dark font-display">
                       {pkg.effectivePrice}
                     </span>
                     <span className="text-xs text-gray-400 line-through">
@@ -177,7 +177,7 @@ export default function SolarexPricingPackages() {
                   className={`group w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 rounded-lg text-sm font-bold transition-all duration-300 shadow ${
                     pkg.popular
                       ? "bg-[#E31B23] hover:bg-[#C50014] text-white shadow-red-900/20"
-                      : "bg-[#253745] hover:bg-[#1A2A36] text-white"
+                      : "bg-solarex-dark hover:bg-solarex-slateDark text-white"
                   }`}
                 >
                   <span>{pkg.ctaText}</span>

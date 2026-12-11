@@ -73,7 +73,7 @@ export default function EnergyFlowSimulator() {
   const current = scenarioData[scenario];
 
   return (
-    <section className="bg-[#0B1B3D] text-white py-20 px-4 sm:px-8 font-sans overflow-hidden relative">
+    <section className="bg-heltron-blue-dark text-white py-20 px-4 sm:px-8 font-sans overflow-hidden relative">
       {/* Decorative ambient background glows */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-heltron-red/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#0052CC]/30 rounded-full blur-3xl pointer-events-none" />
@@ -82,8 +82,8 @@ export default function EnergyFlowSimulator() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-white text-xs font-black uppercase tracking-wider backdrop-blur">
-            <Activity className="w-3.5 h-3.5 text-[#F59E0B]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-white text-xs font-black uppercase tracking-wider backdrop-blur-sm">
+            <Activity className="w-3.5 h-3.5 text-heltron-gold" />
             <span>Interactive Real-Time Architecture</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black font-display tracking-tight text-white">
@@ -109,7 +109,7 @@ export default function EnergyFlowSimulator() {
                 key={tab.id}
                 type="button"
                 onClick={() => setScenario(tab.id as ScenarioType)}
-                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-sm whitespace-nowrap shrink-0 ${
+                className={`px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs whitespace-nowrap shrink-0 ${
                   isActive
                     ? "bg-heltron-red text-white ring-2 ring-white/20 shadow-lg scale-102"
                     : "bg-white/10 text-gray-200 hover:bg-white/20"
@@ -123,7 +123,7 @@ export default function EnergyFlowSimulator() {
         </div>
 
         {/* Simulator Graphical Circuit Canvas */}
-        <div className="bg-gray-900/80 rounded-2xl sm:rounded-3xl border border-gray-700 p-4 sm:p-8 lg:p-10 shadow-2xl space-y-6 sm:space-y-8 backdrop-blur">
+        <div className="bg-gray-900/80 rounded-2xl sm:rounded-3xl border border-gray-700 p-4 sm:p-8 lg:p-10 shadow-2xl space-y-6 sm:space-y-8 backdrop-blur-sm">
           
           {/* Active Scenario Banner */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-gray-800">
@@ -169,7 +169,7 @@ export default function EnergyFlowSimulator() {
                   <h4 className="text-sm font-bold text-white">Rooftop Solar Array</h4>
                 </div>
                 <div className="mt-4 pt-3 border-t border-gray-700/60">
-                  <div className="text-2xl font-black text-[#F59E0B] font-mono">
+                  <div className="text-2xl font-black text-heltron-gold font-mono">
                     {current.solarKw} kW
                   </div>
                   <span className="text-[10px] text-gray-400">
@@ -278,7 +278,7 @@ export default function EnergyFlowSimulator() {
             <div className="flex gap-3">
               <Link
                 href="/load-calculator"
-                className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold px-6 py-3 rounded-xl transition shadow"
+                className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold px-6 py-3 rounded-xl transition shadow-sm"
               >
                 Size Your Exact Home System
               </Link>

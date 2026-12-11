@@ -60,7 +60,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+    <div className="min-h-screen bg-solarex-light text-gray-900 pb-20 font-sans">
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
         tagline="KNOWLEDGE HUB & TECHNICAL INSIGHTS"
@@ -179,7 +179,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
           <aside className="lg:col-span-4 order-2 lg:order-1">
             <div className="sticky top-6 space-y-6">
               {/* Table of Contents */}
-              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs">
                 <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4 text-heltron-red" />
                   Table of Contents
@@ -198,7 +198,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
               </div>
 
               {/* Author Bio Box */}
-              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+              <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
                     <img
@@ -222,7 +222,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
               </div>
 
               {/* Engineering Helpline */}
-              <div className="bg-gradient-to-br from-gray-900 to-[#1E293B] text-white rounded-2xl p-6 shadow-sm space-y-3">
+              <div className="bg-linear-to-br from-gray-900 to-[#1E293B] text-white rounded-2xl p-6 shadow-xs space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400">
                   <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
                   Need Sizing Assistance?
@@ -249,7 +249,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
           {/* Main Article Content */}
           <article className="lg:col-span-8 order-1 lg:order-2 space-y-8">
             {/* High-Resolution Hero Banner */}
-            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
               <img
                 src={post.heroImage}
                 alt={post.title}
@@ -265,7 +265,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
             </div>
 
             {/* Structured Article Sections */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-sm space-y-10">
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-xs space-y-10">
               {post.sections.map((section: BlogSection, idx: number) => (
                 <section key={section.id || idx} id={section.id} className="scroll-mt-6 space-y-4">
                   {section.heading && (
@@ -323,7 +323,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
 
                   {/* Responsive Table */}
                   {section.table && (
-                    <div className="my-6 overflow-hidden rounded-xl border border-gray-200 shadow-sm">
+                    <div className="my-6 overflow-hidden rounded-xl border border-gray-200 shadow-xs">
                       {section.table.caption && (
                         <div className="px-4 py-2.5 bg-gray-100 text-gray-700 text-xs font-bold uppercase tracking-wider border-b border-gray-200">
                           {section.table.caption}
@@ -382,7 +382,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
 
             {/* Recommended Product Banner */}
             {post.recommendedProduct && (
-              <div className="bg-gradient-to-r from-red-50 via-white to-red-50 rounded-2xl border-2 border-red-200 p-6 sm:p-8 shadow-sm">
+              <div className="bg-linear-to-r from-red-50 via-white to-red-50 rounded-2xl border-2 border-red-200 p-6 sm:p-8 shadow-xs">
                 <div className="text-[11px] font-extrabold uppercase tracking-wider text-heltron-red mb-1">
                   Recommended Battery for this Setup
                 </div>
@@ -402,7 +402,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
                   </div>
 
                   <div className="sm:col-span-8 space-y-3">
-                    <span className="inline-block px-2.5 py-1 rounded bg-red-600 text-white text-[10px] font-extrabold">
+                    <span className="inline-block px-2.5 py-1 rounded-sm bg-red-600 text-white text-[10px] font-extrabold">
                       {post.recommendedProduct.badge}
                     </span>
                     <p className="text-xs text-gray-600 leading-relaxed">
@@ -415,7 +415,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
                       <span className="text-xs text-gray-400 line-through">
                         MRP ₹{post.recommendedProduct.mrp.toLocaleString()}
                       </span>
-                      <span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded">
+                      <span className="text-xs font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-sm">
                         Save ₹{(post.recommendedProduct.mrp - post.recommendedProduct.sellingPrice).toLocaleString()}
                       </span>
                     </div>
@@ -450,7 +450,7 @@ export default function BlogDetailClient({ post, relatedPosts }: BlogDetailClien
                   <Link
                     key={rp.slug}
                     href={`/blogs/${rp.slug}`}
-                    className="bg-white rounded-xl border border-gray-200 p-4 hover:border-red-300 transition-all flex flex-col justify-between group shadow-sm hover:shadow"
+                    className="bg-white rounded-xl border border-gray-200 p-4 hover:border-red-300 transition-all flex flex-col justify-between group shadow-xs hover:shadow-sm"
                   >
                     <div>
                       <span className="text-[10px] font-bold text-heltron-red uppercase tracking-wider">

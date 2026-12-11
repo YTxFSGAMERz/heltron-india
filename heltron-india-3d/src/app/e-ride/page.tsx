@@ -11,7 +11,7 @@ export default function ERidePage() {
   const eride = PRODUCTS.find((p) => p.category === "mobility_traction") || PRODUCTS[0];
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans pb-16">
+    <div className="bg-solarex-light min-h-screen font-sans pb-16">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -62,7 +62,7 @@ export default function ERidePage() {
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <Link
                   href={`/products/${eride.slug}`}
-                  className="flex-1 bg-[#1A2A36] hover:bg-[#E31B23] text-white py-3.5 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-2 shadow-md"
+                  className="flex-1 bg-solarex-slateDark hover:bg-[#E31B23] text-white py-3.5 rounded-xl font-bold text-xs text-center transition flex items-center justify-center gap-2 shadow-md"
                 >
                   <span>View Full Specs & Order</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ export default function ERidePage() {
                 <img src={eride.image} alt={eride.name} className="max-h-80 max-w-full object-contain hover:scale-105 transition-transform duration-300" />
               </div>
 
-              <div className="bg-[#F0F4F9] rounded-2xl p-5 space-y-2 text-xs text-gray-700 border border-gray-100">
+              <div className="bg-solarex-light rounded-2xl p-5 space-y-2 text-xs text-gray-700 border border-gray-100">
                 <div className="font-bold uppercase text-[10px] text-gray-400 tracking-wider">Technical Specifications</div>
                 <div className="flex justify-between py-1.5 border-b border-gray-200">
                   <span className="text-gray-500">Nominal Voltage:</span>

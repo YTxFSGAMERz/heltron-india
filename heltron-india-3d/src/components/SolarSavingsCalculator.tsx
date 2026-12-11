@@ -84,7 +84,7 @@ export default function SolarSavingsCalculator() {
   }, [monthlyBill, roofArea]);
 
   return (
-    <section className="bg-gradient-to-b from-[#FAFBFD] via-white to-[#F5F6FA] py-16 px-4 sm:px-8 font-sans">
+    <section className="bg-linear-to-b from-[#FAFBFD] via-white to-[#F5F6FA] py-16 px-4 sm:px-8 font-sans">
       <div className="max-w-[1240px] mx-auto space-y-10">
         
         {/* Header Badge & Title */}
@@ -141,7 +141,7 @@ export default function SolarSavingsCalculator() {
             <div className="space-y-3">
               <div className="flex justify-between items-baseline">
                 <label className="text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-1.5">
-                  <Sun className="w-4 h-4 text-[#F59E0B]" />
+                  <Sun className="w-4 h-4 text-heltron-gold" />
                   <span>Available Shadow-Free Rooftop Area</span>
                 </label>
                 <div className="text-base sm:text-xl font-black text-gray-900 font-mono bg-gray-50 border border-gray-200 px-3 py-1 rounded-lg">
@@ -157,7 +157,7 @@ export default function SolarSavingsCalculator() {
                 step="50"
                 value={roofArea}
                 onChange={(e) => setRoofArea(Number(e.target.value))}
-                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#F59E0B]"
+                className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-heltron-gold"
               />
 
               <div className="flex justify-between text-[11px] font-semibold text-gray-400">
@@ -178,7 +178,7 @@ export default function SolarSavingsCalculator() {
                   onClick={() => setPhaseType("single")}
                   className={`p-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                     phaseType === "single"
-                      ? "border-heltron-red bg-heltron-red/5 text-heltron-red shadow-sm"
+                      ? "border-heltron-red bg-heltron-red/5 text-heltron-red shadow-xs"
                       : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
@@ -190,7 +190,7 @@ export default function SolarSavingsCalculator() {
                   onClick={() => setPhaseType("three")}
                   className={`p-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-2 ${
                     phaseType === "three"
-                      ? "border-heltron-red bg-heltron-red/5 text-heltron-red shadow-sm"
+                      ? "border-heltron-red bg-heltron-red/5 text-heltron-red shadow-xs"
                       : "border-gray-200 text-gray-600 hover:bg-gray-50"
                   }`}
                 >
@@ -201,7 +201,7 @@ export default function SolarSavingsCalculator() {
             </div>
 
             {/* PM Surya Ghar Central Subsidy Banner */}
-            <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 flex items-center gap-4">
+            <div className="bg-linear-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-2xl p-4 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center shrink-0">
                 <FileCheck className="w-6 h-6 text-amber-800" />
               </div>
@@ -311,7 +311,7 @@ export default function SolarSavingsCalculator() {
 
       {/* Free Site Survey Modal */}
       {isSurveyModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative space-y-6">
             <button
               onClick={() => { setIsSurveyModalOpen(false); setSurveySubmitted(false); }}
@@ -363,7 +363,7 @@ export default function SolarSavingsCalculator() {
                       required
                       type="text"
                       placeholder="e.g. Ramesh Kumar"
-                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none"
+                      className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden"
                     />
                   </div>
 
@@ -374,7 +374,7 @@ export default function SolarSavingsCalculator() {
                         required
                         type="tel"
                         placeholder="10-digit number"
-                        className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none"
+                        className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden"
                       />
                     </div>
                     <div>
@@ -383,14 +383,14 @@ export default function SolarSavingsCalculator() {
                         required
                         type="text"
                         placeholder="e.g. 562130"
-                        className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none"
+                        className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden"
                       />
                     </div>
                   </div>
 
                   <div>
                     <label className="text-[11px] font-bold text-gray-700 block mb-1">Property Type</label>
-                    <select className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-none bg-white">
+                    <select className="w-full text-xs p-3 rounded-xl border border-gray-200 focus:border-heltron-red outline-hidden bg-white">
                       <option>Individual Independent House / Villa</option>
                       <option>Apartment Society Rooftop</option>
                       <option>Commercial Building / Factory / Hospital</option>

@@ -59,7 +59,7 @@ export default function SolarexProjectsSection() {
               <span className="w-6 h-0.5 bg-[#E31B23] inline-block" />
               Field Deployments
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-solarex-dark font-display">
               Proven Power <span className="text-[#E31B23]">Installations</span>
             </h2>
             <p className="text-sm text-gray-500 max-w-xl">
@@ -68,14 +68,14 @@ export default function SolarexProjectsSection() {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-2 bg-[#F0F4F9] p-1.5 rounded-lg border border-gray-200">
+          <div className="flex items-center gap-2 bg-solarex-light p-1.5 rounded-lg border border-gray-200">
             {["All", "Residential Backup", "Commercial UPS", "Manufacturing"].map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-2 rounded-md text-xs font-bold transition-all ${
                   activeTab === tab
-                    ? "bg-[#E31B23] text-white shadow-sm"
+                    ? "bg-[#E31B23] text-white shadow-xs"
                     : "text-gray-600 hover:text-gray-900"
                 }`}
               >
@@ -98,14 +98,14 @@ export default function SolarexProjectsSection() {
                 alt={project.title}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1A2A36] via-[#1A2A36]/40 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-[#1A2A36] via-[#1A2A36]/40 to-transparent" />
 
               {/* Top Category Badge */}
               <div className="relative z-10 p-5 flex items-center justify-between">
-                <span className="bg-[#E31B23] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
+                <span className="bg-[#E31B23] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-sm">
                   {project.category}
                 </span>
-                <span className="text-[11px] font-bold text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded border border-white/20">
+                <span className="text-[11px] font-bold text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/20">
                   {project.capacity}
                 </span>
               </div>

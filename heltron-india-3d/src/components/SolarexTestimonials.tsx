@@ -30,7 +30,7 @@ const TESTIMONIALS = [
 
 export default function SolarexTestimonials() {
   return (
-    <section className="py-20 lg:py-28 bg-[#F0F4F9] font-sans overflow-hidden">
+    <section className="py-20 lg:py-28 bg-solarex-light font-sans overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         
         {/* Section Header */}
@@ -38,7 +38,7 @@ export default function SolarexTestimonials() {
           <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Verified Customer Stories
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-solarex-dark font-display">
             What Our Clients <span className="text-[#E31B23]">Say</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
@@ -74,7 +74,7 @@ export default function SolarexTestimonials() {
               {/* Author Info */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-[#253745] font-display flex items-center gap-1.5">
+                  <h4 className="text-sm font-bold text-solarex-dark font-display flex items-center gap-1.5">
                     <span>{item.name}</span>
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#E31B23]" />
                   </h4>

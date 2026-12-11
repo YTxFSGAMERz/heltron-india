@@ -8,7 +8,7 @@ import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function LoadCalculatorPage() {
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans">
+    <div className="bg-solarex-light min-h-screen font-sans">
       {/* 1. Solarex Banner Header with Breadcrumbs */}
       <SolarexPageHeader
         tagline="SMART SIZING ENGINE • 29 APPLIANCES"

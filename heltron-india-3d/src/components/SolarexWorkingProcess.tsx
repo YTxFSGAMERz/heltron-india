@@ -39,7 +39,7 @@ export default function SolarexWorkingProcess() {
           <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Seamless Setup Journey
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-solarex-dark font-display">
             How It <span className="text-[#E31B23]">Works</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
@@ -56,18 +56,18 @@ export default function SolarexWorkingProcess() {
             return (
               <div
                 key={step.step}
-                className="group relative bg-[#F0F4F9] rounded-xl p-8 text-center space-y-5 solarex-card-hover border border-gray-100"
+                className="group relative bg-solarex-light rounded-xl p-8 text-center space-y-5 solarex-card-hover border border-gray-100"
               >
                 {/* Step Circle with Solarex Step Number Badge */}
                 <div className="relative mx-auto w-20 h-20 rounded-full bg-white text-[#E31B23] shadow-md flex items-center justify-center group-hover:bg-[#E31B23] group-hover:text-white transition-colors duration-300">
                   <Icon className="w-9 h-9" />
-                  <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#1A2A36] text-white text-xs font-bold font-mono flex items-center justify-center shadow">
+                  <span className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-solarex-slateDark text-white text-xs font-bold font-mono flex items-center justify-center shadow-sm">
                     {step.step}
                   </span>
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-lg font-bold text-[#253745] font-display">
+                  <h3 className="text-lg font-bold text-solarex-dark font-display">
                     {step.title}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed">

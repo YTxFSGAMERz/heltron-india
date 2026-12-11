@@ -1,55 +1,58 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Products, appliances, pincodes, and dealers are publicly readable
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    // Public catalog reads; only explicit administrators may modify data.
     match /products/{document} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     match /appliances/{document} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     match /pincodes/{document} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     match /dealers/{document} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     
-    // Orders: allow customer creation, read public or with orderId, admin edit/delete
+    // Orders contain personal data: never allow public reads.
     match /orders/{document} {
-      allow create: if request.resource.data.customer != null;
-      allow read: if true;
-      allow update, delete: if request.auth != null;
+      allow create: if request.resource.data.customer is map && request.resource.data.shippingAddress is map && request.resource.data.orderSummary is map;
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
     }
 
     // B2B Partner Inquiries: allow prospective dealer/distributor submission
     match /partner_inquiries/{document} {
       allow create: if request.resource.data.businessName != null;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
 
     // Support tickets & warranty registrations
     match /support_tickets/{document} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
 
     // Complaints and warranty registrations can be created by anyone, read only by admin
     match /complaints/{document} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
     match /warranty_registrations/{document} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
     match /enquiries/{document} {
       allow create: if true;
-      allow read, update, delete: if request.auth != null;
+      allow read, update, delete: if isAdmin();
     }
   }
 }

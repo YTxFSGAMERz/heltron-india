@@ -183,7 +183,7 @@ export default function LuminousLoadCalculator() {
                     onClick={() => applyPreset(prop.id as any)}
                     className={`px-4 sm:px-5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition ${
                       propertyType === prop.id
-                        ? "bg-[#0052CC] text-white shadow-sm"
+                        ? "bg-[#0052CC] text-white shadow-xs"
                         : "bg-white text-gray-800 border border-gray-300 hover:border-gray-400"
                     }`}
                   >

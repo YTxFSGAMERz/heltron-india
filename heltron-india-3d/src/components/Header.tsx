@@ -90,7 +90,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
       </div>
 
       {/* 2. Mobile-Native App Bar (Visible on mobile only, replaces desktop header) */}
-      <div className="sm:hidden px-3.5 py-2 bg-white border-b border-gray-100 flex flex-col gap-2 shadow-xs">
+      <div className="sm:hidden px-3.5 py-2 bg-white border-b border-gray-100 flex flex-col gap-2 shadow-2xs">
         {/* Top Hyperlocal Delivery & Helpline Row */}
         <div className="flex items-center justify-between">
           <button
@@ -114,10 +114,10 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
         {/* Brand Logo, Search Bar, and Action Controls */}
         <div className="flex items-center justify-between gap-1.5 pt-0.5">
           <Link href="/" className="flex items-center gap-1 shrink-0 group">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-[#C50014] to-[#E31B23] flex items-center justify-center text-white font-black text-[11px] shadow-sm">
+            <div className="w-6 h-6 rounded-md bg-linear-to-tr from-[#C50014] to-[#E31B23] flex items-center justify-center text-white font-black text-[11px] shadow-xs">
               H
             </div>
-            <span className="text-lg font-black tracking-tight text-[#0B1B3D] font-display">
+            <span className="text-lg font-black tracking-tight text-heltron-blue-dark font-display">
               HELTRON
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-heltron-red -ml-0.5 mt-1.5" />
@@ -141,7 +141,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
             >
               <ShoppingCart className="w-4 h-4" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-heltron-red text-white text-[9px] font-black min-w-3.5 h-3.5 px-0.5 rounded-full flex items-center justify-center shadow-sm">
+                <span className="absolute -top-1 -right-1 bg-heltron-red text-white text-[9px] font-black min-w-3.5 h-3.5 px-0.5 rounded-full flex items-center justify-center shadow-xs">
                   {totalItems > 99 ? "99+" : totalItems}
                 </span>
               )}
@@ -165,7 +165,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <div className="flex items-baseline tracking-tight">
-              <span className="text-2xl sm:text-[26px] font-black tracking-tighter text-[#0B1B3D] font-display">
+              <span className="text-2xl sm:text-[26px] font-black tracking-tighter text-heltron-blue-dark font-display">
                 HELTRON
               </span>
               <span className="w-2 h-2 rounded-full bg-heltron-red ml-0.5 mb-1 inline-block" />
@@ -189,16 +189,16 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Visual Card (3 Cols) */}
-                  <div className="col-span-3 bg-gradient-to-br from-red-500/10 via-red-50 to-rose-50 rounded-2xl p-5 border border-red-200 flex flex-col justify-between">
+                  <div className="col-span-3 bg-linear-to-br from-red-500/10 via-red-50 to-rose-50 rounded-2xl p-5 border border-red-200 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="h-32 w-full rounded-xl overflow-hidden bg-white p-2 border border-red-200/60 shadow-sm flex items-center justify-center">
+                      <div className="h-32 w-full rounded-xl overflow-hidden bg-white p-2 border border-red-200/60 shadow-xs flex items-center justify-center">
                         <img
                           src="/images/products/heltron-tubular-render.jpg"
                           alt="Heltron Tall Tubular Batteries"
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider bg-heltron-red text-white px-2 py-0.5 rounded inline-block">
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-heltron-red text-white px-2 py-0.5 rounded-sm inline-block">
                         Heavy-Duty Tubular Storage
                       </span>
                       <h4 className="text-base font-black text-gray-950 font-display">
@@ -358,16 +358,16 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Visual Card (3 Cols) */}
-                  <div className="col-span-3 bg-gradient-to-br from-amber-500/10 via-amber-50 to-orange-50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
+                  <div className="col-span-3 bg-linear-to-br from-amber-500/10 via-amber-50 to-orange-50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-amber-200/60 shadow-sm flex items-center justify-center">
+                      <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-amber-200/60 shadow-xs flex items-center justify-center">
                         <img
                           src="/images/products/heltron-solar-c10.jpg"
                           alt="PM Surya Ghar Solar C10 Battery"
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider bg-amber-500 text-gray-950 px-2 py-0.5 rounded inline-block">
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-amber-500 text-gray-950 px-2 py-0.5 rounded-sm inline-block">
                         Govt Subsidy 2026
                       </span>
                       <h4 className="text-base font-black text-gray-950 font-display">
@@ -389,7 +389,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   {/* Residential Solar (3 Cols) */}
                   <div className="col-span-3 space-y-3">
                     <h5 className="font-bold text-gray-900 uppercase tracking-wider text-[11px] border-b border-gray-100 pb-2 flex items-center gap-1.5">
-                      <Sun className="w-3.5 h-3.5 text-[#F59E0B]" />
+                      <Sun className="w-3.5 h-3.5 text-heltron-gold" />
                       <span>Residential Rooftop Systems</span>
                     </h5>
                     <ul className="space-y-2.5 text-gray-600">
@@ -475,16 +475,16 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured #HeltronCare Card (3 Cols) */}
-                  <div className="col-span-3 bg-gradient-to-br from-blue-500/10 via-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 flex flex-col justify-between">
+                  <div className="col-span-3 bg-linear-to-br from-blue-500/10 via-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-blue-200/60 shadow-sm flex items-center justify-center">
+                      <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-blue-200/60 shadow-xs flex items-center justify-center">
                         <img
                           src="/images/badges/badge-iso.svg"
                           alt="ISO 9001:2015 Doorstep Warranty"
                           className="w-full h-full object-contain"
                         />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider bg-[#0052CC] text-white px-2 py-0.5 rounded inline-block">
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-[#0052CC] text-white px-2 py-0.5 rounded-sm inline-block">
                         #HeltronCare Priority
                       </span>
                       <h4 className="text-base font-black text-gray-950 font-display">
@@ -618,16 +618,16 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Plant Card (3 Cols) */}
-                  <div className="col-span-3 bg-gradient-to-br from-emerald-500/10 via-emerald-50 to-teal-50 rounded-2xl p-5 border border-emerald-200 flex flex-col justify-between">
+                  <div className="col-span-3 bg-linear-to-br from-emerald-500/10 via-emerald-50 to-teal-50 rounded-2xl p-5 border border-emerald-200 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="h-28 w-full rounded-xl overflow-hidden bg-gray-900 border border-emerald-200/60 shadow-sm flex items-center justify-center">
+                      <div className="h-28 w-full rounded-xl overflow-hidden bg-gray-900 border border-emerald-200/60 shadow-xs flex items-center justify-center">
                         <img
                           src="/images/corporate/nelamangala-automated-assembly.jpg"
                           alt="Nelamangala Mega Plant"
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded inline-block">
+                      <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-600 text-white px-2 py-0.5 rounded-sm inline-block">
                         Manufacturing Hub
                       </span>
                       <h4 className="text-base font-black text-gray-950 font-display">
@@ -786,7 +786,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search 150Ah, solar, inverters..."
-                      className="w-full text-xs p-2.5 border border-gray-200 rounded-xl outline-none focus:border-heltron-red bg-gray-50 text-gray-900"
+                      className="w-full text-xs p-2.5 border border-gray-200 rounded-xl outline-hidden focus:border-heltron-red bg-gray-50 text-gray-900"
                       autoFocus
                     />
                     <button
@@ -843,7 +843,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
       {/* Mobile Drawer Backdrop */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm xl:hidden animate-in fade-in"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs xl:hidden animate-in fade-in"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
@@ -853,9 +853,9 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
         <div className="xl:hidden fixed inset-y-0 right-0 z-50 w-[88%] max-w-sm bg-white shadow-2xl flex flex-col animate-in slide-in-from-right duration-300">
           
           {/* Drawer App Header */}
-          <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-gray-950 via-gray-900 to-[#1A2A36] text-white">
+          <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-linear-to-r from-gray-950 via-gray-900 to-[#1A2A36] text-white">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#C50014] to-[#E31B23] flex items-center justify-center font-bold text-white shadow-md">
+              <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-[#C50014] to-[#E31B23] flex items-center justify-center font-bold text-white shadow-md">
                 ⚡
               </div>
               <div>
@@ -886,7 +886,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-red-50/70 border border-red-100 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#E31B23] text-white self-start">50% OFF</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-[#E31B23] text-white self-start">50% OFF</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">150Ah Tubular</h5>
                     <p className="text-[10px] text-gray-500">₹11,999 • 2-3 BHK</p>
@@ -898,7 +898,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-amber-50/70 border border-amber-100 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-600 text-white self-start">Popular</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-amber-600 text-white self-start">Popular</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">200Ah Heavy</h5>
                     <p className="text-[10px] text-gray-500">₹15,999 • Long Backup</p>
@@ -910,7 +910,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-blue-50/70 border border-blue-100 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-blue-600 text-white self-start">Smart Tool</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-blue-600 text-white self-start">Smart Tool</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">Load Sizer</h5>
                     <p className="text-[10px] text-gray-500">29 Appliances</p>
@@ -922,7 +922,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white self-start">Subsidy</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-emerald-600 text-white self-start">Subsidy</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">Solar Kits</h5>
                     <p className="text-[10px] text-gray-500">Rooftop On-Grid</p>
@@ -934,7 +934,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-700 text-white self-start">₹2,000 Off</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-emerald-700 text-white self-start">₹2,000 Off</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">Scrap Rebate</h5>
                     <p className="text-[10px] text-gray-500">Trade Old Battery</p>
@@ -946,7 +946,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                   onClick={() => setMobileMenuOpen(false)}
                   className="p-3 rounded-2xl bg-gray-100 border border-gray-200 flex flex-col justify-between active:scale-95 transition"
                 >
-                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-gray-800 text-white self-start">Near You</span>
+                  <span className="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-sm bg-gray-800 text-white self-start">Near You</span>
                   <div className="mt-2">
                     <h5 className="text-xs font-bold text-gray-900">Dealers</h5>
                     <p className="text-[10px] text-gray-500">45+ Karnataka</p>
@@ -956,7 +956,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
             </div>
 
             {/* Direct Factory Assistance Card */}
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-gray-950 to-[#1A2A36] text-white space-y-3 shadow-md">
+            <div className="p-3.5 rounded-2xl bg-linear-to-r from-gray-950 to-[#1A2A36] text-white space-y-3 shadow-md">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-[#E31B23] flex items-center justify-center text-white shrink-0">
@@ -1012,7 +1012,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h6 className="text-xs font-bold text-gray-900">150Ah Tall Tubular</h6>
-                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-gray-200 text-gray-700 rounded">Up to 800W</span>
+                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-gray-200 text-gray-700 rounded-sm">Up to 800W</span>
                       </div>
                       <p className="text-[11px] text-gray-500">2-3 BHK • 1800Wh • ₹13,499</p>
                     </div>
@@ -1032,7 +1032,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h6 className="text-xs font-bold text-gray-900">200Ah Heavy-Duty</h6>
-                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-heltron-red text-white rounded">Best Seller</span>
+                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-heltron-red text-white rounded-sm">Best Seller</span>
                       </div>
                       <p className="text-[11px] text-gray-500">800W–1500W • 2400Wh • ₹15,999</p>
                     </div>
@@ -1052,7 +1052,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                     <div>
                       <div className="flex items-center gap-1.5">
                         <h6 className="text-xs font-bold text-gray-900">220Ah Jumbo Tubular</h6>
-                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded">1500W+</span>
+                        <span className="text-[9px] font-black uppercase px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded-sm">1500W+</span>
                       </div>
                       <p className="text-[11px] text-gray-500">Air Conditioners • 2640Wh • ₹17,999</p>
                     </div>

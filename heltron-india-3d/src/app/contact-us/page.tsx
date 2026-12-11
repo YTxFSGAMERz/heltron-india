@@ -325,7 +325,7 @@ export default function ContactUsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-24 font-sans">
+    <div className="min-h-screen bg-solarex-light text-gray-900 pb-24 font-sans">
       
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
@@ -344,7 +344,7 @@ export default function ContactUsPage() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E31B23] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#E31B23]"></span>
             </span>
-            <span className="text-[#1A2A36] font-bold tracking-wide uppercase text-xs">
+            <span className="text-solarex-slateDark font-bold tracking-wide uppercase text-xs">
               Live Operational Network: All 12 Regional Depots &amp; Nelamangala Campus Active
             </span>
           </div>
@@ -356,7 +356,7 @@ export default function ContactUsPage() {
         {/* 4 Direct Helpline Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-12">
             {/* 1. Toll Free Consumer Care */}
-            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
+            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur-sm flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
               <div>
                 <div className="w-10 h-10 rounded-xl bg-heltron-red/10 text-heltron-red flex items-center justify-center mb-3">
                   <Headphones className="w-5 h-5" />
@@ -381,7 +381,7 @@ export default function ContactUsPage() {
               <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
                 <a
                   href="tel:18004358766"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-xs"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call 1800 Helpline</span>
@@ -390,9 +390,9 @@ export default function ContactUsPage() {
             </div>
 
             {/* 2. Corporate Sales & B2B Inquiries */}
-            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
+            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur-sm flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0048A8] flex items-center justify-center mb-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-heltron-blue flex items-center justify-center mb-3">
                   <Briefcase className="w-5 h-5" />
                 </div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
@@ -401,7 +401,7 @@ export default function ContactUsPage() {
                 <h2 className="text-base font-extrabold text-gray-900 mt-1">
                   Corporate Sales &amp; B2B
                 </h2>
-                <div className="mt-2 text-sm font-bold text-[#0048A8] break-all font-mono">
+                <div className="mt-2 text-sm font-bold text-heltron-blue break-all font-mono">
                   b2b@heltronindia.com
                 </div>
                 <p className="text-xs text-gray-600 mt-2 leading-relaxed">
@@ -411,7 +411,7 @@ export default function ContactUsPage() {
               <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
                 <a
                   href="mailto:b2b@heltronindia.com"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#0048A8] hover:bg-[#0B1B3D] text-white text-xs font-bold transition shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-heltron-blue hover:bg-heltron-blue-dark text-white text-xs font-bold transition shadow-xs"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Email B2B Desk</span>
@@ -420,7 +420,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* 3. Dealer Network Support */}
-            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
+            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur-sm flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
               <div>
                 <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
                   <Users className="w-5 h-5" />
@@ -441,7 +441,7 @@ export default function ContactUsPage() {
               <div className="mt-4 pt-3 border-t border-gray-100 flex items-center gap-2">
                 <Link
                   href="/become-a-partner"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-xs"
                 >
                   <Users className="w-3.5 h-3.5" />
                   <span>Partner Portal</span>
@@ -450,7 +450,7 @@ export default function ContactUsPage() {
             </div>
 
             {/* 4. Official General Email & WhatsApp Support */}
-            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
+            <div className="bg-white/95 text-gray-900 rounded-2xl p-5 border border-white/20 shadow-xl backdrop-blur-sm flex flex-col justify-between hover:translate-y-[-2px] transition duration-200">
               <div>
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
                   <MessageCircle className="w-5 h-5" />
@@ -476,7 +476,7 @@ export default function ContactUsPage() {
                   href="https://wa.me/917975319194?text=Hello%20Heltron%20India%20Corporate%20Support,%20I%20would%20like%20to%20inquire%20about%20your%20products%20and%20services."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>WhatsApp Direct</span>
@@ -490,7 +490,7 @@ export default function ContactUsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#0048A8] text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-heltron-blue text-xs font-bold uppercase tracking-wider mb-2">
               <Building2 className="w-3.5 h-3.5" />
               <span>Core Administrative &amp; Production Hubs</span>
             </div>
@@ -501,7 +501,7 @@ export default function ContactUsPage() {
               Registered executive governance in central Bengaluru and precision heavy industrial manufacturing in Nelamangala.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-500 bg-white border border-gray-200 px-3.5 py-2 rounded-xl shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold text-gray-500 bg-white border border-gray-200 px-3.5 py-2 rounded-xl shadow-xs">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>ISO 9001:2015 &amp; ISO 14001:2015 Audited</span>
           </div>
@@ -509,11 +509,11 @@ export default function ContactUsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Card 1: Registered Corporate Headquarters */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full pointer-events-none -z-0" />
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full pointer-events-none z-0" />
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2 mb-4">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-[#0B1B3D] text-white">
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-heltron-blue-dark text-white">
                   Corporate Headquarters
                 </span>
                 <span className="text-xs font-bold text-gray-400 font-mono">
@@ -524,7 +524,7 @@ export default function ContactUsPage() {
               <h3 className="text-xl sm:text-2xl font-black text-gray-900">
                 Heltron Batteries India Private Limited
               </h3>
-              <p className="text-xs font-semibold text-[#0048A8] mt-0.5">
+              <p className="text-xs font-semibold text-heltron-blue mt-0.5">
                 Registered Office &amp; Strategic Command Center
               </p>
 
@@ -590,7 +590,7 @@ export default function ContactUsPage() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-gray-500">Official General Email:</span>
-                  <a href="mailto:connect@heltronindia.com" className="font-mono font-bold text-[#0048A8] hover:underline">
+                  <a href="mailto:connect@heltronindia.com" className="font-mono font-bold text-heltron-blue hover:underline">
                     connect@heltronindia.com
                   </a>
                 </div>
@@ -611,7 +611,7 @@ export default function ContactUsPage() {
                 href="https://maps.google.com/?q=No.+82,+10th+Main,+JP+Nagar+2nd+Phase,+Bengaluru,+Karnataka+560078"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-xs"
               >
                 <Compass className="w-4 h-4 text-heltron-red" />
                 <span>Open in Google Maps</span>
@@ -636,8 +636,8 @@ export default function ContactUsPage() {
           </div>
 
           {/* Card 2: Nelamangala Mega Manufacturing Complex */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full pointer-events-none -z-0" />
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col justify-between relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full pointer-events-none z-0" />
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-heltron-red text-white">
@@ -711,7 +711,7 @@ export default function ContactUsPage() {
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-gray-500">Logistics &amp; Supply Inquiries:</span>
-                  <a href="mailto:logistics@heltronindia.com" className="font-mono font-bold text-[#0048A8] hover:underline">
+                  <a href="mailto:logistics@heltronindia.com" className="font-mono font-bold text-heltron-blue hover:underline">
                     logistics@heltronindia.com
                   </a>
                 </div>
@@ -732,7 +732,7 @@ export default function ContactUsPage() {
                 href="https://maps.google.com/?q=Plot+42-B,+KIADB+Industrial+Area,+Phase+II,+Nelamangala,+Bengaluru+Rural,+Karnataka+562130"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-sm"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-xs"
               >
                 <Truck className="w-4 h-4 text-white" />
                 <span>Logistics &amp; Supply Bay Directions</span>
@@ -774,7 +774,7 @@ export default function ContactUsPage() {
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-sm mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-xs mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
           {/* Search Input */}
           <div className="relative w-full md:w-80">
             <Search className="w-4 h-4 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
@@ -783,7 +783,7 @@ export default function ContactUsPage() {
               value={depotSearch}
               onChange={(e) => setDepotSearch(e.target.value)}
               placeholder="Search by Depot, City, Pincode..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red text-xs sm:text-sm bg-gray-50 focus:bg-white transition"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red text-xs sm:text-sm bg-gray-50 focus:bg-white transition"
             />
           </div>
 
@@ -800,7 +800,7 @@ export default function ContactUsPage() {
                 onClick={() => setSelectedRegion(tab.id)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                   selectedRegion === tab.id
-                    ? "bg-[#0B1B3D] text-white shadow-sm"
+                    ? "bg-heltron-blue-dark text-white shadow-xs"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
@@ -815,11 +815,11 @@ export default function ContactUsPage() {
           {filteredDepots.map((depot) => (
             <div
               key={depot.id}
-              className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col justify-between"
+              className="bg-white rounded-2xl p-6 border border-gray-200 shadow-xs hover:shadow-md transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-[#0048A8] border border-blue-100">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-heltron-blue border border-blue-100">
                     {depot.badge}
                   </span>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
@@ -853,7 +853,7 @@ export default function ContactUsPage() {
                   </div>
                   <div className="flex items-center justify-between py-1 border-b border-gray-100">
                     <span className="text-gray-500">Depot Direct Line:</span>
-                    <a href={`tel:${depot.phone.replace(/\s+/g, '')}`} className="font-mono font-bold text-[#0048A8] hover:underline">
+                    <a href={`tel:${depot.phone.replace(/\s+/g, '')}`} className="font-mono font-bold text-heltron-blue hover:underline">
                       {depot.phone}
                     </a>
                   </div>
@@ -913,11 +913,11 @@ export default function ContactUsPage() {
 
       {/* SECTION 3: INTERACTIVE CORPORATE INQUIRY & SERVICE ROUTING FORM */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
-        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-3xl border border-gray-200 shadow-xs overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             
             {/* Left Column: Form Briefing & Department Routing Matrix */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-[#0B1B3D] to-[#122752] text-white p-8 sm:p-10 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-linear-to-br from-[#0B1B3D] to-[#122752] text-white p-8 sm:p-10 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-white text-xs font-bold uppercase tracking-wider mb-4 border border-white/20">
                   <Send className="w-3.5 h-3.5 text-heltron-red" />
@@ -1005,7 +1005,7 @@ export default function ContactUsPage() {
                           <span>{submittedTicket.ticketId}</span>
                           <button
                             onClick={() => handleCopy(submittedTicket.ticketId, "ticket-copy")}
-                            className="p-1 hover:bg-gray-100 rounded text-gray-500"
+                            className="p-1 hover:bg-gray-100 rounded-sm text-gray-500"
                             title="Copy Ticket ID"
                           >
                             {copiedInfo === "ticket-copy" ? (
@@ -1018,7 +1018,7 @@ export default function ContactUsPage() {
                       </div>
                       <div className="flex items-center justify-between py-1 border-b border-gray-100">
                         <span className="text-gray-500">Assigned Routing Desk:</span>
-                        <span className="font-bold text-[#0048A8]">{submittedTicket.routingDepartment}</span>
+                        <span className="font-bold text-heltron-blue">{submittedTicket.routingDepartment}</span>
                       </div>
                       <div className="flex items-center justify-between py-1 border-b border-gray-100">
                         <span className="text-gray-500">Inquiry Classification:</span>
@@ -1037,7 +1037,7 @@ export default function ContactUsPage() {
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <button
                         onClick={resetForm}
-                        className="flex-1 py-3 px-4 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-sm text-center"
+                        className="flex-1 py-3 px-4 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition shadow-xs text-center"
                       >
                         Submit Another Inquiry
                       </button>
@@ -1045,7 +1045,7 @@ export default function ContactUsPage() {
                         href={`https://wa.me/917975319194?text=Hello%20Heltron,%20I%20have%20submitted%20inquiry%20ticket%20${submittedTicket.ticketId}%20and%20require%20assistance.`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"
+                        className="inline-flex items-center gap-1.5 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>Track on WhatsApp</span>
@@ -1086,7 +1086,7 @@ export default function ContactUsPage() {
                           onClick={() => setInquiryType(type)}
                           className={`p-2.5 rounded-xl text-left text-xs font-semibold border transition ${
                             inquiryType === type
-                              ? "bg-heltron-red text-white border-heltron-red shadow-sm"
+                              ? "bg-heltron-red text-white border-heltron-red shadow-xs"
                               : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
                           }`}
                         >
@@ -1108,7 +1108,7 @@ export default function ContactUsPage() {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="e.g. Vikramaditya Rao"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                       />
                     </div>
                     <div>
@@ -1120,7 +1120,7 @@ export default function ContactUsPage() {
                         value={organization}
                         onChange={(e) => setOrganization(e.target.value)}
                         placeholder="e.g. Apex Industrial Systems Ltd."
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                       />
                     </div>
                   </div>
@@ -1137,7 +1137,7 @@ export default function ContactUsPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                       />
                     </div>
                     <div>
@@ -1150,7 +1150,7 @@ export default function ContactUsPage() {
                         value={mobile}
                         onChange={(e) => setMobile(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                       />
                     </div>
                   </div>
@@ -1167,7 +1167,7 @@ export default function ContactUsPage() {
                         value={cityPincode}
                         onChange={(e) => setCityPincode(e.target.value)}
                         placeholder="e.g. Bengaluru, 560078"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                       />
                     </div>
                     <div>
@@ -1208,7 +1208,7 @@ export default function ContactUsPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Please describe your requirements, commercial power load capacity, solar backup sizing, or specific escalation details..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-heltron-red/20 focus:border-heltron-red"
                     />
                   </div>
 
@@ -1244,7 +1244,7 @@ export default function ContactUsPage() {
 
       {/* SECTION 4: STATUTORY GRIEVANCE REDRESSAL & COMPLIANCE DESK */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-24">
-        <div className="bg-gradient-to-br from-gray-900 via-[#111827] to-gray-900 text-white rounded-3xl p-8 sm:p-12 border border-gray-800 shadow-xl relative overflow-hidden">
+        <div className="bg-linear-to-br from-gray-900 via-[#111827] to-gray-900 text-white rounded-3xl p-8 sm:p-12 border border-gray-800 shadow-xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-heltron-red/10 rounded-bl-full pointer-events-none" />
 
           <div className="relative z-10">
@@ -1271,14 +1271,14 @@ export default function ContactUsPage() {
             </div>
 
             {/* Designated Grievance Officer Profile Card */}
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur mb-10">
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-7 backdrop-blur-sm mb-10">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-2xl bg-heltron-red/20 border border-heltron-red/40 text-white flex items-center justify-center font-black text-xl font-display">
                     SR
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-950/60 px-2 py-0.5 rounded border border-red-900/60">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-red-400 bg-red-950/60 px-2 py-0.5 rounded-sm border border-red-900/60">
                       Designated Statutory Officer
                     </span>
                     <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
@@ -1293,7 +1293,7 @@ export default function ContactUsPage() {
                 <div className="flex items-center gap-2">
                   <a
                     href="mailto:grievance@heltronindia.com"
-                    className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-sm"
+                    className="inline-flex items-center gap-1.5 py-2 px-3.5 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold transition shadow-xs"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>grievance@heltronindia.com</span>
@@ -1349,7 +1349,7 @@ export default function ContactUsPage() {
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                      <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
                         Level 1
                       </span>
                       <span className="text-emerald-400 text-xs font-mono font-bold">24 - 48 Hours</span>
@@ -1378,7 +1378,7 @@ export default function ContactUsPage() {
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         Level 2
                       </span>
                       <span className="text-amber-400 text-xs font-mono font-bold">3 Business Days</span>
@@ -1407,7 +1407,7 @@ export default function ContactUsPage() {
                 <div className="bg-white/5 border border-white/10 rounded-2xl p-5 flex flex-col justify-between relative border-l-2 border-l-heltron-red">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
+                      <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
                         Level 3 Statutory
                       </span>
                       <span className="text-red-400 text-xs font-mono font-bold">7 Working Days</span>
@@ -1472,7 +1472,7 @@ export default function ContactUsPage() {
 
       {/* FOOTER CALL-TO-ACTION BAR */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 text-center">
-        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-200 shadow-sm">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-gray-200 shadow-xs">
           <h3 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
             Looking for Authorized Local Retailers &amp; Battery Experience Stores?
           </h3>
@@ -1482,7 +1482,7 @@ export default function ContactUsPage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/store-locator"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs sm:text-sm font-bold transition shadow-sm"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-heltron-red hover:bg-heltron-red-hover text-white text-xs sm:text-sm font-bold transition shadow-xs"
             >
               <MapPin className="w-4 h-4" />
               <span>Explore 250+ Experience Centers &amp; Dealers</span>

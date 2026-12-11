@@ -76,7 +76,7 @@ export default function ProductsPage() {
   };
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans">
+    <div className="bg-solarex-light min-h-screen font-sans">
       
       {/* Solarex Photographic Page Header with Breadcrumbs */}
       <SolarexPageHeader
@@ -104,7 +104,7 @@ export default function ProductsPage() {
           <div className="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
             <button
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-2 bg-[#F0F4F9] hover:bg-gray-200 px-4 py-2.5 rounded-xl text-xs font-bold text-gray-700 transition"
+              className="lg:hidden flex items-center gap-2 bg-solarex-light hover:bg-gray-200 px-4 py-2.5 rounded-xl text-xs font-bold text-gray-700 transition"
             >
               <SlidersHorizontal className="w-4 h-4 text-[#E31B23]" />
               <span>Filters ({filteredProducts.length})</span>
@@ -117,7 +117,7 @@ export default function ProductsPage() {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 aria-label="Sort products by"
-                className="bg-[#F0F4F9] border border-gray-200 rounded-xl px-4 py-2.5 font-bold text-gray-800 text-xs focus:outline-none focus:border-[#E31B23]"
+                className="bg-solarex-light border border-gray-200 rounded-xl px-4 py-2.5 font-bold text-gray-800 text-xs focus:outline-hidden focus:border-[#E31B23]"
               >
                 <option value="featured">Featured First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -131,7 +131,7 @@ export default function ProductsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Column: Filter Facet Sidebar (3 Cols) */}
-          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-gray-200/80 p-6 shadow-sm space-y-6 sticky top-24">
+          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-gray-200/80 p-6 shadow-xs space-y-6 sticky top-24">
             <div className="flex items-center justify-between pb-4 border-b border-gray-100">
               <h3 className="text-sm font-bold text-gray-900 flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-heltron-red" />
@@ -270,11 +270,11 @@ export default function ProductsPage() {
                           className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                         />
                         {p.badge && (
-                          <div className="absolute top-3 left-3 bg-heltron-red text-white text-[9px] font-black uppercase px-2 py-0.5 rounded shadow-sm">
+                          <div className="absolute top-3 left-3 bg-heltron-red text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-sm shadow-xs">
                             {p.badge}
                           </div>
                         )}
-                        <div className="absolute top-3 right-3 bg-gray-50 border border-gray-200 text-gray-700 text-[10px] font-bold px-2 py-0.5 rounded">
+                        <div className="absolute top-3 right-3 bg-gray-50 border border-gray-200 text-gray-700 text-[10px] font-bold px-2 py-0.5 rounded-sm">
                           {p.capacity}
                         </div>
                       </Link>
@@ -283,7 +283,7 @@ export default function ProductsPage() {
                       <div className="p-5 space-y-2.5">
                         {/* Rating & Compare Row */}
                         <div className="flex items-center justify-between text-xs">
-                          <div className="flex items-center gap-1 bg-emerald-50 text-emerald-800 font-bold px-1.5 py-0.5 rounded text-[10px]">
+                          <div className="flex items-center gap-1 bg-emerald-50 text-emerald-800 font-bold px-1.5 py-0.5 rounded-sm text-[10px]">
                             <span>4.8</span>
                             <Star className="w-2.5 h-2.5 fill-emerald-800" />
                             <span className="text-gray-400 font-normal ml-0.5">| 124</span>
@@ -294,7 +294,7 @@ export default function ProductsPage() {
                               type="checkbox"
                               checked={compareList.some((item) => item.id === p.id)}
                               onChange={() => handleToggleCompare(p)}
-                              className="w-3.5 h-3.5 rounded border-gray-300 text-heltron-red focus:ring-heltron-red accent-heltron-red cursor-pointer"
+                              className="w-3.5 h-3.5 rounded-sm border-gray-300 text-heltron-red focus:ring-heltron-red accent-heltron-red cursor-pointer"
                             />
                             <span>Compare</span>
                           </label>
@@ -336,7 +336,7 @@ export default function ProductsPage() {
                             ₹{p.sellingPrice.toLocaleString()}
                           </span>
                         </div>
-                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-sm">
                           {p.discountPercent}% OFF
                         </span>
                       </div>
@@ -344,14 +344,14 @@ export default function ProductsPage() {
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           onClick={() => addToCart(p, 1)}
-                          className="w-full bg-[#F0F4F9] hover:bg-[#E31B23] hover:text-white text-gray-800 border border-gray-200 py-2.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
+                          className="w-full bg-solarex-light hover:bg-[#E31B23] hover:text-white text-gray-800 border border-gray-200 py-2.5 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5"
                         >
                           <ShoppingBag className="w-3.5 h-3.5" />
                           <span>Add to Cart</span>
                         </button>
                         <Link
                           href={`/products/${p.slug}`}
-                          className="w-full bg-[#1A2A36] hover:bg-[#E31B23] text-white py-2.5 rounded-xl font-bold text-xs text-center transition shadow-sm"
+                          className="w-full bg-solarex-slateDark hover:bg-[#E31B23] text-white py-2.5 rounded-xl font-bold text-xs text-center transition shadow-xs"
                         >
                           View Details
                         </Link>

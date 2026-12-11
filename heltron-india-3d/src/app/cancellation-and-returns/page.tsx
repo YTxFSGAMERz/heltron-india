@@ -47,7 +47,7 @@ export default function CancellationAndReturnsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans">
+    <div className="bg-solarex-light min-h-screen text-gray-800 font-sans">
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
         tagline="LEGAL & CONSUMER PROTECTION"
@@ -62,7 +62,7 @@ export default function CancellationAndReturnsPage() {
       />
 
       {/* Cross-Navigation Bar for Legal Suite */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
+      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-1 sm:space-x-4 overflow-x-auto py-2.5 text-xs sm:text-sm font-medium scrollbar-none">
             <Link
@@ -96,7 +96,7 @@ export default function CancellationAndReturnsPage() {
       {/* Interactive Summary Highlights */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
+          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
             <div className="w-9 h-9 rounded-lg bg-red-100 flex items-center justify-center text-heltron-red mb-3">
               <RotateCcw className="w-5 h-5" />
             </div>
@@ -104,7 +104,7 @@ export default function CancellationAndReturnsPage() {
             <p className="text-xs text-gray-600 mt-1">100% refund with zero cancellation charges prior to warehouse dispatch or E-Way Bill generation.</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
+          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
             <div className="w-9 h-9 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 mb-3">
               <ShieldCheck className="w-5 h-5" />
             </div>
@@ -112,7 +112,7 @@ export default function CancellationAndReturnsPage() {
             <p className="text-xs text-gray-600 mt-1">Free 1-to-1 replacement for transit damage, acid leakage, cell voltage defects, or mismatched capacities.</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
+          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
             <div className="w-9 h-9 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 mb-3">
               <Wrench className="w-5 h-5" />
             </div>
@@ -120,7 +120,7 @@ export default function CancellationAndReturnsPage() {
             <p className="text-xs text-gray-600 mt-1">Free technician visit within 24-48 hours. Certified safe reverse HazMat logistics handled by Heltron.</p>
           </div>
 
-          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-xs">
+          <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-2xs">
             <div className="w-9 h-9 rounded-lg bg-purple-100 flex items-center justify-center text-purple-700 mb-3">
               <Clock className="w-5 h-5" />
             </div>
@@ -136,7 +136,7 @@ export default function CancellationAndReturnsPage() {
           
           {/* Left Column: Sticky Section Navigation */}
           <aside className="lg:col-span-4 sticky top-16 hidden lg:block">
-            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs space-y-4">
               <div className="border-b border-gray-100 pb-3">
                 <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Policy Navigation</span>
                 <h2 className="text-sm font-bold text-gray-900 mt-0.5">Clauses & Protocols</h2>
@@ -169,7 +169,7 @@ export default function CancellationAndReturnsPage() {
           <main className="lg:col-span-8 space-y-10">
 
             {/* Section 1: Overview & HazMat Context */}
-            <section id="overview" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="overview" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <AlertOctagon className="w-4 h-4" /> Section 1
               </div>
@@ -188,7 +188,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 2: Order Cancellation (Pre-Dispatch) */}
-            <section id="cancellation" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="cancellation" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <RotateCcw className="w-4 h-4" /> Section 2
               </div>
@@ -227,7 +227,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 3: 7-Day Replacement Policy */}
-            <section id="replacement" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="replacement" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <ShieldCheck className="w-4 h-4" /> Section 3
               </div>
@@ -277,7 +277,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 4: Doorstep Inspection & Pickup */}
-            <section id="technician-inspection" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="technician-inspection" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Wrench className="w-4 h-4" /> Section 4
               </div>
@@ -317,7 +317,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 5: Hazardous Materials Handling & Chain of Custody */}
-            <section id="hazmat-logistics" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="hazmat-logistics" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <AlertTriangle className="w-4 h-4" /> Section 5 · HazMat Compliance
               </div>
@@ -353,7 +353,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 6: Refund Timelines & Banking Protocols */}
-            <section id="refund-timelines" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="refund-timelines" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Clock className="w-4 h-4" /> Section 6
               </div>
@@ -413,7 +413,7 @@ export default function CancellationAndReturnsPage() {
             </section>
 
             {/* Section 7: Exclusions & Void Perils */}
-            <section id="non-returnable" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="non-returnable" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <ShieldAlert className="w-4 h-4" /> Section 7
               </div>

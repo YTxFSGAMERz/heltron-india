@@ -33,7 +33,7 @@ export default function HeroBatteryTester() {
   const calculatedHours = activeWatts > 0 ? (usableWh / activeWatts).toFixed(1) : "24+";
 
   return (
-    <div className="bg-gradient-to-br from-heltron-blue-dark via-gray-900 to-black text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-800 relative overflow-hidden">
+    <div className="bg-linear-to-br from-heltron-blue-dark via-gray-900 to-black text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-800 relative overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute -top-24 -right-24 w-72 h-72 bg-heltron-red/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-heltron-blue/20 rounded-full blur-3xl pointer-events-none" />
@@ -46,7 +46,7 @@ export default function HeroBatteryTester() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded bg-heltron-red text-white">
+              <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded-sm bg-heltron-red text-white">
                 Flagship Benchmark
               </span>
               <span className="text-xs text-gray-400 font-medium">1800 Watt-Hours Storage</span>
@@ -58,7 +58,7 @@ export default function HeroBatteryTester() {
         </div>
 
         {/* Live Backup Hours Display */}
-        <div className="bg-gray-800/80 backdrop-blur border border-heltron-red/30 rounded-2xl px-5 py-3 text-right">
+        <div className="bg-gray-800/80 backdrop-blur-sm border border-heltron-red/30 rounded-2xl px-5 py-3 text-right">
           <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Estimated Backup</div>
           <div className="text-3xl sm:text-4xl font-black text-heltron-red flex items-baseline justify-end gap-1">
             <span>{calculatedHours}</span>

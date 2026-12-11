@@ -99,7 +99,7 @@ export default function MediaRoomPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F0F4F9] text-gray-900 pb-20 font-sans">
+    <div className="min-h-screen bg-solarex-light text-gray-900 pb-20 font-sans">
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
         tagline="OFFICIAL PRESS & NEWSROOM"
@@ -114,15 +114,15 @@ export default function MediaRoomPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-white rounded-2xl p-4 sm:p-6 border border-gray-100 solarex-shadow">
           <div>
-            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">2.4 Million</div>
+            <div className="text-xl sm:text-2xl font-black text-solarex-slateDark">2.4 Million</div>
             <div className="text-[11px] text-gray-500 font-medium mt-0.5">Annual Tubular Capacity</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">50 MW+</div>
+            <div className="text-xl sm:text-2xl font-black text-solarex-slateDark">50 MW+</div>
             <div className="text-[11px] text-gray-500 font-medium mt-0.5">Solar Synchronized</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-black text-[#1A2A36]">1,200+</div>
+            <div className="text-xl sm:text-2xl font-black text-solarex-slateDark">1,200+</div>
             <div className="text-[11px] text-gray-500 font-medium mt-0.5">Authorized Dealer Network</div>
           </div>
           <div>
@@ -148,7 +148,7 @@ export default function MediaRoomPage() {
             <div className="flex items-center gap-2">
               <button
                 onClick={handleShare}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium text-gray-700 shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-xs font-medium text-gray-700 shadow-xs transition-all"
               >
                 {copiedLink ? (
                   <>
@@ -166,7 +166,7 @@ export default function MediaRoomPage() {
           </div>
 
           {/* Filters & Search Toolbar */}
-          <div className="bg-white rounded-xl border border-gray-200 p-4 mb-8 shadow-sm flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+          <div className="bg-white rounded-xl border border-gray-200 p-4 mb-8 shadow-xs flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
             {/* Year Filters */}
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold text-gray-500 mr-1 flex items-center gap-1">
@@ -178,7 +178,7 @@ export default function MediaRoomPage() {
                   onClick={() => setSelectedYear(year)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     selectedYear === year
-                      ? "bg-gray-900 text-white shadow-sm"
+                      ? "bg-gray-900 text-white shadow-xs"
                       : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                   }`}
                 >
@@ -215,7 +215,7 @@ export default function MediaRoomPage() {
                 placeholder="Search releases (e.g., Spine, CPCB, Solar)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-gray-50/50"
+                className="w-full pl-9 pr-3 py-2 rounded-lg border border-gray-300 text-xs focus:outline-hidden focus:ring-2 focus:ring-red-500 focus:border-red-500 bg-gray-50/50"
               />
               {searchQuery && (
                 <button
@@ -252,7 +252,7 @@ export default function MediaRoomPage() {
               {filteredReleases.map((release) => (
                 <article
                   key={release.id}
-                  className="bg-white rounded-xl border border-gray-200 hover:border-red-300 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden"
+                  className="bg-white rounded-xl border border-gray-200 hover:border-red-300 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden"
                 >
                   <div className="relative h-48 w-full bg-gray-100 overflow-hidden">
                     <img
@@ -329,9 +329,9 @@ export default function MediaRoomPage() {
         </section>
 
         {/* Section 2: Press Kit & Multimedia Assets */}
-        <section id="press-kit" className="scroll-mt-8 bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-sm">
+        <section id="press-kit" className="scroll-mt-8 bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-xs">
           <div className="max-w-2xl mb-8">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-xs font-bold mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-blue-50 text-blue-700 text-xs font-bold mb-2">
               <Camera className="w-3.5 h-3.5" />
               Journalistic Resources &amp; Media Kit
             </div>
@@ -352,7 +352,7 @@ export default function MediaRoomPage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-white text-gray-700 border border-gray-200">
+                    <span className="px-2 py-0.5 rounded-sm text-[10px] font-bold bg-white text-gray-700 border border-gray-200">
                       {asset.category}
                     </span>
                     <span className="text-[11px] font-semibold text-gray-500">
@@ -374,7 +374,7 @@ export default function MediaRoomPage() {
                   <button
                     onClick={() => handleDownloadAsset(asset.id)}
                     disabled={downloadingId === asset.id}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-xs ${
                       downloadSuccessId === asset.id
                         ? "bg-green-600 text-white"
                         : downloadingId === asset.id
@@ -413,7 +413,7 @@ export default function MediaRoomPage() {
         </section>
 
         {/* Section 3: Media Inquiries Desk & Spokesperson */}
-        <section id="media-inquiries" className="scroll-mt-8 bg-gradient-to-br from-white to-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-sm">
+        <section id="media-inquiries" className="scroll-mt-8 bg-linear-to-br from-white to-gray-50 rounded-2xl border border-gray-200 p-6 sm:p-10 shadow-xs">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left: Contact Info & Spokesperson */}
             <div className="lg:col-span-5 space-y-6">
@@ -431,7 +431,7 @@ export default function MediaRoomPage() {
               </div>
 
               {/* Spokesperson Card */}
-              <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+              <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-heltron-red font-bold text-lg border border-red-200">
                     <UserCheck className="w-6 h-6" />
@@ -482,7 +482,7 @@ export default function MediaRoomPage() {
             </div>
 
             {/* Right: Interactive Media Inquiry Form */}
-            <div className="lg:col-span-7 bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+            <div className="lg:col-span-7 bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs">
               <h3 className="text-lg font-bold text-gray-900 mb-2">Submit Press Inquiry or Interview Request</h3>
               <p className="text-xs text-gray-500 mb-6">
                 All media inquiries with verified press credentials receive an initial acknowledgement within 4 business hours.
@@ -636,9 +636,9 @@ export default function MediaRoomPage() {
 
       {/* Press Release Details Modal */}
       {activeRelease && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gray-200">
-            <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-sm z-10">
+            <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur-xs z-10">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-heltron-red">
                   {activeRelease.category}

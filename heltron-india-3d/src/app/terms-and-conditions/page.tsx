@@ -44,7 +44,7 @@ export default function TermsAndConditionsPage() {
   ];
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen text-gray-800 font-sans">
+    <div className="bg-solarex-light min-h-screen text-gray-800 font-sans">
       {/* Solarex Photographic Page Header */}
       <SolarexPageHeader
         tagline="STATUTORY COMMERCIAL CONTRACT"
@@ -59,7 +59,7 @@ export default function TermsAndConditionsPage() {
       />
 
       {/* Cross-Navigation Bar for Legal Suite */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-xs">
+      <div className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center space-x-1 sm:space-x-4 overflow-x-auto py-2.5 text-xs sm:text-sm font-medium scrollbar-none">
             <Link
@@ -96,7 +96,7 @@ export default function TermsAndConditionsPage() {
           
           {/* Left Column: Sticky Section Navigation */}
           <aside className="lg:col-span-4 sticky top-16 hidden lg:block">
-            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-xs space-y-4">
+            <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-2xs space-y-4">
               <div className="border-b border-gray-100 pb-3">
                 <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Navigation Index</span>
                 <h2 className="text-sm font-bold text-gray-900 mt-0.5">Agreement Sections</h2>
@@ -134,7 +134,7 @@ export default function TermsAndConditionsPage() {
           <main className="lg:col-span-8 space-y-10">
 
             {/* Section 1: Acceptance & Eligibility */}
-            <section id="acceptance" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="acceptance" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <FileCheck className="w-4 h-4" /> Section 1
               </div>
@@ -153,7 +153,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 2: Product Specifications, Pricing & GST */}
-            <section id="pricing-gst" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="pricing-gst" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Scale className="w-4 h-4" /> Section 2
               </div>
@@ -213,7 +213,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 3: Order Processing & Pincode Serviceability */}
-            <section id="order-dispatch" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="order-dispatch" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Truck className="w-4 h-4" /> Section 3
               </div>
@@ -252,7 +252,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 4: Hazardous Materials Storage & Installation */}
-            <section id="hazardous-storage" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="hazardous-storage" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <AlertTriangle className="w-4 h-4" /> Section 4 · Safety Mandate
               </div>
@@ -289,7 +289,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 5: Intellectual Property */}
-            <section id="ip-protection" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="ip-protection" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Award className="w-4 h-4" /> Section 5
               </div>
@@ -319,7 +319,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 6: Warranty Disclaimers */}
-            <section id="warranty-disclaimers" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="warranty-disclaimers" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <ShieldAlert className="w-4 h-4" /> Section 6
               </div>
@@ -349,7 +349,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 7: Limitation of Liability */}
-            <section id="limitation-liability" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="limitation-liability" className="bg-white rounded-xl border border-gray-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-heltron-red uppercase tracking-wider mb-2">
                 <Scale className="w-4 h-4" /> Section 7
               </div>
@@ -369,7 +369,7 @@ export default function TermsAndConditionsPage() {
             </section>
 
             {/* Section 8: Governing Law & Dispute Resolution */}
-            <section id="governing-law" className="bg-white rounded-xl border-2 border-blue-200 p-6 sm:p-8 shadow-xs scroll-mt-20">
+            <section id="governing-law" className="bg-white rounded-xl border-2 border-blue-200 p-6 sm:p-8 shadow-2xs scroll-mt-20">
               <div className="flex items-center gap-2 text-xs font-bold text-blue-700 uppercase tracking-wider mb-2">
                 <Building className="w-4 h-4" /> Section 8 · Statutory Legal Venue
               </div>

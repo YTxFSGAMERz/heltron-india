@@ -28,7 +28,7 @@ export default function SolarSolutionsPage() {
   const solarKit = PRODUCTS.find((p) => p.category === "solar_solutions") || PRODUCTS[4];
 
   return (
-    <div className="bg-[#F0F4F9] min-h-screen font-sans">
+    <div className="bg-solarex-light min-h-screen font-sans">
       
       {/* 1. Solarex Banner Header with Breadcrumbs */}
       <SolarexPageHeader
@@ -66,7 +66,7 @@ export default function SolarSolutionsPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#E31B23]">
               Engineering Superiority
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#253745] font-display">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-solarex-dark font-display">
               Why Solar Demands <span className="text-[#E31B23]">C10 Rated Chemistry</span> (Not C20)
             </h2>
             <div className="w-12 h-1 bg-[#E31B23] mx-auto rounded-full" />
@@ -76,31 +76,31 @@ export default function SolarSolutionsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
+            <div className="bg-solarex-light rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-xs flex items-center justify-center font-bold">
                 <Zap className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#253745] font-display">Rapid C10 Discharge Rating</h3>
+              <h3 className="text-base font-bold text-solarex-dark font-display">Rapid C10 Discharge Rating</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Heltron Solar batteries deliver their full rated 150Ah capacity in just 10 hours, safely absorbing high solar charging currents without electrolyte boiling or grid corrosion.
               </p>
             </div>
 
-            <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
+            <div className="bg-solarex-light rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-xs flex items-center justify-center font-bold">
                 <Layers className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#253745] font-display">100-Bar Hadi High-Pressure Spines</h3>
+              <h3 className="text-base font-bold text-solarex-dark font-display">100-Bar Hadi High-Pressure Spines</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Cast under 100 bars of pneumatic pressure to eliminate microscopic voids. Ensures 1500+ daily charge-discharge cycles at 80% Depth of Discharge (DoD).
               </p>
             </div>
 
-            <div className="bg-[#F0F4F9] rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
-              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-sm flex items-center justify-center font-bold">
+            <div className="bg-solarex-light rounded-xl p-6 border border-gray-100 space-y-3 solarex-card-hover">
+              <div className="w-12 h-12 rounded-full bg-white text-[#E31B23] shadow-xs flex items-center justify-center font-bold">
                 <Award className="w-6 h-6" />
               </div>
-              <h3 className="text-base font-bold text-[#253745] font-display">60-Month Doorstep Guarantee</h3>
+              <h3 className="text-base font-bold text-solarex-dark font-display">60-Month Doorstep Guarantee</h3>
               <p className="text-xs text-gray-500 leading-relaxed">
                 Backed by HeltronCare factory-direct technicians from Nelamangala. If your battery drops capacity, we service it at your doorstep within 24-48 hours.
               </p>
