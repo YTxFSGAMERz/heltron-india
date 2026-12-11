@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f"/>
+      <stop offset="40%" stop-color="#112240"/>
+      <stop offset="80%" stop-color="#1d3557"/>
+      <stop offset="100%" stop-color="#001845"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="80%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#f59e0b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7f1d1d"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </linearGradient>
+    <linearGradient id="villaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="800" fill="url(#skyGrad)"/>
+  <rect width="1920" height="800" fill="url(#sunGlow)"/>
+  <circle cx="1550" cy="180" r="60" fill="#fef08a" opacity="0.9"/>
+  <line x1="1550" y1="180" x2="600" y2="800" stroke="#f59e0b" stroke-width="2" opacity="0.25"/>
+  <line x1="1550" y1="180" x2="1100" y2="800" stroke="#f59e0b" stroke-width="3" opacity="0.2"/>
+  <polygon points="1050,420 1850,340 1850,750 1050,780" fill="url(#villaGrad)"/>
+  <polygon points="1000,430 1880,330 1800,240 920,330" fill="url(#roofGrad)"/>
+  <g fill="url(#panelGrad)" stroke="#38bdf8" stroke-width="1.5" opacity="0.95">
+    <polygon points="960,325 1120,305 1100,265 940,285"/>
+    <polygon points="1135,303 1295,283 1275,245 1115,263"/>
+    <polygon points="1310,281 1470,261 1450,225 1290,243"/>
+    <polygon points="1485,259 1645,239 1625,205 1465,223"/>
+    <polygon points="985,365 1150,345 1130,310 965,330"/>
+    <polygon points="1165,343 1330,323 1310,288 1145,308"/>
+    <polygon points="1345,321 1510,301 1490,268 1325,286"/>
+    <polygon points="1525,299 1690,279 1670,248 1505,266"/>
+    <polygon points="1010,410 1180,390 1160,350 990,370"/>
+    <polygon points="1195,388 1365,368 1345,328 1175,348"/>
+    <polygon points="1380,366 1550,346 1530,308 1360,326"/>
+    <polygon points="1565,344 1735,324 1715,288 1545,306"/>
+  </g>
+  <rect x="1100" y="470" width="180" height="140" fill="#fef08a" opacity="0.85" rx="8"/>
+  <rect x="1330" y="450" width="220" height="150" fill="#fde047" opacity="0.75" rx="8"/>
+  <rect x="1600" y="430" width="180" height="130" fill="#fef08a" opacity="0.8" rx="8"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+    <rect width="400" height="300" fill="#f8fafc" rx="16" stroke="#e2e8f0" stroke-width="2"/>
+    <g transform="translate(100, 60)">
+      <rect width="200" height="150" rx="12" fill="#334155" stroke="#334155" stroke-width="3"/>
+      <rect width="200" height="30" rx="8" fill="#1e293b"/>
+      <circle cx="30" cy="15" r="8" fill="#ef4444"/>
+      <circle cx="170" cy="15" r="8" fill="#0284c7"/>
+      <text x="100" y="90" font-family="system-ui" font-weight="900" font-size="15" fill="#ffffff" text-anchor="middle">150Ah TALL TUBULAR</text>
+      <text x="100" y="115" font-family="system-ui" font-weight="700" font-size="11" fill="#94a3b8" text-anchor="middle">ANY BRAND ACCEPTED</text>
+    </g>
+    <rect x="110" y="225" width="180" height="40" rx="8" fill="#15803d"/>
+    <text x="200" y="250" font-family="system-ui" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle">SCRAP VALUE: ₹2,500</text>
+  </svg>

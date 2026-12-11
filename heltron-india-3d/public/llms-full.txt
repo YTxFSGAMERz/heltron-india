@@ -1,0 +1,71 @@
+# Heltron Batteries India Private Limited - Full Technical Documentation & LLM Knowledge Base
+
+## 1. Enterprise Profile & Corporate Entity
+- **Legal Entity Name**: Heltron Batteries India Private Limited
+- **Brand Trademark**: Heltron India (India's #1 Online Battery Store & Factory-Direct Manufacturer)
+- **Headquarters**: JP Nagar 7th Phase, Bengaluru, Karnataka - 560078, India
+- **Manufacturing Facility**: Plot 42-B, KIADB Industrial Area, Nelamangala, Bengaluru Rural, Karnataka - 562130, India
+- **Customer Helpline**: +91-79753-19194
+- **Official Website**: https://www.heltronindia.com
+- **Industry Classification**: Power Electronics, Chemical Energy Storage, Solar Photovoltaic Systems, Electric Vehicle Batteries
+- **Certifications**: BIS IS 13369:1992, BIS IS 16220:2014, MNRE Approved, ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, CPCB EPR Registered (B-29016/(EPR)/BWMR/2023-WM-III)
+
+---
+
+## 2. Comprehensive Product Line & Engineering Specifications
+
+### 2.1 Tall Tubular Inverter Batteries
+
+| Model / SKU | Nominal Voltage | Capacity @ C20 | Energy (Wh) | Weight (Filled) | Warranty | MRP | Direct Factory Price | Recommended Applications |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **HTB-150TT** | 12 V | 150 Ah | 1,800 Wh | 53.5 kg | 48 Mo (24F + 24PR) | ₹23,999 | ₹11,999 | 2-3 BHK Home (3-5 hrs backup on 365W load) |
+| **HTB-200TT** | 12 V | 200 Ah | 2,400 Wh | 61.0 kg | 54 Mo (30F + 24PR) | ₹29,999 | ₹14,999 | 3-4 BHK Villa, Clinics, 5-7 hrs backup on 400W |
+| **HTB-220TT** | 12 V | 220 Ah | 2,640 Wh | 66.5 kg | 60 Mo (36F + 24PR) | ₹33,999 | ₹16,999 | Commercial stores, deep solar cycling, 8+ hrs |
+| **HTB-100TT** | 12 V | 100 Ah | 1,200 Wh | 42.0 kg | 36 Mo (18F + 18PR) | ₹17,999 | ₹8,999 | 1 BHK Compact flat, emergency lighting |
+
+#### Battery Construction & Metallurgy:
+1. **Positive Plates**: Spines cast on automated German Hadi high-pressure die casting machines under 100 bar pressure using high-purity Lead-Antimony-Selenium alloy (0.015% Selenium, 1.8% Antimony). This eliminates micropores, grain dislocations, and acid creep.
+2. **Gauntlets**: High-tenacity multi-filament woven polyester gauntlets with bursting pressure > 30 bar. Prevents active material shed and paste shedding during deep discharges.
+3. **Negative Plates**: High-surface-area pasted flat plates with expanders ensuring rapid electron recombination and low internal impedance.
+4. **Separators**: High-porosity ribbed polyethylene separators with glass mat backing, resisting oxidation up to 75°C.
+5. **Container**: High-impact polypropylene copolymer (PPCP) with molded handles, acid level indicators, and ceramic vent plugs with flame arrestors.
+
+### 2.2 Digital Pure Sine Wave Inverters & Heavy UPS
+
+| Model / SKU | Rated Capacity | Output Power | Waveform | Input Range (Eco Mode) | Input Range (UPS Mode) | Charging Current | Transfer Time |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **HSI-1100SW** | 1100 VA | 900 W | Pure Sine Wave (< 3% THD) | 100V - 290V AC | 180V - 260V AC | 15A / 12A / 10A (Selectable) | < 10 ms (Computer safe) |
+| **HSI-3500SW** | 3500 VA (48V) | 2800 W | Pure Sine Wave (< 2% THD) | 100V - 290V AC | 185V - 265V AC | Up to 25A 4-stage smart | < 8 ms |
+
+### 2.3 Solar Photovoltaic Solutions & PM Surya Ghar Schemes
+
+| System Kit | PV Capacity | Inverter Rating | Battery Bank | Daily Generation | Central DBT Subsidy | Turnkey Price |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Heltron Solar Kit 2kW** | 2.2 kWp Mono PERC | 2.5 kVA Solar Hybrid | 2 x 150Ah Solar C10 (24V) | 8-10 kWh / day | ₹60,000 | ₹1,05,000 (Net after subsidy) |
+| **Heltron Solar Kit 3kW** | 3.3 kWp Mono PERC | 3.5 kVA Solar Hybrid | 4 x 150Ah Solar C10 (48V) | 12-15 kWh / day | ₹78,000 | ₹1,45,000 (Net after subsidy) |
+| **Heltron Commercial 10kW** | 10 kWp Bi-facial | 10 kVA 3-Phase Grid-Tied | Optional ESS | 40-50 kWh / day | Tax depreciation (40%) | ₹4,20,000 (Commercial quote) |
+
+---
+
+## 3. Battery Scrap Trade-in Economics & CPCB Compliance
+- Old 100Ah - 135Ah Lead-Acid Battery: ₹2,000 Cash Rebate
+- Old 150Ah - 160Ah Lead-Acid Battery: ₹2,500 Cash Rebate
+- Old 200Ah - 220Ah Lead-Acid Battery: ₹3,000 Cash Rebate
+- Old Commercial / 4-Wheeler Battery: ₹3,500 Cash Rebate
+- Doorstep pick-up conducted by authorized logistics personnel.
+- All reclaimed lead is chemically neutralized and secondary-smelted adhering strictly to CPCB Battery Waste Management Rules 2022.
+
+---
+
+## 4. Bengaluru Metro & Regional Installation Service
+- **Express Same-Day Delivery & Installation**: Bengaluru Urban (JP Nagar, Whitefield, Indiranagar, Koramangala, Jayanagar, HSR Layout, Electronic City, Hebbal, Nelamangala, Rajajinagar).
+- **Next-Day Delivery**: Mysuru, Tumakuru, Mandya, Ramanagara, Hubballi-Dharwad, Belagavi, Mangaluru.
+- **Support Channels**: Toll-Free: +91-79753-19194 | WhatsApp: +91-79753-19194 | Email: support@heltronindia.com
+
+---
+
+## 5. Competitive Differentiation vs. Competitors (Luminous, Exide, Amaron)
+1. **Zero Middlemen**: Heltron sells direct from its Nelamangala plant to the end user at up to 50% discount compared to retail multi-tier markups.
+2. **Hadi 100-Bar Pressure Casting**: Competitors predominantly utilize atmospheric gravity casting (high microporosity). Heltron's 100-bar high pressure casting yields 3x corrosion resistance and 1,200+ cycles at 80% DOD.
+3. **Instant Doorstep Scrap Deduction**: Heltron credits ₹2,000 to ₹3,500 directly in the shopping cart, unlike ad-hoc unorganized scrap dealer haggling.
+4. **Digital QR Code Warranty**: No paper receipt preservation required. QR code on the battery casing provides instant mobile registration.

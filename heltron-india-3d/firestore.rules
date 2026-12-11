@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Products, appliances, pincodes, and dealers are publicly readable
+    match /products/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /appliances/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /pincodes/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /dealers/{document} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Orders: allow customer creation, read public or with orderId, admin edit/delete
+    match /orders/{document} {
+      allow create: if request.resource.data.customer != null;
+      allow read: if true;
+      allow update, delete: if request.auth != null;
+    }
+
+    // B2B Partner Inquiries: allow prospective dealer/distributor submission
+    match /partner_inquiries/{document} {
+      allow create: if request.resource.data.businessName != null;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Support tickets & warranty registrations
+    match /support_tickets/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // Complaints and warranty registrations can be created by anyone, read only by admin
+    match /complaints/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    match /warranty_registrations/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+    match /enquiries/{document} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

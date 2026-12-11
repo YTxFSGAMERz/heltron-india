@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="casingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D3748" />
+      <stop offset="10%" stop-color="#1A202C" />
+      <stop offset="90%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DF041A" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="400" height="320" fill="#F8FAFC" rx="16"/>
+
+  <g filter="url(#shadow)">
+    <!-- Main Battery Body -->
+    <rect x="65" y="75" width="270" height="205" rx="10" fill="url(#casingGrad)" stroke="#4A5568" stroke-width="2"/>
+
+    <!-- Ribs / Vertical Grooves -->
+    <line x1="110" y1="85" x2="110" y2="270" stroke="#374151" stroke-width="3"/>
+    <line x1="155" y1="85" x2="155" y2="270" stroke="#374151" stroke-width="3"/>
+    <line x1="200" y1="85" x2="200" y2="270" stroke="#374151" stroke-width="3"/>
+    <line x1="245" y1="85" x2="245" y2="270" stroke="#374151" stroke-width="3"/>
+    <line x1="290" y1="85" x2="290" y2="270" stroke="#374151" stroke-width="3"/>
+
+    <!-- Red Top Lid -->
+    <rect x="55" y="55" width="290" height="30" rx="6" fill="url(#lidGrad)"/>
+    
+    <!-- 6 Electrolyte Float Indicators -->
+    <circle cx="85" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="130" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="175" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="225" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="270" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="315" cy="50" r="6" fill="#E2E8F0" stroke="#718096" stroke-width="1.5"/>
+
+    <rect x="83" y="38" width="4" height="12" fill="#E53E3E" rx="2"/>
+    <rect x="128" y="38" width="4" height="12" fill="#38A169" rx="2"/>
+    <rect x="173" y="38" width="4" height="12" fill="#38A169" rx="2"/>
+    <rect x="223" y="38" width="4" height="12" fill="#38A169" rx="2"/>
+    <rect x="268" y="38" width="4" height="12" fill="#38A169" rx="2"/>
+    <rect x="313" y="38" width="4" height="12" fill="#E53E3E" rx="2"/>
+
+    <!-- Battery Terminals -->
+    <rect x="68" y="42" width="12" height="13" fill="#A0AEC0" rx="2"/>
+    <rect x="320" y="42" width="12" height="13" fill="#A0AEC0" rx="2"/>
+    <text x="74" y="36" font-family="Arial, sans-serif" font-weight="900" font-size="12" fill="#DF041A" text-anchor="middle">+</text>
+    <text x="326" y="36" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0052CC" text-anchor="middle">-</text>
+
+    <!-- Front High-Contrast Decal Badge -->
+    <rect x="90" y="115" width="220" height="125" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <!-- Red Top Brand Accent Strip -->
+    <rect x="90" y="115" width="220" height="6" fill="#DF041A" rx="2"/>
+
+    <!-- Brand Name -->
+    <text x="105" y="145" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#0B1B3D" letter-spacing="1">HELTRON<tspan fill="#DF041A">.</tspan></text>
+    <text x="105" y="160" font-family="Arial, sans-serif" font-weight="700" font-size="9" fill="#718096" letter-spacing="0.5">HEAVY-DUTY TUBULAR TECHNOLOGY</text>
+
+    <!-- Capacity Hero Block -->
+    <rect x="105" y="172" width="85" height="42" rx="4" fill="#0F172A"/>
+    <text x="147" y="196" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#F8FAFC" text-anchor="middle">150 Ah</text>
+    <text x="147" y="208" font-family="Arial, sans-serif" font-weight="700" font-size="8" fill="#94A3B8" text-anchor="middle">12V C20 RATING</text>
+
+    <!-- Right Feature Badges -->
+    <rect x="200" y="172" width="95" height="20" rx="3" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="247" y="185" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#B91C1C" text-anchor="middle">⚡ FAST CHARGING</text>
+
+    <rect x="200" y="195" width="95" height="19" rx="3" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="247" y="208" font-family="Arial, sans-serif" font-weight="800" font-size="8.5" fill="#15803D" text-anchor="middle">🛡️ 48M WARRANTY</text>
+
+    <text x="200" y="230" font-family="Arial, sans-serif" font-weight="600" font-size="7.5" fill="#64748B" text-anchor="middle">Nelamangala Mega Plant • ISO 9001</text>
+  </g>
+</svg>

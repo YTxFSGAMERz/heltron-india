@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <rect width="800" height="600" fill="#0f172a" rx="20"/>
+  <!-- Battery Outer Transparent Container -->
+  <rect x="220" y="80" width="360" height="460" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="3" opacity="0.95"/>
+  <rect x="200" y="60" width="400" height="50" rx="8" fill="#df041a"/>
+
+  <!-- Float Vent Plugs -->
+  <rect x="260" y="30" width="20" height="35" rx="4" fill="#f59e0b"/>
+  <rect x="350" y="30" width="20" height="35" rx="4" fill="#f59e0b"/>
+  <rect x="440" y="30" width="20" height="35" rx="4" fill="#f59e0b"/>
+  <rect x="530" y="30" width="20" height="35" rx="4" fill="#f59e0b"/>
+
+  <!-- High-Pressure Spines Inside (Metallic Silver Tubes) -->
+  <g stroke="#94a3b8" stroke-width="8" stroke-linecap="round">
+    <line x1="280" y1="150" x2="280" y2="480"/>
+    <line x1="330" y1="150" x2="330" y2="480"/>
+    <line x1="380" y1="150" x2="380" y2="480"/>
+    <line x1="430" y1="150" x2="430" y2="480"/>
+    <line x1="480" y1="150" x2="480" y2="480"/>
+    <line x1="530" y1="150" x2="530" y2="480"/>
+  </g>
+
+  <!-- Gauntlet Polyester Sleeves Enclosing the Spines (Woven Texture) -->
+  <g fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 2">
+    <rect x="270" y="150" width="20" height="330" rx="6"/>
+    <rect x="320" y="150" width="20" height="330" rx="6"/>
+    <rect x="370" y="150" width="20" height="330" rx="6"/>
+    <rect x="420" y="150" width="20" height="330" rx="6"/>
+    <rect x="470" y="150" width="20" height="330" rx="6"/>
+    <rect x="520" y="150" width="20" height="330" rx="6"/>
+  </g>
+
+  <!-- Callout Annotations -->
+  <line x1="120" y1="160" x2="270" y2="160" stroke="#df041a" stroke-width="2"/>
+  <circle cx="270" cy="160" r="4" fill="#df041a"/>
+  <text x="110" y="155" font-family="system-ui" font-weight="900" font-size="12" fill="#ffffff" text-anchor="end">100-BAR HADI SPINES</text>
+  <text x="110" y="172" font-family="system-ui" font-weight="500" font-size="10" fill="#94a3b8" text-anchor="end">Void-Free Lead-Antimony</text>
+
+  <line x1="680" y1="260" x2="530" y2="260" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="530" cy="260" r="4" fill="#f59e0b"/>
+  <text x="690" y="255" font-family="system-ui" font-weight="900" font-size="12" fill="#ffffff">POLYESTER GAUNTLETS</text>
+  <text x="690" y="272" font-family="system-ui" font-weight="500" font-size="10" fill="#94a3b8">Prevents Active Material Shedding</text>
+
+  <line x1="120" y1="360" x2="370" y2="360" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="370" cy="360" r="4" fill="#38bdf8"/>
+  <text x="110" y="355" font-family="system-ui" font-weight="900" font-size="12" fill="#ffffff" text-anchor="end">MICROPOROUS PE SEPARATOR</text>
+  <text x="110" y="372" font-family="system-ui" font-weight="500" font-size="10" fill="#94a3b8" text-anchor="end">Low Electrical Resistance Envelope</text>
+
+  <text x="400" y="570" font-family="system-ui" font-weight="900" font-size="14" fill="#38bdf8" text-anchor="middle">3D CAD INTERNAL ARCHITECTURE • NELAMANGALA R&amp;D</text>
+</svg>

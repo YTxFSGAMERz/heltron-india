@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" fill="#0f172a"/>
+  <!-- Factory Shed Outline -->
+  <polygon points="50,350 300,200 550,350" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+  <!-- Panels on Factory Shed -->
+  <g fill="#0284c7" stroke="#e0f2fe" stroke-width="1.5">
+    <polygon points="120,320 280,220 270,180 110,270"/>
+    <polygon points="330,220 490,320 480,270 320,180"/>
+  </g>
+  <rect x="220" y="320" width="160" height="30" rx="4" fill="#f59e0b"/>
+  <text x="300" y="340" font-family="system-ui" font-weight="900" font-size="12" fill="#000000" text-anchor="middle">100kW INDUSTRIAL EPC</text>
+</svg>
