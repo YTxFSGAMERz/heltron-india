@@ -24,7 +24,7 @@ service cloud.firestore {
     
     // Orders contain personal data: never allow public reads.
     match /orders/{document} {
-      allow create: if request.resource.data.customer is map && request.resource.data.shippingAddress is map && request.resource.data.orderSummary is map;
+      // All order creation goes through the validated server API (Admin SDK).\n      allow create: if false;
       allow read: if isAdmin();
       allow update, delete: if isAdmin();
     }
