@@ -5,12 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { PINCODE_DIRECTORY } from "@/data/pincodes";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { 
   ShieldCheck, 
   Truck, 
-  CreditCard, 
   Banknote, 
   MapPin, 
   User, 
@@ -21,7 +18,6 @@ import {
   CheckCircle2, 
   ArrowLeft,
   Lock,
-  QrCode,
   Sparkles,
   AlertCircle
 } from "lucide-react";
@@ -42,7 +38,7 @@ export default function CheckoutPage() {
     city: "Nelamangala, Bengaluru",
     state: "Karnataka",
     installationSlot: "morning", // morning | afternoon | evening
-    paymentMethod: "cod", // cod | upi | card | netbanking
+    paymentMethod: "cod",
     exchangeScrap: false,
   });
 
@@ -111,74 +107,44 @@ export default function CheckoutPage() {
 
     setIsSubmitting(true);
 
-    const randomSuffix = Math.floor(10000 + Math.random() * 90000);
-    const orderNumber = `HLT-2026-${randomSuffix}`;
-
-    const orderPayload = {
-      orderId: orderNumber,
-      createdAt: new Date().toISOString(),
-      customer: {
-        fullName: formData.fullName,
-        phone: formData.phone,
-        email: formData.email || "customer@heltron.in",
-      },
-      shippingAddress: {
-        line1: formData.addressLine1,
-        line2: formData.addressLine2,
-        landmark: formData.landmark,
-        pincode: formData.pincode,
-        city: formData.city,
-        state: formData.state,
-      },
-      installation: {
-        slot: formData.installationSlot,
-        date: new Date(Date.now() + 86400000).toLocaleDateString("en-IN"),
-      },
-      payment: {
-        method: formData.paymentMethod,
-        status: formData.paymentMethod === "cod" ? "PENDING_CASH_ON_DELIVERY" : "PAID_VERIFIED",
-        amount: payableAmount,
-        currency: "INR",
-      },
-      orderSummary: {
-        items: items.map((i) => ({
-          id: i.product.id,
-          name: i.product.name,
-          sku: i.product.sku,
-          capacity: i.product.capacity,
-          quantity: i.quantity,
-          unitPrice: i.product.sellingPrice,
-        })),
-        mrpTotal: subtotal,
-        discount: discount,
-        couponDiscount: couponDiscount,
-        couponCode: couponCode || null,
-        scrapRebate: scrapRebate,
-        totalPayable: payableAmount,
-      },
-    };
-
     try {
-      // 1. Save to Firebase Firestore
-      await addDoc(collection(db, "orders"), {
-        ...orderPayload,
-        serverTimestamp: serverTimestamp(),
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: { fullName: formData.fullName, phone: formData.phone, email: formData.email },
+          shippingAddress: {
+            line1: formData.addressLine1, line2: formData.addressLine2,
+            landmark: formData.landmark, pincode: formData.pincode,
+            city: formData.city, state: formData.state,
+          },
+          installationSlot: formData.installationSlot,
+          paymentMethod: "cod",
+          items: items.map(({ product, quantity }) => ({ id: product.id, quantity })),
+          couponCode: couponCode || "",
+          exchangeScrap: formData.exchangeScrap,
+          expectedTotal: payableAmount,
+        }),
       });
-    } catch (firebaseErr) {
-      console.warn("Firestore sync error (proceeding with local storage confirmation):", firebaseErr);
-    }
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.order) {
+        setErrorMessage(result.error || "Could not place the order. Please try again.");
+        return;
+      }
 
-    // 2. Save to local storage for instant retrieval on confirmation page
-    try {
-      localStorage.setItem(`heltron_order_${orderNumber}`, JSON.stringify(orderPayload));
-      localStorage.setItem("heltron_latest_order", JSON.stringify(orderPayload));
+      // Keep personal details only in this browser tab, not persistent local storage.
+      try {
+        sessionStorage.setItem("heltron_order_" + result.order.orderId, JSON.stringify(result.order));
+      } catch {
+        // The order was persisted; a blocked browser storage setting must not submit it twice.
+      }
+      clearCart();
+      router.push("/order-confirmation?orderId=" + encodeURIComponent(result.order.orderId));
     } catch {
-      // ignore localstorage error
+      setErrorMessage("Unable to confirm the order. Please contact Heltron before retrying.");
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // 3. Clear the active cart and navigate to Order Confirmation
-    clearCart();
-    router.push(`/order-confirmation?orderId=${orderNumber}`);
   };
 
   return (
@@ -402,7 +368,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <h2 className="text-base font-bold text-gray-900">Select Payment Method</h2>
-                    <p className="text-[11px] text-gray-500">All payments secured by 256-bit encryption</p>
+                    <p className="text-[11px] text-gray-500">Pay only after the order is confirmed and delivered.</p>
                   </div>
                 </div>
 
@@ -438,64 +404,10 @@ export default function CheckoutPage() {
                     </span>
                   </label>
 
-                  {/* UPI */}
-                  <label
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
-                      formData.paymentMethod === "upi"
-                        ? "border-heltron-red bg-red-50/40"
-                        : "border-gray-200 hover:border-gray-300"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={formData.paymentMethod === "upi"}
-                        onChange={() => setFormData({ ...formData, paymentMethod: "upi" })}
-                        className="w-4 h-4 text-heltron-red"
-                      />
-                      <QrCode className="w-5 h-5 text-heltron-blue" />
-                      <div>
-                        <div className="text-xs font-bold text-gray-900">
-                          Instant UPI (GPay / PhonePe / Paytm / BHIM)
-                        </div>
-                        <div className="text-[11px] text-gray-500">
-                          Pay directly from your bank app with zero transaction charges
-                        </div>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-bold uppercase bg-blue-100 text-blue-800 px-2 py-0.5 rounded-sm self-start sm:self-auto shrink-0">
-                      Instant Confirmation
-                    </span>
-                  </label>
-
-                  {/* Cards / Net Banking */}
-                  <label
-                    className={`p-4 rounded-2xl border-2 cursor-pointer transition flex items-center justify-between ${
-                      formData.paymentMethod === "card"
-                        ? "border-heltron-red bg-red-50/40"
-                        : "border-gray-200 hover:border-gray-300"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="radio"
-                        name="paymentMethod"
-                        checked={formData.paymentMethod === "card"}
-                        onChange={() => setFormData({ ...formData, paymentMethod: "card" })}
-                        className="w-4 h-4 text-heltron-red"
-                      />
-                      <CreditCard className="w-5 h-5 text-gray-700" />
-                      <div>
-                        <div className="text-xs font-bold text-gray-900">
-                          Credit / Debit Card & Net Banking
-                        </div>
-                        <div className="text-[11px] text-gray-500">
-                          All major banks (HDFC, SBI, ICICI, Axis) with No Cost EMI options
-                        </div>
-                      </div>
-                    </div>
-                  </label>
+                  <p className="text-[11px] text-gray-500">
+                    Online payments are unavailable until a verified payment gateway is configured.
+                    No payment is collected during this checkout.
+                  </p>
                 </div>
               </div>
 
