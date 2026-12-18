@@ -17,7 +17,11 @@ import {
   Sparkles
 } from "lucide-react";
 import { APPLIANCES, Appliance } from "@/data/appliances";
-import { PRODUCTS } from "@/data/products";
+import { calculateLoadSizing } from "@/lib/calculator";
+import { formatRuntime } from "@/lib/power";
+import { whatsappLink } from "@/config/brand.config";
+import { energyStorageKey, legacyEnergyKey, readEnergy } from "./finder/energyState";
+import { evening } from "./finder/sizing";
 import { useCart } from "@/context/CartContext";
 
 export default function LuminousLoadCalculator() {
@@ -33,14 +37,20 @@ export default function LuminousLoadCalculator() {
   const [subCategory, setSubCategory] = useState<string>("all");
 
   // 4. Quantities per appliance ID
-  const [quantities, setQuantities] = useState<Record<string, number>>({
-    "led-bulb-9w": 4,
-    "ceiling-fan": 3,
-    "smart-tv": 1,
-  });
-
-  // 5. Daily Backup Hours Slider (1 hr - 10 hr)
-  const [backupHours, setBackupHours] = useState<number>(5);
+  const [quantities, setQuantities] = useState<Record<string, number>>({ ...evening });
+  const [backupHours, setBackupHours] = useState(4);
+  React.useEffect(() => {
+    try {
+      const saved = readEnergy(localStorage.getItem(energyStorageKey) ?? localStorage.getItem(legacyEnergyKey));
+      const q: Record<string,number> = { ...saved.quantities };
+      if (saved.fan === "bldc") {
+        q["ceiling-fan-bldc"] = q["ceiling-fan"];
+        q["ceiling-fan"] = 0;
+      }
+      setQuantities(q);
+      setBackupHours(saved.hours);
+    } catch { /* Storage is optional. */ }
+  }, []);
 
   // 6. Matched Solution Modal / Section Toggle
   const [showSolution, setShowSolution] = useState<boolean>(false);
@@ -88,49 +98,12 @@ export default function LuminousLoadCalculator() {
     setShowSolution(false);
   };
 
-  // Calculate Running Watts
-  const totalRunningWatts = useMemo(() => {
-    return APPLIANCES.reduce((sum, app) => {
-      const qty = quantities[app.id] || 0;
-      return sum + qty * app.defaultWatts;
-    }, 0);
-  }, [quantities]);
-
-  // Sizing Calculation for Heltron Inverter & Battery
-  const recommendedSizing = useMemo(() => {
-    // Effective running load (80% diversity)
-    const effectiveWatts = Math.round(totalRunningWatts * 0.85);
-    // Inverter VA requirement (0.80 power factor)
-    const reqVA = Math.ceil(Math.max(400, effectiveWatts / 0.8));
-    
-    // Wh required = effectiveWatts * backupHours / 0.8 efficiency
-    const reqWh = (effectiveWatts * backupHours) / 0.8;
-    const reqAh = Math.ceil(reqWh / 12);
-
-    let recBattery = PRODUCTS.find((p) => p.id === "heltron-150ah-tall-tubular") || PRODUCTS[0];
-    let numBatteries = 1;
-
-    if (reqAh > 180) {
-      recBattery = PRODUCTS.find((p) => p.id === "heltron-200ah-heavy-tubular") || PRODUCTS[1];
-    }
-    if (reqAh > 350) {
-      numBatteries = 2;
-    }
-
-    let recInverter = PRODUCTS.find((p) => p.id === "heltron-smart-sine-1100va") || PRODUCTS[5];
-    if (reqVA > 1100) {
-      recInverter = PRODUCTS.find((p) => p.id === "heltron-commercial-ups-3500va") || PRODUCTS[6];
-    }
-
-    return {
-      effectiveWatts,
-      reqVA,
-      reqAh,
-      recBattery,
-      recInverter,
-      numBatteries,
-    };
-  }, [totalRunningWatts, backupHours]);
+  const estimate = useMemo(() => calculateLoadSizing(quantities, backupHours), [quantities, backupHours]);
+  const totalRunningWatts = estimate.totalWatts;
+  const recommendedSizing = estimate.product && estimate.inverter ? {
+    recBattery: estimate.product, recInverter: estimate.inverter,
+    numBatteries: estimate.count, effectiveWatts: estimate.effectiveWatts,
+  } : null;
 
   // Filtered Appliances
   const filteredAppliances = useMemo(() => {
@@ -183,7 +156,7 @@ export default function LuminousLoadCalculator() {
                     onClick={() => applyPreset(prop.id as any)}
                     className={`px-4 sm:px-5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition ${
                       propertyType === prop.id
-                        ? "bg-[#0052CC] text-white shadow-xs"
+                        ? "bg-[#0052CC] text-white shadow-sm"
                         : "bg-white text-gray-800 border border-gray-300 hover:border-gray-400"
                     }`}
                   >
@@ -346,7 +319,13 @@ export default function LuminousLoadCalculator() {
         </div>
 
         {/* Matched Solution Drawer / Card (When "Find Solution" Clicked) */}
-        {showSolution && (
+        {showSolution && !recommendedSizing && (
+          <div className="p-6 bg-white rounded-xl" role="status">
+            <p>This load or duration is beyond the listed systems.</p>
+            <a className="underline font-semibold" href={whatsappLink("Please size a system for " + totalRunningWatts + " W for " + backupHours + " hours.")}>Ask Heltron for a custom estimate</a>
+          </div>
+        )}
+        {showSolution && recommendedSizing && (
           <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border-2 border-[#0052CC] space-y-6 animate-in fade-in slide-in-from-top-4 duration-300">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-gray-100 gap-4">
               <div>
@@ -357,7 +336,7 @@ export default function LuminousLoadCalculator() {
                   Recommended Heltron Power Combination
                 </h3>
                 <p className="text-xs text-gray-500">
-                  Calculated for {recommendedSizing.effectiveWatts}W effective load with {backupHours} hours backup.
+                  Estimated {formatRuntime(estimate.hours)} for {recommendedSizing.effectiveWatts} W at a steady load. Your goal is {backupHours} h.
                 </p>
               </div>
 

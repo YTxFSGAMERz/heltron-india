@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110" fill="none">
+<title>Bengaluru to the Kaggalipura area, schematic only</title>
+<rect width="180" height="110" fill="#111c2b"/>
+<g stroke="#72869c" opacity=".68" stroke-width="1.2">
+<path d="M5 75L36 84L67 87L99 78L133 66L150 50L185 41M74 108L79 97L99 78L111 62L111 39L128 13L130 0M180 108L151 78L151 50L142 18L149 0M0 20L33 34L66 55L78 77L98 110M56 0L83 26L110 40L137 53L169 61L181 74M36 0L25 30L30 78L48 98L66 110M181 11L155 21L116 29L79 34L38 54L0 66"/>
+<path d="M79 6Q99 -1 121 11L151 31L158 55L133 66L103 62L82 48L73 31Z" stroke-width="2"/>
+<path d="M97 28L111 14L135 30L128 43L114 48L102 40L97 28M84 18L146 44M122 22L93 57M82 60L119 23L151 24"/>
+</g>
+<path d="M114 33L105 49L99 60L90 70L84 84L76 94L69 112" stroke="#d9a96a" stroke-width="2"/>
+<circle cx="80" cy="90" r="14" fill="#E31B23" fill-opacity=".32" stroke="#f6585f" stroke-dasharray="3 3"/>
+<circle cx="114" cy="33" r="3" fill="#cad6e3"/>
+</svg>

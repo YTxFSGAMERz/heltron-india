@@ -1,0 +1,181 @@
+/* Fully static document. Loaded only when scripts are disabled. */
+.nexus {
+  --strip: 82px;
+  --article: min(86vw, 1240px);
+  height: auto !important;
+  padding-bottom: 4rem;
+}
+.nexus .n-stage {
+  position: relative;
+  height: var(--strip);
+  overflow: visible;
+}
+.n-stage .n-head {
+  height: var(--strip);
+  padding-inline: calc((100vw - var(--article)) / 2);
+}
+.n-stage .n-art {
+  inset: var(--strip) 0 auto auto !important;
+  width: 62vw;
+  height: min(54vw, 82vh);
+  transform: none;
+}
+.n-stage .n-art::after {
+  background:
+    linear-gradient(90deg, var(--ink), transparent 22%), linear-gradient(180deg, transparent 77%, var(--ink));
+}
+.nexus .n-beat {
+  position: relative;
+  display: block;
+  height: auto;
+  top: auto;
+  width: var(--article);
+  margin: auto;
+  border-bottom: 1px solid #ffffff30;
+  pointer-events: auto;
+}
+.nexus .n-beat .n-sheet {
+  position: static;
+  display: grid;
+  width: 100%;
+  height: auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  padding: clamp(40px, 5vw, 100px) 0;
+}
+.nexus .n-beat:first-child .n-sheet {
+  min-height: min(54vw, 82vh);
+  grid-template-columns: 36% 1fr;
+  padding-block: 24px;
+}
+.nexus .n-opening h1 {
+  font-size: clamp(42px, 7vw, 106px);
+}
+.n-sheet noscript:has(img) {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+}
+.n-sheet noscript img {
+  max-height: 520px;
+  width: 100%;
+  object-fit: contain;
+  margin: auto;
+}
+.n-sheet noscript p {
+  margin: 1rem 0;
+  font-size: 17px;
+  line-height: 1.56;
+  color: #c6cdd7;
+}
+.n-sheet .n-current .n-follow,
+.n-sheet .n-lab .n-caption,
+.n-sheet .n-studio .n-caption,
+.n-sheet button,
+.n-beat .n-orbit,
+.n-beat .n-setting,
+.n-sheet .n-appliances,
+.n-beat .n-range,
+.n-sheet .n-optics,
+.n-stage .n-controls,
+.nexus .n-menu,
+.nexus .n-window,
+.n-sheet .n-chemistry,
+.n-sheet .n-years,
+.nexus .n-hint,
+.nexus main > .n-anchor,
+.n-sheet .n-parts,
+.n-sheet .n-room-hint,
+.n-specs[open]::before,
+.n-report .n-actions .n-small {
+  display: none !important;
+}
+.n-beat .n-anchor {
+  top: 0;
+}
+.n-sheet .n-stories,
+.n-beat .n-stories article,
+.n-sheet .n-era-body {
+  display: block;
+  transform: none;
+  height: auto;
+  opacity: 1;
+}
+.nexus .n-beat .n-sheet .n-stories article {
+  margin-bottom: 20px;
+  transform: none;
+  opacity: 1;
+  display: block;
+  pointer-events: auto;
+}
+.nexus .n-beat .n-sheet .n-stories {
+  display: block;
+  height: auto;
+}
+.n-beat .n-history h2 {
+  font-size: clamp(25px, 3.6vw, 49px);
+}
+.n-beat .n-specs[open] summary,
+.n-sheet .n-specs .n-reference {
+  position: static;
+  width: 100%;
+  max-height: none;
+}
+.n-beat .n-specs:not([open])::details-content {
+  content-visibility: hidden;
+}
+@media (max-width: 990px) {
+  .nexus {
+    --strip: 117px;
+    --article: min(91vw, 830px);
+  }
+  .nexus .n-head {
+    grid-template-columns: 1fr auto;
+    gap: 3px;
+    padding-block: 9px;
+  }
+  .n-head .n-toplinks {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    justify-content: space-between;
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: clamp(10.5px, 2.9vw, 14px);
+  }
+}
+@media (max-width: 760px) {
+  .nexus .n-stage {
+    height: calc(var(--strip) + 87vw);
+  }
+  .n-stage .n-art {
+    height: 87vw;
+    width: 100%;
+  }
+  .n-stage .n-art::after {
+    background: linear-gradient(180deg, transparent 78%, var(--ink));
+  }
+  .nexus .n-beat .n-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .nexus .n-beat:first-child .n-sheet {
+    padding-block: 24px 46px;
+  }
+  .n-sheet noscript:has(img) {
+    order: 2;
+  }
+  .n-sheet noscript img {
+    max-height: 320px;
+  }
+  .nexus .n-beat .n-opening h1 {
+    font-size: clamp(42px, 12.8vw, 86px);
+  }
+  .n-sheet noscript p {
+    font-size: 15px;
+  }
+}

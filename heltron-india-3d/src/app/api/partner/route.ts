@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       const docRef = await addDoc(collection(db, "partner_inquiries"), docData);
       firestoreId = docRef.id;
     } catch (e) {
-      console.warn("Firestore partner inquiry write warning:", e);
+      return NextResponse.json({ success: false, error: "Could not save your application. Please try again." }, { status: 503 });
     }
 
     return NextResponse.json({

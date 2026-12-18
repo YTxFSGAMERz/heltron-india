@@ -5,6 +5,8 @@ import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    if (typeof body.customerName !== "string" || !body.customerName.trim() || typeof body.phone !== "string" || !/^[6-9]\d{9}$/.test(body.phone))
+      return NextResponse.json({ success: false, error: "Please enter your name and a valid mobile number." }, { status: 400 });
 
     const type = body.type || "WARRANTY_REGISTRATION"; // WARRANTY_REGISTRATION or SERVICE_TICKET
     const referenceId = `HC-${Date.now().toString().slice(-6)}`;
@@ -23,7 +25,7 @@ export async function POST(request: Request) {
       const docRef = await addDoc(collection(db, "support_tickets"), docData);
       firestoreId = docRef.id;
     } catch (e) {
-      console.warn("Firestore support write warning:", e);
+      return NextResponse.json({ success: false, error: "Could not save your request. Please try again or contact Heltron." }, { status: 503 });
     }
 
     return NextResponse.json({
@@ -31,8 +33,8 @@ export async function POST(request: Request) {
       referenceId,
       firestoreId,
       message: type === "WARRANTY_REGISTRATION"
-        ? "Warranty successfully registered with 100% on-site coverage."
-        : "Service complaint booked. A technician will contact you within 2 hours.",
+        ? "Registration request received. Heltron will verify coverage."
+        : "Service request received. Heltron will confirm availability.",
     });
   } catch (err: any) {
     return NextResponse.json(

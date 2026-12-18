@@ -1,0 +1,73 @@
+# Heltron v2 delivery record
+
+The seven-act homepage is implemented and locally verified. [Open the local preview](http://127.0.0.1:3100/) or [review the visual summary](../artifacts/HIGHLIGHTS.jpg). The [handoff](../artifacts/HANDOFF.md) links the measurements, uncertainties and full file inventory.
+
+| Milestone | Status | Acceptance evidence |
+|---|---|---|
+| M0 · Dual audit and safe scaffold | Passed | The [preservation manifest](../artifacts/audit/changes.json) accounts for all 440 originals. Parent remains on `codex/heltron-nexus`. 27 pages and five API contracts retained. |
+| M1 · Dusk residence and flagship | Passed | Connected entrance, lamp, fan, TV, router, laptop and inverter, 505 × 190 × 412 mm HTB-150TT and seven independently movable groups. [Cycles proofs](../artifacts/blender/assemblies.jpg) |
+| M2 · Companion models | Passed | All seven models in the [GPU set](../artifacts/audit/gpu/models.json), [WebP set](../artifacts/audit/models.json) and [preview encoding](../artifacts/audit/ktx/models.json) passed. [Repacking](../artifacts/audit/gpu/rebuild.json) checks the shipped files. |
+| M3 · Native journey and sizing | Passed | 208 W gives 4 h 43 min. All five circuits, native navigation, buyer types, saved choices and the quote tested. [Room and lab](../artifacts/audit/mechanisms/desktop-contact.jpg) |
+| M4 · Optics, controls and audio | Passed | Studio, X-ray, solid section, thermal, orbit, ion direction, sound opt-in, lens cycle, balancing, context restoration. [Mobile controls](../artifacts/audit/mechanisms/touch-contact.jpg) |
+| M5 · Report and local QA | Passed locally | 92 views each on NVIDIA, Radeon and SwiftShader, 114 continuity samples, 200 general and 162 power-state fallback checks, 16 accessibility views and two simulated [Lighthouse runs](../artifacts/performance/summary.json). [Acceptance data](../artifacts/audit/acceptance.json) |
+
+## Direct interaction follow-up
+
+- [x] Replaced in-scene pins with direct selection, keyboard alternatives, camera movement and material reactions. Retained the physical models, desktop timeline and mobile controls.
+- [x] Confirmed a 400 ms mains cut and automatic takeover using the planner’s simulation control. Replay remains a separate action. Both physical inverter switches now control output directly.
+- [x] Tested every layer, idle and focused labels, free orbit, rapid switching, the 8 px return threshold and both extremes of manual separation. [Interaction results](../artifacts/direct/results.json)
+- [x] Verified canvas resizing in the draw pass against a live browser recording. [Walkthrough](../artifacts/direct/playthrough.mp4)
+
+## Power control and pacing follow-up
+
+- [x] Reproduced the 858 × 601 browser comment with 228 W on backup. The power symbol now turns the inverter off and back on independently of the 400 ms demonstration. A fresh visit starts powered. The plan and quote survive. [On, off and restored](../artifacts/direct/switch-scroll/switch-contact.jpg)
+- [x] Verified 120 CSS pixels of native wheel travel in all seven chapters. At the reported viewport each step advances 0.83% of the journey. The camera moves even with system animations disabled. **System** and **Still** remain available. [Wheel and power checks](../artifacts/direct/switch-scroll/results.json)
+- [x] Measured the first approach with two fresh Chromium processes at 858 × 601. During the power control pass the largest frame interval fell from 233.4 to 33.5 ms on the short route and from 200.1 to 33.5 ms through the house. The [entrance test](../artifacts/direct/entry-timing.json) records current click and wheel timings. [Before](../artifacts/direct/first-approach-before.json) · [After](../artifacts/direct/first-approach.json)
+- [x] Verified local production build `b37K1x0L1E5HXUUOUC114`. All three renderers passed across desktop, phone and reduced-motion profiles, including mouse, touch and WebGL restoration. Native keyboard and find-in-page checks passed. The [layout audit](../artifacts/audit/layout.json) covered six inverter states at 27 screen sizes. [Switch recording](../artifacts/direct/switch.mp4) · [Verification log](../artifacts/audit/verification.txt)
+
+## Planner and circuit follow-up
+
+- [x] Reproduced the Home camera hold and the 228 W setup at 609 × 509. The [same 1,080 CSS pixels](../artifacts/direct/current/comparison.json) now move the camera 70.2 cm through the room. The previous view moved 3.9 mm. The planner stayed fixed.
+- [x] Checked all five [visible downlights](../artifacts/direct/current/ceiling.jpg) at 20% scroll on three screen sizes. Every pick followed its own wire. The planner stayed at 228 W.
+- [x] Verified 51 [rapid jumps](../artifacts/direct/current/jumps.json) from the wiring into the inspection section and back. The early version peaked at 111 calls. The graphics release used at most 89.
+- [x] Give the fan, floor lamp, TV, Wi-Fi router, laptop and each recessed light a direct pick and trace. Preserve counts and turn on an unselected device at one unit.
+- [x] Put the personalized WhatsApp quote first. Keep the blackout, replay and inverter key independent. Check the 437 W replacement draft and intercept its destination locally.
+- [x] Link Studio, X-ray, Cutaway and Thermal to native positions in both directions. Preserve manual tabs, slider control and explicit Still mode.
+- [x] Verified the release build with [device and wheel checks](../scripts/qa/current.mjs), [first-scroll timings](../artifacts/direct/current/timing.json), the three rendering paths and a [compact recording](../artifacts/direct/current.mp4).
+- [x] Confirmed the RTX 3050 renderer and NVENC in the [NVIDIA walkthrough](../artifacts/direct/nvidia/current.mp4). [The assembly comparison](../artifacts/audit/assembly-comparison.png) shows 80 of 80 consistent returns to Anatomy on the RTX. The Radeon also passed all 80.
+- [x] Checked native multisampling separately in the [emulated Android browser](../artifacts/audit/android-path/contact.jpg). A touch test waited for the 273 W laptop load and the 200 Ah model before following the wire on both desktop and mobile.
+
+## Graphics and memory follow-up
+
+This section and the next record benchmarks from the earlier builds. For the current adapter coverage and figures, see the [release report](../artifacts/HANDOFF.md) and [fixed-camera checks](#fixed-camera-cutaway-follow-up).
+
+- [x] Rebuilt the lounge lighting, glass, cushions, floor, fixtures and exterior. Preserved the previous proofs, home, arrival images and handoff under [the graphics archive](../_legacy-backup/graphics/).
+- [x] Reused one tube across all 17 circuits. Verified [the sampled geometry](../artifacts/audit/circuit-buffers.json). Introduced high-detail compressed decals, GPU timing, partial redraws, idle refinement and a contact shadow that follows the cut.
+- [x] Compared the local production build to the [control](../artifacts/graphics/index.html) at 609 × 509, 1440 × 900 and 390 × 844 on the RTX 3050 and Radeon 660M. Across 36 fresh browser sessions, the upgrade reduced renderer PSS by 9.35–11.47% and tracked WebGL allocations by 55.75–58.27% on return to the lounge. The [long visits](../artifacts/graphics/memory/) with 50 swaps per adapter and build passed after accounting for idle shader preparation.
+- [x] Kept the power-saver samples and [measured scroll separately at 60 Hz](../artifacts/graphics/scroll/independent-refresh/). The compact room sweep rose from 47.8 to 59.8 frames/s on the RTX and from 51.8 to 59.8 on the Radeon. The latter reached 51.8 at 1440 × 900.
+- [x] Verified recovery after a lost context, an absent decoder, repeated selections, navigation and idle periods. The [acceptance results](../artifacts/audit/acceptance.json) cover RTX, Radeon and SwiftShader, including 384 frames sampled for edge stability across the two GPUs. Reviewed the [seven-chapter recording](../artifacts/graphics/tour/review.mp4), which returns to the same powered 273 W room.
+
+## Cutaway pacing follow-up
+
+- [x] Reproduced the two 1190 × 509 pointer positions on the [original HTB-100TT](../artifacts/cutaway/before/results.json). Reserve an additional 960 px only for Cutaway and preserve each other chapter’s native distance.
+- [x] [Compared identical wheel gestures](../artifacts/cutaway/comparison.mp4) in both directions. The new scan advances about five percentage points per 120 px instead of fifteen at this size. The new first planes measured 21.50% and 78.49% when entering from opposite sides.
+- [x] [Repeated the 42% example](../artifacts/cutaway/window/results.json) on the ordinary preview with a saved 437 W replacement load. Tested the model, slider, drag to 75%, a manual hold and return to the 50% midpoint.
+- [x] Kept focus while handing the readout from automatic scanning to manual input. Checked the [RTX 3050 results](../artifacts/cutaway/nvidia/results.json) at desktop and mobile sizes, the full keyboard range, vertical swipes and Still mode.
+- [x] Repeated both targets on the [Radeon 660M](../artifacts/cutaway/host/results.json). Both adapters gave the same 4.90 percentage points of section movement per 120 px. [All 17 anchor offsets](../artifacts/cutaway/results.json) matched the inserted distance.
+
+## Fixed-camera Cutaway follow-up
+
+- [x] Preserve the home-first opening, all earlier work, the 960 px scan extension, HTML range, keyboard handoff, tabs and original clipping plane. Archive the working reference under `.work/pre-sequence/`.
+- [x] Render 95 depths for each of four sizes in Cycles on the RTX 3050. Verify [all 12 delivery files](../artifacts/sections/validation.json) in forward, reverse and random order and inspect each companion Meshopt GLB. Keep the exterior fixed.
+- [x] Verify all three display sizes, the depth slider, free orbit, projection, reset, missing files, model replacement with pending requests, loss and restoration of context and resource counts over four visits. On this build [Radeon](../artifacts/sections/host/results.json) and [SwiftShader](../artifacts/sections/software/results.json) each passed 13 scenarios.
+- [x] Check the [silent film without WebGL](../artifacts/sections/no-webgl/results.json), both orientations, keyboard seeking, still motion and the 42% example in the [ordinary local build](../artifacts/cutaway/window/results.json).
+- [x] Review the [same wheel inputs](../artifacts/sections/comparison.mp4) on the older and newer builds. Verify [tube alignment](../artifacts/sections/tube-alignment.json) and the [offline viewer](../artifacts/sections/inspect.html) with the same 380 exposures used for [transparent PNG export](../artifacts/sections/exports.json).
+- [x] [Measure first entry](../artifacts/sections/priming.json), resolve the extra shader compilation and compare both [desktop upload paths](../artifacts/sections/upload.json) at the same three depths. The current [software and hardware sweeps](../artifacts/sections/results.json) show zero changed lid pixels and exact reverse travel.
+- [x] Verified local production build `NWDNjV_PfWpH3UMYf_gR4` on the Radeon 660M and SwiftShader. The [verification log](../artifacts/audit/verification.txt) records 76 passed checks and separates the unavailable RTX runs. Both renderers passed 92 scroll views and the interaction checks. [Lighthouse](../artifacts/performance/summary.json) scored 100 for desktop performance and 99 for simulated mobile. Both scored 100 for accessibility and SEO.
+
+## External release checks
+
+- Repeat the discrete GPU pass when the driver is available again. The [earlier RTX pass](../artifacts/sections/preflight/index.json) covered these same frame files before the final shader and upload changes. The adapter did not recover after suspend.
+- The target phone is a Galaxy A54 5G running Chrome at 60 Hz with battery saver off. Physical testing remains open. A desktop viewport emulation cannot establish sustained 60 FPS or thermal behaviour on that device.
+- Confirm the ten business and technical records in [the handoff](../artifacts/HANDOFF.md) before promoting the studies as products, promising runtimes or publishing a showroom pin.
+- Production deployment, live WhatsApp sends, account changes and updates to the parent repository are outside the local release.

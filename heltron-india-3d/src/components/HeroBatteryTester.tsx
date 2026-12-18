@@ -1,4 +1,5 @@
 "use client";
+import { runtime } from "@/lib/power";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -28,12 +29,10 @@ export default function HeroBatteryTester() {
 
   const activeWatts = appliances.filter((a) => a.enabled).reduce((acc, curr) => acc + curr.watts, 0);
   
-  // Heltron 150Ah @ 12V = 1800Wh. With 80% practical discharge efficiency = 1440Wh available.
-  const usableWh = 150 * 12 * 0.8; 
-  const calculatedHours = activeWatts > 0 ? (usableWh / activeWatts).toFixed(1) : "24+";
+  const calculatedHours = activeWatts > 0 ? runtime(activeWatts, 150, 12, 20).hours.toFixed(1) : "—";
 
   return (
-    <div className="bg-linear-to-br from-heltron-blue-dark via-gray-900 to-black text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-800 relative overflow-hidden">
+    <div className="bg-gradient-to-br from-heltron-blue-dark via-gray-900 to-black text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-800 relative overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute -top-24 -right-24 w-72 h-72 bg-heltron-red/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-heltron-blue/20 rounded-full blur-3xl pointer-events-none" />
@@ -46,7 +45,7 @@ export default function HeroBatteryTester() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded-sm bg-heltron-red text-white">
+              <span className="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded bg-heltron-red text-white">
                 Flagship Benchmark
               </span>
               <span className="text-xs text-gray-400 font-medium">1800 Watt-Hours Storage</span>
@@ -58,7 +57,7 @@ export default function HeroBatteryTester() {
         </div>
 
         {/* Live Backup Hours Display */}
-        <div className="bg-gray-800/80 backdrop-blur-sm border border-heltron-red/30 rounded-2xl px-5 py-3 text-right">
+        <div className="bg-gray-800/80 backdrop-blur border border-heltron-red/30 rounded-2xl px-5 py-3 text-right">
           <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Estimated Backup</div>
           <div className="text-3xl sm:text-4xl font-black text-heltron-red flex items-baseline justify-end gap-1">
             <span>{calculatedHours}</span>
@@ -111,10 +110,10 @@ export default function HeroBatteryTester() {
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-green-400 shrink-0" />
           <span>
-            <strong>Heltron Official Formula:</strong> 150Ah × 12V = 1800Wh. Runs all 4 appliances (365W) for <strong>~5.0 hours</strong> without dipping below safe voltage!
+            <strong>Estimated runtime.</strong> This C20 example accounts for discharge rate, conversion losses and usable capacity.
           </span>
         </div>
-        <span className="text-[11px] text-gray-400 whitespace-nowrap">Tested on Indian Grids</span>
+        <span className="text-[11px] text-gray-400 whitespace-nowrap">Assumes a steady load</span>
       </div>
 
       {/* Footer CTAs */}

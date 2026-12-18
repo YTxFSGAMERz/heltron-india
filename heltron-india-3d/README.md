@@ -1,3 +1,34 @@
+# HELTRON · After Dusk, Inside the Atom
+
+[Open the local preview](http://127.0.0.1:3100/) · [Compare graphics](artifacts/graphics/index.html) · [Visual walkthrough](artifacts/HIGHLIGHTS.jpg) · [Build and test](docs/after-dusk.md) · [Verification report](artifacts/HANDOFF.md)
+
+Use Node 24.12 in this directory. The packed WebGL assets, local fonts and fallbacks are included. Start the production preview with `npm run build` followed by `npm start -- --hostname 127.0.0.1 --port 3100`. See the build guide for a fresh checkout.
+
+Move the pointer across the garden, click the glass door or scroll into the [room](http://127.0.0.1:3100/#builder). Set quantities in the planner. **WhatsApp quote** opens a draft with this household’s load, backup time and recommendation.
+
+Click the fan, TV, router, laptop, floor lamp or an individual ceiling light. The camera approaches that device. Scroll along its wire to the inverter. A device set to zero switches on at one unit. Selecting an active device preserves the count. [Watch the room and circuit walkthrough](artifacts/direct/current.mp4).
+
+The inverter starts on. Press its power symbol in the [inverter view](http://127.0.0.1:3100/#pedestal) or the planner to switch off, then press again to restore the same setup. **Simulate power cut** runs the brief grid failure and automatic takeover. Use **Replay blackout** to repeat it.
+
+Scroll through [Studio](http://127.0.0.1:3100/#nps-exterior), X-ray, Cutaway and Thermal. Selecting a mode moves to its point in the sequence. The section slider gives you control over the cut until you leave Cutaway.
+
+In [Cutaway](http://127.0.0.1:3100/#view-Cutaway), scroll through the six cells or drag the slider from 3% to 97%. **Stepped** uses 95 fixed-camera Blender frames for each of the four battery sizes. Drag the battery to orbit the matching 3D model. **Reset camera** returns to the same frame. **Straight** moves a single clipping plane through the original assembly.
+
+[Review the frames offline](artifacts/sections/inspect.html) to magnify the tubes and lid, step through the frames or save a transparent PNG. You can also [compare the browser recordings](artifacts/sections/comparison.mp4) or [rebuild the frames](docs/after-dusk.md#fixed-camera-cutaway).
+
+**Display settings → Motion** defaults to **Animated**, including when the device limits motion. Choose **System** to follow the device or **Still** to use instant views. The browser remembers the selection. Wheel and vertical touch scrolling stay native.
+
+**Display settings → Graphics quality** starts on **Automatic**. Choose **High** for a close look at the lettering and fine parts, or **Efficient** to reduce the number of pixels rendered on a busy device. [Compare the captures](artifacts/graphics/index.html) with the slider at the same viewport and zoom.
+
+Click a layer in **Anatomy** to bring it forward, drag to orbit, then scroll a little in either direction to return to the assembly. The numbered controls offer keyboard access. [Watch the browser walkthrough](artifacts/direct/playthrough.mp4) or [review the gesture checks](artifacts/direct/results.json).
+
+The nested project uses Next 16, React 19 and Three r187. Use [the current catalog](src/config/catalog.json) and [brand records](src/config/brand.config.ts) as the product references. See [decisions](DECISIONS.md) for the distinction between products and label studies.
+
+With the preview server running, use `npm run preview:nvidia` to try Heltron in a separate Chrome window on the NVIDIA GPU. Run `npm run qa:nvidia` for the automated review. Both commands verify the GPU rendering Heltron. The [GPU guide](docs/after-dusk.md#nvidia-on-a-hybrid-laptop) covers the circuit walkthrough, NVENC and timing checks.
+
+<details>
+<summary>Historical v1 finder documentation, retained for provenance</summary>
+
 # Heltron 3D home battery finder
 
 Run `npm ci` and `npm run dev` to open the finder at `http://localhost:3000`. For a production preview, use `npm run build` followed by `npm start`. The existing product, warranty, support, and dealer pages retain their routes.
@@ -22,7 +53,11 @@ python3 scripts/pack-story.py /tmp/heltron-frames
 
 Run `STORY_URL=http://localhost:3000 node scripts/check-entrance.mjs` against the preview to check repeated touch entry, the appliance menu and persistent lamp selection in both WebGL and frame playback.
 
+</details>
+
 ## Existing site reference
+
+The following is the inherited site documentation. Its setup, product claims, earlier framework versions and paths describe the reference project. The guide above applies to this implementation.
 
 # Heltron India ⚡
 ### India's #1 Factory-Direct Battery Store, Inverters & Clean Energy Systems

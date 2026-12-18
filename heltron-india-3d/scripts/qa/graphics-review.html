@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>After dusk · Heltron graphics review</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:dark; font:16px/1.5 system-ui,sans-serif; color:#f5f7fa;background:#080b10}
+body {margin:0 auto; max-width:1560px; padding:0 4% 24px}
+header,.legend,.heading,.review {display:flex;align-items:center;justify-content:space-between}
+header {height:69px;border-bottom:1px solid #28303b}
+header b {letter-spacing:-.06em;font-size:1.55rem}
+header small,dt,h2,footer,details,.legend {color:#afbbcc}
+header small,h2 {text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600}
+a {color:inherit;text-underline-offset:.24em}
+main {display:grid;grid-template-columns:minmax(250px,315px) minmax(0,1fr);gap:6%;padding:32px 0}
+h1 {margin:0;letter-spacing:-.06em;font-size:clamp(2rem,3vw,3.4rem);line-height:1.1}
+h1 span {color:#df041a}
+p {margin:14px 0; color:#b4bdce;font-size:.94rem}
+select,button {font:inherit;color:inherit;background:#121a25;border:1px solid #3b4655;min-height:42px;border-radius:8px;padding:6px 10px}
+select {display:block;width:100%;font-weight:550;font-size:1rem;margin-top:4px}
+label {display:block;font-size:.85rem;margin:14px 0}
+select,button,input,summary {cursor:pointer}
+button:hover,select:hover {border-color:#96a6c0}
+:focus-visible {outline:2px solid #64e7f2;outline-offset:4px}
+h2 {margin:26px 0 12px}
+dl {margin:0}
+dt,dd {margin:0}
+dt {font-size:.88rem}
+dd {font-variant-numeric:tabular-nums;margin-top:3px}
+dd b {color:#8fe4ed;font-weight:500}
+dl div {border-top:1px solid #2c3744;padding:10px 0}
+small {font-size:.8rem}
+figure {margin:0;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:12px}
+#frame {position:relative;overflow:hidden;isolation:isolate;--pos:50%;aspect-ratio:var(--ratio);width:min(100%,var(--px),calc(72vh * var(--ratio)));background:#0a0d12;border-radius:6px;box-shadow:0 0 0 1px #263140}
+#frame img {position:absolute;width:var(--w);height:var(--h);left:var(--x);top:var(--y);max-width:none;pointer-events:none}
+#old {position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split {margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#frame:focus-within {outline:2px solid #68d8e9;outline-offset:4px}
+#handle {pointer-events:none;position:absolute;inset:0 auto 0 var(--pos);width:1.5px;transform:translateX(-50%);background:white;box-shadow:0 0 5px #111a}
+#handle::after {content:"‹  ›";white-space:pre;display:grid;place-items:center;font-size:1.25rem;position:absolute;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:white;color:#080b10;box-shadow:0 1px 8px #1117}
+.heading,.legend,.review {width:min(100%, max(500px, var(--px)))}
+.heading strong {font-weight:550;font-size:1.16rem}
+.legend {font-size:.85rem;font-variant-numeric:tabular-nums}
+.review {gap:12px;justify-content:center}
+.review button {font-size:.87rem;flex:1;max-width:160px}
+button[aria-pressed=true] {background:#e4edf4;color:#131923}
+details {padding:18px 0;border-top:1px solid #293240;line-height:1.56;font-size:.89rem}
+footer {display:flex;flex-wrap:wrap;gap:1.5rem;font-size:.84rem}
+@media(max-width:805px){
+ main{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 0}
+ aside {display:contents}
+ aside>p {margin:0}
+ .picks {display:flex;gap:8px;flex-wrap:wrap}
+ label{flex:1;min-width:135px;margin:0}
+ .stats{order:4}
+ #frame {width:min(100%,var(--px),calc(62svh * var(--ratio)))}
+ .review {gap:6px}
+ .review button {padding:6px 4px}
+ h2 {margin-top:8px}
+ header small {font-size:.68rem}
+}
+</style>
+<header><b>HELTRON</b><small>Local graphics review</small></header>
+<main>
+<aside>
+<h1>After dusk<span>.</span></h1>
+<p>Drag across the scene to compare the same camera position. Use the arrow keys for a precise split.</p>
+<div class="picks">
+<label>Scene<select id="scene"></select></label>
+<label>Viewport<select id="device"><option value="compact">609 × 509</option><option value="desktop">1440 × 900</option><option value="phone">390 × 844</option></select></label>
+<label>Graphics adapter<select id="gpu"></select></label>
+</div>
+<section class="stats">
+<h2>Living room</h2>
+<dl aria-live="polite">
+<div id="rateRow" hidden><dt>Room sweep · 60 Hz test</dt><dd id="rate"></dd></div>
+<div><dt>Renderer memory on return · PSS</dt><dd id="ram"></dd></div>
+<div><dt>Tracked WebGL allocations on return</dt><dd id="gl"></dd></div>
+<div><dt>Room canvas pixels</dt><dd id="resolution"></dd></div>
+</dl>
+</section></aside>
+<figure>
+<div class="heading"><strong id="title"></strong><button id="whole" type="button" aria-pressed="false">Full page</button></div>
+<div id="frame">
+<img id="after" alt="Updated graphics">
+<div id="old"><img id="before" alt="Previous graphics"></div>
+<div id="handle"></div>
+<input type="range" id="split" min="0" max="100" value="48" aria-label="Percentage of previous image">
+</div>
+<div class="legend"><span id="previous"></span><span id="latest"></span></div>
+<div class="review"><button id="left">Before</button><button id="both">Compare</button><button id="right">Updated</button></div>
+</figure>
+</main>
+<details><summary>How to read the measurements</summary>
+<p>Each picture is a real local Chromium capture. The phone and compact sizes are emulated on the selected GPU. Fan angle, wind, current and charge transport vary from frame to frame. The legend shows each WebGL canvas in pixels. For original resolution use the full screenshots below.</p>
+<p id="method"></p>
+<p id="rateNote" hidden>The room sweep counts WebGL frames over two passes with vsync on. An isolated browser process ran at 60 Hz. The laptop’s ordinary power-saver profile ran at 30 Hz. Phone-size results use the selected laptop GPU.</p>
+<dl>
+<div><dt>Combined process PSS on return</dt><dd id="combined"></dd></div>
+<div><dt>GPU process PSS on return</dt><dd id="gpuMemory"></dd></div>
+<div><dt>JavaScript backing storage on return</dt><dd id="backing"></dd></div>
+</dl>
+<p>Renderer PSS estimates the process share of system RAM. The WebGL total tracks declared buffers, textures and renderbuffers. It does not measure total VRAM. The new GPU texture path uses larger downloads and retains compressed mipmaps for device recovery.</p>
+<p>Network recording can keep copies of downloaded files in Chrome. The separate 50-swap memory test in the handoff runs with recording off.</p>
+</details>
+<footer><a id="prevFile">Original capture</a><a id="newFile">Updated capture</a><a href="comparison.json">All measurements</a><a href="comparison.png">Comparison sheet</a></footer>
+<script type="application/json" id="report">/*DATA*/</script>
+<script>
+const el = id=>document.getElementById(id), scene=el("scene"), gpu=el("gpu"),
+      device=el("device"), frame=el("frame"), range=el("split");
+const report=JSON.parse(el("report").textContent);
+for (const [key,entry] of Object.entries(report.adapters)) {
+  const name=entry.gpu.match(/GeForce RTX 3050|Radeon 660M/i)?.[0]||key;
+  gpu.add(new Option(name,key));
+}
+const labels={dusk:"After dusk",door:"Glass door",entry:"Threshold",home:"Living room",room:"Lounge sweep",wire:"Current",inverter:"Inverter",studio:"Studio","x-ray":"X-ray",cutaway:"Cutaway",thermal:"Thermal",layers:"Inside the cell",auto:"Automotive",smart:"Smart pack",report:"Backup report",return:"Return home"};
+for (const [value,name] of Object.entries(labels))scene.add(new Option(name,value));
+scene.value="home";
+el("method").textContent=report.method;
+let full=false;
+function move(to) {
+  range.value=to;
+  frame.style.setProperty("--pos",range.value+"%");
+  for(const [id,on] of [["left",to==100],["both",to>0&&to<100],["right",to==0]])
+    el(id).setAttribute("aria-pressed",String(on));
+}
+function stat(id,stats,key){
+  const {before,after}=stats;
+  const visual=(item)=>key?item[key].toFixed(1)+" MiB":item.canvas.reduce((x,y)=>x*y).toLocaleString("en-US");
+  const diff=key?100*(after[key]/before[key]-1):stats.pixelIncreasePercent;
+  const figure=document.createElement("b");
+  figure.textContent=(diff>0?"+":diff<0?"−":"")+Math.abs(diff).toFixed(1)+"%";
+  el(id).replaceChildren(visual(before)+" → "+visual(after)+" · ",figure);
+}
+function update(){
+  const d=report.adapters[gpu.value].devices[device.value];
+  const view=d.frames[scene.value];
+  const [x,y,w,h]=full?[0,0,d.width,d.height]:view.rect;
+  const src=(root)=>[root,gpu.value,device.value,scene.value+".png"].join("/");
+  el("prevFile").href=el("before").src=src(report.baseline);
+  el("newFile").href=el("after").src=src(report.updated);
+  el("title").textContent=labels[scene.value];
+  el("previous").textContent="Before · "+view.before.join(" × ");
+  el("latest").textContent="Updated · "+view.after.join(" × ");
+  const style=frame.parentElement.style;
+  style.setProperty("--ratio",w/h);
+  style.setProperty("--px",Math.round(w*d.deviceScaleFactor)+"px");
+  for(const [id,percent] of Object.entries({x:-100*x/w,y:-100*y/h,w:100*d.width/w,h:100*d.height/h}))
+    style.setProperty("--"+id,percent+"%");
+  stat("ram",d.holds.return,"rendererPSS");
+  stat("combined",d.holds.return,"combinedPSS");
+  stat("gpuMemory",d.holds.return,"gpuProcessPSS");
+  stat("backing",d.holds.return,"backingStorage");
+  stat("gl",d.holds.return,"webgl");
+  stat("resolution",d.holds.return);
+  el("rateRow").hidden=el("rateNote").hidden=!d.roomFPS;
+  el("rate").textContent=d.roomFPS?d.roomFPS.map(n=>n.toFixed(1)+" FPS").join(" → "):"";
+}
+for (const choice of [gpu,device,scene]) choice.onchange=update;
+el("whole").onclick=()=>{ full=!full; el("whole").setAttribute("aria-pressed",String(full));update(); };
+el("left").onclick=()=>move(100);
+el("right").onclick=()=>move(0);
+el("both").onclick=()=>move(50);
+range.oninput=()=>move(+range.value);
+move(48);
+update();
+</script>
+</html>

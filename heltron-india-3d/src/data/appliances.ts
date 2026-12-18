@@ -10,6 +10,7 @@ export interface Appliance {
 export const APPLIANCES: Appliance[] = [
   // Cooling
   { id: "ceiling-fan", name: "Ceiling Fan", defaultWatts: 75, maxQuantity: 10, category: "Cooling", iconName: "Fan" },
+  { id: "ceiling-fan-bldc", name: "BLDC Ceiling Fan", defaultWatts: 30, maxQuantity: 10, category: "Cooling", iconName: "Fan" },
   { id: "table-fan", name: "Table Fan", defaultWatts: 50, maxQuantity: 6, category: "Cooling", iconName: "Fan" },
   { id: "exhaust-fan", name: "Exhaust Fan", defaultWatts: 35, maxQuantity: 6, category: "Cooling", iconName: "Wind" },
   { id: "air-cooler", name: "Air Cooler", defaultWatts: 250, maxQuantity: 4, category: "Cooling", iconName: "Wind" },

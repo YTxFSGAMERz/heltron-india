@@ -32,7 +32,7 @@ def material(name, color, roughness=.72, metal=0, glow=0):
     return mat
 
 for n,c in {'plinth':'45392f','wall':'c5c4ba','sage':'a8a9a1','trim':'ece0c9','oak':'a7754f','walnut':'70452f','edge':'533626','woodlight':'cf9b6e','sofa':'a75435','seat':'c87448','piping':'d58759','mustard':'c79b48','linen':'e1cba7','forest':'48594a','green':'697b54','leaves':'87915a','rug':'b9b3a4','rugstripe':'716d62','iron':'282b2a','tv':'152529','glass':'83959a','terra':'a3583b','brass':'a67d48','cream':'e7d4b1','paper':'efe6d1','artblue':'687c7c','artred':'b65c3e','city':'5b707a','sky':'9da9af'}.items():material(n,c)
-material('lampshade','ffe5a6',.88,0,.35)
+material('lampshade','e5d3ad',.88)
 material('metal','4a4036',.45,.4)
 material('screen','223336',.20)
 
@@ -232,12 +232,6 @@ cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
 cam.data.type='ORTHO';cam.data.ortho_scale=9.75;scene.camera=cam
 scene.render.resolution_x=1024;scene.render.resolution_y=800;scene.render.resolution_percentage=100
 scene.render.film_transparent=True;scene.view_settings.view_transform='AgX'
-scene.render.image_settings.file_format='PNG';scene.render.filepath='/tmp/heltron-room-beauty.png'
-bpy.ops.render.render(write_still=True)
-# Ship a static version of the same shot for immediate loading and WebGL fallback.
-scene.render.image_settings.file_format='WEBP'
-scene.render.image_settings.quality=90
-bpy.data.images['Render Result'].save_render(str(folder/'living-room.webp'),scene=scene)
 # Flatten the set and bake its indirect light, shadows, materials and highlights.
 bpy.ops.object.select_all(action='DESELECT')
 for o in static:
@@ -251,15 +245,27 @@ room.data.uv_layers.active.active_render=True
 bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT')
 bpy.ops.uv.smart_project(angle_limit=math.radians(65),island_margin=.002)
 bpy.ops.object.mode_set(mode='OBJECT')
-atlas=bpy.data.images.new('Room lighting',3072,3072,alpha=False)
+atlas=bpy.data.images.new('Room lighting',2048,2048,alpha=False)
 for mat in set(room.data.materials):
     node=mat.node_tree.nodes.new('ShaderNodeTexImage');node.image=atlas;mat.node_tree.nodes.active=node
-scene.cycles.samples=36;scene.render.bake.margin=4;scene.render.bake.use_pass_direct=True;scene.render.bake.use_pass_indirect=True
-bpy.ops.object.bake(type='COMBINED')
-atlas.filepath_raw='/tmp/heltron-room-atlas.jpg';atlas.file_format='JPEG';atlas.save()
+scene.cycles.samples=48;scene.render.bake.margin=6;scene.render.bake.use_pass_direct=True;scene.render.bake.use_pass_indirect=True
+# The three maps share exactly the same geometry and UVs. The browser blends
+# real light transport, including reflected light, rather than dimming a lit photo.
+ceiling = [(bpy.data.lights[n], bpy.data.lights[n].energy) for n in ['Sofa ceiling pool','Console ceiling pool']]
+area('Reading lamp',(-2.44,1.48,1.40),85,(1,.55,.22),.28,(-1.0,1.5,.55))
+lamp = bpy.data.lights['Reading lamp']
+for mode in ['mains','lamp','dusk']:
+    for light, power in ceiling: light.energy = power if mode == 'mains' else 0
+    lamp.energy = 85 if mode == 'lamp' else 0
+    bpy.ops.object.bake(type='COMBINED')
+    atlas.filepath_raw=str(folder/('room-'+mode+'.jpg'));atlas.file_format='JPEG';atlas.save()
+    print('Baked lighting:', mode, flush=True)
+# Preserve an editable source with the original furniture maps, not just the bake.
+source = folder.parents[1]/'design'/'nexus-room-lighting.blend'
+bpy.ops.wm.save_as_mainfile(filepath=str(source))
 unlit=bpy.data.materials.new('Baked interior');unlit.use_nodes=True
 nodes=unlit.node_tree.nodes;nodes.clear()
-tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load('/tmp/heltron-room-atlas.jpg');emit=nodes.new('ShaderNodeEmission');out=nodes.new('ShaderNodeOutputMaterial')
+tex=nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(folder/'room-dusk.jpg'));emit=nodes.new('ShaderNodeEmission');out=nodes.new('ShaderNodeOutputMaterial')
 unlit.node_tree.links.new(tex.outputs['Color'],emit.inputs['Color']);unlit.node_tree.links.new(emit.outputs[0],out.inputs['Surface'])
 for layer in list(room.data.uv_layers):
     if layer.name!='BakedUV': room.data.uv_layers.remove(layer)

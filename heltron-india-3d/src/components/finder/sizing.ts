@@ -1,106 +1,125 @@
 import { APPLIANCES } from "@/data/appliances";
-import { PRODUCTS } from "@/data/products";
+import { loadWatts, sizeLoad, unitWatts, type FanKind } from "@/lib/power";
 
-const roomAppliances = [
-  { id: "ceiling-fan", label: "Ceiling fan" },
-  { id: "led-bulb-9w", label: "LED light" },
-  { id: "smart-tv", label: "Television" },
-  { id: "wifi-router", label: "Wi-Fi router" },
-] as const;
-
-export type ApplianceId = (typeof roomAppliances)[number]["id"];
+const names = {
+  "ceiling-fan": "Ceiling fan",
+  "led-bulb-9w": "LED lights",
+  "smart-tv": "Television",
+  "wifi-router": "Wi-Fi router",
+  laptop: "Laptop",
+};
+export type ApplianceId = keyof typeof names;
 export type Quantities = Record<ApplianceId, number>;
 export type Buyer = "first" | "replacement";
-export type Inverter = "unknown" | "smart1100" | "other";
-export const appliances = roomAppliances.map((room) => ({
-  ...APPLIANCES.find((a) => a.id === room.id)!,
-  ...room,
+export type Inverter = "unknown" | "smart1100" | "heavy3500" | "other";
+export const appliances = (Object.keys(names) as ApplianceId[]).map((id) => ({
+  ...APPLIANCES.find((a) => a.id === id)!,
+  id,
+  label: names[id],
 }));
 export const emptyRoom: Quantities = {
   "ceiling-fan": 0,
   "led-bulb-9w": 0,
   "smart-tv": 0,
   "wifi-router": 0,
+  laptop: 0,
 };
-const smart = PRODUCTS.find((p) => p.id === "heltron-smart-sine-1100va")!;
-const compatible = PRODUCTS.filter(
-  (p) =>
-    p.category === "tubular_batteries" &&
-    p.voltage === 12 &&
-    p.capacityValue >= 100 &&
-    p.capacityValue <= 220,
-).sort((a, b) => a.capacityValue - b.capacityValue);
+export const evening: Quantities = {
+  "ceiling-fan": 1,
+  "led-bulb-9w": 2,
+  "smart-tv": 1,
+  "wifi-router": 1,
+  laptop: 0,
+};
+
+export function circuitExplanation(
+  device: (typeof appliances)[number],
+  count: number,
+  fan: FanKind,
+  total: number,
+) {
+  const draw = count * unitWatts(device, fan);
+  const conversion = {
+    "ceiling-fan":
+      fan === "bldc"
+        ? "The BLDC fan’s controller converts inverter AC back to DC for the motor."
+        : "The inverter turns battery DC into AC to keep the ceiling fan turning.",
+    "led-bulb-9w": "Each LED driver converts inverter AC into DC for the light.",
+    "smart-tv": "The television converts inverter AC to DC for the screen and speakers.",
+    "wifi-router": "The Wi-Fi adapter converts inverter AC into low-voltage DC for the router.",
+    laptop: "The laptop charger converts inverter AC into DC to charge the laptop.",
+  };
+  return conversion[device.id] + " This circuit uses " + draw + " W of " + total + " W.";
+}
 
 export function sizeHome(
   quantities: Quantities,
   hours: number,
   buyer: Buyer,
   inverter: Inverter,
+  fan: FanKind = "standard",
 ) {
-  const watts = appliances.reduce(
-    (sum, a) => sum + a.defaultWatts * quantities[a.id],
-    0,
-  );
-  const assumedUsableFraction = 0.8;
-  const requiredAh = (watts * hours) / (smart.voltage * assumedUsableFraction);
-  const battery =
-    watts > 0 && watts <= 880
-      ? compatible.find((p) => p.capacityValue >= requiredAh)
-      : undefined;
-  const unknown = buyer === "replacement" && inverter !== "smart1100";
+  const watts = loadWatts(quantities, fan);
+  const unknown = buyer === "replacement" && (inverter === "unknown" || inverter === "other");
+  const equipment =
+    buyer === "first" || unknown ? "auto" : inverter === "heavy3500" ? "heavy3500" : "smart1100";
+  const match = sizeLoad(watts, hours, equipment);
   const details = appliances
     .filter((a) => quantities[a.id])
-    .map((a) => quantities[a.id] + " × " + a.label.toLowerCase())
+    .map(
+      (a) =>
+        quantities[a.id] +
+        " × " +
+        (a.id === "ceiling-fan"
+          ? fan === "bldc"
+            ? "BLDC fan"
+            : "standard fan"
+          : a.id === "led-bulb-9w"
+            ? "LED lights"
+            : a.id === "wifi-router"
+              ? "Wi-Fi router"
+              : a.label.toLowerCase()),
+    )
     .join(", ");
-  const title = !watts
-    ? "Choose your appliances"
-    : !battery
-      ? "Let’s size this with Heltron"
-      : unknown
-        ? "An example for your home"
-        : buyer === "first"
-          ? "Your first backup system"
-          : "Your replacement battery";
-  const pairing = battery ? battery.capacity + " tubular battery" : "";
-  let message = "Hi Heltron! ";
-  if (watts) {
-    message +=
-      "I’d like to run " +
-      details +
-      " (" +
-      watts +
-      " W) for " +
+  const pairing = match.product
+    ? (match.count === 4 ? "4 × " : "") + match.product.capacity + " " + match.product.sku
+    : "";
+  const reason =
+    match.kind === "overload"
+      ? "This load exceeds the inverter rating."
+      : match.kind === "capacity"
+        ? "The available bank falls short of this duration."
+        : match.kind === "empty"
+          ? "Turn on an appliance to estimate your backup."
+          : "";
+  const message = [
+    "Hello Heltron, I’d like an exact quote for " +
+      (buyer === "first" ? "my first backup system." : "a replacement battery."),
+    (details ? details + " · " + watts + " W for " : "I need help choosing appliances for ") +
       hours +
-      " hours. ";
-    message +=
-      buyer === "first"
-        ? "I’m buying my first backup system. "
-        : "I’m replacing a battery. ";
-    if (battery) {
-      message +=
-        (unknown ? "Example setup assuming" : "Finder estimate using") +
-        " the Heltron Smart 1100 VA inverter with a " +
+      (hours === 1 ? " hour." : " hours."),
+    buyer === "replacement"
+      ? inverter === "unknown"
+        ? "I’m not sure which inverter I have."
+        : inverter === "other"
+          ? "I have another inverter model."
+          : "My inverter is the " + (inverter === "heavy3500" ? "HI-3500HC" : "HI-1100SW") + "."
+      : "",
+    match.product
+      ? (unknown ? "Example setup assuming " : "Finder estimate with ") +
+        match.inverter.sku +
+        " and " +
         pairing +
-        " (" +
-        battery.sku +
-        "). ";
-    } else {
-      message += "Please help size a system for this load. ";
-    }
-    message += unknown
+        "."
+      : match.kind === "empty"
+        ? ""
+        : reason + " Please help me size this setup.",
+    unknown
       ? "May I send a photo of my inverter label to check compatibility?"
-      : "Could you confirm the fit and installed price?";
-  } else {
-    message += "I’d like help choosing a battery for my home.";
-  }
-  return {
-    watts,
-    requiredAh,
-    battery,
-    unknown,
-    title,
-    pairing,
-    details,
-    message,
-  };
+      : "Please confirm the fit, warranty and installed price.",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return { ...match, watts, battery: match.product, unknown, message, pairing, details, reason };
 }
+export type Match = ReturnType<typeof sizeHome>;

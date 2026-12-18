@@ -8,13 +8,13 @@ import SolarexCallToAction from "@/components/SolarexCallToAction";
 
 export default function LoadCalculatorPage() {
   return (
-    <div className="bg-solarex-light min-h-screen font-sans">
+    <div className="bg-[#F0F4F9] min-h-screen font-sans">
       {/* 1. Solarex Banner Header with Breadcrumbs */}
       <SolarexPageHeader
-        tagline="SMART SIZING ENGINE • 29 APPLIANCES"
+        tagline="HOME BACKUP PLANNER"
         title="Interactive Household"
         highlight="Load & Battery Calculator"
-        description="Select your household appliances to instantly calculate your peak wattage, required pure sine wave inverter VA capacity, and exact backup hours."
+        description="Select your household appliances to instantly calculate your peak wattage, required pure sine wave inverter VA capacity, and estimated backup hours."
         breadcrumbs={[
           { label: "Load Calculator", href: "/load-calculator" }
         ]}

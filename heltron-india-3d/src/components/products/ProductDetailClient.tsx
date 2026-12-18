@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { estimateProduct, rated } from "@/lib/power";
 import { PRODUCTS, Product } from "@/data/products";
 import { PINCODE_DIRECTORY } from "@/data/pincodes";
 import { useCart } from "@/context/CartContext";
@@ -38,15 +39,11 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
   // Real-time Backup Simulation Slider
   const [simulateLoadWatts, setSimulateLoadWatts] = useState<number>(365); // Heltron standard benchmark load
-  const isBattery = product.category === "tubular_batteries" || product.slug.includes("150ah") || product.slug.includes("200ah") || product.slug.includes("220ah") || product.slug.includes("100ah");
-  
-  // Calculate backup hours for this specific battery
-  const backupHours = useMemo(() => {
-    if (!isBattery || !product.capacityValue) return "0.0";
-    // Ah * 12V * 0.8 efficiency factor
-    const wattHours = product.capacityValue * (product.voltage || 12) * 0.8;
-    return (wattHours / Math.max(50, simulateLoadWatts)).toFixed(1);
-  }, [isBattery, product.capacityValue, product.voltage, simulateLoadWatts]);
+  const isBattery = !!rated(product.sku);
+  const backupHours = useMemo(
+    () => estimateProduct(product, simulateLoadWatts).hours.toFixed(1),
+    [product, simulateLoadWatts]
+  );
 
   // Pincode validation state
   const [pinInput, setPinInput] = useState("562130");
@@ -70,7 +67,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
   };
 
   return (
-    <div className="bg-solarex-light min-h-screen py-8 pb-32 md:pb-8 font-sans">
+    <div className="bg-[#F0F4F9] min-h-screen py-8 pb-32 md:pb-8 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb Navigation */}
@@ -87,7 +84,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
           
           {/* Left Column: Media Showcase (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-xs relative group overflow-hidden">
+            <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm relative group overflow-hidden">
               {product.badge && (
                 <span className="absolute top-4 left-4 bg-heltron-red text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-md z-10">
                   {product.badge}
@@ -139,11 +136,11 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             {/* Header info */}
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="bg-heltron-blue-dark text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-sm">
+                <span className="bg-heltron-blue-dark text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded">
                   {product.category.replace("_", " ")}
                 </span>
                 <span className="text-xs text-gray-400 font-medium">SKU: {product.sku}</span>
-                <span className="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded-sm">
+                <span className="text-xs font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded">
                   In Stock & Ready to Dispatch
                 </span>
               </div>
@@ -158,7 +155,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             {/* Price Box & Scrap Battery Exchange */}
             <div className="bg-white rounded-3xl p-6 border border-gray-100 solarex-shadow space-y-4">
               <div className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl sm:text-4xl font-black text-solarex-slateDark">
+                <span className="text-3xl sm:text-4xl font-black text-[#1A2A36]">
                   ₹{effectivePrice.toLocaleString()}
                 </span>
                 <span className="text-sm text-gray-400 line-through">
@@ -180,10 +177,10 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                       type="checkbox"
                       checked={exchangeScrap}
                       onChange={(e) => setExchangeScrap(e.target.checked)}
-                      className="mt-1 w-4 h-4 text-[#E31B23] rounded-sm border-gray-300 focus:ring-[#E31B23]"
+                      className="mt-1 w-4 h-4 text-[#E31B23] rounded border-gray-300 focus:ring-[#E31B23]"
                     />
                     <div>
-                      <div className="text-xs font-bold text-solarex-slateDark flex items-center gap-1.5">
+                      <div className="text-xs font-bold text-[#1A2A36] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-[#E31B23] fill-[#E31B23]" />
                         <span>Exchange any old inverter battery (Any Brand) and save an extra ₹{scrapDiscount.toLocaleString()}!</span>
                       </div>
@@ -199,7 +196,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={() => addToCart(product, 1)}
-                  className="flex-1 bg-solarex-slateDark hover:bg-[#253949] text-white py-3.5 px-6 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-xs"
+                  className="flex-1 bg-[#1A2A36] hover:bg-[#253949] text-white py-3.5 px-6 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add to Cart</span>
@@ -224,7 +221,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
 
             {/* Interactive Live Backup Simulator Widget (for batteries) */}
             {isBattery && (
-              <div className="bg-linear-to-br from-heltron-blue-dark to-[#0f2854] text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
+              <div className="bg-gradient-to-br from-heltron-blue-dark to-[#0f2854] text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-heltron-red/10 rounded-full blur-3xl" />
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
@@ -273,7 +270,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                         Light Load (150W)
                       </button>
                       <button onClick={() => setSimulateLoadWatts(365)} className="text-heltron-gold font-bold underline">
-                        Heltron Benchmark (365W)
+                        Example load (365 W)
                       </button>
                       <button onClick={() => setSimulateLoadWatts(600)} className="hover:text-white underline">
                         Heavy Load (600W)
@@ -285,7 +282,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             )}
 
             {/* Pincode Availability Checker */}
-            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs space-y-3">
+            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-700 flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-heltron-red" />
                 <span>Check Delivery & Installation to Your Pincode</span>
@@ -299,7 +296,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ""))}
                   placeholder="Enter 6-digit PIN (e.g. 562130, 560078)"
-                  className="flex-1 px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:outline-hidden focus:border-heltron-red"
+                  className="flex-1 px-4 py-2.5 bg-gray-50 rounded-xl border border-gray-200 text-xs font-bold text-gray-800 focus:outline-none focus:border-heltron-red"
                 />
                 <button
                   type="submit"
@@ -317,7 +314,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             </div>
 
             {/* Key Features Bullet List */}
-            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-xs">
+            <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
               <h3 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-heltron-red" />
                 <span>Why Choose Heltron {product.name}?</span>
@@ -336,7 +333,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         </div>
 
         {/* Detailed Technical Specifications Table */}
-        <div className="mt-16 bg-white rounded-3xl p-8 border border-gray-100 shadow-xs">
+        <div className="mt-16 bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
           <div className="max-w-3xl">
             <span className="text-xs font-bold uppercase tracking-widest text-heltron-blue">
               Engineered for Indian Power Conditions
@@ -360,7 +357,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         </div>
 
         {/* Heltron Care & Warranty Direct Replacement Banner */}
-        <div className="mt-12 bg-linear-to-r from-gray-900 via-heltron-blue-dark to-gray-900 text-white rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="mt-12 bg-gradient-to-r from-gray-900 via-heltron-blue-dark to-gray-900 text-white rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-green-400" />
@@ -404,7 +401,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             {PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4).map((rel) => (
               <div
                 key={rel.id}
-                className="bg-white rounded-2xl p-5 border border-gray-100 shadow-xs hover:shadow-md transition flex flex-col justify-between"
+                className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-square bg-gray-50 rounded-xl mb-4 overflow-hidden p-3 flex items-center justify-center">
@@ -449,7 +446,7 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
             <span className="text-[10px] text-gray-400 font-medium line-through">
               MRP ₹{product.mrp.toLocaleString()}
             </span>
-            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded-sm bg-green-100 text-green-800">
+            <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-green-100 text-green-800">
               {product.discountPercent}% OFF
             </span>
           </div>
@@ -466,14 +463,14 @@ export default function ProductDetailClient({ initialProduct }: ProductDetailCli
         <div className="flex items-center gap-2">
           <button
             onClick={() => addToCart(product, 1)}
-            className="w-10 h-10 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-900 border border-gray-200 flex items-center justify-center active:scale-90 transition shadow-2xs"
+            className="w-10 h-10 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-900 border border-gray-200 flex items-center justify-center active:scale-90 transition shadow-xs"
             aria-label="Add to cart"
           >
             <ShoppingBag className="w-4 h-4" />
           </button>
           <button
             onClick={handleBuyNow}
-            className="bg-linear-to-tr from-[#C50014] to-[#E31B23] hover:from-[#A80010] hover:to-[#C50014] text-white px-5 py-2.5 rounded-2xl font-black text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-red-950/25 active:scale-95"
+            className="bg-gradient-to-tr from-[#C50014] to-[#E31B23] hover:from-[#A80010] hover:to-[#C50014] text-white px-5 py-2.5 rounded-2xl font-black text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-red-950/25 active:scale-95"
           >
             <span>Buy Now</span>
             <ArrowRight className="w-3.5 h-3.5" />

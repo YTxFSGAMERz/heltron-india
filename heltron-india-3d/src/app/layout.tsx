@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/plus-jakarta-sans/index.css";
+import "@fontsource-variable/rubik/index.css";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 import JsonLdSchema from "@/components/JsonLdSchema";
@@ -10,7 +12,7 @@ export const metadata: Metadata = {
     default: "Heltron India | High-Performance Tubular Batteries, Inverters & Solar Solutions",
   },
   description:
-    "Heltron Batteries India Pvt. Ltd. - India's leading power backup manufacturer. 150Ah & 200Ah Tall Tubular batteries with Hadi 100-bar spine matrix technology, pure sine wave inverters, and PM Surya Ghar solar rooftop systems. Nelamangala, Bengaluru.",
+    "Explore Heltron tubular batteries, inverters and solar power systems. Plan backup power for your home and find a local dealer.",
   keywords: [
     "Heltron batteries",
     "inverter battery Bangalore",
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Heltron India | High-Performance Tubular Batteries, Inverters & Solar Solutions",
     description:
-      "Heltron Batteries India Pvt. Ltd. - India's leading power backup manufacturer. 150Ah & 200Ah Tall Tubular batteries with Hadi 100-bar spine matrix technology, pure sine wave inverters, and PM Surya Ghar solar rooftop systems. Nelamangala, Bengaluru.",
+      "Explore Heltron tubular batteries, inverters and solar power systems. Plan backup power for your home and find a local dealer.",
     url: "https://www.heltronindia.com",
     siteName: "Heltron India",
     images: [
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Heltron India | High-Performance Tubular Batteries, Inverters & Solar Solutions",
     description:
-      "Heltron Batteries India Pvt. Ltd. - India's leading power backup manufacturer. 150Ah & 200Ah Tall Tubular batteries with Hadi 100-bar spine matrix technology, pure sine wave inverters, and PM Surya Ghar solar rooftop systems. Nelamangala, Bengaluru.",
+      "Explore Heltron tubular batteries, inverters and solar power systems. Plan backup power for your home and find a local dealer.",
     images: ["/images/corporate/nelamangala-plant-aerial.jpg"],
   },
   robots: {
@@ -61,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <body
         className="antialiased selection:bg-heltron-red selection:text-white"
         suppressHydrationWarning
