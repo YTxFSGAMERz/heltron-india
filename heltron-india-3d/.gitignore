@@ -8,3 +8,15 @@ out
 
 .vercel
 .env*
+*.blend1
+# Intermediate Cycles bakes; the shipped WebP maps and GLB contain these pixels.
+public/finder/room-*.jpg
+
+# Reproducible Heltron tooling and local-only snapshot
+.work/
+.tools/
+_legacy-backup/*.tar.gz
+_legacy-backup/
+artifacts/
+*.pyc
+__pycache__/
