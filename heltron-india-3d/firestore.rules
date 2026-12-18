@@ -4,7 +4,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null && request.auth.token.admin == true;
     }
-    // Products, appliances, pincodes, and dealers are publicly readable
+    // Public catalog reads; only explicit administrators may modify data.
     match /products/{document} {
       allow read: if true;
       allow write: if isAdmin();
@@ -22,47 +22,36 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     
-    // Order creation goes through the server, which validates the catalog price.
-    // Admin SDK writes bypass these rules. Client payment claims are never trusted.
+    // Orders contain personal data: never allow public reads.
     match /orders/{document} {
-      allow create: if false;
-      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.customer is map && request.resource.data.shippingAddress is map && request.resource.data.orderSummary is map;
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
     }
 
     // B2B Partner Inquiries: allow prospective dealer/distributor submission
     match /partner_inquiries/{document} {
-      allow create: if request.resource.data.businessName is string
-        && request.resource.data.businessName.size() > 0
-        && request.resource.data.businessName.size() <= 160
-        && request.resource.data.phone is string
-        && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
-        && request.resource.data.keys().size() <= 20;
+      allow create: if request.resource.data.businessName != null;
       allow read, update, delete: if isAdmin();
     }
 
     // Support tickets & warranty registrations
     match /support_tickets/{document} {
-      allow create: if request.resource.data.customerName is string
-        && request.resource.data.customerName.size() > 0
-        && request.resource.data.customerName.size() <= 160
-        && request.resource.data.phone is string
-        && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
-        && request.resource.data.type in ['WARRANTY_REGISTRATION', 'SERVICE_TICKET']
-        && request.resource.data.keys().size() <= 20;
+      allow create: if true;
       allow read, update, delete: if isAdmin();
     }
 
     // Complaints and warranty registrations can be created by anyone, read only by admin
     match /complaints/{document} {
-      allow create: if false;
+      allow create: if true;
       allow read, update, delete: if isAdmin();
     }
     match /warranty_registrations/{document} {
-      allow create: if false;
+      allow create: if true;
       allow read, update, delete: if isAdmin();
     }
     match /enquiries/{document} {
-      allow create: if false;
+      allow create: if true;
       allow read, update, delete: if isAdmin();
     }
   }
