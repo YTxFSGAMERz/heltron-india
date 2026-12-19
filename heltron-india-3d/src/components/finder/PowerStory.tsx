@@ -10,6 +10,7 @@ import {
   Fan,
   Tv,
   Wifi,
+  Laptop,
   Power,
   MoveHorizontal,
   DoorOpen,
@@ -52,12 +53,14 @@ const outside = {
   body: "Step inside and choose what stays on during a power cut.",
 };
 const icons = {
+  laptop: Laptop,
   "ceiling-fan": Fan,
   "led-bulb-9w": Lightbulb,
   "smart-tv": Tv,
   "wifi-router": Wifi,
 };
 const effect = {
+  laptop: "The laptop stays charged during the outage.",
   "ceiling-fan": "The fan motor keeps the air moving.",
   "led-bulb-9w": "The reading lamp lights the sofa.",
   "smart-tv": "The television stays on during the outage.",

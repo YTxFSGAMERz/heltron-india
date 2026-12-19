@@ -24,12 +24,14 @@ const deviceCopy: Record<ApplianceId, string> = {
     "The television’s internal power supply takes AC from this branch.",
   "wifi-router":
     "The router’s adapter converts AC from this branch into low-voltage DC.",
+  laptop: "The laptop charger converts inverter AC into DC for the computer.",
 };
 export const deviceNames: Record<ApplianceId, string> = {
   "ceiling-fan": "Fan",
   "led-bulb-9w": "Lamp",
   "smart-tv": "TV",
   "wifi-router": "Router",
+  laptop: "Laptop",
 };
 export function TracePanel({
   device,

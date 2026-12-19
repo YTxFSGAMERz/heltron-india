@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
-import { BatteryFull, Fan, Lamp, Tv, Wifi, Waves } from "lucide-react";
+import { BatteryFull, Fan, Lamp, Tv, Wifi, Waves, Laptop } from "lucide-react";
 import { appliances, type ApplianceId, type Quantities } from "./sizing";
 import { cablePosition, inverterStop, throughInverter } from "./traceTimeline";
 import { deviceNames } from "./TracePanel";
 
 const dcPath = "M338 164 H431";
 const icons = {
+  laptop: Laptop,
   "ceiling-fan": Fan,
   "led-bulb-9w": Lamp,
   "smart-tv": Tv,

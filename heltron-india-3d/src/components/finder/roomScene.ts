@@ -5,6 +5,7 @@ import { disposeObject } from "./surface";
 import { appliances, type ApplianceId, type Quantities } from "./sizing";
 
 export const roomAnchors: Record<ApplianceId, THREE.Vector3> = {
+  laptop: new THREE.Vector3(-1.9, 0.45, -0.9),
   "ceiling-fan": new THREE.Vector3(-0.08, 2.7, -0.27),
   "led-bulb-9w": new THREE.Vector3(-2.44, 1.72, -1.48),
   "smart-tv": new THREE.Vector3(-3.19, 1.51, 0.4),
@@ -12,6 +13,7 @@ export const roomAnchors: Record<ApplianceId, THREE.Vector3> = {
 };
 // The room mesh has baked furniture. These picking volumes follow its actual devices.
 const hitSizes: Record<ApplianceId, [number, number, number]> = {
+  laptop: [0.8, 0.3, 0.6],
   "ceiling-fan": [1.61, 0.21, 1.61],
   "led-bulb-9w": [0.61, 0.55, 0.61],
   "smart-tv": [0.19, 1.05, 1.67],

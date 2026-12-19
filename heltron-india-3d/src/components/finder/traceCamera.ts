@@ -5,6 +5,7 @@ import { cablePosition, inverterStop, throughInverter } from "./traceTimeline";
 import type { ApplianceId } from "./sizing";
 
 const deviceViews: Record<ApplianceId, T.Vector3> = {
+  laptop: new T.Vector3(1.1, 0.35, 1.9),
   "ceiling-fan": new T.Vector3(1.3, -0.94, 2.6),
   "led-bulb-9w": new T.Vector3(1.18, 0.24, 2.22),
   "smart-tv": new T.Vector3(2.53, 0.3, 0.88),

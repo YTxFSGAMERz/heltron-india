@@ -76,6 +76,12 @@ export function createHomeCircuit(scene: T.Scene) {
     dcPort,
   ]);
   const routes: Record<ApplianceId, T.Vector3[]> = {
+    laptop: [
+      v(-1.8, 0.08, 2.25),
+      v(-2.2, 0.09, 1.7),
+      v(-2.2, 0.09, -0.7),
+      v(-1.9, 0.45, -0.9),
+    ],
     "led-bulb-9w": [
       v(-1.96, 0.08, 2.27),
       v(-2.47, 0.09, 1.8),
