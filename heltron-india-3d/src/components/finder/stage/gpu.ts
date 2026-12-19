@@ -3,6 +3,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { fetchDedupedBuffer, getPreloadedBuffer, withV2Version } from "./v2Preloader";
 
 // Reuse this canvas on client-side route changes. No WebGL or renderer
 // initialization occurs until the interactive stage actually mounts.
@@ -64,24 +66,25 @@ export function disposeTree(tree: THREE.Object3D) {
   tree.removeFromParent();
 }
 export function loaders(renderer: THREE.WebGLRenderer) {
-  // Transcode only where WebGL can keep compressed blocks in memory. The
-  // portable GLBs need no WASM decoder and remain available offline.
+  // Default to compact WebP GLBs (48-83% smaller on wire than KTX2 and skips
+  // the 585 KB Basis WASM transcoder). Opt in to KTX2 only with ?codec=ktx2.
+  const wantKtx =
+    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("codec") === "ktx2";
   const extensions = renderer.extensions;
   let compressed =
-    extensions.has("EXT_texture_compression_bptc") ||
-    extensions.has("WEBGL_compressed_texture_astc") ||
-    extensions.has("WEBGL_compressed_texture_etc") ||
-    (extensions.has("WEBGL_compressed_texture_s3tc") && extensions.has("WEBGL_compressed_texture_s3tc_srgb"));
+    wantKtx &&
+    (extensions.has("EXT_texture_compression_bptc") ||
+      extensions.has("WEBGL_compressed_texture_astc") ||
+      extensions.has("WEBGL_compressed_texture_etc") ||
+      (extensions.has("WEBGL_compressed_texture_s3tc") && extensions.has("WEBGL_compressed_texture_s3tc_srgb")));
   const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const inflight = new Map<string, Promise<GLTF>>();
   let transcoder: KTX2Loader | undefined;
   let releaseAfter = 0,
     active = 0,
     closed = false;
   function release() {
     if (active || !transcoder) return;
-    // Three r187 lazily repopulates an empty pool from the same factory.
-    // Retain only the decoder source and binary between changes of SKU.
-    // The much larger worker heap is released as soon as the batch is idle.
     if (!closed && compressed) {
       transcoder.workerPool.dispose();
       return;
@@ -89,42 +92,51 @@ export function loaders(renderer: THREE.WebGLRenderer) {
     if (transcoder.transcoderPending) transcoder.dispose();
     transcoder = undefined;
   }
-  async function read(name: string) {
+  async function read(name: string): Promise<GLTF> {
+    const existing = inflight.get(name);
+    if (existing) return existing;
     const path = "/models/" + name + ".glb";
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    if (!compressed) return loader.loadAsync(path);
-    window.clearTimeout(releaseAfter);
-    active++;
+    const task = (async (): Promise<GLTF> => {
+      if (!compressed) {
+        const buf = await fetchDedupedBuffer(path);
+        return loader.parseAsync(buf.slice(0), "");
+      }
+      window.clearTimeout(releaseAfter);
+      active++;
+      try {
+        transcoder ??= new KTX2Loader().setTranscoderPath("/basis/").setWorkerLimit(1).detectSupport(renderer);
+        loader.setKTX2Loader(transcoder);
+        const [request] = await Promise.allSettled([
+          loader.loadAsync(withV2Version("/gpu" + path)),
+          transcoder.init(),
+        ]);
+        if (request.status === "rejected") throw request.reason;
+        const model = request.value;
+        const maps = await model.parser.getDependencies("texture");
+        if (maps.some((texture) => !texture)) {
+          disposeTree(model.scene);
+          throw Error("Incomplete compressed textures for " + name);
+        }
+        return model;
+      } catch (error) {
+        if (closed) throw error;
+        compressed = false;
+        const buf = await fetchDedupedBuffer(path);
+        return loader.parseAsync(buf.slice(0), "");
+      } finally {
+        active--;
+        if (!active) {
+          if (closed) release();
+          else releaseAfter = window.setTimeout(release, 360);
+        }
+      }
+    })();
+    inflight.set(name, task);
     try {
-      // One worker per overlapping batch, never per texture. Once the
-      // browser holds the compressed mip levels it can restore the context
-      // from them directly. Retiring the worker releases its WASM heap.
-      transcoder ??= new KTX2Loader().setTranscoderPath("/basis/").setWorkerLimit(1).detectSupport(renderer);
-      loader.setKTX2Loader(transcoder);
-      // Fetch the local decoder alongside the first GLB. Both must settle
-      // before retiring the worker, even if one of the requests fails.
-      const [request] = await Promise.allSettled([loader.loadAsync("/gpu" + path), transcoder.init()]);
-      if (request.status === "rejected") throw request.reason;
-      const model = request.value;
-      // GLTFLoader tolerates a rejected image dependency by assigning null.
-      // Check its already-resolved texture cache before exposing the model.
-      // A broken Basis worker must not leave white labels or an unlit room.
-      const maps = await model.parser.getDependencies("texture");
-      if (maps.some((texture) => !texture)) {
-        disposeTree(model.scene);
-        throw Error("Incomplete compressed textures for " + name);
-      }
-      return model;
-    } catch (error) {
-      if (closed) throw error;
-      compressed = false;
-      return loader.loadAsync(path);
+      return await task;
     } finally {
-      active--;
-      if (!active) {
-        if (closed) release();
-        else releaseAfter = window.setTimeout(release, 360);
-      }
+      inflight.delete(name);
     }
   }
   const images = new THREE.TextureLoader();
@@ -145,7 +157,21 @@ export function loaders(renderer: THREE.WebGLRenderer) {
       return scene;
     },
     async image(path: string) {
-      const t = await images.loadAsync(path);
+      const pre = getPreloadedBuffer(path);
+      if (pre) {
+        const mime = path.endsWith(".webp") ? "image/webp" : "image/png";
+        const url = URL.createObjectURL(new Blob([pre], { type: mime }));
+        try {
+          const t = await images.loadAsync(url);
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.flipY = false;
+          t.anisotropy = anisotropy;
+          return t;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      const t = await images.loadAsync(withV2Version(path));
       t.colorSpace = THREE.SRGBColorSpace;
       t.flipY = false;
       t.anisotropy = anisotropy;

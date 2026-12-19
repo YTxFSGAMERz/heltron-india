@@ -196,6 +196,7 @@ export function useStage(
         ready: (value) => latest.current.events.ready(value),
         editing: (value) => latest.current.events.editing(value),
         fail: (message) => latest.current.events.fail(message),
+        progress: (ratio, label) => latest.current.events.progress?.(ratio, label),
       };
       try {
         const { connect } = await import("./stage/engine");
@@ -217,9 +218,9 @@ export function useStage(
       }
     };
     measure();
-    // The poster and real text paint before any WebGL code. Interaction can
-    // accelerate the warmup without taking control of scrolling.
-    const timer = window.setTimeout(load, 1900);
+    // Paint the instant poster first, then kick off the deduplicated preload right away
+    // instead of waiting 1.9 s idle before requesting 3D assets.
+    const timer = window.setTimeout(() => void load(), 32);
     const scroll = () => {
       // Native scroll events run before rAF. Update the aperture before the
       // renderer draws so its projection and backing buffer agree this frame.

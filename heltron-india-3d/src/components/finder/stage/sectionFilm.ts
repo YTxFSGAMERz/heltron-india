@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { sectionIndex } from "./sectionIndex";
 import { sectionOrbit } from "./sectionOrbit";
 import { readPlate, sectionProjection } from "./sectionProjection";
+import { fetchDedupedBuffer, getPreloadedBuffer } from "./v2Preloader";
 
 // The atlas holds actual Cycles pixels in display space, including the
 // transparent silhouette. Resolve coverage in source coordinates *before*
@@ -174,9 +175,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
   }
   async function read(path: string, signal: AbortSignal) {
     try {
-      const response = await fetch(path, { signal });
-      if (!response.ok) throw Error("Section frames unavailable");
-      const source = await response.arrayBuffer();
+      const source = getPreloadedBuffer(path) ?? (await fetchDedupedBuffer(path, signal));
       if (signal.aborted) return;
       const index = sectionIndex(source);
       const image = await decodeAtlas(source, index, signal);

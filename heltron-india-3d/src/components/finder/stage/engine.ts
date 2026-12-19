@@ -21,6 +21,7 @@ import { gpuTimer } from "./timing";
 import { displayScale, resolutionMeter } from "./resolution";
 import { comparisonRail } from "./transfer";
 import { sectionFilm } from "./sectionFilm";
+import { preloadV2Bundle } from "./v2Preloader";
 
 const damp = THREE.MathUtils.damp;
 const fractions = Array.from({ length: 201 }, (_, i) => String(i / 200));
@@ -271,15 +272,29 @@ export function connect(
       else if (act === 3 && pack && pack.group.name !== route()) requestSection(width, height, fullScale);
     }
   }
+  function preferredSectionVariant(w: number, h: number, scale: number): "-lite" | "-small" | "" {
+    if (s.quality === "efficient" || (saveData && s.quality === "auto")) return "-lite";
+    return Math.min(w, h) * scale <= 700 ? "-lite" : "-small";
+  }
   function requestSection(w: number, h: number, scale: number) {
-    film.prepare(
-      route(),
-      !mats.compressed || s.quality === "efficient" || (saveData && s.quality === "auto")
-        ? "-lite"
-        : Math.min(w, h) * scale <= 700
-          ? "-small"
-          : "",
-    );
+    film.prepare(route(), preferredSectionVariant(w, h, scale));
+  }
+  let preloadedKey = "";
+  function startPreload() {
+    const skuModel = route();
+    if (preloadedKey === skuModel) return;
+    preloadedKey = skuModel;
+    const scale = displayScale(density, s.quality, false);
+    const variant = preferredSectionVariant(host.clientWidth || 800, host.clientHeight || 600, scale);
+    void preloadV2Bundle(skuModel, variant, events.progress).then(() => {
+      if (!alive) return;
+      if (!home) void fetchModel("dusk_home_stage");
+      if (pack?.group.name !== route()) void fetchModel(route());
+      if (!auto) void fetchModel("auto_smf");
+      if (!smart) void fetchModel("smart_lifepo4");
+      film.prepare(route(), variant);
+      events.progress?.(1, "Ready");
+    });
   }
   function rotate(yaw: number, pitch: number) {
     rig.rotate(yaw, pitch, s.reduce);
@@ -808,7 +823,7 @@ export function connect(
     Object.assign(window, { __heltron: snapshot });
     if (timing) Object.assign(window, { __heltronTiming: (a: number, b: number) => timer?.summary(a, b) });
   }
-  prepare();
+  startPreload();
   wake();
   return {
     approachDevice() {

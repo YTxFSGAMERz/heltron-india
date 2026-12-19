@@ -48,6 +48,7 @@ import {
 } from "./graphicsQuality";
 import { RoomSound } from "./sound";
 import { useStage } from "./useStage";
+import { withV2Version } from "./stage/v2Preloader";
 import { SectionStill } from "./SectionStill";
 import { Lab, Runtime, Studio } from "./Studio";
 import RoomPlanner, { deviceIcon } from "./RoomPlanner";
@@ -130,6 +131,8 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
   const [sound, setSound] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState("");
+  const [loadPct, setLoadPct] = useState(0);
+  const [loadLabel, setLoadLabel] = useState("Loading 3D experience…");
   const [menu, setMenu] = useState(false);
   const settingsDialog = useRef<HTMLDialogElement>(null);
   const specifications = useRef<HTMLDetailsElement>(null);
@@ -202,11 +205,18 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
     view: (mode) => setOptions((old) => ({ ...old, optical: mode, straightCut: false, slice: null })),
     ready: (v) => {
       setReady(v);
-      if (v) setFailed("");
+      if (v) {
+        setLoadPct(100);
+        setFailed("");
+      }
     },
     fail: (message) => {
       setFailed(message);
       setReady(false);
+    },
+    progress: (ratio, label) => {
+      setLoadPct(Math.round(ratio * 100));
+      setLoadLabel(label);
     },
     editing: setOrbit,
   });
@@ -740,14 +750,14 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
                 <>
                   <source
                     media="(max-width: 760px)"
-                    srcSet="/experience/arrival-portrait.avif"
+                    srcSet={withV2Version("/experience/arrival-portrait.avif")}
                     type="image/avif"
                   />
-                  <source srcSet="/experience/arrival-wide.avif" type="image/avif" />
+                  <source srcSet={withV2Version("/experience/arrival-wide.avif")} type="image/avif" />
                 </>
               )}
               <img
-                src={"/experience/" + post + ".webp"}
+                src={withV2Version("/experience/" + post + ".webp")}
                 width={1320}
                 height={825}
                 alt={
@@ -758,6 +768,15 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
                 fetchPriority="high"
               />
             </picture>
+          )}
+          {(!ready && !failed) && (
+            <div className="n-preload" role="status" aria-live="polite" aria-label={loadLabel}>
+              <div>
+                <span>{loadLabel}</span>
+                <strong>{loadPct}%</strong>
+              </div>
+              <i><b style={{ width: `${Math.max(4, loadPct)}%` }} /></i>
+            </div>
           )}
         </div>
         <a href="#builder" className="n-hint" hidden={active !== 0}>

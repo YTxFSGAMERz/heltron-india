@@ -113,6 +113,7 @@ export type Events = {
   ready: (value: boolean) => void;
   fail: (message: string) => void;
   editing: (orbit: boolean) => void;
+  progress?: (ratio: number, label: string) => void;
 };
 export type SceneHandle = {
   enter: () => void;

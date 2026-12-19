@@ -4,7 +4,7 @@ import fs from "fs";
 import http from "http";
 
 const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const outDir = path.resolve("public", "screenshots");
+const outDir = path.resolve("artifacts", "screenshots");
 const brainDir = path.resolve("C:\\Users\\Admin\\.gemini\\antigravity\\brain\\a53933df-8716-4c28-a3f5-088b0262c6f4\\screenshots");
 const prevBrainDir = path.resolve("C:\\Users\\Admin\\.gemini\\antigravity\\brain\\53378948-d524-49bb-9b64-d8e99ffb8519\\screenshots");
 

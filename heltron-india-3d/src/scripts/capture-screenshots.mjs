@@ -3,7 +3,7 @@ import path from "path";
 import fs from "fs";
 
 const chromePath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
-const outDir = path.resolve("public", "screenshots");
+const outDir = path.resolve("artifacts", "screenshots");
 const brainDir = path.resolve("C:\\Users\\Admin\\.gemini\\antigravity\\brain\\53378948-d524-49bb-9b64-d8e99ffb8519\\screenshots");
 
 if (!fs.existsSync(outDir)) {
