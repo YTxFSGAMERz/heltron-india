@@ -8,3 +8,12 @@ out
 
 .vercel
 .env*
+
+.work/
+.tools/
+artifacts/
+_legacy-backup/
+*.blend1
+*.pyc
+__pycache__/
+public/finder/room-*.jpg
