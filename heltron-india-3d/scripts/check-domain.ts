@@ -192,6 +192,28 @@ for (const items of [
 assert.throws(() => prepareOrder({ ...request, paymentMethod: "card" }));
 assert.throws(() => prepareOrder({ ...request, couponCode: "TAMPERED" }));
 assert.throws(() => prepareOrder({ ...request, customer: { ...request.customer, phone: "123" } }));
+assert.throws(() => prepareOrder({ ...request, customer: { ...request.customer, email: "bad-email" } }));
+assert.throws(() =>
+  prepareOrder({ ...request, shippingAddress: { ...request.shippingAddress, pincode: "999999" } }),
+);
+assert.equal(
+  prepareOrder({ ...request, customer: { ...request.customer, phone: "+91 98765 43210" } }).customer.phone,
+  "9876543210",
+);
+assert.equal(
+  prepareOrder({ ...request, exchangeScrap: true }).orderSummary.scrapVerification,
+  "PENDING_PHYSICAL_INSPECTION",
+);
+assert.throws(() =>
+  prepareOrder({
+    ...request,
+    items: [
+      { id: PRODUCTS[0].id, quantity: 8 },
+      { id: PRODUCTS[1].id, quantity: 8 },
+      { id: PRODUCTS[2].id, quantity: 5 },
+    ],
+  }),
+);
 const meter = resolutionMeter();
 assert.equal(displayScale(1.6, "high", true), 1.6);
 assert.equal(displayScale(3, "high", false), 1.75);

@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { fetchDedupedBuffer, getPreloadedBuffer, withV2Version } from "./v2Preloader";
 
@@ -66,72 +65,14 @@ export function disposeTree(tree: THREE.Object3D) {
   tree.removeFromParent();
 }
 export function loaders(renderer: THREE.WebGLRenderer) {
-  // Default to compact WebP GLBs (48-83% smaller on wire than KTX2 and skips
-  // the 585 KB Basis WASM transcoder). Opt in to KTX2 only with ?codec=ktx2.
-  const wantKtx =
-    typeof window !== "undefined" && new URLSearchParams(window.location.search).get("codec") === "ktx2";
-  const extensions = renderer.extensions;
-  let compressed =
-    wantKtx &&
-    (extensions.has("EXT_texture_compression_bptc") ||
-      extensions.has("WEBGL_compressed_texture_astc") ||
-      extensions.has("WEBGL_compressed_texture_etc") ||
-      (extensions.has("WEBGL_compressed_texture_s3tc") && extensions.has("WEBGL_compressed_texture_s3tc_srgb")));
   const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const inflight = new Map<string, Promise<GLTF>>();
-  let transcoder: KTX2Loader | undefined;
-  let releaseAfter = 0,
-    active = 0,
-    closed = false;
-  function release() {
-    if (active || !transcoder) return;
-    if (!closed && compressed) {
-      transcoder.workerPool.dispose();
-      return;
-    }
-    if (transcoder.transcoderPending) transcoder.dispose();
-    transcoder = undefined;
-  }
   async function read(name: string): Promise<GLTF> {
     const existing = inflight.get(name);
     if (existing) return existing;
     const path = "/models/" + name + ".glb";
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const task = (async (): Promise<GLTF> => {
-      if (!compressed) {
-        const buf = await fetchDedupedBuffer(path);
-        return loader.parseAsync(buf.slice(0), "");
-      }
-      window.clearTimeout(releaseAfter);
-      active++;
-      try {
-        transcoder ??= new KTX2Loader().setTranscoderPath("/basis/").setWorkerLimit(1).detectSupport(renderer);
-        loader.setKTX2Loader(transcoder);
-        const [request] = await Promise.allSettled([
-          loader.loadAsync(withV2Version("/gpu" + path)),
-          transcoder.init(),
-        ]);
-        if (request.status === "rejected") throw request.reason;
-        const model = request.value;
-        const maps = await model.parser.getDependencies("texture");
-        if (maps.some((texture) => !texture)) {
-          disposeTree(model.scene);
-          throw Error("Incomplete compressed textures for " + name);
-        }
-        return model;
-      } catch (error) {
-        if (closed) throw error;
-        compressed = false;
-        const buf = await fetchDedupedBuffer(path);
-        return loader.parseAsync(buf.slice(0), "");
-      } finally {
-        active--;
-        if (!active) {
-          if (closed) release();
-          else releaseAfter = window.setTimeout(release, 360);
-        }
-      }
-    })();
+    const task = fetchDedupedBuffer(path).then((buf) => loader.parseAsync(buf.slice(0), ""));
     inflight.set(name, task);
     try {
       return await task;
@@ -142,7 +83,7 @@ export function loaders(renderer: THREE.WebGLRenderer) {
   const images = new THREE.TextureLoader();
   return {
     get compressed() {
-      return compressed;
+      return false;
     },
     async model(name: string) {
       const { scene } = await read(name);
@@ -177,11 +118,7 @@ export function loaders(renderer: THREE.WebGLRenderer) {
       t.anisotropy = anisotropy;
       return t;
     },
-    dispose() {
-      closed = true;
-      window.clearTimeout(releaseAfter);
-      release();
-    },
+    dispose() {},
   };
 }
 export type Loaders = ReturnType<typeof loaders>;
