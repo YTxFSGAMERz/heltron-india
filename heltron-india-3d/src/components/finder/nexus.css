@@ -1,14 +1,3 @@
-/* Fade the active panel without cascading animation samples into its form controls. */
-@property --heltron-opacity {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
-@property --heltron-arrival {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 1;
-}
 /* One scroll surface. Copy and render targets occupy separate physical regions. */
 .nexus {
   --ink: #080b10;
@@ -21,7 +10,7 @@
   --column-width: clamp(441px, 37vw, 700px);
   --copy: var(--column-width);
   --head: clamp(66px, 9svh, 95px);
-  --foot: clamp(64px, 8.7svh, 90px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   /* A wheel notch travels less of the camera path on short windows too.
      Native scrolling, chapter anchors and the timeline share this distance. */
   --run: clamp(14400px, 2050svh, 26000px);
@@ -37,6 +26,13 @@
   line-height: 1.45;
   color-scheme: dark;
   font-variant-numeric: tabular-nums;
+}
+/* Keep the timeline length stable as phone browser controls retract.
+   The visible sticky stage fills exactly the space the browser releases. */
+@supports (height: 100dvh) {
+  .nexus {
+    --height: 100dvh;
+  }
 }
 /* A fractional column can put the stationary canvas between two pixels.
    Align the resting edge, while the opening camera can still move freely. */
@@ -83,11 +79,10 @@
   overflow: clip;
   pointer-events: none;
 }
-.n-stage > :is(header, footer, .n-art, .n-hint) {
+.n-stage > :is(header, .n-art, .n-hint) {
   pointer-events: auto;
 }
-.n-head,
-.n-controls {
+.n-head {
   background: var(--ink);
   position: absolute;
   inset: 0 0 auto;
@@ -109,11 +104,6 @@
   filter: brightness(0) invert(1);
 }
 .n-toplinks,
-.n-chapters,
-.n-settings,
-.n-utility,
-.n-utility button,
-.n-status,
 .n-years,
 .n-hint,
 .n-actions,
@@ -152,7 +142,6 @@
   background: var(--primary);
 }
 .n-talk,
-.n-quote,
 .n-cta,
 .n-small,
 .n-textlink,
@@ -168,8 +157,7 @@
   font-weight: 650;
   letter-spacing: -0.015em;
 }
-.n-talk,
-.n-quote {
+.n-talk {
   justify-self: end;
   white-space: nowrap;
   padding: 12px 18px;
@@ -185,13 +173,12 @@
 }
 .n-art,
 .n-sheet {
-  --shift: var(--scroll-shift, 0);
+  --shift: max(0, var(--scroll-shift, 0));
 }
 .n-art {
-  --dolly: var(--camera-opening, var(--scroll-opening, 0));
-  --gutter: calc(var(--copy) * (1 - var(--dolly)));
+  --gutter: var(--copy);
   position: absolute;
-  inset: var(--head) auto var(--foot) 0;
+  inset: var(--head) auto var(--safe-bottom) 0;
   width: calc(100% - var(--gutter));
   transform: translate3d(var(--gutter), 0, 0);
   isolation: isolate;
@@ -205,7 +192,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--ink), transparent max(1px, calc(20% * (1 - var(--dolly))))),
+    linear-gradient(90deg, var(--ink), transparent 20%),
     linear-gradient(180deg, #080b1054, transparent 10%, transparent 85%, #080b1099);
 }
 .nexus:is([data-chapter="3"], [data-chapter="4"], [data-chapter="5"]) .n-art::after {
@@ -229,49 +216,6 @@
 .n-poster img {
   object-fit: contain;
 }
-.n-preload {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  z-index: 6;
-  width: min(260px, calc(100% - 48px));
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: rgba(10, 12, 16, 0.78);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #f4f5f7;
-  pointer-events: none;
-}
-.n-preload > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 7px;
-  font: 500 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
-  letter-spacing: 0.04em;
-  color: #d6d9e0;
-}
-.n-preload strong {
-  color: #ffffff;
-  font-variant-numeric: tabular-nums;
-}
-.n-preload i {
-  display: block;
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-.n-preload b {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #e11d2e, #ff6b6b);
-  transition: width 140ms ease-out;
-}
 .n-section-still {
   container-type: size;
   display: grid;
@@ -290,10 +234,25 @@
   position: absolute;
   opacity: 0;
 }
+/* The inspection light travels across the actual silhouette. The centre
+   of the 95-frame measured section stays registered with its slider. */
+@media (prefers-reduced-motion: no-preference) {
+  .n-section-still [data-inspecting] > span {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    mask-size: contain;
+    background: linear-gradient(104deg, transparent 42%, #dff7ff24 50%, transparent 58%) 100% 0 / 240% 100%;
+    animation: section-light 5.8s ease-in-out infinite alternate;
+  }
+  @keyframes section-light {
+    to { background-position: 0% 0; }
+  }
+}
 .n-section-still video[data-frame] {
   opacity: 1;
 }
-.n-poster:is([data-poster="garden"], [data-poster="lounge"], [data-poster="threshold"]) img {
+.n-poster[data-poster="garden"] img {
   object-fit: cover;
 }
 .n-source-actions {
@@ -374,7 +333,7 @@
 .n-sheet {
   position: sticky;
   top: var(--head);
-  height: calc(var(--height) - var(--head) - var(--foot));
+  height: calc(var(--height) - var(--head) - var(--safe-bottom));
   display: flex;
   align-items: center;
   padding: 16px clamp(20px, 2vw, 44px) 16px var(--pad);
@@ -385,19 +344,8 @@
   min-width: 0;
 }
 .n-beat.is-current .n-sheet {
-  opacity: var(--heltron-opacity, 1);
-  pointer-events: auto;
-}
-.nexus[data-arriving] .n-beat[aria-label="Home"] .n-sheet {
-  opacity: min(var(--heltron-opacity, 1), var(--heltron-arrival, 1));
-  pointer-events: none;
-}
-.nexus[data-reading="false"] .n-hint,
-.nexus[data-reading="false"] .n-sheet {
-  pointer-events: none;
-}
-.nexus[data-reading="true"] .n-beat.is-current .n-sheet:has(:focus-visible) {
   opacity: 1;
+  translate: 0 var(--approach, 0);
   pointer-events: auto;
 }
 .n-anchor {
@@ -409,9 +357,7 @@
   pointer-events: none;
 }
 .n-eyebrow,
-.n-hint,
-.n-status,
-.n-lite {
+.n-hint {
   font: 500 12px/1.45 var(--mono);
   text-transform: uppercase;
   letter-spacing: 0.095em;
@@ -444,6 +390,7 @@
   line-height: 0.865;
   font-weight: 475;
   letter-spacing: -0.079em;
+  word-spacing: 0.14em;
   margin-left: -0.06em;
 }
 .nexus h2 {
@@ -498,14 +445,12 @@
 .n-cta:is(:hover, :focus-visible) {
   background: #dae0e9;
 }
-.n-cta.red,
-.n-quote {
+.n-cta.red {
   background: var(--primary);
   border-color: transparent;
   color: white !important;
 }
-.n-cta.red:is(:hover, :focus-visible),
-.n-quote:is(:hover, :focus-visible) {
+.n-cta.red:is(:hover, :focus-visible) {
   background: var(--primary-dark);
 }
 .n-small,
@@ -531,7 +476,7 @@
 .n-hint {
   position: absolute;
   left: var(--pad);
-  bottom: calc(var(--foot) + 3.8svh);
+  bottom: calc(var(--safe-bottom) + 3.8svh);
   gap: 10px;
   padding: 8px 0;
   font-size: 11px;
@@ -539,80 +484,6 @@
 .n-hint svg {
   color: var(--bright);
 }
-.n-controls {
-  inset: auto 0 0;
-  height: var(--foot);
-}
-.n-progress {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: #ffffff1f;
-}
-.n-progress i {
-  display: block;
-  transform-origin: left;
-  transform: scaleX(0);
-  height: 100%;
-  background: var(--primary);
-}
-.n-utility {
-  gap: 12px;
-}
-.n-utility button {
-  gap: 9px;
-  padding: 9px 0;
-  font-size: 13px;
-  font-weight: 570;
-}
-.n-utility button:hover,
-.n-utility button[aria-pressed="true"] {
-  color: var(--energy);
-}
-.n-utility .n-settings {
-  padding: 9px;
-}
-.n-chapters {
-  gap: clamp(6px, 1.1vw, 26px);
-  justify-content: center;
-}
-.n-chapters a {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  justify-content: center;
-  color: #a7b1bf;
-  min-width: 29px;
-  padding: 11px 3px;
-  position: relative;
-  font: 13px/1 var(--mono);
-  letter-spacing: 0.035em;
-}
-.n-chapters a strong {
-  display: none;
-}
-.n-chapters a:is(:hover, [aria-current]) {
-  color: white;
-}
-.n-chapters a[aria-current] span {
-  color: var(--bright);
-}
-.n-chapters a[aria-current] strong {
-  display: block;
-  font:
-    600 14px/1.1 "Plus Jakarta Sans Variable",
-    sans-serif;
-  letter-spacing: -0.02em;
-}
-.n-status {
-  gap: 9px;
-  letter-spacing: 0.035em;
-  border-left: 1px solid var(--edge);
-  padding-left: 20px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-.n-status i,
 .n-lens i {
   display: inline-block;
   width: 7px;
@@ -620,21 +491,6 @@
   border-radius: 50%;
   background: #f7b558;
   box-shadow: 0 0 12px #f7b55855;
-}
-.n-status span {
-  width: 1px;
-  height: 10px;
-  background: var(--edge);
-}
-[data-supply="battery"] .n-status i {
-  background: var(--energy);
-}
-[data-supply="blackout"] .n-status i {
-  background: var(--bright);
-}
-[data-supply="off"] .n-status i {
-  background: var(--muted);
-  box-shadow: none;
 }
 .n-skip {
   position: absolute;
@@ -719,8 +575,7 @@
 }
 .n-counter button,
 .n-orbit button,
-.n-range button,
-.n-close {
+.n-range button {
   border-radius: 50%;
   width: 32px;
   height: 32px;
@@ -1082,6 +937,9 @@
   isolation: isolate;
 }
 .n-map img {
+  /* Keep this tiny masked SVG on its own layer. Otherwise the first
+     fractional translation of the report can rasterize the entire sheet. */
+  transform: translateZ(0);
   position: absolute;
   right: 0;
   height: 100%;
@@ -1134,52 +992,11 @@
   color: var(--energy);
   text-decoration: underline;
 }
-.n-dialog {
-  margin: auto;
-  padding: clamp(20px, 5vw, 32px);
-  width: min(430px, 94vw);
-  border: 1px solid var(--edge);
-  border-radius: 16px;
-  background: #0f1721;
-  color: white;
-}
-.nexus .n-dialog h2 {
-  font-size: clamp(24px, 6vw, 32px);
-  padding-right: 28px;
-}
-.n-dialog h3 {
-  margin-top: 22px;
-  font-size: 18px;
-  letter-spacing: -0.025em;
-}
-.n-dialog .n-note {
-  margin-top: 0;
-  font-size: 13px;
-}
-.n-dialog .n-switches {
-  margin: 10px 0;
-}
-.n-dialog .n-switches button {
-  min-height: 38px;
-  font-size: 13px;
-}
-.n-dialog::backdrop {
-  background: #030608b8;
-}
-.n-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-}
-.n-lite {
-  font-size: 10px;
-}
 
 @media (min-width: 761px) and (max-height: 820px) {
   .nexus {
     --space: 14px;
     --head: 66px;
-    --foot: 62px;
   }
   .n-device > button {
     min-height: 42px;
@@ -1208,13 +1025,6 @@
   .nexus {
     --pad: 32px;
     --copy: 415px;
-  }
-  .n-quote > span span,
-  .n-status {
-    display: none;
-  }
-  .n-chapters {
-    gap: 6px;
   }
   .n-toplinks {
     gap: 19px;
@@ -1248,6 +1058,9 @@
     gap: 12px;
   }
   .n-toplinks[data-open="true"] {
+    max-height: calc(var(--height) - var(--head) - var(--safe-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -1262,23 +1075,6 @@
     width: 100%;
     padding: 12px 0;
   }
-  .n-utility button span {
-    display: none;
-  }
-  .n-chapters a {
-    min-width: 24px;
-    font-size: 12px;
-  }
-  .n-utility {
-    gap: 8px;
-  }
-  .n-quote {
-    font-size: 13px;
-    padding: 11px 14px;
-  }
-  .n-controls {
-    gap: 14px;
-  }
   .n-orbit button {
     width: 33px;
     height: 33px;
@@ -1290,7 +1086,7 @@
     font-size: 13px;
   }
 }
-@media (max-width: 760px), (min-width: 761px) and (max-height: 692px) {
+@media (max-width: 760px), (orientation: portrait), (min-width: 761px) and (max-height: 692px) {
   .n-planner .n-appliances {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1355,29 +1151,28 @@
     padding-inline: 0;
   }
 }
-@media (max-width: 760px) and (orientation: portrait), (max-width: 599px) {
+@media (orientation: portrait), (max-width: 479px) {
   .nexus {
-    --height: 100svh;
     --pad: clamp(14px, 5.1vw, 32px);
     --head: 59px;
-    --foot: calc(59px + env(safe-area-inset-bottom));
     --copy: 100%;
     --space: 14px;
-    --body: calc(var(--height) - var(--head) - var(--foot));
+    --body: calc(var(--height) - var(--head) - var(--safe-bottom));
     --space-open: clamp(275px, 37svh, 388px);
     --space-home: clamp(369px, 49svh, 435px);
     --space-path: clamp(273px, 38svh, 332px);
-    --space-studio: clamp(364px, 45svh, 408px);
+    --space-studio: clamp(378px, 45svh, 408px);
     --space-lab: clamp(357px, 47svh, 426px);
     --space-rail: clamp(345px, 45svh, 407px);
     --space-report: clamp(434px, 51svh, 495px);
   }
   .n-art,
   .n-sheet {
-    --art: calc(var(--body) - var(--start-space) - (var(--end-space) - var(--start-space)) * var(--shift));
-  }
-  .nexus[data-approach] .n-art {
-    --art: calc(var(--body) - var(--space-open));
+    --aperture-change: calc(
+      (var(--end-space) - var(--start-space)) * var(--shift) +
+        (var(--start-space) - var(--prior-space, var(--start-space))) * min(0, var(--scroll-shift, 0))
+    );
+    --art: calc(var(--body) - var(--start-space) - var(--aperture-change));
   }
   .nexus[data-chapter="0"] {
     --start-space: var(--space-open);
@@ -1388,6 +1183,7 @@
     --end-space: var(--space-path);
   }
   .nexus[data-chapter="2"] {
+    --prior-space: var(--space-home);
     --start-space: var(--space-path);
     --end-space: var(--space-studio);
   }
@@ -1396,15 +1192,17 @@
     --end-space: var(--space-lab);
   }
   .nexus[data-chapter="4"] {
+    --prior-space: var(--space-studio);
     --start-space: var(--space-lab);
     --end-space: var(--space-rail);
   }
   .nexus[data-chapter="5"] {
+    --prior-space: var(--space-lab);
     --start-space: var(--space-rail);
-    --end-space: var(--space-rail);
+    --end-space: var(--space-report);
   }
   .nexus[data-chapter="6"] {
-    --start-space: var(--space-rail);
+    --start-space: var(--space-report);
     --end-space: var(--space-report);
   }
   .n-brand {
@@ -1415,66 +1213,24 @@
     gap: 5px;
     padding: 9px 12px;
   }
-  .n-controls {
-    padding-bottom: env(safe-area-inset-bottom);
-    grid-template-columns: auto 1fr auto;
-    gap: 6px;
-  }
-  .n-quote {
-    padding: 11px 13px;
-    gap: 7px;
-    font-size: 12px;
-  }
-  .n-quote svg:last-child {
-    display: none;
-  }
-  .n-utility {
-    gap: 6px;
-  }
-  .n-utility button {
-    min-width: 30px;
-    justify-content: center;
-  }
-  .n-utility .n-settings {
-    padding: 8px 2px;
-  }
-  .n-chapters {
-    gap: 0;
-  }
-  .n-chapters a {
-    min-width: 0;
-    width: 17px;
-    padding-block: 16px;
-    font-size: 0;
-    gap: 0;
-  }
-  .n-chapters a[aria-current] strong {
-    display: none;
-  }
-  .n-chapters a span {
-    height: 4px;
-    width: 4px;
-    border-radius: 50%;
-    background: #657185;
-  }
-  .n-chapters a[aria-current] span {
-    background: var(--bright);
-    width: 7px;
-    height: 7px;
-  }
   .n-art {
     --gutter: 0px;
     inset: var(--head) 0 auto;
-    height: calc(var(--art) + var(--dolly) * (var(--body) - var(--art)));
+    height: var(--art);
   }
   .n-art::after,
   .nexus:is([data-chapter="3"], [data-chapter="4"], [data-chapter="5"]) .n-art::after {
     background: linear-gradient(180deg, #080b101a, transparent 13%, transparent 82%, var(--ink));
   }
   .n-sheet {
-    top: calc(var(--art) + var(--head));
-    height: calc(var(--body) - var(--art));
+    /* A sticky top/height animation forces layout on every mobile frame.
+       Hold its measured box and composite only the change of centre. */
+    top: calc(var(--head) + var(--body) - var(--start-space));
+    height: var(--start-space);
     padding: 4px var(--pad) 9px;
+  }
+  .n-beat.is-current .n-sheet {
+    translate: 0 calc(var(--approach, 0px) - var(--aperture-change) / 2);
   }
   .n-sheet > div {
     max-width: 498px;
@@ -1489,7 +1245,7 @@
     max-width: 18em;
   }
   .nexus h1 {
-    font-size: clamp(60px, 16.7vw, 99px);
+    font-size: clamp(45px, min(16.7vw, 12svh), 94px);
     letter-spacing: -0.07em;
     line-height: 0.98;
   }
@@ -1504,7 +1260,7 @@
     margin-bottom: 10px;
   }
   .n-hint {
-    bottom: calc(var(--foot) + 5.1svh);
+    bottom: calc(var(--safe-bottom) + 5.1svh);
     right: var(--pad);
     left: auto;
     gap: 5px;
@@ -1687,17 +1443,12 @@
     top: 0;
     bottom: 48px;
   }
-  .n-lite {
-    bottom: calc(var(--foot) + 1px);
-    font-size: 9px;
-  }
 }
-@media (max-width: 760px) and (max-height: 790px) and (orientation: portrait),
-  (max-width: 599px) and (max-height: 790px) {
+@media (max-height: 790px) and (orientation: portrait),
+  (max-width: 479px) and (max-height: 790px) {
   .nexus {
     --space: 10px;
     --head: 52px;
-    --foot: calc(53px + env(safe-area-inset-bottom));
   }
   .n-planner .n-room-hint,
   .n-planner .n-eyebrow > span {
@@ -1757,13 +1508,6 @@
   .n-brand {
     width: 97px;
   }
-  .n-chapters a {
-    width: 13px;
-  }
-  .n-quote {
-    padding: 10px;
-    font-size: 11px;
-  }
   .n-device > button {
     font-size: 11px;
   }
@@ -1793,16 +1537,6 @@
     --run: clamp(9000px, 1750svh, 22000px);
   }
 }
-.nexus[data-reduced="true"] .n-beat.is-current .n-sheet {
-  opacity: 1;
-}
-.nexus[data-reduced="true"] *,
-.nexus[data-reduced="true"] *::before,
-.nexus[data-reduced="true"] *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
 .n-look {
   font:
     600 12px/1.35 "Plus Jakarta Sans Variable",
@@ -1831,21 +1565,15 @@
   }
 }
 
-@media (min-width: 1211px) {
+@media (min-width: 1211px) and (orientation: landscape) {
   .nexus {
     --opening-copy: clamp(405px, 32vw, 640px);
   }
   .n-beat:first-child {
     --copy: var(--opening-copy);
   }
-  .nexus[data-approach] .n-art {
-    --shift: 0;
-  }
-  .nexus[data-approach] .n-art,
   .nexus[data-chapter="0"] .n-art {
-    --gutter: calc(
-      (var(--opening-copy) + (var(--copy) - var(--opening-copy)) * var(--shift)) * (1 - var(--dolly))
-    );
+    --gutter: calc((var(--opening-copy) + (var(--copy) - var(--opening-copy)) * var(--shift)));
   }
 }
 .n-loop {
@@ -1881,36 +1609,9 @@
   animation: lead-cycle 3.7s linear infinite;
 }
 
-@media (max-width: 760px) and (orientation: portrait), (max-width: 599px) {
-  .n-controls {
-    padding-inline: clamp(10px, 2.9vw, 22px);
-    gap: 4px;
-  }
-  .n-controls .n-utility {
-    gap: 3px;
-  }
-  .n-utility button {
-    min-width: 28px;
-  }
-  .n-chapters a {
-    width: clamp(24px, 6vw, 40px);
-  }
-  .n-quote {
-    padding: 11px 10px;
-    gap: 5px;
-  }
+@media (orientation: portrait), (max-width: 479px) {
   .nexus[data-replacement="true"] {
     --space-home: clamp(368px, 51.2svh, 455px);
-  }
-}
-@media (max-width: 382px) {
-  .n-quote {
-    min-width: 40px;
-    min-height: 40px;
-    padding: 8px;
-  }
-  .n-quote > span {
-    display: none;
   }
 }
 
@@ -1918,7 +1619,16 @@
    can center any heading in the right act even when coming from the other end. */
 .n-beat:not(.is-current) .n-sheet {
   position: relative;
-  transform: translate3d(0, var(--reading-y), 0);
+  transform: translateY(var(--reading-y));
+}
+/* Skip distant layout for the initial paint only. Once the scene loads,
+   keep fixed-size panels laid out for native find, without asking Chrome
+   to recheck seven content-visibility thresholds on every wheel event. */
+.n-beat:not(.is-current) .n-sheet:not(:has(.n-stories)) {
+  contain: layout style;
+}
+.nexus[data-ready="false"][data-chapter="0"] .n-beat:not(.is-current) .n-sheet:not(:has(.n-stories)) {
+  content-visibility: auto;
 }
 /* Place non-visible milestones at their native document coordinates, too.
    Searching for an era now centers its own part of the physical timeline. */
@@ -1942,7 +1652,7 @@
 .n-beat.is-current .n-stories [aria-hidden="true"] {
   --from: var(--read, var(--stop));
 }
-@media (max-width: 760px) and (orientation: portrait), (max-width: 599px) {
+@media (orientation: portrait), (max-width: 479px) {
   .n-stories {
     --find-bias: 19svh;
   }
@@ -1955,19 +1665,6 @@
 
 .nexus[data-failed="true"] .n-orbit {
   display: none;
-}
-.nexus[data-failed="true"] .n-status {
-  display: none;
-}
-.n-lite {
-  position: absolute;
-  top: 0;
-  bottom: auto;
-  left: calc(var(--pad) + clamp(120px, 10.6vw, 184px) + 20px);
-  height: var(--head);
-  display: flex;
-  align-items: center;
-  letter-spacing: 0.02em;
 }
 .nexus:is([data-ready="true"], [data-failed="true"]) .n-report:has(> .n-specs[open]) > :not(.n-specs) {
   visibility: hidden;
@@ -1986,21 +1683,7 @@
 .n-reference {
   bottom: 65px;
 }
-@media (max-width: 1400px) {
-  .n-lite {
-    left: var(--pad);
-    top: auto;
-    bottom: calc(var(--foot) - 1px);
-    height: 14px;
-    font-size: 9px;
-  }
-}
-@media (max-width: 990px) {
-  .n-lite {
-    display: none;
-  }
-}
-@media (max-width: 760px) and (orientation: portrait), (max-width: 599px) {
+@media (orientation: portrait), (max-width: 479px) {
   .n-specs[open] summary {
     bottom: 5px;
   }
@@ -2020,16 +1703,15 @@
     margin-top: 5px;
   }
 }
-@media (max-width: 599px) and (max-height: 735px) {
+@media (max-width: 479px) and (max-height: 735px), (orientation: portrait) and (max-height: 735px) {
   .nexus {
     --head: 49px;
-    --foot: 50px;
     --space: 9px;
-    --space-open: 239px;
+    --space-open: clamp(226px, 45vw, 265px);
     --space-path: 290px;
     --space-lab: 340px;
     --space-rail: 326px;
-    --space-report: 354px;
+    --space-report: 389px;
   }
   .nexus,
   .nexus[data-replacement="true"] {
@@ -2138,26 +1820,23 @@
     font-size: 11px;
   }
 }
-@media (min-width: 600px) and (max-height: 615px) {
+@media (min-width: 480px) and (orientation: landscape) and (max-height: 615px) {
   .nexus {
     --head: 46px;
-    --foot: 48px;
-    --pad: 17px;
-    --copy: clamp(337px, 48vw, 500px);
+    --copy: clamp(min(337px, max(283px, 57vw)), 48vw, 500px);
+    --pad: clamp(10px, 2vw, 17px);
     --space: 8px;
   }
   .n-sheet {
     padding: 3px 12px 3px var(--pad);
   }
-  .n-head,
-  .n-controls {
+  .n-head {
     gap: 7px;
   }
   .n-brand {
     width: 101px;
   }
-  .n-talk,
-  .n-quote {
+  .n-talk {
     padding: 9px 12px;
     font-size: 12px;
   }
@@ -2355,20 +2034,7 @@
   .n-specs[open] summary {
     bottom: 2px;
   }
-  .n-utils,
-  .n-lite {
-    display: none;
-  }
-}
-@media (min-width: 600px) and (max-width: 760px) and (orientation: landscape) {
-  .n-controls {
-    gap: 3px;
-  }
-  .n-chapters a {
-    font-size: 11px;
-    min-width: 21px;
-  }
-  .n-quote svg:last-child {
+  .n-utils {
     display: none;
   }
 }
@@ -2380,12 +2046,12 @@
 .n-stories .n-lens:focus-visible {
   outline-offset: 1px;
 }
-@media (min-width: 600px) and (max-width: 790px) and (max-height: 615px) {
+@media (min-width: 480px) and (orientation: landscape) and (max-width: 790px) and (max-height: 615px) {
   .n-planner h2 {
     font-size: 22px;
   }
 }
-@media (min-width: 600px) and (max-height: 420px) {
+@media (min-width: 480px) and (orientation: landscape) and (max-height: 420px) {
   .n-compare,
   .n-endnotes {
     padding: 4px 0;
@@ -2401,4 +2067,355 @@
   .n-report h2 {
     font-size: 25px;
   }
+}
+
+/* Short screens need both the appliance surface and its controls in
+   view. Use the available height rather than scaling the drawing buffer. */
+@media (orientation: portrait) and (max-height: 590px), (max-width: 319px) {
+  .nexus, .nexus[data-replacement="true"] {
+    --head: 43px;
+    --space-home: 320px;
+    --space-studio: 317px;
+    --space-report: 320px;
+    --space-lab: 316px;
+    --space-rail: 295px;
+    --pad: 10px;
+  }
+  .nexus h2 { font-size: 24px; }
+  .n-compare, .n-endnotes { padding-block: 4px; margin-top: 5px; }
+  .n-report .n-eyebrow, .n-endnotes small { display: none; }
+  .n-compare strong { font-size: 19px; }
+  .n-report .n-note { margin-top: 5px; line-height: 1.25; }
+  .n-result { margin-top: 3px; }
+  .n-report .n-actions { margin-top: 5px; }
+  .n-specs summary { padding: 5px 0; }
+  .n-planner .n-setting, .n-planner .n-actions { margin-top: 3px !important; }
+  .n-planner .n-device > button { min-height: 50px; }
+  .n-window { height: 155px; }
+  .n-studio .n-setting, .n-orbit, .n-parts, .n-lab .n-range { padding-top: 4px; margin-top: 5px; }
+  .n-actions .n-cta { padding-inline: 9px; }
+}
+@media (max-width: 359px) {
+  .n-planner .n-eyebrow > span, .n-opening .n-eyebrow svg { display: none; }
+  .n-brand { width: 86px; }
+  .n-talk { padding-inline: 6px; }
+  .n-opening .n-eyebrow { letter-spacing: .05em; }
+  @media (min-height: 791px) {
+    .n-report .n-endnotes, .n-report .n-compare { padding-block: 6px; margin-top: 8px; }
+  }
+}
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 354px) {
+  .nexus { --head: 38px; }
+  .n-head .n-menu { height: 36px; }
+  .n-head .n-talk { padding-block: 6px; }
+  .n-report .n-endnotes small { display: none; }
+  .n-report .n-endnotes .n-loop { width: 20px; height: 20px; }
+  .n-report .n-endnotes { padding-block: 3px; }
+  .n-report .n-result { margin-top: 2px; }
+  .n-report .n-compare { padding-block: 2px; }
+  .n-specs summary { padding-block: 3px; }
+  .n-planner .n-cta, .n-report .n-cta { min-height: 29px; padding-inline: 9px; }
+  .n-studio .n-optical-detail { min-height: 51px; }
+  .n-lab .n-caption, .n-studio .n-caption { margin-block: 4px; }
+  .n-setting, .n-orbit, .n-parts { margin-top: 2px; }
+  .n-actions { margin-top: 4px; }
+}
+@media (orientation: landscape) and (min-width: 480px) and (max-width: 620px) {
+  .n-sheet { padding-inline: 9px; }
+  .n-counter button { width: 20px; }
+  .n-actions .n-small, .n-actions .n-cta, .n-device > button { font-size: 11px; }
+  .n-actions .n-small svg, .n-orbit > span svg { display: none; }
+  .n-setting .n-switches, .n-setting select { width: 78%; }
+  .n-setting, .n-switches button { font-size: 11px; }
+  .nexus .n-planner h2 { font-size: 19px; }
+  .n-planner .n-look svg { display: none; }
+  .n-orbit { gap: 4px; }
+  .n-orbit button { width: 26px; }
+}
+
+/* Browser bars, split windows and the shortest phones still need a
+   visible room. Keep the five device controls and the quantity row. */
+@media (max-height: 319px), (max-width: 479px) and (max-height: 519px) {
+  .nexus, .nexus[data-replacement="true"] {
+    --head: 36px;
+    --space: 4px;
+    --pad: 10px;
+    --compact: clamp(182px, 100svh - 146px, 259px);
+    --space-open: min(186px, var(--compact));
+    --space-home: var(--compact);
+    --space-path: min(209px, var(--compact));
+    --space-studio: var(--compact);
+    --space-lab: var(--compact);
+    --space-report: var(--compact);
+    --space-rail: min(216px, var(--compact));
+  }
+  .n-head .n-menu { height: var(--head); }
+  .n-head .n-talk { padding-block: 5px; }
+  .n-hint, .n-sheet .n-eyebrow:not(.n-line), .n-endnotes small { display: none; }
+  .nexus h1 { font-size: clamp(38px, 11vw, 55px); }
+  .nexus h2 { font-size: 21px; }
+  .n-opening .n-cta.hero { min-height: 33px; font-size: 13px; }
+  .n-opening p:not(.n-eyebrow) { font-size: 14px; max-width: 25em; margin: 10px 0; }
+  .nexus .n-planner h2 { font-size: 19px; }
+  .n-planner .n-line { position: absolute; right: 0; top: 0; gap: 9px; }
+  .n-planner .n-line output { font-size: 12px; }
+  .n-planner .n-line .n-look { font-size: 11px; }
+  .n-planner .n-appliances { margin: 3px 0 0; }
+  .n-appliances .n-device > button { min-height: 42px; gap: 1px; padding: 2px; font-size: 11px; line-height: 1.05; }
+  .n-appliances .n-device > button svg { height: 14px; }
+  .n-appliances .n-counter button { height: 24px; }
+  .n-setting, .n-orbit, .n-parts, .n-lab .n-range, .n-studio .n-setting {
+    padding-top: 2px;
+    margin-top: 2px;
+    font-size: 11px;
+  }
+  .n-planner .n-setting { padding-top: 0; }
+  .n-switches { padding: 1px; }
+  .n-switches button, .n-setting select, .n-optics button { min-height: 22px; padding-block: 0; font-size: 11px; }
+  .n-orbit button, .n-range button, .n-parts button { width: 25px; height: 25px; }
+  .n-optics, .n-follow, .n-note, .n-chemistry, .n-years { margin: 4px 0; }
+  .n-lab .n-caption, .n-studio .n-caption, .n-stories p, .n-caption {
+    min-height: 0;
+    font-size: 12px;
+    line-height: 1.28;
+    margin: 4px 0;
+  }
+  .n-report .n-note, .n-note { font-size: 11px; line-height: 1.24; }
+  .n-studio .n-optical-detail { min-height: 43px; }
+  .n-actions, .n-stories, .n-lab .n-setting { margin-top: 3px; }
+  .n-actions .n-cta, .n-sheet .n-cta, .n-lens, .n-follow button { font-size: 11px; min-height: 27px; padding: 0 9px; }
+  .n-small { min-height: 25px; padding-block: 3px; }
+  .n-textlink { margin-top: 1px; font-size: 11px; padding-block: 2px; }
+  .n-compare strong { font-size: 17px; }
+  .n-compare { line-height: 1.2; }
+  .n-compare, .n-endnotes { padding-block: 3px; margin-top: 4px; }
+  .n-report .n-note { margin-top: 2px; }
+  .n-endnotes .n-loop { width: 22px; height: 22px; }
+  .n-endnotes .n-loop svg { width: 15px; height: 15px; }
+  .n-specs summary { padding: 3px 0; }
+  .n-window { max-height: 132px; }
+  .n-years a { padding-block: 5px; }
+}
+/* In a square split screen, place fan type and duration side by side. */
+@media (max-width: 479px) and (max-height: 390px) {
+  .nexus, .nexus[data-replacement="true"] { --head: 32px; }
+  .n-sheet { padding-block: 1px; }
+  .n-sheet h2, .nexus .n-planner h2 { font-size: 16px; line-height: 1.12; }
+  .n-planner, .n-report { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 4px; }
+  .n-planner { grid-template-columns: 55% 1fr; }
+  .n-planner > *, .n-report > * { grid-column: 1 / -1; }
+  .n-planner .n-paired, .n-report h2, .n-report .n-result { grid-column: auto; }
+  .n-report .n-result { font-size: 10.5px; text-align: right; margin-top: 0; }
+  .n-planner .n-line { top: 2px; }
+  .n-paired > span, .n-planner .n-device > button svg { display: none; }
+  .n-paired .n-switches { width: 100%; }
+  .n-planner .n-switches button { font-size: 10.5px; }
+  .n-planner .n-setting, .n-planner .n-actions, .n-planner .n-appliances { margin-top: 1px !important; }
+  .n-setting select, .n-studio .n-range select { min-height: 24px; padding-block: 2px; }
+  .n-range input { height: 24px; }
+  .n-device .n-counter { margin-top: 0; }
+  .n-planner .n-device > button { min-height: 28px; }
+  .n-studio:has(.n-range) > div.n-setting { display: none; }
+  .n-studio .n-setting, .n-orbit, .n-parts, .n-lab .n-range { padding-top: 0; margin-top: 1px; }
+  .n-optics { margin-block: 2px; }
+  .n-lab .n-note { margin-top: 1px; }
+  .n-lab .n-setting { padding-top: 0; }
+  .n-studio .n-optical-detail { min-height: 0; }
+  .n-studio .n-optical-detail .n-range { margin: 0; }
+  .n-caption, .n-studio .n-caption, .n-lab .n-caption { font-size: 11px; margin: 2px 0; }
+  .n-compare, .n-endnotes { padding-block: 1px; line-height: 1.08; margin-top: 2px; font-size: 11px; }
+  .n-note, .n-report .n-note { font-size: 10.5px; line-height: 1.16; margin: 3px 0 0; }
+  .n-report .n-actions { margin-top: 3px; }
+  .n-endnotes .n-loop { height: 19px; width: 19px; }
+  .n-specs summary { padding-block: 1px; }
+  .n-sheet .n-cta, .n-small { min-height: 24px; padding-block: 0; }
+  .n-window { height: 101px; }
+}
+
+/* The column never fades out. Animate the new words inside their reserved
+   region so controls and native find targets retain their layout. */
+.n-opening h1 > span,
+.n-opening h1 em {
+  display: inline-block;
+}
+.n-opening h1 {
+  animation: dawn 200ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+.n-opening h1 > span {
+  animation: dawn 230ms cubic-bezier(0.2, 0.65, 0.25, 1) 120ms both;
+}
+.n-opening h1 em {
+  animation: point 150ms ease-out 350ms both;
+}
+.n-opening > p:not(.n-eyebrow) {
+  animation: dawn 200ms ease-out 300ms both;
+}
+@keyframes dawn {
+  from {
+    opacity: 0.75;
+    transform: translateY(var(--rise, 12px));
+  }
+}
+@keyframes point {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+}
+.n-beat.is-current:not(:first-child) .n-sheet > div:not(:has(.n-specs[open])),
+.n-beat.is-current .n-stories article[aria-hidden="false"] {
+  animation: read-in 460ms cubic-bezier(0.18, 0.74, 0.2, 1) both;
+}
+@keyframes read-in {
+  from {
+    opacity: 0.86;
+    transform: translateY(var(--incoming, 16px));
+  }
+}
+/* A travelling glint ties the heading to the power moving through the
+   stage. It doesn't adjust text layout, hit areas or the heading's colour. */
+.n-beat.is-current :is(h1, h2) > em,
+.n-beat.is-current .n-stories article[aria-hidden="false"] h3 > em {
+  animation: relay-dot 2.8s ease-in-out infinite;
+}
+@keyframes relay-dot {
+  0%, 66%, 100% { text-shadow: 0 0 0 transparent; }
+  78% { text-shadow: 0 0 0.24em #ff173956; }
+}
+.n-hint svg {
+  animation: follow-down 2s ease-in-out infinite;
+}
+@keyframes follow-down {
+  0%, 66%, 100% { transform: translateY(0); }
+  35% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexus {
+    --rise: 2px;
+  }
+  .n-beat.is-current .n-sheet {
+    --incoming: 0px !important;
+  }
+  .n-opening h1 em {
+    animation-name: dawn;
+  }
+  .n-hint svg,
+  .n-beat.is-current :is(h1, h2) > em,
+  .n-beat.is-current .n-stories article[aria-hidden="false"] h3 > em {
+    animation: none;
+  }
+}
+
+.n-arrival picture,
+.n-arrival video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+}
+.n-arrival {
+  transition: opacity 210ms ease-out;
+}
+.n-arrival[data-live="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.n-frame {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.n-frame img {
+  position: absolute;
+  inset: 0;
+}
+.n-frame[data-poster^="room"] img,
+.n-frame[data-poster^="wire-"] img {
+  object-fit: cover;
+}
+.n-shot-film {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+.n-shot-film video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: calc((100cqw - 100%) / 2) calc((100cqh - 100%) / 2);
+  width: min(100cqw,100cqh);
+  height: min(100cqw,100cqh);
+  opacity: 0;
+}
+.n-shot-film video[data-show] {
+  opacity: 1;
+  transition: opacity 125ms linear;
+}
+.n-art:has(.n-shot-film video[data-show]) .n-frame > img {
+  /* Keep the physical pick surface. A second silhouette underneath a
+     moving product can otherwise show through the studio's soft edges. */
+  opacity: 0;
+  transition: opacity 50ms linear 80ms;
+}
+.n-shot-film[data-fit="cover"] video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.n-shot-film[data-fit="studio"] video {
+  /* Blend only the empty studio backdrop at the edge of the camera gate. */
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent),
+              linear-gradient(transparent, black 5%, black 95%, transparent);
+  mask-composite: intersect;
+}
+/* Keep a square room take and its input coordinates aligned. Let the
+   sides feather into the stage on very narrow or shallow apertures. */
+@container (aspect-ratio > 19 / 10) {
+  .n-frame[data-poster^="room"] img,
+  .n-shot-film[data-take^="room"] video {
+    width: 190cqh;
+    left: 0;
+    translate: calc((100cqw - 100%) / 2) 0;
+    mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+  }
+}
+@container (aspect-ratio < 3 / 5) {
+  .n-frame[data-poster^="room"] img,
+  .n-shot-film[data-take^="room"] video {
+    height: 165cqw;
+    top: 0;
+    translate: 0 calc((100cqh - 100%) / 2);
+    mask-image: linear-gradient(transparent, black 8%, black 92%, transparent);
+  }
+}
+.n-meter {
+  z-index: 1;
+  /* Cover the square camera gate independently of the changing art box. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: calc((100cqw - 100%) / 2) calc((100cqh - 100%) / 2);
+  pointer-events: none;
+  width: min(100cqw, 100cqh);
+  container-type: inline-size;
+  aspect-ratio: 1;
+}
+.n-meter span {
+  position: absolute;
+  top: 20.3%;
+  left: 42.3%;
+  width: 10.8%;
+  height: 5.8%;
+  display: grid;
+  place-items: center;
+  font: 600 2.7cqw/1 var(--mono);
+  color: #cdf5ff;
+  background: #01121b;
+  transform: skewY(-4deg);
+}
+.nexus[data-supply="battery"] .n-meter span {
+  color: #87ffe1;
 }

@@ -1,6 +1,6 @@
 // Native wheel regression for the two reported targets. This deliberately
 // measures the physical document independently of the story mapping.
-import { base, launch, nvidia, rendererName } from "./browser.mjs";
+import { base, launch, nvidia, rendererName, readTrack } from "./browser.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -54,7 +54,6 @@ async function inspect(width, height, kind) {
             hours: 4,
           }),
         );
-      if (still) localStorage.setItem("heltron-motion", "system");
     },
     { reported, still },
   );
@@ -62,16 +61,23 @@ async function inspect(width, height, kind) {
     await page.waitForFunction(
       ([m, top]) => {
         const s = window.__heltron?.();
+        // scrollY updates before the next scroll event reaches the scene.
+        const length = document.documentElement.scrollHeight - innerHeight;
+        const extra =
+          parseFloat(
+            getComputedStyle(document.querySelector("#experience")).getPropertyValue("--scan-extra"),
+          ) || 0;
+        const nativeY =
+          s && s.native * (length - extra) + extra * Math.max(0, Math.min(1, (s.native - 0.487) / 0.032));
         return (
           s?.ready &&
+          Math.abs(nativeY - scrollY) < 1 &&
           s.settled &&
           !s.pending.length &&
           (m === null || s.appliedOptical === m) &&
           (top === null || scrollY === top) &&
-          Math.abs(
-            new DOMMatrixReadOnly(getComputedStyle(document.querySelector(".n-progress i")).transform).a -
-              scrollY / (document.documentElement.scrollHeight - innerHeight),
-          ) < 0.00001
+          getComputedStyle(document.querySelector(".n-beat.is-current .n-sheet")).opacity === "1" &&
+          document.querySelector(".n-controls, .n-progress") === null
         );
       },
       [mode, y],
@@ -122,9 +128,11 @@ async function inspect(width, height, kind) {
       assert.equal(s.output, s.slider + "%");
     }
   };
-  const wheel = async (px) => {
+  // Positioning the native scrollbar is still precise. A wheel or a
+  // completed swipe now selects a whole shot, tested independently below.
+  const scrub = async (px) => {
     const y = await page.evaluate(() => scrollY);
-    await page.mouse.wheel(0, px);
+    await page.evaluate((d) => window.scrollBy({ top: d, behavior: "instant" }), px);
     await wait(null, y + px);
     const s = await read();
     verify(s);
@@ -132,7 +140,7 @@ async function inspect(width, height, kind) {
     return s;
   };
   try {
-    await page.goto(base + "/?audit=1#view-Cutaway", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await wait("Cutaway");
     const profile = {
@@ -168,14 +176,14 @@ async function inspect(width, height, kind) {
       assert.match(profile.meta.sku, /100TT/);
       assert.match(profile.meta.note, /1 of 4/);
     }
-    assert.equal(profile.meta.reduced, String(still));
+    assert.equal(profile.meta.reduced, String(still || reported));
     verify(profile.center);
     assert.equal(profile.center.slider, 50);
     await shot("center");
+    const track = await readTrack(page);
     const slider = page.getByRole("slider", { name: "Section depth" });
     const target = async (area) => {
-      if (reported) await page.mouse.move(...(area === "scene" ? [849, 221] : [235, 266]));
-      else if (area === "scene") await page.locator(".n-art").hover();
+      if (area === "scene") await page.locator(".n-art").hover();
       else await slider.hover();
     };
     for (const [area, sign] of [
@@ -184,12 +192,17 @@ async function inspect(width, height, kind) {
     ]) {
       if (sign < 0) await tab("Cutaway");
       await target(area);
+      const bounds = await page
+        .locator(area === "scene" ? ".n-art" : ".n-studio .n-range input")
+        .boundingBox();
+      const hit = [bounds.x + bounds.width / 2, bounds.y + bounds.height / 2, area];
+      await page.mouse.move(hit[0], hit[1]);
       if (reported)
         assert.ok(
           await page.evaluate(
             ([x, y, area]) =>
               !!document.elementFromPoint(x, y)?.closest(area === "scene" ? ".n-art" : ".n-range"),
-            area === "scene" ? [849, 221, area] : [235, 266, area],
+            hit,
           ),
           "The reported pointer must be over the corresponding control",
         );
@@ -198,25 +211,31 @@ async function inspect(width, height, kind) {
       profile.passes.push(pass);
       for (let k = 1; k <= 16; k++) {
         const last = pass.samples.at(-1);
-        const item = await wheel(sign * 120);
+        const item = await scrub(sign * 120);
         pass.samples.push(item);
         if (k === 1 || k === 2 || k === 4) await shot(area + "-" + k);
         if (item.mode !== "Cutaway") break;
-        if (still) assert.equal(item.slider, 50);
-        else {
+        assert.equal(item.slider, Math.round(item.depth));
+        {
           const delta = sign * (item.depth - last.depth);
-          assert.ok(delta > 0, "A full notch should reveal more of the section");
-          if (!baseline) assert.ok(delta <= 6, "More than six percentage points in one notch");
+          assert.ok(delta > 0, "A 120px scrollbar movement should reveal more of the section");
+          if (!baseline) assert.ok(delta <= 6, "More than six percentage points per 120px");
         }
       }
       const end = pass.samples.at(-1);
       console.log(kind, area, pass.samples.map((s) => s.slider ?? s.mode).join(" → "));
       assert.equal(end.mode, sign > 0 ? "Thermal" : "X-ray");
-      if (!baseline)
-        assert.ok(
-          pass.samples.length >= 7,
-          "Expected at least five more notches in the cut after the midpoint",
-        );
+      if (!baseline) assert.ok(pass.samples.length >= 7, "The free slider/scrollbar range was shortened");
+      if (!baseline) {
+        await tab("Cutaway");
+        await target(area);
+        await page.mouse.wheel(0, sign);
+        await wait(sign > 0 ? "Thermal" : "X-ray", track.at(sign > 0 ? 0.534 : 0.473));
+        await page.mouse.wheel(0, -sign);
+        await wait("Cutaway", track.at(0.503));
+        assert.equal((await read()).slider, 50);
+        pass.checkpoint = true;
+      }
     }
     if (!baseline && reported) {
       // Cross either edge at trackpad granularity. Check the actual plane on
@@ -243,8 +262,9 @@ async function inspect(width, height, kind) {
           };
           record();
         });
-        await wheel(sign * 24);
-        for (let i = 0; i < 12; i++) await page.mouse.wheel(0, sign * 8);
+        await scrub(sign * 24);
+        for (let i = 0; i < 12; i++)
+          await page.evaluate((d) => window.scrollBy({ top: d, behavior: "instant" }), sign * 8);
         await wait("Cutaway", start + sign * 120);
         const samples = await page.evaluate(() => {
           cancelAnimationFrame(window.scanLoop);
@@ -288,8 +308,8 @@ async function inspect(width, height, kind) {
         const from = await read();
         await event("touchStart", 0);
         for (let n = 1; n <= 14; n++) await event("touchMove", -sign * n * 8);
+        // While the finger is down the section follows the finger 1:1.
         await page.waitForTimeout(175);
-        await event("touchEnd", 0);
         await page.waitForFunction(([old, sign]) => sign * (scrollY - old) > 60, [from.y, sign]);
         await wait("Cutaway");
         const to = await read();
@@ -298,6 +318,12 @@ async function inspect(width, height, kind) {
         const points = sign * (to.depth - from.depth);
         assert.ok(delta <= 115 && points > 2 && points < 6);
         profile.swipes.push({ sign, delta, points, from: from.output, to: to.output });
+        await event("touchEnd", 0);
+        if (!baseline) {
+          await wait(sign > 0 ? "Thermal" : "X-ray", track.at(sign > 0 ? 0.534 : 0.473));
+          await tab("Cutaway");
+          await wait("Cutaway", track.at(0.503));
+        }
       }
       await dev.detach();
       console.log("Touch swipes", profile.swipes);
@@ -305,7 +331,7 @@ async function inspect(width, height, kind) {
     if (!baseline && !still) {
       // Even when the first manual value is the auto control's original
       // default, its text must take over from the frame loop immediately.
-      const displaced = await wheel(120);
+      const displaced = await scrub(120);
       assert.ok(displaced.slider > 50);
       await page.locator('[aria-label="Section depth"]').evaluate((field) => field.focus());
       for (let i = displaced.slider; i > 50; i--) {
@@ -315,12 +341,12 @@ async function inspect(width, height, kind) {
         assert.equal(output, position + "%");
       }
       await wait("Cutaway");
-      assert.equal((await wheel(120)).output, "50%");
+      assert.equal((await scrub(120)).output, "50%");
     }
     await slider.press("Home");
     await wait("Cutaway");
     await page.waitForFunction(() => Math.abs(window.__heltron().slice - 0.03) < 0.0001);
-    const held = await wheel(120);
+    const held = await scrub(120);
     assert.equal(held.slider, 3);
     await slider.press("End");
     await page.waitForFunction(() => Math.abs(window.__heltron().slice - 0.97) < 0.0001);

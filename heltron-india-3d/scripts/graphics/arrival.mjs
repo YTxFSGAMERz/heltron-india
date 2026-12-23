@@ -1,52 +1,111 @@
-// Render the critical frame using the production WebGL camera itself. The
-// small still covers the network, decoder and PMREM warm-up at each aspect.
+// Generate the opening directly from the live, Blender-built residence.
+// Only geometry and light move. The camera never leaves the lawn.
 import sharp from "sharp";
-import { launch, base, goTo, nvidia, rendererName } from "../qa/browser.mjs";
-import { mkdir } from "node:fs/promises";
-const browser = await launch(
-  nvidia ? ["--enable-gpu", "--use-angle=gl", "--force-high-performance-gpu"] : [],
-);
-await mkdir("public/experience", { recursive: true });
+import { launch, base, goTo, rendererName } from "../qa/browser.mjs";
+import { mkdir, stat } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+const browser = await launch(["--enable-gpu", "--use-angle=gl"]);
+const output = "public/experience/";
+const fps = 24;
 try {
-  for (const [variant, width, height, dpr, quality] of [
-    ["wide", 1440, 900, 1.75, 55],
-    ["portrait", 390, 844, 1.75, 51],
+  for (const [variant, width, height, pixels] of [
+    ["wide", 1440, 900, 1152],
+    ["cinema", 1912, 929, 1440],
+    ["portrait", 390, 844, 636],
   ]) {
+    const frames = ".work/arrival/" + variant;
+    await mkdir(frames, { recursive: true });
     const page = await browser.newPage({
       viewport: { width, height },
-      deviceScaleFactor: dpr,
-      isMobile: width < 761,
-      reducedMotion: "reduce",
+      deviceScaleFactor: 1.75,
+      isMobile: variant === "portrait",
+      reducedMotion: "no-preference",
     });
     page.setDefaultTimeout(120000);
-    await page.addInitScript(() => localStorage.setItem("heltron-graphics-quality", "high"));
-    await page.goto(base + "/?audit=1", { waitUntil: "load" });
-    await goTo(page, 0);
-    console.log(await rendererName(page));
-    await page.waitForFunction(() => {
-      const s = window.__heltron();
-      return (
-        s.antialias === "MSAA" || s.refinement >= 9 || s.backingWidth * s.backingHeight * s.dpr ** 2 > 1572864
-      );
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (e) => {
+      if (e.type() === "error") errors.push(e.text());
     });
+    await page.goto(base + "/?audit=1&capture=1");
+    await goTo(page, 0);
     const probe = await page.evaluate(() => window.__heltron());
-    if (probe.model !== "dusk_home_stage" || probe.dpr !== dpr)
+    console.log(await rendererName(page), variant, probe.width, probe.height, probe.dpr);
+    if (probe.model !== "dusk_home_stage" || probe.dpr !== 1.75)
       throw Error("Missing full resolution residence");
-    // Apply the vignette once in the browser, never in the still itself.
-    await page.addStyleTag({ content: ".n-art:after{display:none!important}" });
-    const png = await page.locator(".n-mount").screenshot({ scale: "device" });
-    const dest = "public/experience/arrival-" + variant + ".avif";
-    // Round fractional CSS pixels away from the edge of the drawing buffer.
-    const result = await sharp(png)
-      .extract({
-        left: 1,
-        top: 1,
-        width: Math.floor(probe.width * dpr) - 2,
-        height: Math.floor(probe.height * dpr) - 2,
-      })
-      .avif({ quality, effort: 7, chromaSubsampling: "4:2:0" })
-      .toFile(dest);
-    console.log(variant, result.width, result.height, result.size);
+    const dest = output + "arrival-" + variant;
+    for (let frame = 0; frame < fps * 4; frame++) {
+      const uri = await page.evaluate((t) => window.__heltronFrame(t), frame / fps);
+      const png = Buffer.from(uri.split(",")[1], "base64");
+      const bitmap = sharp(png).flatten({ background: "#080b10" });
+
+      await bitmap
+        .resize(pixels, Math.round((pixels * probe.height) / probe.width / 2) * 2, { fit: "fill" })
+        .png({ compressionLevel: 1 })
+        .toFile(frames + "/" + String(frame).padStart(3, "0") + ".png");
+    }
+    if (errors.length) throw new Error(errors[0]);
+    await sharp(frames + "/000.png")
+      .avif({ quality: variant === "portrait" ? 43 : 52, effort: 6, chromaSubsampling: "4:2:0" })
+      .toFile(dest + ".avif");
+    const widthOut = { wide: 960, cinema: 1216, portrait: 560 }[variant];
+    execFileSync("ffmpeg", [
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-framerate",
+      String(fps),
+      "-i",
+      frames + "/%03d.png",
+      "-frames:v",
+      String(fps * 4),
+      "-an",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-g",
+      String(fps * 4),
+      "-vf",
+      "scale=" + widthOut + ":-2:flags=lanczos",
+      "-crf",
+      "27",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      dest + ".mp4",
+    ]);
+    // Only requested if autoplay or the platform media decoder fails.
+    const thumb = variant === "portrait" ? 406 : 736;
+    execFileSync("ffmpeg", [
+      "-nostdin",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-y",
+      "-framerate",
+      "24",
+      "-i",
+      frames + "/%03d.png",
+      "-vf",
+      "fps=10,scale=" + thumb + ":-2:flags=lanczos",
+      "-an",
+      "-c:v",
+      "libwebp_anim",
+      "-lossless",
+      "0",
+      "-quality",
+      "63",
+      "-loop",
+      "0",
+      "-pix_fmt",
+      "yuv420p",
+      dest + ".webp",
+    ]);
+    console.log(dest, (await stat(dest + ".avif")).size, (await stat(dest + ".mp4")).size);
     await page.close();
   }
 } finally {

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { disposeTree } from "./gpu";
-import { fetchDedupedBuffer, getPreloadedBuffer } from "./v2Preloader";
+import { fetchDedupedBuffer } from "./v2Preloader";
 import { bay } from "./residence";
 
 const shapes = ["membrane", "lip", "negative", "uprights", "edge", "rungs"] as const;
@@ -99,9 +99,9 @@ function sectionAssembly(group: THREE.Group) {
 
 export async function sectionOrbit(name: string, signal: AbortSignal) {
   const path = "/sections/section_" + name + ".glb";
-  const data = getPreloadedBuffer(path) ?? (await fetchDedupedBuffer(path, signal));
+  const data = await fetchDedupedBuffer(path, signal);
   if (signal.aborted) return;
-  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data.slice(0), "");
+  const { scene } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(data, "");
   if (signal.aborted) {
     disposeTree(scene);
     return;

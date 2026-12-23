@@ -158,7 +158,7 @@ async function run(profile, width, height, touch = false, reduced = false) {
   try {
     await page.addInitScript(startVitals);
     if (reduced) await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/?audit=1&software=webgl");
     await goTo(page, 0);
     assert.equal(await page.locator(".n-art button,.n-pin,.assembly-key").count(), 0);
     if (!touch) {
@@ -515,9 +515,9 @@ async function run(profile, width, height, touch = false, reduced = false) {
       await stable(page);
       await checkFrames("Open to closed");
       if (!reduced) {
-        const r = await sample(page),
-          u = (r.native - 0.563) / (0.648 - 0.563);
-        assert.ok(Math.abs(r.spread - u * u * (3 - 2 * u)) < 0.0001, "Slider still overriding scroll");
+        const r = await sample(page);
+        assert.ok(Math.abs(r.native - 0.664) < 0.0001, "Part exit missed the assembled overview");
+        assert.equal(r.spread, 1, "Slider still overriding scroll");
       }
       await goTo(page, 0.65);
       await select(4);

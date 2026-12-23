@@ -10,7 +10,7 @@ const validated = JSON.parse(await readFile(dir + "validation.json", "utf8"));
 const packs = [];
 for (const [id, entry] of Object.entries(validated)) {
   const bytes = await readFile("public/sections/" + id + ".bin");
-  const metadata = JSON.parse(await readFile(dir + id + ".json", "utf8"));
+  const metadata = entry.published ? entry : JSON.parse(await readFile(dir + id + ".json", "utf8"));
   const proof = metadata.variants.find((v) => v.width === 1152);
   assert.equal(bytes.length, entry.variants.find((v) => v.width === 1152).bytes);
   assert.equal(createHash("sha256").update(bytes).digest("hex"), proof.hash);

@@ -214,7 +214,9 @@ export const glass = `
   float weight = smoothstep(.33,.82,ref.z) * (1.-smoothstep(.39,.5,max(abs(mirror.x-.5),abs(mirror.y-.5))));
   vec2 env = vec2(atan(ref.z,ref.x)*.15915494+.5, .5+asin(clamp(ref.y,-1.,1.))*1.69765);
   vec3 skyColor = texture2D(dusk, env).rgb*vec3(.3,.45,.69);
-  vec3 probe = texture2D(gardenMirror,mirror).rgb;
+  // The reflected canopy moves in the same breeze as the leaves.
+  vec2 ripple = vec2(sin(breeze+mirror.y*9.), cos(2.*breeze+mirror.x*8.));
+  vec3 probe = texture2D(gardenMirror,mirror+ripple*vec2(.004,.0018)*step(0.,breeze)).rgb;
   vec3 reflected=mix(skyColor,probe,weight);
   float angle=pow(1.-abs(dot(look,surface)),4.);
   float falloff=smoothstep(.84,2.87,locationWS.y);

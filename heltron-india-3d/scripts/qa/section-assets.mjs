@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { NodeIO } from "@gltf-transform/core";
 import { ALL_EXTENSIONS } from "@gltf-transform/extensions";
@@ -16,10 +16,63 @@ import { sectionIndex } from "../../src/components/finder/stage/sectionIndex.ts"
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const read = async (path) => JSON.parse(await readFile(path, "utf8"));
 const proof = "artifacts/sections";
-const compressed = await read("artifacts/audit/gpu/models.json");
+await mkdir(proof, { recursive: true });
 const baseline = await read("artifacts/audit/models.json");
+const published = process.argv.includes("--published");
+const compressed = published ? null : await read("artifacts/audit/gpu/models.json");
+const release = published ? await read("scripts/qa/section-release.json") : null;
+// On a checkout the raw Cycles frames and private export logs are absent.
+// Verify the *delivered* collections against their pre-change hashes and
+// the six regenerated Blender film gates. Preserve the full source-PNG
+// cross-check below for the asset builder.
+if (published) {
+  assert.equal(Object.keys(release.files).length, 24);
+  for (const [name, expected] of Object.entries(release.files)) {
+    const bytes = await readFile("public/sections/" + name);
+    assert.equal(bytes.length, expected.bytes);
+    assert.equal(hash(bytes), expected.sha256, name);
+  }
+}
+async function publishedPack(key, sku) {
+  const variants = [];
+  for (const [suffix, width] of [
+    ["", 1152],
+    ["-small", 768],
+    ["-lite", 576],
+  ]) {
+    const file = key + suffix + ".bin";
+    const { bytes, sha256 } = release.files[file];
+    const data = await readFile("public/sections/" + file);
+    const header = data.readUInt32LE(12);
+    let tiles = 0,
+      tileCount = 1;
+    const reports = [];
+    for (let i = 16; i < header; i += 2) {
+      if (data.readUInt16LE(i) !== 65535) {
+        tiles++;
+        continue;
+      }
+      reports.push({ index: 3 + reports.length, tiles });
+      tileCount += tiles;
+      tiles = 0;
+    }
+    assert.equal(reports.length, 95);
+    variants.push({
+      model: key,
+      sku,
+      width,
+      reports,
+      tileCount,
+      bytes,
+      hash: sha256,
+      addressBytes: (width / 16) * (width / 8) * 2,
+      atlasBytes: 2048 * data.readUInt16LE(10) * 4,
+    });
+  }
+  return { camera: release.cameras[key], variants };
+}
 const all = Object.entries(catalog.engineering).filter(([, meta]) => meta.model);
-const subset = process.argv.slice(2);
+const subset = process.argv.slice(2).filter((key) => key !== "--published");
 assert.ok(
   subset.every((key) => all.some(([, s]) => s.model === key)),
   "Unknown section",
@@ -200,7 +253,7 @@ async function sequence(key, suffix, variant, camera, model) {
   }
   assert.equal(changes + 1, variant.tileCount);
   assert.equal(frames.size, 95);
-  assert.equal(new Set(variant.reports.map((r) => r.source)).size, 95);
+  if (!published) assert.equal(new Set(variant.reports.map((r) => r.source)).size, 95);
   const recheck = (f) => {
     index.seek(f);
     assert.equal(hash(table), sums[f - 3], "Reverse or shuffled seek " + f);
@@ -208,7 +261,13 @@ async function sequence(key, suffix, variant, camera, model) {
   for (let f = 97; f >= 3; f--) recheck(f);
   for (let j = 0; j < 95; j++) recheck(3 + ((49 * j) % 95));
   const depthBytes = (size > 800 ? 704 : size > 640 ? 512 : 384) ** 2 * 3;
-  const baseBytes = (suffix === "-lite" ? baseline : compressed)[key].estimatedBytes;
+  // The 1152px replay is offline. The public renderer uses only the
+  // 576/768px tiers. Account for a resident HD label on *both* tiers.
+  const baseBytes = published
+    ? suffix
+      ? baseline[key].studioBytes
+      : 0
+    : (suffix === "-lite" ? baseline : compressed)[key].estimatedBytes;
   const atlasBytes = variant.atlasBytes + variant.addressBytes;
   const totalBytes = baseBytes + model.gpuBytes + depthBytes + atlasBytes;
   assert.ok(
@@ -234,7 +293,7 @@ async function sequence(key, suffix, variant, camera, model) {
 
 for (const [sku, { model: key }] of all) {
   if (subset.length && !subset.includes(key)) continue;
-  const meta = await read(proof + "/" + key + ".json");
+  const meta = published ? await publishedPack(key, sku) : await read(proof + "/" + key + ".json");
   assert.equal(meta.camera.sku, sku);
   assert.equal(meta.camera.windows.length, 6);
   assert.deepEqual([meta.camera.yaw, meta.camera.tilt], [0.512, 0.282]);
@@ -275,40 +334,49 @@ for (const [sku, { model: key }] of all) {
     videoBytes: mp4.length,
     videoSHA: hash(mp4),
   };
-  const video = JSON.parse(
-    execFileSync(
-      "ffprobe",
-      [
-        "-v",
-        "error",
-        "-select_streams",
-        "v:0",
-        "-count_frames",
-        "-show_entries",
-        "stream=width,height,nb_read_frames,r_frame_rate",
-        "-of",
-        "json",
-        proof + "/" + key + ".mp4",
-      ],
-      { encoding: "utf8" },
-    ),
-  ).streams[0];
-  assert.deepEqual(
-    [video.width, video.height, Number(video.nb_read_frames), video.r_frame_rate],
-    [meta.variants[0].width, meta.variants[0].width, 95, "24/1"],
-  );
+  const video = published
+    ? null
+    : JSON.parse(
+        execFileSync(
+          "ffprobe",
+          [
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-count_frames",
+            "-show_entries",
+            "stream=width,height,nb_read_frames,r_frame_rate",
+            "-of",
+            "json",
+            proof + "/" + key + ".mp4",
+          ],
+          { encoding: "utf8" },
+        ),
+      ).streams[0];
+  if (!published)
+    assert.deepEqual(
+      [video.width, video.height, Number(video.nb_read_frames), video.r_frame_rate],
+      [meta.variants[0].width, meta.variants[0].width, 95, "24/1"],
+    );
   const variants = [];
   for (const [i, suffix] of ["", "-small", "-lite"].entries()) {
     const v = meta.variants[i];
     assert.equal(v.sku, sku);
     assert.equal(v.model, key);
-    assert.deepEqual(
-      v.reports.map((r) => r.source),
-      meta.variants[0].reports.map((r) => r.source),
-    );
+    if (!published)
+      assert.deepEqual(
+        v.reports.map((r) => r.source),
+        meta.variants[0].reports.map((r) => r.source),
+      );
     variants.push(await sequence(key, suffix, v, meta.camera, model));
   }
   result[key] = { sku, model, video, flat, variants };
+  if (published) {
+    result[key].published = true;
+    result[key].camera = meta.camera;
+    for (const [i, entry] of variants.entries()) entry.hash = meta.variants[i].hash;
+  }
   console.log(
     sku,
     model.bytes + " B orbit",

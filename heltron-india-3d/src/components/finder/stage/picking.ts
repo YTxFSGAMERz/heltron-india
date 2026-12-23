@@ -144,13 +144,21 @@ export function picker(camera: THREE.PerspectiveCamera) {
     auto?: Companion,
     smart?: Companion,
   ) {
-    if (h && h !== house) {
+    if (h !== house) {
       house = h;
-      home = houseRegions(h);
+      home = h ? houseRegions(h) : undefined;
     }
     if (battery !== pack) {
       pack = battery;
       assembly = pack ? packRegions(pack) : undefined;
+    }
+    if (!auto && smf) {
+      smf = undefined;
+      eye = autoCase = empty;
+    }
+    if (!smart && lithium) {
+      lithium = undefined;
+      bus = board = smartCase = empty;
     }
     if (auto && auto !== smf) {
       smf = auto;

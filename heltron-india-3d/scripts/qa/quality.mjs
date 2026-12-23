@@ -38,7 +38,18 @@ const webGLTrace = () => {
 // Real canvas capture at its composited size. Keep the displayed CSS vignette.
 async function capture(page, name) {
   const rect = await page.locator(".n-art").boundingBox();
-  return page.screenshot({ path: root + "/" + name + ".png", scale: "device", clip: rect });
+  const visible = await page.screenshot({ path: root + "/" + name + ".png", scale: "device", clip: rect });
+  // Compare decals at the same optical angle and softbox position. Keep
+  // the browser shot of the real moving view for human inspection too.
+  const pose = await page.evaluate(() => {
+    const s = window.__heltron();
+    return s.active === 3 && s.appliedOptical === "Studio" ? window.__heltronFrame(0, { at: s.p }) : null;
+  });
+  if (!pose) return visible;
+  return sharp(Buffer.from(pose.split(",")[1], "base64"))
+    .flatten({ background: "#141c28" })
+    .png()
+    .toBuffer();
 }
 async function delta(first, second) {
   const [a, b] = await Promise.all([first, second].map((p) => sharp(p).removeAlpha().raw().toBuffer()));
@@ -55,7 +66,7 @@ async function delta(first, second) {
 const stop = async (page) =>
   page.waitForFunction(() => {
     const s = window.__heltron?.();
-    return s?.ready && s.settled && s.pending.length === 0 && !s.motor;
+    return s?.ready && s.settled && s.pending.length === 0;
   });
 async function article(mode) {
   const page = await browser.newPage({ viewport: { width: 609, height: 509 }, deviceScaleFactor: 1.6 });
@@ -76,7 +87,13 @@ async function article(mode) {
     const { pathname } = new URL(r.url());
     if (pathname.endsWith(".glb") || pathname.startsWith("/basis/")) test.requests.push(pathname);
   });
-  if (mode === "portable") {
+  if (mode === "efficient") {
+    await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { get: () => 2 }));
+  } else if (mode === "interrupted") {
+    await page.route("**/models/dusk_home_stage.glb*", (r) =>
+      r.fulfill({ status: 200, body: "glTF", contentType: "model/gltf-binary" }),
+    );
+  } else if (mode === "portable") {
     await page.addInitScript(() => {
       const gl = WebGL2RenderingContext.prototype,
         orig = gl.getExtension;
@@ -85,12 +102,6 @@ async function article(mode) {
         return orig.call(this, name);
       };
     });
-  } else if (mode === "interrupted") {
-    // A 200 response with a truncated payload exercises real parse failure
-    // and fallback without a network error from the test's own route.
-    await page.route("**/gpu/models/dusk_home_stage.glb", (r) =>
-      r.fulfill({ status: 200, body: "glTF", contentType: "model/gltf-binary" }),
-    );
   }
   const record = async (label) => {
     const result = (test.states[label] = await page.evaluate(webGLTrace));
@@ -101,7 +112,15 @@ async function article(mode) {
     return result;
   };
   try {
-    await page.goto(base + "/?audit=1", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&capture=1", { waitUntil: "load" });
+    if (mode === "interrupted") {
+      await page.waitForSelector(".nexus[data-failed=true]");
+      await page.locator(".hero").click();
+      await page.waitForSelector(".nexus[data-chapter='1'] [data-poster='room-7']");
+      assert.equal(await page.locator("[data-watts]").innerText(), "208 W");
+      assert.ok(test.requests.includes("/models/dusk_home_stage.glb"));
+      return;
+    }
     await goTo(page, 0);
     test.renderer = await rendererName(page);
     assert.doesNotMatch(test.renderer, /SwiftShader|llvmpipe/i);
@@ -112,40 +131,24 @@ async function article(mode) {
     await stop(page);
     const start = await record("studio");
     assert.equal(start.model, "pulse1600");
-    assert.ok(Math.abs(start.dpr - 1.6) < 0.001);
-    assert.equal(start.activeLoop, false);
-    if (start.aa === "FXAA") assert.equal(start.refinement, 9);
+    assert.ok(Math.abs(start.dpr - (mode === "efficient" ? 1.1 : 1.6)) < 0.001);
+    assert.equal(start.activeLoop, true);
+    if (start.aa === "FXAA") assert.equal(start.refinement, 0, "Moving camera reused stationary pixels");
     const still = await capture(page, mode + "-studio");
-    await page.waitForTimeout(540);
-    test.pendingWorkers = workers;
-    assert.equal(workers, 0, "A Basis worker stayed resident after the last upload");
-    if (mode !== "native") {
-      assert.ok(
-        test.requests.includes("/models/dusk_home_stage.glb") &&
-          test.requests.includes("/models/pulse1600.glb"),
-      );
-      if (mode === "portable") {
-        assert.equal(test.workers, 0);
-        assert.ok(test.requests.every((v) => !v.includes("/gpu/") && !v.includes("/basis/")));
-      } else assert.ok(test.requests.includes("/gpu/models/dusk_home_stage.glb"));
-      return;
-    }
-    assert.ok(test.workers > 0);
-    assert.equal(test.peakWorkers, 1);
-    assert.equal(test.requests.filter((path) => path.startsWith("/basis/")).length, 2);
-    assert.ok(
-      test.requests.includes("/basis/basis_transcoder.wasm") &&
-        test.requests.includes("/gpu/models/pulse1600.glb"),
-    );
-    assert.ok(test.requests.every((path) => !path.startsWith("/models/")));
+    assert.equal(workers, 0);
+    assert.deepEqual(test.requests, ["/models/dusk_home_stage.glb", "/models/pulse1600.glb"]);
+    const quality = await page.evaluate(() => window.__heltron().quality);
+    assert.equal(quality, mode === "efficient" ? "efficient" : "auto");
+    await page.waitForFunction(() => window.__heltron().settled);
+    if (mode !== "native") return;
     // A late label response must replace every sample, even on a static view.
     const gate = Promise.withResolvers();
-    await page.route("**/models/labels/NPS-T1500.webp", async (r) => {
+    await page.route("**/models/labels/NPS-T1500.webp*", async (r) => {
       await gate.promise;
       await r.continue();
     });
     const model = page.getByRole("combobox", { name: "Model to inspect" });
-    const request = page.waitForRequest("**/models/labels/NPS-T1500.webp");
+    const request = page.waitForRequest("**/models/labels/NPS-T1500.webp*");
     await model.selectOption("NPS-T1500");
     await request;
     await stop(page);
@@ -161,7 +164,7 @@ async function article(mode) {
     // The two labels share the same red field, badges and capacity. Only
     // the two lines of type on the left identify the 150 Ah variant.
     const nameplate = (image) =>
-      sharp(image).extract({ left: 84, top: 320, width: 113, height: 60 }).png().toBuffer();
+      sharp(image).extract({ left: 84, top: 354, width: 121, height: 54 }).png().toBuffer();
     test.nameplate = await delta(await nameplate(pending), await nameplate(label));
     assert.ok(
       test.nameplate.mean > 4 && test.nameplate.percentOver12 > 7,
@@ -189,26 +192,8 @@ async function article(mode) {
     test.context = await delta(still, await capture(page, "context-restored"));
     assert.ok(test.context.mean < 0.75, "The restored surfaces changed");
     assert.equal(test.requests.length, requestsBefore, "Restoring a context fetched assets");
-    // Use the public settings panel. A static product must settle without
-    // waiting for another wheel event or changing the page position.
-    for (const [label, scale] of [
-      ["Efficient", 1.1],
-      ["High", 1.6],
-      ["Automatic", 1.6],
-    ]) {
-      await page.getByRole("button", { name: "Display settings" }).click();
-      await page
-        .getByRole("group", { name: "Graphics quality" })
-        .getByRole("button", { name: label, exact: true })
-        .click();
-      await page.keyboard.press("Escape");
-      await page.waitForFunction((scale) => Math.abs(window.__heltron().dpr - scale) < 0.001, scale);
-      await stop(page);
-      const info = await record(label);
-      assert.equal(info.active, 3);
-      if (info.aa === "FXAA") assert.equal(info.refinement, label === "Efficient" ? 0 : 9);
-      await capture(page, label);
-    }
+    assert.equal(await page.locator(".n-dialog,.n-controls,.n-quote").count(), 0);
+    assert.equal((await record("automatic")).active, 3);
     // The contact shadow must begin at the cap and end at the uncut rear.
     // Read the actual plane transform and floor shader, not a copy of the UI slider.
     await goTo(page, 0.503);
@@ -298,11 +283,10 @@ async function article(mode) {
         window.graphicsLedger().maps.filter(([, , , m, f]) => m === 1 && f === WebGL2RenderingContext.RGBA8),
       );
       const frameSize = w * h * 4;
-      const refined = info.aa === "FXAA" && frameSize <= 6 * 1024 * 1024;
-      assert.equal(info.refinement, refined ? 9 : 0);
-      assert.equal(frames.length, info.aa === "FXAA" ? (refined ? 2 : 1) : 0);
+      assert.equal(info.refinement, 0);
+      assert.equal(frames.length, info.aa === "FXAA" ? 1 : 0);
       for (const allocation of frames) assert.deepEqual(allocation.slice(0, 3), [frameSize, w, h]);
-      test.displays.push({ name, width, height, scale, frames, extraHistoryBytes: refined ? frameSize : 0 });
+      test.displays.push({ name, width, height, scale, frames, extraHistoryBytes: 0 });
       if (name === "uhd" || name === "hd") {
         const { data } = await session.send("Page.captureScreenshot", { format: "png", fromSurface: true });
         const image = Buffer.from(data, "base64");
@@ -319,7 +303,7 @@ async function article(mode) {
 }
 await mkdir(root, { recursive: true });
 try {
-  for (const mode of ["native", "portable", "interrupted"]) await article(mode);
+  for (const mode of ["native", "portable", "efficient", "interrupted"]) await article(mode);
   assert.deepEqual(report.errors, []);
   report.passed = true;
 } finally {

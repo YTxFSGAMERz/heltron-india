@@ -83,7 +83,15 @@ function tracer(parent: THREE.Group) {
   parent.add(tube, pool);
   return {
     uniforms,
-    set(state: SceneState, pos: number, seconds: number, relay: number, hover: Target, dt: number) {
+    set(
+      state: SceneState,
+      pos: number,
+      seconds: number,
+      relay: number,
+      hover: Target,
+      dt: number,
+      loop: boolean,
+    ) {
       const active = pos >= 0.28 && pos < 0.417;
       const room = pos >= 0.12 && pos < 0.28;
       const switching = relay > 0.01 && room;
@@ -105,7 +113,7 @@ function tracer(parent: THREE.Group) {
       if (Math.abs(preview.value - target) < 0.002) preview.value = target;
       tube.visible = pool.visible = shown || preview.value > 0;
       if (shown) select(circuitId(state.energy));
-      uniforms.seconds.value = state.reduce ? 0 : switching ? -seconds : seconds;
+      uniforms.seconds.value = state.reduce ? seconds * 0.32 : switching ? -seconds : seconds;
       uniforms.strength.value = !shown
         ? 0
         : state.reduce
@@ -113,7 +121,7 @@ function tracer(parent: THREE.Group) {
           : switching
             ? relay
             : clamp((pos - 0.28) * 90) * clamp((0.417 - pos) * 54);
-      uniforms.rate.value = 0.9 + Math.min(1.7, state.match.dc * 0.027);
+      uniforms.rate.value = loop ? 1.5 : 0.9 + Math.min(1.7, state.match.dc * 0.027);
       return preview.value !== target;
     },
     dispose() {
@@ -128,10 +136,18 @@ function tracer(parent: THREE.Group) {
 
 /** A low-resolution local reflection for the glass, drawn once from the
  * threshold after loading and refreshed after a graphics context reset. */
-function glazingProbe(outside: THREE.Object3D, sky: THREE.Object3D) {
+function glazingProbe(
+  outside: THREE.Object3D,
+  sky: THREE.Object3D,
+  efficient: boolean,
+  breeze: { value: number },
+) {
   outside.traverse((o) => o.layers.enable(1));
   sky.layers.enable(1);
-  const target = new THREE.WebGLRenderTarget(448, 252, { depthBuffer: true, stencilBuffer: false });
+  const target = new THREE.WebGLRenderTarget(efficient ? 224 : 448, efficient ? 126 : 252, {
+    depthBuffer: true,
+    stencilBuffer: false,
+  });
   target.texture.name = "Glass garden probe";
   const probe = new THREE.PerspectiveCamera(70.5, 16 / 9, 0.05, 90);
   // The arrival path leaves open lawn in front of the glass. Use the grove
@@ -146,6 +162,22 @@ function glazingProbe(outside: THREE.Object3D, sky: THREE.Object3D) {
     invalidate() {
       dirty = true;
     },
+    prepare(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
+      for (const light of scene.children) if (light instanceof THREE.Light) light.layers.enable(1);
+      const previous = renderer.getRenderTarget();
+      renderer.setRenderTarget(target);
+      try {
+        // The sky is a sibling of the garden. Both have a different
+        // output colour space in the reflection target than on screen.
+        return Promise.all([
+          renderer.compileAsync(outside, probe, scene),
+          renderer.compileAsync(sky, probe, scene),
+        ]);
+      } finally {
+        // Restore synchronously. No other draw may see the probe target.
+        renderer.setRenderTarget(previous);
+      }
+    },
     paint(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
       if (!dirty || !outside.visible) return;
       dirty = false;
@@ -153,10 +185,22 @@ function glazingProbe(outside: THREE.Object3D, sky: THREE.Object3D) {
         const o = scene.children[i];
         if (o instanceof THREE.Light) o.layers.enable(1);
       }
+      // Always capture the same base canopy, independent of the frame
+      // on which the driver finished linking or recovered the context.
+      // The moving leaves and glass ripple use the live clock afterwards.
       const previous = renderer.getRenderTarget();
-      renderer.setRenderTarget(target);
-      renderer.render(scene, probe);
-      renderer.setRenderTarget(previous);
+      const phase = breeze.value;
+      const shadow = renderer.shadowMap.needsUpdate;
+      try {
+        breeze.value = 0;
+        renderer.shadowMap.needsUpdate = false;
+        renderer.setRenderTarget(target);
+        renderer.render(scene, probe);
+      } finally {
+        renderer.setRenderTarget(previous);
+        renderer.shadowMap.needsUpdate = shadow;
+        breeze.value = phase;
+      }
     },
     dispose() {
       target.dispose();
@@ -241,7 +285,7 @@ function keyLegends() {
   return texture;
 }
 
-export function residence(group: THREE.Group, twilight: THREE.Texture) {
+export function residence(group: THREE.Group, twilight: THREE.Texture, efficient = false) {
   const glassDoor = find(group, "Hinged_glass_door");
   const fan = find(group, "CeilingFan");
   // Sweep the actual 75 cm rotor through every heading. The network lamps
@@ -291,7 +335,41 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
   windowGlass.side = THREE.DoubleSide;
   const sky = twilightDome(twilight);
   group.add(sky);
-  const reflection = glazingProbe(outside, sky);
+  const breeze = { value: 0 };
+  const reflection = glazingProbe(outside, sky, efficient, breeze);
+  // The room still uses some garden materials (including timber). Only
+  // release geometry and maps owned exclusively by the exterior. Three
+  // will re-upload them on the return trip without re-parsing the house.
+  const roomMaps = new Set<THREE.Texture>();
+  const exteriorMeshes = new Set<THREE.Mesh>();
+  const exteriorBuffers = new Set<THREE.BufferGeometry>();
+  const exteriorMaps = new Set<THREE.Texture>();
+  outside.traverse((node) => {
+    if (!(node instanceof THREE.Mesh)) return;
+    exteriorMeshes.add(node);
+    exteriorBuffers.add(node.geometry);
+    if (node.material.map) exteriorMaps.add(node.material.map);
+  });
+  group.traverse((node) => {
+    if (!(node instanceof THREE.Mesh) || exteriorMeshes.has(node)) return;
+    exteriorBuffers.delete(node.geometry);
+    const mat = node.material as THREE.MeshStandardMaterial;
+    if (mat.map) exteriorMaps.delete(mat.map);
+    for (const map of [mat.map, mat.emissiveMap, mat.normalMap, mat.aoMap])
+      if (map) roomMaps.add(map);
+  });
+  let gardenResident = true;
+  function gardenStorage(position: number, renderer: THREE.WebGLRenderer) {
+    if (position < 0.101) gardenResident = true;
+    else if (gardenResident && position > 0.29) {
+      gardenResident = false;
+      for (const geometry of exteriorBuffers) geometry.dispose();
+      for (const map of exteriorMaps) map.dispose();
+    } else if (!gardenResident && position < 0.17) {
+      gardenResident = true;
+      for (const map of exteriorMaps) renderer.initTexture(map);
+    }
+  }
   const wires = connections(group, trace.uniforms);
   const u = {
     grid: { value: 1 },
@@ -306,7 +384,7 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
     current: trace.uniforms.strength,
     wave: { value: 0 },
     pulse: { value: 0 },
-    breeze: { value: 0 },
+    breeze,
     oak: { value: timber.map },
     rotor: { value: 0 },
     selectedLight: { value: new THREE.Vector3() },
@@ -337,9 +415,9 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
             worldBlade=instanceMatrix*worldBlade;
           #endif
           vec3 plant=(modelMatrix*worldBlade).xyz;
-          float wind=sin(plant.x*.84+plant.z*.57+breeze)*.59+sin(breeze*1.65+plant.y*1.48)*.35;
+          float wind=sin(plant.x*.84+plant.z*.57+breeze)*.59+sin(breeze*2.+plant.y*1.48)*.35;
           float flutter=sin(plant.x*9.3-plant.y*8.2+breeze*3.);
-          mvPosition.xy+=vec2(wind*.018+flutter*.006,wind*.004)*step(0.,breeze);
+          mvPosition.xy+=vec2(wind*.052+flutter*.011,wind*.012)*step(0.,breeze);
           gl_Position=projectionMatrix*mvPosition;
         `,
           );
@@ -497,6 +575,7 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
     exposure: number,
     installedHeight: number,
     hover: Target,
+    loop = false,
   ) {
     dissolve.value = exposure;
     const q = s.energy.quantities;
@@ -521,12 +600,18 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
     outside.visible = outdoors;
     sky.visible = outdoors;
     const target = q["ceiling-fan"] && power > 0.2 ? (s.energy.fan === "bldc" ? 8.7 : 7.8) : 0;
-    if (!s.reduce) {
-      spin = THREE.MathUtils.damp(spin, target, target ? 2 : 1.65, dt);
-      fan.rotation.y = (fan.rotation.y + dt * spin) % (2 * Math.PI);
+    if ((pos === 0 || loop) && target) {
+      // A four-second repeat, with precisely five turns of the exterior
+      // fan. Match the first frame to the already-playing poster clock.
+      spin = s.reduce ? Math.PI / 2 : Math.PI * 2.5;
+      fan.rotation.y = (seconds * spin) % (Math.PI * 2);
     } else {
-      fan.rotation.y = -0.68;
-      spin = 0;
+      spin = s.reduce
+        ? target
+          ? Math.PI * 0.5
+          : 0
+        : THREE.MathUtils.damp(spin, target, target ? 2 : 1.65, dt);
+      fan.rotation.y = (fan.rotation.y + dt * spin) % (2 * Math.PI);
     }
     u.grid.value = power;
     u.rotor.value = fan.rotation.y;
@@ -577,15 +662,17 @@ export function residence(group: THREE.Group, twilight: THREE.Texture) {
     supply = s.output;
     const age = seconds - relayAt;
     const relay = s.reduce || supply !== "battery" ? 0 : clamp(age * 8) * clamp((1.8 - age) * 1.8);
-    u.breeze.value = s.reduce ? -1 : seconds * 0.86;
+    u.breeze.value = s.reduce && !outdoors ? -1 : seconds * (Math.PI / 2);
     u.pulse.value = relay;
-    if (trace.set(s, pos, seconds, relay, hover, dt)) animating = true;
+    if (trace.set(s, pos, seconds, relay, hover, dt, loop)) animating = true;
     u.wave.value = trace.uniforms.rate.value * trace.uniforms.seconds.value;
     if (!s.reduce && age < 1.8) animating = true;
   }
   return {
     group,
     update,
+    gardenStorage,
+    maps: roomMaps,
     rotor,
     activity,
     conduit,

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { sectionIndex } from "./sectionIndex";
 import { sectionOrbit } from "./sectionOrbit";
 import { readPlate, sectionProjection } from "./sectionProjection";
-import { fetchDedupedBuffer, getPreloadedBuffer } from "./v2Preloader";
+import { fetchDedupedBuffer } from "./v2Preloader";
 
 // The atlas holds actual Cycles pixels in display space, including the
 // transparent silhouette. Resolve coverage in source coordinates *before*
@@ -18,13 +18,14 @@ const vertex = `
 const fragment =
   readPlate +
   `
-  uniform float weight;
+  uniform float weight, light;
   varying vec2 point;
   void main(){
     vec2 size=clamp(fwidth(point*resolution),vec2(1.),vec2(5.));
     if(any(greaterThan(abs(point-.5),vec2(.47))))discard;
     vec4 color=readPlate(point,size);
-    gl_FragColor=vec4(color.rgb,weight*color.a);
+    float highlight=exp(-68.*pow(abs(point.x-.5-light*.39+.16*(point.y-.5)),2.));
+    gl_FragColor=vec4(color.rgb*(1.+.058*highlight),weight*color.a);
   }`;
 
 type SectionIndex = ReturnType<typeof sectionIndex>;
@@ -122,6 +123,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
     addresses: { value: null as THREE.DataTexture | null },
     resolution: { value: 1 },
     weight: { value: 0 },
+    light: { value: 0 },
     fit: { value: new THREE.Vector2(1, 1) },
   };
   const mesh = new THREE.Mesh(
@@ -175,7 +177,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
   }
   async function read(path: string, signal: AbortSignal) {
     try {
-      const source = getPreloadedBuffer(path) ?? (await fetchDedupedBuffer(path, signal));
+      const source = await fetchDedupedBuffer(path, signal);
       if (signal.aborted) return;
       const index = sectionIndex(source);
       const image = await decodeAtlas(source, index, signal);
@@ -258,6 +260,8 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
     aspect: number,
     dt: number,
     instant: boolean,
+    lens: number,
+    light: number,
   ) {
     const requested = cutaway && !orbit;
     const target = requested && loaded ? 1 : 0;
@@ -279,7 +283,8 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
     if (cutaway && loaded) {
       frame = index;
       if (loaded.index.seek(frame)) loaded.map.needsUpdate = true;
-      uniforms.fit.value.set(Math.min(1, 1 / aspect), Math.min(1, aspect));
+      uniforms.fit.value.set(lens * Math.min(1, 1 / aspect), lens * Math.min(1, aspect));
+      uniforms.light.value = light;
       uniforms.weight.value = THREE.MathUtils.smoothstep(amount, 0, 1);
     } else frame = 0;
     return mesh.visible ? uniforms.weight.value : 0;

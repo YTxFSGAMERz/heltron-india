@@ -1,5 +1,5 @@
 // Look for shimmer by reading the composited WebGL drawing buffer in rAF.
-// Readbacks slow the browser. These numbers describe pixel stability, not FPS.
+// Readbacks slow the browser. Measure frame rate in the separate GPU profile.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { base, goTo, launch, nvidia, rendererName } from "./browser.mjs";
@@ -64,7 +64,7 @@ async function observe({ count, zone }) {
             : zone === "layers"
               ? y < 0.17 || y > 0.87
               : y > 0.745;
-      if (quiet !== staticArea) continue;
+      if (staticArea !== null && quiet !== staticArea) continue;
       const d = hi[p] - lo[p];
       total += d;
       peak = Math.max(peak, d);
@@ -88,13 +88,47 @@ async function observe({ count, zone }) {
       percentOver9: +((100 * visible) / area).toFixed(4),
     };
   }
-  return {
+  const result = {
     canvas: [w, h],
     ids,
     still: change(true),
     live: change(false),
     animatedArea: window.__heltron().animatedArea,
   };
+  if (zone === "dusk") {
+    // This region looks through glass. The reflected canopy moves even
+    // when the camera stands still. Preserve the raw live measurement.
+    result.liveGlass = result.still;
+    result.live = change(null);
+    // Compare the entire scene across full repeats of the four-second
+    // exterior animation at eight phases, including the seam. Keep the
+    // worst difference seen at each pixel for the original shimmer gate.
+    const reference = new Uint8Array(w * h);
+    const phaseIds = [];
+    lo.fill(0);
+    hi.fill(0);
+    for (let phase = 0; phase < 8; phase++) {
+      for (let turn = 0; turn < 2; turn++) {
+        await window.__heltronFrame(phase * 0.5 + turn * 4);
+        const frame = window.__heltron();
+        if (w !== canvas.width || h !== canvas.height) throw Error("Backing store changed during replay");
+        phaseIds.push(frame.frames);
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+        let energy = 0;
+        for (let i = 0; i < reference.length; i++) {
+          const luma = (buf[4 * i] * 54 + buf[4 * i + 1] * 183 + buf[4 * i + 2] * 19) >> 8;
+          energy += luma;
+          if (turn === 0) reference[i] = luma;
+          else hi[i] = Math.max(hi[i], Math.abs(reference[i] - luma));
+        }
+        if (energy < w * h * 4) throw Error("Empty replay " + frame.frames);
+      }
+    }
+    result.phaseIds = phaseIds;
+    result.replayedGlass = change(true);
+    result.still = change(null);
+  }
+  return result;
 }
 try {
   for (const [width, height, deviceScaleFactor] of [
@@ -114,14 +148,22 @@ try {
       if (m.type() === "error") report.errors.push(m.text());
     });
     await page.addInitScript(() => localStorage.setItem("heltron-graphics-quality", "high"));
-    await page.goto(base + "/?audit=1", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&capture=1", { waitUntil: "load" });
     for (const [zone, position] of [
       ["dusk", 0],
       ["room", 0.2],
       ["inverter", 0.391],
       ["layers", 0.65],
     ]) {
+      if (zone !== "dusk") await page.mouse.move(0, 0);
       await goTo(page, position);
+      // The camera glides on an unattended cinematic stop. Aim at the
+      // doorway to hold it for a stationary pixel comparison.
+      if (zone === "dusk") {
+        const door = await page.evaluate(() => window.__heltron().targets.door);
+        await page.mouse.move(door.x, door.y);
+        await page.waitForFunction(() => window.__heltron().hover === "door");
+      }
       await page.waitForFunction(() => window.__heltron().refinement > 16, undefined, { timeout: 15000 });
       const result = await page.evaluate(observe, { zone, count: 16 });
       const gpu = await rendererName(page);
@@ -142,6 +184,14 @@ try {
       assert.equal(result.ids.length, new Set(result.ids).size);
       assert.equal(result.ids.length, 16);
       assert.ok(result.live.peak > 20, "Moving part froze");
+      if (zone === "dusk") {
+        assert.equal(new Set(result.phaseIds).size, 16);
+        assert.ok(result.liveGlass.p99 <= 2, "Large changes behind the glass");
+        assert.ok(
+          result.replayedGlass.p99 <= 2 && result.replayedGlass.percentOver9 < 0.1,
+          width + " glass failed to reproduce after one loop",
+        );
+      }
       assert.ok(
         result.still.p99 <= 2 && result.still.percentOver9 < 0.1,
         width + " " + zone + " shimmer returned",

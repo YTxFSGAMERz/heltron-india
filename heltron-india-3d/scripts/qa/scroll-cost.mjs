@@ -94,9 +94,7 @@ try {
               const draws = window.__heltron().frames - startFrame;
               window.removeEventListener("scroll", count);
               const end = planner.getBoundingClientRect();
-              const scale = new DOMMatrixReadOnly(
-                getComputedStyle(document.querySelector(".n-progress i")).transform,
-              ).a;
+              const scale = (window.__heltron().native * run) / span;
               intervals.sort((a, b) => a - b);
               const quantile = (q) => Math.round(intervals[Math.floor(q * (intervals.length - 1))] * 10) / 10;
               return {
@@ -109,7 +107,7 @@ try {
                 longestIntervalMs: quantile(1),
                 over50Ms: intervals.filter((t) => t > 50).length,
                 native: scrollY / span,
-                indicator: scale,
+                rendererScroll: scale,
                 plannerDrift: Math.hypot(start.x - end.x, start.y - end.y),
               };
             },
@@ -120,7 +118,7 @@ try {
           assert.ok(sweep.draws > 0 && sweep.p95IntervalMs > 0);
           assert.ok(
             Math.abs(sweep.native - track.at(b) / track.total) < 0.0001 &&
-              Math.abs(sweep.indicator - sweep.native) < 0.0001,
+              Math.abs(sweep.rendererScroll - sweep.native) < 0.0001,
           );
           assert.ok(sweep.plannerDrift < 0.5);
           const ms = (k) => round((1000 * (to[k] - from[k])) / sweep.events);

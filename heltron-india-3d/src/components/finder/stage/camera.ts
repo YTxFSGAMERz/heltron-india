@@ -140,6 +140,8 @@ export function cameraRig(scene: THREE.Scene, editing: (active: boolean) => void
     dt: number,
     measure: Bounds | undefined,
     sectionLocked = false,
+    glide = 0,
+    liftOfEye = 0,
   ) {
     const aspect = camera.aspect;
     const quick = s.reduce || !positionReady || Math.abs(chapterAt(p) - lastSection) > 1;
@@ -168,7 +170,7 @@ export function cameraRig(scene: THREE.Scene, editing: (active: boolean) => void
       garden.getPointAt(t, eye);
       entrance.getPointAt(t, aim);
       const exteriorFov = THREE.MathUtils.clamp(horizontalFov(76, aspect), 47, 96);
-      const roomFov = THREE.MathUtils.clamp(horizontalFov(97.7, aspect), 58, 100);
+      const roomFov = THREE.MathUtils.clamp(horizontalFov(97.7, aspect), 69, 100);
       fov = THREE.MathUtils.lerp(exteriorFov, roomFov, ease(t, 0.51, 1));
       if (!finish && p >= 0.12 && approaching) {
         const along = clamp((p - 0.12) / 0.16);
@@ -265,7 +267,10 @@ export function cameraRig(scene: THREE.Scene, editing: (active: boolean) => void
           tilt += 0.395 * smf - 0.091 * lithium - 0.274 * back - 0.38 * boardAngle * lithium * (1 - back);
         }
       }
-      localDir(direction, yaw, tilt);
+      // A small arc reveals the thickness of the case and busbars. Fade
+      // it out before the fixed Cycles projection or a manual inspection.
+      const freedom = 1 - ease(p, 0.472, 0.487) * (1 - ease(p, 0.519, 0.533));
+      localDir(direction, yaw + 0.142 * glide * freedom, tilt + 0.064 * liftOfEye * freedom);
       if (inspecting) {
         orbit.enableDamping = !s.reduce;
         orbit.dampingFactor = 1 - Math.exp(-14 * dt);
@@ -319,8 +324,9 @@ export function cameraRig(scene: THREE.Scene, editing: (active: boolean) => void
       const gardenWeight = finish ? 0 : 1 - ease(p, 0.035, 0.092);
       const homeGain = Math.min(0.12 + 0.18 * gardenWeight, range * 0.052);
       const swing = THREE.MathUtils.lerp(homeGain, range * 0.07, lift);
-      const slide = swing * parallax.x;
-      const rise = -swing * 0.54 * parallax.y + drift * swing * 0.34;
+      const slide = swing * parallax.x + homeGain * (1 - lift) * glide;
+      const rise =
+        -swing * 0.54 * parallax.y + drift * swing * 0.34 + homeGain * (1 - lift) * 0.34 * liftOfEye;
       eye.addScaledVector(horizontal, slide).addScaledVector(vertical, rise);
       // Let the viewer look slightly past the point of interest indoors.
       // Keep products centered on their bounding sphere in the lab.
@@ -330,7 +336,7 @@ export function cameraRig(scene: THREE.Scene, editing: (active: boolean) => void
       // A small push continues through the reading holds. Bound it in
       // metres indoors and within the 4.5% framing margin in the studio.
       const push = THREE.MathUtils.lerp(Math.min(0.085, 0.32 / range), 0.032, lift);
-      eye.addScaledVector(direction, -push * drift);
+      eye.addScaledVector(direction, -push * (drift + (1 - lift) * 0.36 * liftOfEye));
     }
     anchor.position.copy(aim);
     camera.position.subVectors(eye, aim);

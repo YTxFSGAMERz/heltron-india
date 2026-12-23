@@ -1,3 +1,4 @@
+import type { Angle } from "./FrameView";
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, RotateCcw, MoveHorizontal } from "lucide-react";
 import type { RefObject } from "react";
 import { layers, optical, type Edition, type Optical, type SceneHandle, type SceneState } from "./journey";
@@ -41,7 +42,15 @@ const explanations: Record<Optical, string> = {
   Cutaway: "Uncover the grids, separators and tubes.",
   Thermal: "Electrolyte absorbs heat and slows temperature changes. Colours illustrate this effect.",
 };
-export function Studio({ state, patch, handle, orbit, fallback }: Props & { fallback: boolean }) {
+export function Studio({
+  state,
+  patch,
+  handle,
+  orbit,
+  fallback,
+  angle,
+  setAngle,
+}: Props & { fallback: boolean; angle: Angle; setAngle: (value: Angle) => void }) {
   const { match, edition } = state;
   const catalog = edition === "catalog";
   const sku = catalog ? (match.product?.sku ?? "HTB-150TT") : edition;
@@ -81,7 +90,9 @@ export function Studio({ state, patch, handle, orbit, fallback }: Props & { fall
         <p className="n-caption" aria-live="polite">
           {state.optical === "Cutaway" && state.straightCut && !fallback
             ? "Move the cut through all six cells."
-            : explanations[state.optical]}
+            : fallback && state.optical === "Studio"
+              ? "A moulded shell protects six cells. Choose an angle to see the casing."
+              : explanations[state.optical]}
         </p>
         {state.optical === "Cutaway" && (
           <div className="n-range">
@@ -129,7 +140,20 @@ export function Studio({ state, patch, handle, orbit, fallback }: Props & { fall
           <option value="PULSE1600">PULSE1600 · Label study</option>
         </select>
       </label>
-      <OrbitBar handle={handle} orbit={orbit} />
+      {fallback ? (
+        <div className="n-setting" style={{ visibility: state.optical === "Cutaway" ? "hidden" : "visible" }}>
+          <span>View</span>
+          <div role="group" aria-label="Battery angle" className="n-switches">
+            {(["left", "front", "right"] as const).map((side) => (
+              <button key={side} aria-pressed={angle === side} onClick={() => setAngle(side)}>
+                {side === "front" ? "Front" : side === "left" ? "Left" : "Right"}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <OrbitBar handle={handle} orbit={orbit} />
+      )}
       <a className="n-textlink" href="#inside-nps">
         Explore all seven layers <ArrowRight size={17} />
       </a>

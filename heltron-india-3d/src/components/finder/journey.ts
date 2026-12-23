@@ -4,6 +4,10 @@ import type { Cycle } from "./cellStudy";
 import type { GraphicsQuality } from "./graphicsQuality";
 import type { CeilingLed } from "./fixtures";
 
+// Match the layout, first-paint image and motion clips to the same
+// aperture. Short landscape phones need the side-by-side layout.
+export const stackedStage = "(orientation: portrait), (max-width: 479px)";
+
 // A tab selects a point in the same native timeline as wheel, touch and
 // keyboard travel. Keep every stop well inside its band for pixel rounding.
 export const optical = ["Studio", "X-ray", "Cutaway", "Thermal"] as const;
@@ -16,7 +20,7 @@ export const studioStops: Record<Optical, number> = {
 };
 const sectionIn = 0.487,
   sectionOut = 0.519;
-// Eight extra 120 px wheel steps live entirely between X-ray and Thermal.
+// Reserve 960px for precise section scrubbing by touch and scrollbar.
 // Keep the camera, electrical tracing and 1:1 legacy rail in story coordinates.
 export const cutawayExtra = 960;
 export const sectionProgress = (p: number) => clamp((p - sectionIn) / (sectionOut - sectionIn));
@@ -42,6 +46,48 @@ export const acts = [
 export const chapterAt = (p: number) =>
   p < 0.12 ? 0 : p < 0.28 ? 1 : p < 0.42 ? 2 : p < 0.56 ? 3 : p < 0.74 ? 4 : p < 0.88 ? 5 : 6;
 export const clamp = (v: number) => Math.min(1, Math.max(0, v));
+// These brief passages are the only places without a finished framing.
+// Both endpoints stay on the same side of a chapter boundary as the copy.
+// These framing corrections apply to precise, non-gesture navigation alone.
+// Keep the visual wipe and the landing windows registered to the same
+// coordinates. Only the 3D subjects settle. The ruler stays exactly 1:1.
+export const changeovers = [0.81, 0.74 + (0.14 * 2.5) / 3, 0.889] as const;
+export const comparisonHalf = 0.0045;
+const crossings = changeovers.map((at) => [at - comparisonHalf, at, at + comparisonHalf] as const);
+const passages = [
+  [0.108, 0.12, 0.132], // cross the threshold
+  [0.398, 0.42, 0.442], // dissolve the inverter wall
+  ...crossings,
+  [0.896, 0.9005, 0.905], // leave the technology study
+  [0.907, 0.9155, 0.924], // turn to face the powered room
+] as const;
+
+export function compositionAt(p: number) {
+  for (const [start, middle, end] of passages) {
+    if (p <= start || p >= end) continue;
+    const landing = p < middle ? start : end;
+    return { landing, offset: (p - landing) / Math.abs(middle - landing) };
+  }
+  return { landing: p, offset: 0 };
+}
+
+// Grow the copy area before a larger panel takes over. Keep the full area
+// while reading, even on a one-pixel scroll or an interrupted anchor jump.
+export function spaceAt(p: number, chapter: number) {
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  // Wider panels need room before they enter. When the next panel is
+  // smaller, reclaim that space only after its controls have appeared.
+  if (chapter === 0) return smooth(clamp((p - 0.084) / 0.024));
+  if (chapter === 2 && p > 0.377) return smooth(clamp((p - 0.377) / 0.021));
+  if (chapter === 5 && p > 0.861) return smooth(clamp((p - 0.861) / 0.019));
+  if (chapter === 2 || chapter === 4 || chapter === 5)
+    return smooth(clamp((p - acts[chapter].start) / 0.016)) - 1;
+  return 0;
+}
+export function layerSpread(p: number) {
+  const smooth = (t: number) => t * t * (3 - 2 * t);
+  return smooth(clamp((p - 0.563) / 0.085)) * (1 - smooth(clamp((p - 0.713) / 0.022)));
+}
 export const railProgress = (p: number) => clamp((p - 0.74) / 0.14);
 export const phaseAt = (p: number) => Math.round(railProgress(p) * 3);
 export const layers = [
@@ -113,13 +159,13 @@ export type Events = {
   ready: (value: boolean) => void;
   fail: (message: string) => void;
   editing: (orbit: boolean) => void;
-  progress?: (ratio: number, label: string) => void;
 };
 export type SceneHandle = {
   enter: () => void;
   approachDevice: () => void;
   update: (state: SceneState) => void;
-  scroll: (progress: number) => void;
+  scroll: (progress: number, travelling?: boolean) => void;
+  compose: (pose: number, progress: number) => void;
   rotate: (yaw: number, pitch: number) => void;
   reset: () => void;
   highlight: (index: number | null) => void;

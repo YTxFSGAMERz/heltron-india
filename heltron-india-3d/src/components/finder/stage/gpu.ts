@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { studioProbe } from "./studioProbe";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { fetchDedupedBuffer, getPreloadedBuffer, withV2Version } from "./v2Preloader";
+import { fetchDedupedBuffer, withV2Version } from "./v2Preloader";
 
 // Reuse this canvas on client-side route changes. No WebGL or renderer
 // initialization occurs until the interactive stage actually mounts.
@@ -40,6 +40,23 @@ export function attach(host: HTMLElement) {
   return persistent;
 }
 
+// Drop the driver allocations for an invisible model without unlinking
+// its materials. Geometry attributes remain available for the return trip.
+export function releaseBuffers(group: THREE.Group) {
+  const geometry = new Set<THREE.BufferGeometry>();
+  group.traverse((node) => {
+    if (node instanceof THREE.Mesh || node instanceof THREE.Points || node instanceof THREE.Line)
+      geometry.add(node.geometry);
+    if (node instanceof THREE.InstancedMesh) node.dispose();
+  });
+  for (const buffer of geometry) buffer.dispose();
+  // A reversal can cancel an upload after decode but before first use.
+  for (const { maps } of recovery.get(group)?.sources ?? []) {
+    const image = maps[0].image;
+    if (image instanceof ImageBitmap) image.close();
+  }
+}
+
 export function disposeTree(tree: THREE.Object3D) {
   const resources = new Set<THREE.BufferGeometry | THREE.Material | THREE.Texture>();
   tree.traverse((obj) => {
@@ -64,6 +81,64 @@ export function disposeTree(tree: THREE.Object3D) {
   }
   tree.removeFromParent();
 }
+// The retained source for a static GPU map is its small embedded WebP.
+// Catalog labels and garden surfaces are rebound while their model is
+// active. Only close these when the entire model is parked.
+// Several UV bindings can share the same source and must recover together.
+type SavedSource = { maps: THREE.Texture[]; webp: Blob };
+const recovery = new WeakMap<THREE.Group, { sources: SavedSource[]; decoding?: Promise<void[]> }>();
+
+async function retainSources({ scene, parser }: GLTF, comparison: boolean) {
+  if (typeof ImageBitmap === "undefined" || typeof createImageBitmap !== "function") return;
+  const textures = new Set<THREE.Texture>();
+  const reusable = new Set<THREE.Texture>();
+  scene.traverse((node) => {
+    if (!(node instanceof THREE.Mesh)) return;
+    const mat = node.material as THREE.MeshStandardMaterial;
+    if (mat.aoMap) textures.add(mat.aoMap);
+    if (mat.normalMap) textures.add(mat.normalMap);
+    for (const map of [mat.map, mat.emissiveMap]) {
+      if (!map) continue;
+      textures.add(map);
+      if (!comparison && map.name !== "lounge-mains") reusable.add(map);
+    }
+  });
+  const sources: SavedSource[] = [];
+  for (const image of parser.json.images ?? []) {
+    if (image.bufferView === undefined || image.mimeType !== "image/webp") continue;
+    const maps = [...textures].filter((texture) => texture.name === image.name);
+    if (!maps.length || !(maps[0].image instanceof ImageBitmap)) continue;
+    if (maps.some((map) => map.source !== maps[0].source || map.onUpdate)) continue;
+    const bytes = await parser.getDependency("bufferView", image.bufferView);
+    sources.push({ maps, webp: new Blob([bytes], { type: image.mimeType }) });
+    if (!maps.some((map) => reusable.has(map))) {
+      for (const map of maps) map.onUpdate = releaseBitmap;
+    }
+  }
+  if (sources.length) recovery.set(scene, { sources });
+}
+
+function releaseBitmap(map: THREE.Texture) {
+  const image = map.image as ImageBitmap;
+  queueMicrotask(() => image.close());
+}
+
+export function restoreSources(scene: THREE.Group) {
+  const saved = recovery.get(scene);
+  if (!saved) return;
+  if (saved.decoding) return saved.decoding;
+  const uploads = saved.sources.map(async ({ maps, webp }) => {
+    if (!(maps[0].image instanceof ImageBitmap) || maps[0].image.width) return;
+    const image = await createImageBitmap(webp, { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+    if (!scene.parent) return image.close();
+    maps[0].image = image;
+    for (const map of maps) map.needsUpdate = true;
+  });
+  saved.decoding = Promise.all(uploads).finally(() => {
+    saved.decoding = undefined;
+  });
+  return saved.decoding;
+}
 export function loaders(renderer: THREE.WebGLRenderer) {
   const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const inflight = new Map<string, Promise<GLTF>>();
@@ -72,7 +147,7 @@ export function loaders(renderer: THREE.WebGLRenderer) {
     if (existing) return existing;
     const path = "/models/" + name + ".glb";
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const task = fetchDedupedBuffer(path).then((buf) => loader.parseAsync(buf.slice(0), ""));
+    const task = fetchDedupedBuffer(path).then((buf) => loader.parseAsync(buf, ""));
     inflight.set(name, task);
     try {
       return await task;
@@ -86,32 +161,36 @@ export function loaders(renderer: THREE.WebGLRenderer) {
       return false;
     },
     async model(name: string) {
-      const { scene } = await read(name);
+      const gltf = await read(name);
+      await retainSources(gltf, name === "smart_lifepo4" || name === "auto_smf");
+      const { scene } = gltf;
       scene.name = name;
       scene.traverse((o) => {
         if (!(o instanceof THREE.Mesh)) return;
         // Avoid duplicate transparent back-face passes on small-screen hardware.
         o.material.forceSinglePass = true;
+        // glTF occlusion is a single red channel. Keep every texel and
+        // mip level, including the UV set chosen by the exporter. Never
+        // reinterpret a shared, packed metallic/roughness or colour map.
+        const ao = o.material.aoMap as THREE.Texture | null;
+        if (
+          ao &&
+          ao !== o.material.map &&
+          ao !== o.material.metalnessMap &&
+          ao !== o.material.roughnessMap &&
+          ao.colorSpace === THREE.NoColorSpace &&
+          ao.type === THREE.UnsignedByteType &&
+          ao.format === THREE.RGBAFormat
+        ) {
+          ao.format = THREE.RedFormat;
+          ao.unpackAlignment = 1;
+        }
         if (o.material.map) o.material.map.anisotropy = anisotropy;
         if (o instanceof THREE.InstancedMesh) o.computeBoundingSphere();
       });
       return scene;
     },
     async image(path: string) {
-      const pre = getPreloadedBuffer(path);
-      if (pre) {
-        const mime = path.endsWith(".webp") ? "image/webp" : "image/png";
-        const url = URL.createObjectURL(new Blob([pre], { type: mime }));
-        try {
-          const t = await images.loadAsync(url);
-          t.colorSpace = THREE.SRGBColorSpace;
-          t.flipY = false;
-          t.anisotropy = anisotropy;
-          return t;
-        } finally {
-          URL.revokeObjectURL(url);
-        }
-      }
       const t = await images.loadAsync(withV2Version(path));
       t.colorSpace = THREE.SRGBColorSpace;
       t.flipY = false;
@@ -134,8 +213,39 @@ export const find = (root: THREE.Object3D, name: string) => {
   if (!obj) throw Error("Missing assembly " + name);
   return obj;
 };
+// A PMREM has one fixed set of studio cards. Upload its six filtered
+// roughness levels once, instead of rendering and convolving another room
+// on the visitor's GPU. The lights and the rotation are still fully live.
+async function loadProbe(signal: AbortSignal) {
+  const response = await fetch(withV2Version("/experience/studio-r187.bin"), { signal });
+  if (!response.ok || !response.body) throw new Error("Studio probe unavailable");
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  const pixels = new Uint16Array(await new Response(stream).arrayBuffer());
+  if (pixels.length !== 524160) throw new Error("Invalid studio probe size");
+  let start = 0;
+  const faces = Array.from({ length: 6 }, () => {
+    const mipmaps = [];
+    for (let size = 128; size >= 4; size /= 2) {
+      const end = start + 4 * size * size;
+      mipmaps.push({ data: pixels.subarray(start, end), width: size, height: size });
+      start = end;
+    }
+    return { width: 128, height: 128, mipmaps };
+  });
+  // The face-mipmap layout supports uncompressed RGBA as its default.
+  const texture = new THREE.CompressedCubeTexture(faces, undefined, THREE.HalfFloatType);
+  texture.name = "Heltron studio PMREM";
+  texture.isPMREMTexture = true;
+  texture.colorSpace = THREE.LinearSRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 export function studioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
   let env: THREE.WebGLRenderTarget | undefined;
+  let probe: THREE.CompressedCubeTexture | undefined;
+  let disposed = false;
+  const pending = new AbortController();
   const key = new THREE.DirectionalLight(0xfff2e6, 2.1);
   key.position.set(-1.53, 5.15, -1.56);
   key.target.position.set(3.08, 0.7, -0.72);
@@ -162,45 +272,43 @@ export function studioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
   rim.position.set(5.65, 2.95, 0.5);
   scene.add(key, key.target, bounce, rim);
   function refresh() {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    // Cooler, darker studio walls and two long strip boxes. These are
-    // convolved once into the existing reflection map and cost no live draws.
-    for (const item of room.children) {
-      if (item instanceof THREE.Mesh && item.material instanceof THREE.MeshStandardMaterial)
-        item.material.color.setRGB(0.34, 0.365, 0.41);
+    if (disposed || renderer.getContext().isContextLost()) return;
+    if (probe) {
+      // Retain one small CPU copy for context restoration.
+      env?.dispose();
+      env = undefined;
+      probe.needsUpdate = true;
+      scene.environment = probe;
+      renderer.initTexture(probe);
+    } else {
+      env?.dispose();
+      env = studioProbe(renderer);
+      scene.environment = env.texture;
     }
-    const strips = new THREE.PlaneGeometry();
-    const strip = (
-      x: number,
-      y: number,
-      z: number,
-      w: number,
-      h: number,
-      r: number,
-      g: number,
-      b: number,
-    ) => {
-      const card = new THREE.Mesh(strips, new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b) }));
-      card.position.set(x, y, z);
-      card.scale.set(w, h, 1);
-      card.lookAt(0, 3.5, 0);
-      room.add(card);
-    };
-    strip(-9, 4.5, -6, 1.6, 10, 8.1, 7.9, 7.4);
-    strip(7, 5.1, 7, 1.9, 10, 4.3, 6.8, 9.4);
-    strip(-1.5, 10, 3, 8, 2.2, 3.2, 3.55, 4.25);
-    const fresh = pmrem.fromScene(room, 0.035, 0.1, 50, { size: 128 });
-    scene.environment = fresh.texture;
     scene.environmentRotation.y = -0.53;
-    env?.dispose();
-    env = fresh;
-    room.dispose();
-    pmrem.dispose();
     renderer.shadowMap.needsUpdate = true;
   }
-  refresh();
-  function blend(studio: number, power: number, parallax: THREE.Vector2, drift: number, spread: number) {
+  const timeout = window.setTimeout(() => pending.abort(), 4500);
+  const ready = loadProbe(pending.signal)
+    .then((texture) => {
+      if (disposed) texture.dispose();
+      else probe = texture;
+    })
+    .catch(() => {
+      /* Generate the same lighting locally on older browsers. */
+    })
+    .finally(() => {
+      clearTimeout(timeout);
+      refresh();
+    });
+  function blend(
+    studio: number,
+    power: number,
+    parallax: THREE.Vector2,
+    drift: number,
+    spread: number,
+    sweep: number,
+  ) {
     const frustum = key.shadow.camera;
     const extent = 0.48 + 1.46 * spread;
     if (extent !== frustum.right) {
@@ -208,9 +316,11 @@ export function studioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
       frustum.left = frustum.bottom = -extent;
       frustum.updateProjectionMatrix();
     }
-    scene.environmentRotation.y = -0.53 + studio * 0.16 * parallax.x;
+    // Shift the existing softbox reflection across bevels and brushed metal
+    // without an environment capture, extra render pass or new shadow.
+    scene.environmentRotation.y = -0.53 + studio * (0.16 * parallax.x + 0.48 * sweep);
     scene.environmentRotation.x = studio * (0.05 * parallax.y - 0.085 * drift);
-    rim.position.x = 5.65 + studio * 0.65 * parallax.x;
+    rim.position.x = 5.65 + studio * (0.65 * parallax.x + 1.65 * sweep);
     rim.position.y = 2.95 - studio * (0.35 * parallax.y - 0.38 * drift);
     scene.environmentIntensity = 0.23 + studio * 0.47;
     bounce.intensity = 0.18 + 0.23 * power - 0.05 * studio;
@@ -219,9 +329,14 @@ export function studioLight(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
     renderer.toneMappingExposure = 1.025 - studio * 0.18;
   }
   return {
+    ready,
     refresh,
     blend,
     dispose() {
+      disposed = true;
+      clearTimeout(timeout);
+      pending.abort();
+      probe?.dispose();
       scene.environment = null;
       env?.dispose();
       key.shadow.dispose();

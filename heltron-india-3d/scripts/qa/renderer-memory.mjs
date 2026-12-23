@@ -10,7 +10,7 @@ import { base, chromeArgs, graphicsEnvironment, nvidia, rendererName, readTrack 
 import { ledger, memory } from "./graphics-memory.mjs";
 import { sitesForComparison } from "./test-builds.mjs";
 
-const out = "artifacts/graphics/memory";
+const out = process.env.MEMORY_OUT || "artifacts/graphics/memory";
 const sites = await sitesForComparison(base);
 const viewport = { width: 609, height: 509, deviceScaleFactor: 1.6 };
 const flags = chromeArgs([
@@ -24,7 +24,7 @@ const results = {
   flags,
   networkEnabled: false,
   method:
-    "Chrome on Linux. A fresh local profile per build. After five swaps, exercise all optics and the separated assembly before returning to the same 208 W Studio. Still camera. Memory in bytes after test-only garbage collection. Median over cycles two to ten. Renderer, browser and GPU process PSS include a proportional share of shared pages. GPU process PSS does not measure physical VRAM.",
+    "Chrome on Linux. A fresh local profile per build. After five swaps, exercise all optics and the separated assembly before returning to the same 208 W Studio. Same Studio checkpoint. Memory in bytes after test-only garbage collection. Median over cycles two to ten. Renderer, browser and GPU process PSS include a proportional share of shared pages. GPU process PSS does not measure physical VRAM.",
   visits: [],
   passed: false,
 };
@@ -63,6 +63,7 @@ async function measure({ url, build, documentHash }) {
     page.on("console", (e) => {
       if (e.type() === "error") visit.errors.push(e.text());
     });
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.evaluateOnNewDocument(ledger);
     await page.evaluateOnNewDocument(() => {
       localStorage.setItem("heltron-motion", "still");
@@ -75,7 +76,7 @@ async function measure({ url, build, documentHash }) {
       await page.waitForFunction(
         (p) => {
           const s = window.__heltron?.();
-          return s?.ready && Math.abs(s.native - p) < 0.0001 && s.settled && !s.pending.length && !s.motor;
+          return s?.ready && Math.abs(s.native - p) < 0.0001 && s.settled && !s.pending.length;
         },
         { polling: 75 },
         n,
@@ -141,7 +142,8 @@ async function measure({ url, build, documentHash }) {
           error: s.errors,
           watts: document.querySelector("[data-watts]").textContent,
           basis: files.filter((f) => f.name.includes("/basis/basis_transcoder")).length,
-          models: files.filter((f) => f.name.endsWith(".glb")).length,
+          compressed: files.some((f) => new URL(f.name).pathname.startsWith("/gpu/models/")),
+          models: files.filter((f) => new URL(f.name).pathname.endsWith(".glb")).length,
         };
       });
       assert.equal(details.assembly, "pulse1600");
@@ -179,7 +181,7 @@ async function measure({ url, build, documentHash }) {
       arrayBuffers: median(warm.map((r) => r.heap.backingStorageSize)),
     };
     if (build === results.build) {
-      assert.ok(visit.cycles.every((p) => p.details.basis === 2));
+      assert.ok(visit.cycles.every((p) => p.details.basis === (p.details.compressed ? 2 : 0)));
       assert.ok(visit.cycles.at(-1).details.models >= 50);
     }
     console.log(

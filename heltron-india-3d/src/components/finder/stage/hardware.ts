@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { layers, type SceneState, type Edition, clamp } from "../journey";
+import { layers, type SceneState, clamp } from "../journey";
 import { find, physical, disposeTree, type Loaders } from "./gpu";
 import { optics } from "./optics";
 import { inspectionLine } from "./transfer";
@@ -110,7 +110,7 @@ function ions(root: THREE.Group, h: number) {
   cloud.frustumCulled = false;
   cloud.renderOrder = 11;
   root.add(cloud);
-  return (state: SceneState, spread: number, dt: number, dpr: number, lab: boolean) => {
+  return (state: SceneState, spread: number, dt: number, dpr: number, lab: boolean, phase?: number) => {
     cloud.visible =
       lab && state.focus === null && spread > 0.18 && (state.cycle === "charge" || state.match.dc > 0);
     if (!cloud.visible) return;
@@ -118,8 +118,9 @@ function ions(root: THREE.Group, h: number) {
     u.density.value = dpr;
     u.direction.value = state.cycle === "charge" ? -1 : 1;
     u.current.value = Math.min(80, current);
-    if (!state.reduce)
-      u.stepPhase.value = (u.stepPhase.value + dt * (0.12 + 0.94 * Math.min(1, current / 55))) % 1;
+    u.stepPhase.value =
+      phase ??
+      (u.stepPhase.value + dt * (state.reduce ? 0.28 : 1) * (0.12 + 0.94 * Math.min(1, current / 55))) % 1;
     u.spread.value = spread;
   };
 }
@@ -156,11 +157,12 @@ export function tubularModel(
   const flow = ions(group, h);
   const transport = new THREE.Box3();
   let alive = true;
-  let edition: Edition = "catalog",
+  // Do not switch textures during adaptive-resolution changes.
+  let edition = "catalog",
     revision = 0;
   const bounds = inspectionRig.full;
   const center = bounds.center;
-  function changeEdition(value: Edition) {
+  function changeEdition(value: string) {
     if (value === edition) return;
     edition = value;
     const id = ++revision;
@@ -184,7 +186,11 @@ export function tubularModel(
         decal.map = texture;
         invalidate();
       })
-      .catch(error);
+      .catch((cause) => {
+        // A missing optional high-resolution map leaves the embedded
+        // label intact. A requested study must never silently change SKU.
+        if (alive && revision === id && value !== group.name) error(cause);
+      });
   }
   function pose(
     state: SceneState,
@@ -195,6 +201,8 @@ export function tubularModel(
     dpr: number,
     mode: SceneState["optical"] = "Studio",
     hover: Target = null,
+    seconds = 0,
+    loop = false,
   ) {
     const lab = chapter === 4;
     const scale = h / 0.412;
@@ -206,20 +214,38 @@ export function tubularModel(
     }
     for (let i = 0; i < parts.length; i++)
       parts[i].position.set(shift[i] * spread, rise[i] * scale * spread, 0);
-    opticsControl.mode(mode, cut);
-    changeEdition(chapter === 3 || lab ? state.edition : "catalog");
+    opticsControl.mode(mode, cut, seconds);
+    // The compact WebP is always available. Upgrade the decal only on
+    // inspection and only on devices with room for the extra pixels.
+    const inspecting = chapter === 3 || lab;
+    // The compact label already exceeds the whole canvas on a phone.
+    // Use the stable screen size, never an adaptive DPR change during a drag.
+    const highDensity =
+      window.innerWidth >= 1700 || (window.innerWidth >= 960 && window.devicePixelRatio > 1.25);
+    changeEdition(
+      !inspecting
+        ? "catalog"
+        : state.edition !== "catalog"
+          ? state.edition
+          : state.quality === "auto" && highDensity
+            ? group.name
+            : "catalog",
+    );
     const halfY = (h + rise[6] * scale * spread) * 0.5;
     center.copy(bay);
     center.y += halfY;
     bounds.radius = Math.sqrt((0.2525 + 0.19 * spread) ** 2 + halfY * halfY + 0.095 ** 2);
     const frame = inspectionRig.pose(state, lab, hover, dt, spread, mode !== "Studio");
-    flow(state, spread, dt, dpr, lab && !inspectionRig.travelling);
+    flow(state, spread, dt, dpr, lab && !inspectionRig.travelling, loop ? (seconds * 0.5) % 1 : undefined);
     return frame;
   }
   return {
     group,
     line: inspectionLine(group, effects),
-    studioMaps: [shell.aoMap, stock] as const,
+    maps: [shell.aoMap, stock] as const,
+    releaseLabel() {
+      changeEdition("catalog");
+    },
     prepareOptics: opticsControl.prepare,
     inspection: inspectionRig,
     transport,
@@ -245,6 +271,12 @@ const lensColors = [new THREE.Color(0x35ec87), new THREE.Color(0x171c21), new TH
 export function companion(group: THREE.Group, isAuto: boolean) {
   seat(group);
   const feature = response();
+  const maps = new Set<THREE.Texture>();
+  group.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh)) return;
+    if (obj.material.map) maps.add(obj.material.map);
+    if (obj.material.aoMap) maps.add(obj.material.aoMap);
+  });
   const lens = isAuto ? physical(group, "Optical_reading").material : null;
   if (isAuto) {
     const bezel = physical(group, "Lens_bezel");
@@ -293,7 +325,7 @@ export function companion(group: THREE.Group, isAuto: boolean) {
       return reacting || separation !== target;
     }
     for (let i = 0; i < bars.length; i++) {
-      const phase = seconds * 0.77 - i * 0.23;
+      const phase = seconds * 0.75 - i * 0.23;
       const pulse = clamp((phase - Math.floor(phase) - 0.5) * 2);
       bars[i].emissiveIntensity = s.balance
         ? s.reduce
@@ -306,6 +338,7 @@ export function companion(group: THREE.Group, isAuto: boolean) {
   };
   return {
     group,
+    maps,
     line: inspectionLine(group, undefined, feature),
     update,
     bounds,

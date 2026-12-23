@@ -30,8 +30,8 @@ export async function rendererName(page) {
   if (nvidia) assert.match(name, /NVIDIA/i, "Expected an NVIDIA WebGL renderer, received " + name);
   return name;
 }
-// Emulate a visitor who chose to follow the OS in Display settings.
-// The default with an OS reduction request is covered by switch-scroll.mjs.
+// Seed an obsolete preference. The OS now owns motion automatically.
+// Old households must be able to revisit without clearing local storage.
 export function followSystemMotion() {
   localStorage.setItem("heltron-motion", "system");
 }
@@ -60,6 +60,11 @@ export function chromeArgs(extra = []) {
   return [
     "--use-gl=angle",
     ...software,
+    // Chrome's Linux VA-API decoder can crash the AMD GPU process in
+    // headless mode. Keep hardware WebGL and isolate video decoding.
+    ...(process.platform === "linux" && !nvidia && extra.includes("--enable-gpu")
+      ? ["--disable-accelerated-video-decode"]
+      : []),
     "--disable-dev-shm-usage",
     "--disable-background-networking",
     ...extra,
@@ -80,6 +85,26 @@ export async function launch(extra = [], { headless = true } = {}) {
     args: chromeArgs(extra),
   });
 }
+// Independent expectations shared by the interaction tests and recordings.
+export const expectedStops = [
+  0,
+  0.08,
+  0.178,
+  0.3,
+  0.363,
+  0.393,
+  0.446,
+  0.473,
+  0.503,
+  0.534,
+  0.664,
+  0.742,
+  0.74 + 0.14 / 3,
+  0.74 + 0.28 / 3,
+  0.8795,
+  1,
+];
+
 // Compare the same story poses, including when profiling a pre-Cutaway
 // control build. Keep actual scrollbar percentages separate for the eight
 // required motion captures and never issue scrolling commands from the app.

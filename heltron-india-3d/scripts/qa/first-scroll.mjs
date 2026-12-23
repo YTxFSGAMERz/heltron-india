@@ -13,13 +13,7 @@ const report = {
   errors: [],
 };
 await mkdir(out, { recursive: true });
-const schedule = [
-  [0.27, 2340],
-  [0.3, 1140],
-  [0.395, 3550],
-  [0.445, 1450],
-  [0.562, 4760],
-];
+const schedule = [0.3, 0.363, 0.393, 0.446, 0.473, 0.503, 0.534, 0.664];
 
 async function sweep(name, width, height, deviceScaleFactor) {
   const page = await browser.newPage({
@@ -27,7 +21,7 @@ async function sweep(name, width, height, deviceScaleFactor) {
     isMobile: width === 390,
     hasTouch: width === 390,
     deviceScaleFactor,
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
   });
   page.on("pageerror", (err) => report.errors.push([name, err.message]));
   page.on("console", (m) => {
@@ -74,23 +68,13 @@ async function sweep(name, width, height, deviceScaleFactor) {
       return { frames, tasks };
     };
   });
-  let start = 0.178;
-  for (const [p, duration] of schedule) {
-    const distance = track.at(p) - track.at(start);
-    const begin = performance.now();
-    let moved = 0;
-    while (moved < distance) {
-      await page.evaluate(() => new Promise(requestAnimationFrame));
-      const amount = Math.round(Math.min(1, (performance.now() - begin) / duration) * distance);
-      if (amount > moved) await page.mouse.wheel(0, amount - moved);
-      moved = amount;
-    }
-    start = p;
+  for (const pos of schedule) {
+    await page.mouse.wheel(0, 2);
+    await page.waitForFunction((top) => {
+      const s = window.__heltron();
+      return scrollY === top && !document.querySelector("[data-travelling]") && s.settled && s.ready;
+    }, track.at(pos));
   }
-  await page.waitForFunction(() => {
-    const s = window.__heltron();
-    return Math.abs(s.native - 0.562) < 0.0001 && s.settled;
-  });
   const { frames, tasks } = await page.evaluate(() => window.stopReading());
   const intervals = frames
     .slice(1)

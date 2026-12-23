@@ -1,7 +1,6 @@
 import type { GraphicsQuality } from "../graphicsQuality";
 
-// Keep the backing store small enough for mobile tilers. High honours an
-// explicit user choice. Automatic trades detail only for sustained GPU load.
+// Reserve the larger backing store for devices that sustain the frame budget.
 export function displayScale(dpr: number, quality: GraphicsQuality, limited: boolean) {
   return Math.min(dpr || 1, quality === "efficient" ? 1.1 : quality === "auto" && limited ? 1.25 : 1.75);
 }

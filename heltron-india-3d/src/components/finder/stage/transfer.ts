@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { changeovers, comparisonHalf as half } from "../journey";
 import type { Companion, Tubular } from "./hardware";
 import type { Response } from "./response";
 import { finishHardware } from "./finishes";
@@ -52,9 +53,7 @@ const smooth = THREE.MathUtils.smoothstep;
 const mix = THREE.MathUtils.lerp;
 // Centers correspond to the printed ticks on the physical timeline, followed
 // by a final comparison between the concept and this home's actual battery.
-const electric = 0.74 + (0.14 * 2.5) / 3;
-export const changeovers = [0.81, electric, 0.889] as const;
-const half = 0.0045;
+export { changeovers };
 const approach = 0.01;
 function rest(plane: THREE.Vector4) {
   plane.set(0, 0, 100, 1);
@@ -135,7 +134,9 @@ export function comparisonRail() {
         : smooth(p, changeovers[2] - half, changeovers[2] + half);
       pivot = p < 0.833 ? 0 : p < 0.873 ? 1 : 2;
       distance = reduce ? 1 : p - changeovers[pivot];
-      crossing = Math.abs(distance) < half;
+      // Test exactly the same endpoints used by smoothstep and compositionAt.
+      // Subtracting a decimal pivot first can leave the line on a complete pack.
+      crossing = !reduce && p > changeovers[pivot] - half && p < changeovers[pivot] + half;
     },
     frame(
       primary: Bounds | undefined,

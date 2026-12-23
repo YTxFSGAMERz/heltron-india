@@ -134,16 +134,34 @@ async function profile([name, width, height, reduced]) {
       key + " stale WebGL viewport",
       [r.width, r.height, m.art.width, m.art.height],
     );
-    if (reduced) {
-      check(!r.motor, key + " continuous rAF with reduced motion", r);
-      // A true resting view has no further paints on subsequent display ticks.
+    if (reduced && id === "00") {
+      const before = r.frames;
+      // Wait for an actual paint on slow CPU rasterizers. The timed
+      // performance probes are separate from this functional assertion.
+      await page.waitForFunction((n) => window.__heltron().frames > n, before, { timeout: 10000 });
+      const after = await page.evaluate(() => window.__heltron());
+      check(
+        after.frames > before && after.p === 0 && after.camera.every((n, i) => n === r.camera[i]),
+        key + " gentle ambient motion, fixed camera",
+        after.camera,
+      );
+    } else if (reduced) {
+      // Rotor, ions, electricity and light still tell the story at reduced
+      // speed. Check the actual camera and lens, including during a live shot.
       const rest = await page.evaluate(async () => {
+        const started = performance.now();
         for (let n = 0; n < 5; n++) await new Promise((resolve) => requestAnimationFrame(resolve));
         const s = window.__heltron();
-        return { frames: s.frames, scheduled: s.motor };
+        return { frames: s.frames, lens: s.lens, camera: s.camera, elapsed: performance.now() - started };
       });
       m.idleFrames = rest.frames - r.frames;
-      check(m.idleFrames === 0 && !rest.scheduled, key + " unexpected redraw after settling", rest);
+      check(
+        rest.camera.every((n, i) => n === r.camera[i]) &&
+          rest.lens === 1 &&
+          m.idleFrames <= 2 + rest.elapsed / 60,
+        key + " reduced camera moved or exceeded ambient frame budget",
+        rest,
+      );
     }
     check(m.markerCount === 0, key + " floating button", m.markerCount);
     if (id === "00") check(!!r.targets.door, key + " physical door", r.targets);
@@ -152,8 +170,9 @@ async function profile([name, width, height, reduced]) {
       const fittings = [1, 2, 4, 5, 7].map((n) => "ceiling-led-" + n);
       const expected = [...devices, ...fittings];
       check(
-        expected.length === Object.keys(r.targets).length &&
-          expected.every((id) => Number.isFinite(r.targets[id]?.x) && Number.isFinite(r.targets[id]?.y)),
+        Object.keys(r.targets).every(
+          (id) => devices.includes(id) || /^ceiling-led-(?:[1-9]|1[0-2])$/.test(id),
+        ) && expected.every((id) => Number.isFinite(r.targets[id]?.x) && Number.isFinite(r.targets[id]?.y)),
         key + " appliances and individual downlights",
         r.targets,
       );
@@ -175,7 +194,7 @@ async function profile([name, width, height, reduced]) {
     }, n);
   };
   try {
-    await page.goto(base + "/?audit=1", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await settle();
     await page.evaluate(() => {
@@ -239,26 +258,90 @@ async function profile([name, width, height, reduced]) {
       }
     }
     rows.initialVitals = await page.evaluate(() => window.__metrics());
-    // Warmed caches now include every mode and both companion packs.
+    // Time spent encoding screenshots can exceed the idle eviction period
+    // on a CPU renderer. Compare identical loaded poses after each direction.
+    // Separately retain and bound the turning points, where idle models can
+    // have been released by design.
     const getMemory = () =>
       page.evaluate(() => {
-        const { geometry, textures, programs, maxCalls } = window.__heltron();
+        const { geometry, textures, programs, maxCalls, historyTexture, parked } = window.__heltron();
         return {
           geometry,
+          parked,
           textures,
+          // A precise manual view can use a single history buffer that a
+          // moving checkpoint deliberately releases. Account for it by name.
+          historyTexture,
           programs,
           maxCalls,
           sameCanvas: window.__firstCanvas === document.querySelector("canvas"),
         };
       });
-    rows.memory.push(await getMemory());
+    const idleEnd = async () => {
+      // Screenshots can land either side of the idle cutoff. Measure a
+      // real idle endpoint on every pass, including on the faster GPUs.
+      await page.waitForFunction(() => {
+        const state = window.__heltron();
+        return state.settled && state.ready && !state.pending.length && state.parked.length === 3;
+      }, null, { timeout: 65000, polling: 250 });
+      return getMemory();
+    };
+    // On slow renderers screenshot encoding can park the entire residence.
+    // Exercise the same garden, room, wire and bay on both forward passes
+    // so the first reference includes every mesh used on the return.
+    const forward = [0.2, 0.35, 0.393, 0.5, 0.65, 0.8, 0.81, 0.8333, 0.8795, 0.911, 0.95];
+    await goTo(page, 0);
+    for (const point of forward) await goTo(page, point);
+    rows.turnarounds = [await idleEnd()];
+    const sampleWarm = async () => {
+      // Upload every visible set, including the plates and the utility
+      // bay. Merely visiting the two companions leaves the tubular model
+      // partially cold when returning after a long pause.
+      for (const p of [0.2, 0.35, 0.393, 0.664, 0.8333, 0.875]) await goTo(page, p);
+      await page.waitForFunction(() => window.__heltron().preparing === 0);
+      const sample = await getMemory();
+      check(sample.parked.length === 0, name + " incomplete warm-up", sample);
+      rows.memory.push(sample);
+    };
+    await sampleWarm();
+    await goTo(page, 0.95);
+    // The garden owns meshes and maps that are deliberately released
+    // indoors. Revisit each endpoint with the exhibits warm, then compare
+    // it with the same view instead of budgeting it as a product shot.
+    rows.warmEnds = [await getMemory()];
     const back = [0.911, 0.8795, 0.8333, 0.81, 0.8, 0.65, 0.5, 0.35, 0.2, 0];
     for (let pass = 0; pass < 2; pass++) {
-      const sequence = pass ? [0.2, 0.35, 0.5, 0.65, 0.8, 0.81, 0.8333, 0.8795, 0.911, 0.95] : back;
+      const sequence = pass ? forward : back;
       for (const point of sequence) await goTo(page, point);
-      rows.memory.push(await getMemory());
+      rows.turnarounds.push(await idleEnd());
+      await sampleWarm();
+      await goTo(page, pass ? 0.95 : 0);
+      rows.warmEnds.push(await getMemory());
     }
     const a = rows.memory[0];
+    check(
+      rows.turnarounds.every((end, i) => {
+        const warm = rows.warmEnds[i];
+        return (
+          end.geometry < warm.geometry &&
+          end.historyTexture <= 1 &&
+          warm.historyTexture <= 1 &&
+          end.textures - end.historyTexture < warm.textures - warm.historyTexture &&
+          warm.parked.length === 0 &&
+          end.parked.length === 3 &&
+          end.programs <= a.programs &&
+          warm.programs <= a.programs &&
+          end.sameCanvas && warm.sameCanvas &&
+          end.maxCalls < 100 && warm.maxCalls < 100
+        );
+      }) &&
+        rows.turnarounds[2].geometry === rows.turnarounds[0].geometry &&
+        rows.turnarounds[2].textures === rows.turnarounds[0].textures &&
+        rows.warmEnds[2].geometry === rows.warmEnds[0].geometry &&
+        rows.warmEnds[2].textures === rows.warmEnds[0].textures,
+      name + " growth at journey turnarounds",
+      [rows.turnarounds, rows.warmEnds],
+    );
     check(
       rows.memory.every(
         (b) =>

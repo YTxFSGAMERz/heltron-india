@@ -15,7 +15,7 @@ try {
     const page = await browser.newPage({
       viewport: { width, height },
       deviceScaleFactor: scale,
-      reducedMotion: "reduce",
+      reducedMotion: "no-preference",
     });
     page.on("pageerror", (e) => data.errors.push(e.message));
     page.on("console", (m) => {
@@ -31,7 +31,7 @@ try {
         function record(t) {
           const s = window.__heltron();
           if (s.frames !== last) {
-            const exposure = getComputedStyle(document.querySelector(".n-art")).getPropertyValue("--dolly");
+            const exposure = getComputedStyle(document.querySelector(".is-current .n-sheet")).opacity;
             window.framesList.push({
               t,
               p: s.p,
@@ -92,7 +92,7 @@ try {
         maxThresholdInterval: max(threshold, "interval"),
         maxRoomStep: max(threshold, "step"),
         maxThresholdMotion: max(threshold, "dx"),
-        empty: slice.filter((r) => !r.ready).length,
+        empty: slice.filter((r) => !r.ready || r.exposure < 0.72).length,
         erroneousReverse: delta.filter((r) => r.step < -0.00001).length,
       };
       console.log(shape);

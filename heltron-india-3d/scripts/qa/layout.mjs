@@ -1,15 +1,26 @@
 /** Additional responsive coverage. Explicitly disable WebGL here to stress
  * the HTML controls, fallback posters, dynamic buyer row and clipping slider.
  * The interactive renderer is covered separately by motion-audit. */
+import targets from "../../src/config/sceneTargets.json" with { type: "json" };
 import { launch, base, followSystemMotion, readTrack } from "./browser.mjs";
 import { measure, startVitals } from "./document.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 
+const devices = ["ceiling-fan", "led-bulb-9w", "smart-tv", "wifi-router", "laptop"];
 const browser = await launch(["--disable-webgl"]);
 const out = "artifacts/audit";
 await mkdir(out, { recursive: true });
 const profiles = [
+  [320, 450],
+  [320, 480],
+  [360, 480],
+  [480, 320],
+  [653, 280],
+  [568, 320],
+  [640, 360],
+  [740, 320],
+  [344, 882],
   [320, 568],
   [360, 640],
   [360, 800],
@@ -25,6 +36,8 @@ const profiles = [
   [896, 414],
   [932, 430],
   [1024, 768],
+  [1024, 1366],
+  [1080, 1920],
   [1280, 720],
   [1366, 768],
   [1440, 900],
@@ -34,7 +47,6 @@ const profiles = [
 // The short landscape view puts the load and inverter link next to the
 // headline. Include its breakpoint and the original browser comment size.
 const extraSwitchProfiles = [
-  [344, 882],
   [540, 720],
   [599, 600],
   [600, 385],
@@ -48,7 +60,7 @@ const errors = [],
 try {
   for (const profile of [...profiles, ...extraSwitchProfiles]) {
     const [width, height] = profile;
-    const small = width < 962;
+    const small = width < 962 || width <= height;
     const page = await browser.newPage({
       viewport: { width, height },
       hasTouch: small,
@@ -74,6 +86,23 @@ try {
       const data = await page.evaluate(measure);
       const poster = page.locator(".n-art img");
       await poster.evaluate((img) => img.decode());
+      if (view === "room-on") {
+        // The moving take and its pickable still must share one centre
+        // crop. Check all five appliance centres against the visible area.
+        const { room } = targets;
+        const edge = await poster.evaluate((img) => {
+          const { width, height, x, y } = img.getBoundingClientRect();
+          return { x: x + width / 2, y: y + height / 2, side: Math.max(width, height) };
+        });
+        for (const id of devices) {
+          const [u, v] = room[id];
+          const x = edge.x + edge.side * (u - 0.5);
+          const y = edge.y + edge.side * (v - 0.5);
+          const r = data.art;
+          if (x < r.left + 4 || x > r.right - 4 || y < r.top + 4 || y > r.bottom - 4)
+            errors.push([width, height, id, "outside room", x, y]);
+        }
+      }
       if (
         data.outside.length ||
         data.textCollisions.length ||
@@ -113,10 +142,13 @@ try {
     for (const progress of stops) {
       const top = track.at(progress);
       await page.evaluate((top) => scrollTo(0, top), top);
-      await page.waitForFunction((v) => {
-        const { transform } = getComputedStyle(document.querySelector(".n-progress i"));
-        return Math.abs(new DOMMatrixReadOnly(transform).a - v) < 0.002;
-      }, top / track.total);
+      await page.waitForFunction(
+        ([y, chapter]) =>
+          scrollY === y &&
+          Number(document.querySelector(".nexus").dataset.chapter) === chapter &&
+          getComputedStyle(document.querySelector(".is-current .n-sheet")).opacity === "1",
+        [top, [0.12, 0.28, 0.42, 0.56, 0.74, 0.88].filter((x) => x <= progress).length],
+      );
       if (progress === 0.5) await page.getByRole("button", { name: "Cutaway", exact: true }).click();
       if (general) await inspect(progress);
       if (progress === 0.18) {

@@ -2,7 +2,7 @@
 // scroll animation, separately from the slower software compositor test.
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { base, launch, rendererName, savedReplacement, nvidia } from "./browser.mjs";
+import { base, launch, rendererName, savedReplacement, nvidia, readTrack } from "./browser.mjs";
 
 const flags = ["--use-angle=gl", "--enable-gpu"];
 if (nvidia) flags.push("--force-high-performance-gpu");
@@ -34,11 +34,19 @@ async function move(page, key) {
   if (key === "wheel") await page.mouse.wheel(0, 260);
   else await page.keyboard.press(key, { delay: 85 });
   await page.waitForFunction(() => window.scrollDestination !== null);
+  if (key === "wheel") {
+    const track = await readTrack(page);
+    const next = track.at(track.position(origin) < 0.28 ? 0.3 : 0.503);
+    await page.waitForFunction(
+      (y) => Math.abs(scrollY - y) < 1 && !document.querySelector("[data-travelling]"),
+      next,
+    );
+  }
   const [top, last] = await page.evaluate(() => [
     scrollY,
     document.documentElement.scrollHeight - innerHeight,
   ]);
-  if (key === "wheel") assert.equal(top - origin, 260);
+  if (key === "wheel") assert.equal((await page.evaluate(() => window.scrollDestination)) - origin, 260);
   if (key === "Home") assert.equal(top, 0);
   if (key === "PageDown") assert.ok(top > origin && top < last);
   if (key === "End") assert.ok(top >= last - 1);
@@ -51,6 +59,7 @@ try {
     [1440, 900, 1],
   ]) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor });
+    page.setDefaultTimeout(15000);
     page.on("pageerror", (e) => report.errors.push(e.message));
     page.on("console", (m) => {
       if (m.type() === "error") report.errors.push(m.text());

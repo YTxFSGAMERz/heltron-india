@@ -21,13 +21,21 @@ const viewport = circuitDemo
 // CDP screencasts can return CSS pixels even at an emulated higher DPR.
 // The full tour uses the actual output size at 1:1 and checks the result.
 const scale = circuitDemo ? 1.6 : powerDemo ? 1.4 : touch ? 2 : 1;
-const flags = ["--use-angle=gl", "--enable-gpu"];
+const software = process.argv.includes("--software");
+assert.ok(!(software && nvidia));
+const flags = software ? [] : ["--use-angle=gl", "--enable-gpu"];
 if (nvidia) flags.push("--force-high-performance-gpu");
 if (fullHD) flags.push("--disable-features=BatterySaverModeFollowsSystemPowerSaver");
 const browser = await launch(flags);
 const out =
   process.env.SHOWCASE_OUT ||
-  (fullHD ? "artifacts/graphics/tour" : nvidia ? "artifacts/direct/nvidia" : "artifacts/direct");
+  (software
+    ? "artifacts/seamless/swiftshader"
+    : fullHD
+      ? "artifacts/graphics/tour"
+      : nvidia
+        ? "artifacts/direct/nvidia"
+        : "artifacts/direct");
 const encoder = nvidia ? "h264_nvenc" : "libx264";
 let renderer;
 const dir = ".work/capture-" + Date.now();
@@ -44,15 +52,16 @@ try {
     deviceScaleFactor: scale,
     reducedMotion: powerDemo || circuitDemo ? "reduce" : "no-preference",
   });
-  page.setDefaultTimeout(16000);
+  page.setDefaultTimeout(software ? 90000 : 16000);
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (e) => {
     if (e.type() === "error") errors.push(e.text());
   });
   if (powerDemo || circuitDemo) await page.addInitScript(savedReplacement);
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/?audit=1" + (software ? "&software=webgl" : ""));
   await goTo(page, circuitDemo ? 0.178 : powerDemo ? 0.3 : 0);
   renderer = await rendererName(page);
+  if (software) assert.match(renderer, /SwiftShader/i);
   console.log("Renderer", renderer, "video encoder", encoder);
   const cdp = await page.context().newCDPSession(page);
   const wait = (t) => page.waitForTimeout(t);
@@ -149,7 +158,6 @@ try {
   if (circuitDemo) {
     // Use the original pointer location and saved household. Leave the
     // actual quote link alone. The intercepted navigation is in current.mjs.
-    const roomLink = page.locator(".n-chapters [href='#builder']");
     const follow = async (id, label) => {
       await click(id, 540, 180);
       await page.waitForFunction(() => Math.abs(window.__heltron().native - 0.3) < 0.00015);
@@ -158,9 +166,7 @@ try {
       await wait(320);
     };
     const room = async () => {
-      const bounds = await roomLink.boundingBox();
-      await move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2, 465);
-      await page.mouse.click(x, y, { delay: 75 });
+      await page.evaluate(() => document.getElementById("builder").scrollIntoView({ behavior: "smooth" }));
       await page.waitForFunction(() => Math.abs(window.__heltron().native - 0.178) < 0.00015);
       await settled();
     };

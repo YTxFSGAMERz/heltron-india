@@ -23,7 +23,7 @@ const vertex = `
 const fresnel = `
  varying vec3 normalVS,rayVS,cellPosition;
  uniform vec3 ink;
- uniform float density;
+ uniform float density,h,scan;
  void main() {
    vec3 n=normalize(normalVS);
    float edge=pow(clamp(1.-abs(dot(normalize(rayVS),n)),0.,1.),2.4);
@@ -31,12 +31,17 @@ const fresnel = `
    float phase=cellPosition.y*945.;
    float line=pow(.5+.5*cos(phase),10.)*(1.-smoothstep(1.2,3.12,fwidth(phase)));
    float key=.56+.44*max(dot(n,normalize(vec3(-.65,.88,.52))),0.);
-   gl_FragColor=vec4(ink*key,density*(.018+.283*edge+.009*line));
+   // A soft sweep travels over the physical shell and separators. Fade
+   // before the top and bottom wrap so there's no flash between scans.
+   float d=abs(cellPosition.y/h-scan);
+   float beam=.29*exp(-27.*d)+.36*(1.-smoothstep(.002,.011+fwidth(d),d));
+   gl_FragColor=vec4(ink*key+beam*vec3(.33,.65,.72),
+                     density*(.018+.283*edge+.009*line+beam*.32));
    #include <colorspace_fragment>
  }`;
 const heat = `
  varying vec3 normalVS,rayVS,cellPosition;
- uniform float h,pitch;
+ uniform float h,pitch,phase;
  void main() {
    float u=cellPosition.z/pitch;
    float x=fract(u)-.5;
@@ -50,6 +55,10 @@ const heat = `
    float core=exp(-.64*abs(u));
    float ends=.23*exp(-5.7*length(vec2(abs(u)-2.72,y-1.15)));
    float t=clamp(.106+.53*smoothstep(.025,1.15,y)+.38*hot+ends-.82*depth+.098*core-.10*x*x,0.,1.);
+   // Broad, slow plumes within each bay. Leave the collector hot spots
+   // and cold base anchored to the actual geometry.
+   float plume=sin(y*8.4-phase+.94*sin(6.28*x+phase)+.62*floor(u));
+   t+=.047*plume*smoothstep(.08,.6,y)*(1.-smoothstep(.78,1.,y));
    vec3 c=mix(vec3(.009,.014,.056),vec3(.028,.074,.402),smoothstep(.0,.32,t));
    c=mix(c,vec3(.015,.47,.73),smoothstep(.23,.50,t));
    c=mix(c,vec3(.85,.064,.043),smoothstep(.48,.75,t));
@@ -75,6 +84,8 @@ function overlay(source: string, height: number, ink: number, density: number, p
       ink: { value: new THREE.Color(ink) },
       density: { value: density },
       pitch: { value: pitch },
+      scan: { value: -1 },
+      phase: { value: 0 },
     },
   });
 }
@@ -253,7 +264,10 @@ export function optics(root: THREE.Group, groups: THREE.Object3D[], h: number, h
   // be compiled with the parent meshes while the visitor is still indoors.
   const cutter = slicer(root, surfaces, h, pitch);
   let last: Optical | undefined;
-  function mode(type: Optical, section: number) {
+  function mode(type: Optical, section: number, seconds: number) {
+    const scan = type === "X-ray" ? 1.15 - (seconds % 4) * 0.325 : -1;
+    ghost.uniforms.scan.value = translucent.uniforms.scan.value = scan;
+    thermal.uniforms.phase.value = (seconds * Math.PI) / 2;
     const cutting = type === "Cutaway";
     if (cutting) cutter.move((1 - section * 2) * halfDepth);
     if (last === type) return;

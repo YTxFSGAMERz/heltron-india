@@ -13,7 +13,7 @@ const d = devices["Pixel 7"],
 const report = {
   build: (await readFile(".next/BUILD_ID", "utf8")).trim(),
   description:
-    "Hardware Chrome on the host with the Playwright Pixel 7 profile, OS reduced motion and the default site animation. This is an emulation.",
+    "Hardware Chrome on the host with the Playwright Pixel 7 profile, reduced motion and direct manipulation. This is an emulation.",
   browser: browser.version(),
   viewport: d.viewport,
   deviceScaleFactor: d.deviceScaleFactor,

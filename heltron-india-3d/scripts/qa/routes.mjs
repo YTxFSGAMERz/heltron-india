@@ -8,20 +8,26 @@ import { base } from "./browser.mjs";
 const read = async (path) => JSON.parse(await readFile(path, "utf8"));
 const manifest = Object.keys(await read(".next/server/app-paths-manifest.json"));
 const prerenders = Object.keys((await read(".next/prerender-manifest.json")).routes);
-const baseline = Object.keys(await read("artifacts/audit/baseline.json"));
-const pages = baseline.filter((p) => p.startsWith("src/app/") && p.endsWith("/page.tsx"));
-const api = baseline.filter((p) => p.startsWith("src/app/api/") && p.endsWith("/route.ts"));
+const {pages,api,articles,additional} = await read("scripts/qa/public-routes.json");
+const {products} = await read("src/config/catalog.json");
+const baselineOnly = process.argv.includes("--baseline");
 assert.match(base, /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/);
 assert.equal(pages.length, 27);
 assert.equal(api.length, 5);
 const missing = [],
   links = new Map(),
   report = { pages, api, responses: {}, errors: missing };
-for (const path of [...pages, ...api]) {
-  const key = path.replace(/^src\/app/, "").replace(/\.tsx?$/, "");
-  if (!manifest.includes(key)) missing.push(["missing route", key]);
+const paths = new Set(manifest.map(p => p.replace(/\/\([^/]+\)/g, "").replace(/\/(page|route)$/, "")||"/"));
+for(const path of [...pages,...api]) if(!paths.has(path)) missing.push(["missing route",path]);
+const routeList = new Set([...prerenders.filter(p=>!p.startsWith("/_")), ...pages.filter(p=>!p.includes("[")),
+  ...products.map(p=>"/products/"+p.slug),...articles.map(s=>"/blogs/"+s),...(baselineOnly?[]:additional)]);
+const old = await fetch(base+"/products/heltron-200ah-heavy-tubular",{redirect:"manual"});
+assert.equal(old.status,308);
+assert.equal(new URL(old.headers.get("location"),base).pathname,"/products/heltron-200ah-tall-tubular");
+if(!baselineOnly) for(const path of ["/products/non-existent-model","/blogs/unknown-article","/admin/unknown-area"]) {
+  const r=await fetch(base+path,{redirect:"manual"}); const html=await r.text();
+  if(r.status!==404 && !(html.includes("noindex") && html.includes("NEXT_HTTP_ERROR_FALLBACK;404"))) missing.push(["missing 404",path,r.status]);
 }
-const routeList = new Set(prerenders.filter((p) => !p.startsWith("/_")));
 for (const path of routeList) {
   const res = await fetch(base + path, { redirect: "manual" });
   const bytes = await res.arrayBuffer();
@@ -31,6 +37,7 @@ for (const path of routeList) {
   const entry = (report.responses[path] = { status, bytes: bytes.byteLength });
   if (!isHTML) continue;
   const html = new TextDecoder().decode(bytes);
+  if(!baselineOnly && additional.includes(path) && !html.includes("noindex")) missing.push(["private indexable",path]);
   entry.title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   entry.canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   for (const [, url] of html.matchAll(/<(?:img|a|link|script)\b[^>]*? (?:src|href)="(\/[^"]+)"/g)) {
@@ -55,7 +62,7 @@ console.log(
   api.length,
   "API contracts,",
   routeList.size,
-  "prerendered paths,",
+  "public and signed-out paths,",
   links.size,
   "linked assets and destinations.",
 );

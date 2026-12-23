@@ -182,6 +182,25 @@ export function edgeFilter(renderer: THREE.WebGLRenderer) {
     y = 0,
     enabled = false;
   return {
+    // The post-process uses its own orthographic camera, independent of
+    // all home materials. Link its shader before the very first canvas draw.
+    async prepare() {
+      // FullScreenQuad draws a triangle with UVs and *no normals*. Three
+      // includes normal attributes in the cache key even for identical
+      // fragment source, so a regular plane would link again on first draw.
+      const quadGeometry = new THREE.PlaneGeometry(2, 2).deleteAttribute("normal");
+      try {
+        await renderer.compileAsync(
+          new THREE.Mesh(quadGeometry, material),
+          new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1),
+        );
+      } finally {
+        quadGeometry.dispose();
+      }
+    },
+    get hasHistory() {
+      return hasHistory;
+    },
     get samples() {
       return samples;
     },

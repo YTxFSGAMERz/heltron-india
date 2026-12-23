@@ -75,7 +75,7 @@ try {
       );
       await page.mouse.move(1, 1);
       await goTo(page, 0.446);
-      await page.waitForFunction(() => !window.__heltron().motor);
+      await page.waitForFunction(() => window.__heltron().settled && window.__heltron().motor);
       const log = await page.evaluate(() => {
         const s = window.__heltron(),
           c = document.querySelectorAll("canvas");
@@ -95,7 +95,7 @@ try {
     // Force an actual transfer into the section renderer and back. A retained
     // copy of stencil materials or plate buffers will surface here.
     for (const at of [0.47, 0.504, 0.535, 0.65, 0.446]) await goTo(page, at);
-    await page.waitForFunction(() => !window.__heltron().motor);
+    await page.waitForFunction(() => window.__heltron().settled && window.__heltron().motor);
     await page.waitForTimeout(800);
     const s = await page.evaluate(snapshot);
     const { heap, ledger: gl, pss } = await memory(browserSession, session, page);
@@ -128,17 +128,20 @@ try {
       "active decoders",
     );
   }
-  report.models = [...loads].filter((url) => url.startsWith("/gpu/models/")).sort();
-  report.sections = [...loads].filter((url) => !url.startsWith("/gpu/models/")).sort();
+  const compressed = [...loads].some((url) => url.startsWith("/gpu/models/"));
+  const prefix = compressed ? "/gpu/models/" : "/models/";
+  report.models = [...loads].filter((url) => url.startsWith(prefix)).sort();
+  report.sections = [...loads].filter((url) => !url.startsWith(prefix)).sort();
   assert.equal(report.models.length, 7);
   // The last load in each cycle is the 150 Ah pack. Its separate orbit
   // geometry must leave no allocation behind when returning to Studio.
   assert.deepEqual(report.sections, ["/sections/section_pulse1600.glb"]);
   assert.equal(report.swaps.length, 20);
-  assert.ok(decoder.batches > 1, "The decoder did not restart after an idle interval");
+  if (compressed) assert.ok(decoder.batches > 1, "The decoder did not restart after an idle interval");
+  else assert.equal(decoder.batches, 1, "Only the transient graphics probe should run");
   assert.equal(decoder.peak, 1);
-  assert.equal(decoder.scripts, 1);
-  assert.equal(decoder.modules, 1);
+  assert.equal(decoder.scripts, Number(compressed));
+  assert.equal(decoder.modules, Number(compressed));
   for (const pass of report.passes)
     assert.deepEqual(pass.held, report.passes[0].held, "Retained GL resources changed");
   assert.deepEqual(report.errors, []);

@@ -111,7 +111,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const png = await page.screenshot({ type: "png" });
     await writeFile(out + "/" + key + ".png", png);
-    if (key.startsWith("NPS") || key === "PULSE1600") {
+    if (!process.argv.includes("--work-only") && key !== "auto_smf" && key !== "smart_lifepo4") {
       await sharp(png)
         .webp({ quality: 95 })
         .toFile("public/models/labels/" + key + ".webp");

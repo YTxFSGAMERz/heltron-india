@@ -151,7 +151,6 @@ async function wait(page, mode = "Cutaway", frame = null, packet = null) {
         s?.ready &&
         s.settled &&
         !s.pending.length &&
-        !s.motor &&
         s.appliedOptical === mode &&
         (!frame || s.sectionFilm?.frame === frame) &&
         (!packet || s.packet === packet)
@@ -215,7 +214,7 @@ async function newView(kind, width, height, dpr, model = "compact100", fail = ""
   });
   if (fail)
     await page.route("**/sections/*", (route) =>
-      route.request().url().endsWith(fail) || fail === "all"
+      new URL(route.request().url()).pathname.endsWith(fail) || fail === "all"
         ? route.fulfill({ status: 200, contentType: "application/octet-stream", body: "incomplete" })
         : route.continue(),
     );
@@ -244,10 +243,10 @@ async function newView(kind, width, height, dpr, model = "compact100", fail = ""
     }, model);
   if (still) await page.addInitScript(followSystemMotion);
   if (kind === "efficient")
-    await page.addInitScript(() => localStorage.setItem("heltron-graphics-quality", "efficient"));
+    await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { get: () => 2 }));
   await page.addInitScript(installMeter);
   try {
-    await page.goto(base + "/?audit=1#view-Cutaway", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await wait(page);
   } catch (error) {
@@ -298,10 +297,16 @@ async function motion(page, result) {
     window.measureCut = { startFrame: window.__heltron().frames, samples: [] };
   });
   await page.mouse.wheel(0, 120);
-  await page.waitForFunction((from) => scrollY > from, from);
+  await page.waitForFunction((y) => scrollY === y, tr.at(0.503));
   await wait(page);
   const wheel = await page.evaluate((from) => scrollY - from, from);
-  assert.ok(wheel >= 119 && wheel <= 121, "Unexpected native wheel distance " + wheel);
+  assert.equal(wheel, tr.at(0.503) - from, "Section did not reach its centre");
+  // Only compare the fixed-camera pass. The shot at the centre animates
+  // the lens independently of the physical section plane.
+  await goTo(page, start);
+  await page.evaluate(() => {
+    window.measureCut = { startFrame: window.__heltron().frames, samples: [] };
+  });
   const run = (a, b) =>
     page.evaluate(
       async ([a, b]) => {
@@ -312,7 +317,7 @@ async function motion(page, result) {
       },
       [a, b],
     );
-  await run(from + wheel, to);
+  await run(from, to);
   await wait(page);
   const end = await capture(page, result.kind + "-far");
   assert.notEqual(home, end);
@@ -437,7 +442,7 @@ async function compareDecoders(page, result) {
   await page.addInitScript(() => {
     Object.defineProperty(window, "ImageDecoder", { value: undefined });
   });
-  await page.goto(base + "/?audit=1&decode=bitmap#view-Cutaway", { waitUntil: "load" });
+  await page.goto(base + "/?audit=1&software=webgl&decode=bitmap#view-Cutaway", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await wait(page, "Cutaway", 50);
   const info = await snapshot(page);
@@ -520,14 +525,14 @@ async function loading() {
       if (navigator.connection) Object.defineProperty(navigator.connection, "saveData", { value: true });
     });
     await page.route("**/sections/*", async (route) => {
-      const address = route.request().url().split("/").at(-1);
+      const address = new URL(route.request().url()).pathname.split("/").at(-1);
       if (/\.(glb|bin)$/.test(address)) {
         requests.push(address);
         if (address.includes("compact100")) await promise;
       }
       await route.continue();
     });
-    await page.goto(base + "/?audit=1#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     assert.deepEqual(requests, []);
     // The 12 s asset deadline begins in X-ray. A full settle on a CPU
@@ -583,11 +588,11 @@ async function meshFirst() {
   });
   try {
     await page.addInitScript(followSystemMotion);
-    await page.route("**/sections/*.bin", async (route) => {
+    await page.route("**/sections/*.bin*", async (route) => {
       await promise;
       await route.continue();
     });
-    await page.goto(base + "/?audit=1#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     const before = await snapshot(page);
     await page.getByRole("button", { name: "Cutaway", exact: true }).click();
@@ -663,7 +668,7 @@ async function crossChapter() {
             window.cutFrames.push([last, s.native, s.sectionFilm.status, s.drawCalls, s.sectionFilm.weight]);
         });
     });
-    await page.goto(base + "/?audit=1#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     const visits = [];
     for (const pos of [0.503, 0.65, 0.5, 0.35, 0.5, 0.65]) {
@@ -721,8 +726,10 @@ async function inspect() {
         if (kind === "still") {
           await goTo(page, 0.493);
           const fixed = await snapshot(page);
-          assert.equal(fixed.frame.frame, 50);
-          assert.equal(fixed.depth, 0.5);
+          // Reduced motion skips camera easing, but the user can still
+          // scrub a section. 49.3% maps to 31.875% depth (frame 32).
+          assert.equal(fixed.frame.frame, 32);
+          assert.ok(Math.abs(fixed.depth - 0.31875) < 0.001);
         }
         if (kind === "efficient") assert.match(result.start.frame.url, /-lite\.bin$/);
         if (kind === "mobile") {

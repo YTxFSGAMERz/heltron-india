@@ -35,7 +35,7 @@ try {
     const results = { width, height, stops: [], search: [] };
     audit.profiles.push(results);
     await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/?audit=1&software=webgl");
     await goTo(page, 0);
     await page.evaluate(() => (window.__fromHome = document.querySelector("canvas")));
     for (const p of [0, 0.2, 0.3, 0.5, 0.66, 0.833, 0.8795, 0.95]) {

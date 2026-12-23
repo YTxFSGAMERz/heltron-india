@@ -170,6 +170,16 @@ for (const file of files) {
   const matrices = Object.values(instances).reduce((s, n) => s + 64 * n, 0);
   const estimatedBytes = textureBytes + bufferBytes + matrices;
   check(estimatedBytes <= 25_000_000, "Asset exceeds 25 MB");
+  let studioBytes = estimatedBytes;
+  if (!extras[name] && !preview && !gpu) {
+    const label = textures.find((tex) => tex.key === name);
+    check(label && label.w >= 1280 && label.h >= 640 && label.w === label.h * 2, "Missing compact sticker");
+    const hd = await sharp("public/models/labels/" + name + ".webp").metadata();
+    check(hd.format === "webp" && hd.width === 2048 && hd.height === 1024, "Missing full resolution sticker");
+    // changeEdition disposes the embedded map before binding its replacement.
+    studioBytes = estimatedBytes - label.bytes + Math.ceil((2048 * 1024 * 4 * 4) / 3);
+    check(studioBytes <= 25_000_000, "Studio exceeds 25 MB with full resolution sticker");
+  }
   if (name === "dusk_home_stage") {
     const atlases = textures.filter((t) => t.key === "lounge-mains");
     const normal = textures.find((t) => t.key === "leather-normal");
@@ -225,10 +235,11 @@ for (const file of files) {
       const n = find(part);
       check(n && n.getParentNode() === find(required[idx]), "Detached " + part);
     }
-    check(
-      textures.some((tex) => tex.w === 2048 && tex.h === 1024),
-      "Missing full resolution sticker",
-    );
+    if (preview || gpu)
+      check(
+        textures.some((tex) => tex.w === 2048 && tex.h === 1024),
+        "Missing full resolution sticker",
+      );
     const dims = Object.values(catalog.engineering).find((x) => x.model === name)?.dimensionsMm;
     if (dims)
       check(
@@ -239,6 +250,7 @@ for (const file of files) {
   if (name === "smart_lifepo4") check(instances.Aluminum_cells === 4, "Expected four 3.2V cells");
   report[name] = {
     bytes: b.length,
+    studioBytes,
     bufferBytes,
     textureBytes,
     matrices,

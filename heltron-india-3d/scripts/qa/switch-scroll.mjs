@@ -36,6 +36,7 @@ const read = () =>
       power: s.power,
       section: s.active,
       p: s.p,
+      native: s.native,
       key: s.targets.inverter,
       hover: s.hover,
       watts: document.querySelector("[data-watts]").textContent,
@@ -69,7 +70,7 @@ async function shot(id, name) {
   await page.screenshot({ path: out + "/" + path });
   report.shots.push({ name, path, render: { drawCalls: m.render.drawCalls }, cls: m.cls });
 }
-async function notch(at, pixels) {
+async function notch(at, pixels, destination) {
   await goTo(page, at);
   const track = await readTrack(page);
   const a = await read();
@@ -83,8 +84,8 @@ async function notch(at, pixels) {
     record();
   });
   await page.mouse.wheel(0, pixels);
-  await page.waitForFunction((y) => scrollY === y, a.y + pixels);
-  const expected = track.position(a.y + pixels);
+  await page.waitForFunction((y) => scrollY === y, track.at(destination));
+  const expected = track.position(track.at(destination));
   await page.waitForFunction((y) => Math.abs(window.__heltron().native - y) < 1e-6, expected);
   await ready();
   const b = await read();
@@ -102,43 +103,42 @@ async function notch(at, pixels) {
     at,
     pixels: b.y - a.y,
     span: a.span,
-    percent: Math.abs((b.p - a.p) * 100),
+    percent: Math.abs((b.native - a.native) * 100),
+    landing: b.p,
     intermediate,
     peakTravelMm: Math.max(...distance) * 1000,
     cameraMs: Math.round(finish[0] - first[0]),
   };
   console.log("Wheel", sample);
   report.travel.push(sample);
-  assert.equal(sample.pixels, pixels);
+  assert.equal(sample.pixels, track.at(destination) - a.y);
   assert.ok(Math.abs(sample.percent - Math.abs(expected - track.position(a.y)) * 100) < 0.001);
-  if (at === 0.5) assert.ok(sample.percent > 0.25 && sample.percent < 0.3);
-  else assert.ok(sample.percent < 0.9 && sample.percent > 0.7);
+  assert.ok(Math.sign(sample.pixels) === Math.sign(pixels) && Math.abs(sample.pixels) >= Math.abs(pixels));
   assert.ok(intermediate >= 4 && sample.cameraMs > 200);
-  if (at === 0.5) {
-    // The fixed studio lens must not move. The motion belongs exclusively
-    // to the actual Cycles section frames, including in the reverse direction.
-    sample.plates = [...new Set(frames.map(f=>f[6]))];
+  if (destination === 0.503) {
+    // The axis of the calibrated Cycles shot is fixed while scanning.
+    sample.plates = [...new Set(frames.map((f) => f[6]))];
     assert.ok(sample.peakTravelMm < 0.001, "Cutaway lens drifted");
-    assert.ok(sample.plates.length >= 3 && sample.plates.every(n=>n>=3 && n<=97));
-    for(let i=1;i<sample.plates.length;i++)
-      assert.ok((sample.plates[i]-sample.plates[i-1])*pixels>0,"Exposure moved against the wheel");
+    assert.ok(sample.plates.length >= 3 && sample.plates.every((n) => n >= 3 && n <= 97));
+    for (let i = 1; i < sample.plates.length; i++)
+      assert.ok((sample.plates[i] - sample.plates[i - 1]) * pixels > 0, "Exposure moved against the wheel");
   } else assert.ok(sample.peakTravelMm > 2);
   assert.equal(b.reduced, false);
 }
 try {
   await page.addInitScript(startVitals);
   await page.addInitScript(savedReplacement);
-  await page.goto(base + "/?audit=1#pedestal");
+  await page.goto(base + "/?audit=1&software=webgl#pedestal");
   await ready("battery");
   assert.ok(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches));
-  const marker = { x: 698, y: 174 };
+  const marker = (await read()).key;
   await page.mouse.move(marker.x, marker.y);
   await page.waitForFunction(() => window.__heltron().hover === "inverter");
   await ready();
   const before = await read();
   assert.equal(before.watts, "228 W");
   assert.equal(before.power, 1);
-  assert.equal(before.reduced, false);
+  assert.equal(before.reduced, true);
   assert.equal(before.section, 2);
   await shot("01-on", "Backup on · 228 W");
   await page.mouse.click(marker.x, marker.y);
@@ -170,7 +170,7 @@ try {
   const root = page.locator(".nexus");
   await page.waitForSelector('.nexus[data-ready="true"][data-chapter="2"][data-supply="battery"] canvas');
   assert.equal(await page.evaluate(() => typeof window.__heltron), "undefined");
-  assert.equal(await root.getAttribute("data-reduced"), "false");
+  assert.equal(await root.getAttribute("data-reduced"), "true");
   assert.equal(await page.locator("[data-watts]").textContent(), "228 W");
   const top = await page.evaluate(() => scrollY);
   await page.mouse.move(marker.x, marker.y);
@@ -184,7 +184,7 @@ try {
     assert.equal(await page.locator("[data-quote]").evaluate((a) => a.href), before.quote);
   }
   report.publicURL = true;
-  await page.goto(base + "/?audit=1#pedestal");
+  await page.goto(base + "/?audit=1&software=webgl#pedestal");
   await ready("battery");
   // The inverter is still visible just before the studio dissolves in.
   await goTo(page, 0.417);
@@ -209,53 +209,33 @@ try {
   report.visitStartsOn = true;
   await goTo(page, 0.2);
   await shot("05-lit", "New visit · saved evening setup");
-  await page.mouse.move(638, 255);
-  await ready();
-  for (const [at, pixels] of [
-    [0, 120],
-    [0.2, -120],
-    [0.393, 120],
-    [0.5, -120],
-    [0.665, 120],
-    [0.832, -120],
-    [0.95, 120],
-  ])
-    await notch(at, pixels);
-  await goTo(page, 0.393);
-  const settings = page.getByRole("button", { name: "Display settings" });
-  const choose = async (name) => {
-    await settings.click();
-    await page.getByRole("button", { name, exact: true }).click();
-    await page.getByRole("button", { name: "Close settings" }).click();
-  };
-  await settings.click();
-  await page.screenshot({ path: out + "/06-settings.png" });
-  await page.keyboard.press("Escape");
-  await choose("System");
-  await ready();
-  assert.equal((await read()).reduced, true);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.waitForSelector('.nexus[data-reduced="false"]');
-  await choose("Still");
+  await page.mouse.move(638, 255);
   await ready();
-  await page.reload();
+  for (const [at, pixels, destination] of [
+    [0, 120, 0.08],
+    [0.2, -120, 0.178],
+    [0.393, -120, 0.363],
+    [0.512, -120, 0.503],
+    [0.494, 120, 0.503],
+    [0.665, 120, 0.742],
+    [0.832, -120, 0.74 + 0.14 / 3],
+    [0.95, 120, 1],
+  ])
+    await notch(at, pixels, destination);
   await goTo(page, 0.393);
-  const still = await read();
-  assert.equal(still.reduced, true);
-  await page.mouse.wheel(0, 120);
-  await page.waitForFunction((y) => scrollY === y, still.y + 120);
+  assert.equal(await page.locator(".n-controls,.n-dialog,.n-quote,[data-sound]").count(), 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForSelector('.nexus[data-reduced="true"]');
   await ready();
-  assert.deepEqual((await read()).camera, still.camera);
   await pressObject(page, "inverter", false);
   await ready("off");
   await pressObject(page, "inverter", false);
   await ready("battery");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await choose("Animated");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.waitForSelector('.nexus[data-reduced="false"]');
   await ready();
-  assert.equal((await read()).reduced, false);
-  await page.reload();
-  await goTo(page, 0.393);
   assert.equal((await read()).reduced, false);
   report.motionModes = true;
   await goTo(page, 0.2);

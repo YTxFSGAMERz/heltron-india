@@ -136,7 +136,7 @@ export function measure() {
     outside = [],
     textCollisions = [];
   const bodyTop = document.querySelector(".n-head").getBoundingClientRect().bottom;
-  const bodyBottom = document.querySelector(".n-controls").getBoundingClientRect().top;
+  const bodyBottom = document.querySelector(".n-stage").getBoundingClientRect().bottom;
   let node;
   while ((node = walker.nextNode())) {
     const raw = node.nodeValue;

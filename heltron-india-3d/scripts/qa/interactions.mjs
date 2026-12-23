@@ -98,7 +98,7 @@ export async function interactions(browser, touch, out, observe) {
     });
   });
   try {
-    await page.goto(base + "/?audit=1", { waitUntil: "load" });
+    await page.goto(base + "/?audit=1&software=webgl", { waitUntil: "load" });
     await stable(page);
     assert.equal(await watts(), "208 W");
     assert.match(await quote(), /208 W for 4 hours/);
@@ -149,7 +149,7 @@ export async function interactions(browser, touch, out, observe) {
     await press(btn("Standard · 75 W"));
     await press(btn("A replacement"));
     assert.match(await quote(), /inverter label/);
-    await press(btn("Sound off, enable sound"));
+    assert.equal(await page.locator("[data-sound],audio").count(), 0);
     await press(btn("View inverter"));
     await stable(page);
     await photograph("inverter");
@@ -176,8 +176,8 @@ export async function interactions(browser, touch, out, observe) {
     const on = result.power.find(([kind]) => kind === "battery");
     assert.ok(cut && on && on[1] - cut[1] >= 360);
     result.audioEvents = await page.evaluate(() => window.audioStarts);
-    assert.ok(result.audioEvents >= 4);
-    await press(btn("Sound on, mute sound"));
+    assert.equal(result.audioEvents, 0, "Removed sound engine must never start");
+
     await press(btn("Show room"));
     await stable(page);
     await object("smart-tv");
@@ -265,11 +265,14 @@ export async function interactions(browser, touch, out, observe) {
     await act(1);
     await waitSupply("battery");
     assert.equal(await watts(), "208 W");
-    await press(btn("Display settings"));
-    await press(btn("Efficient"));
-    await press(btn("System"));
-    await page.keyboard.press("Escape");
-    assert.equal(await page.locator("dialog").isVisible(), false);
+    assert.equal(
+      await page.locator(".n-controls, .n-quote, .n-dialog, .n-progress, [data-sound]").count(),
+      0,
+    );
+    assert.equal(
+      await page.locator(".n-talk").getAttribute("href"),
+      await page.locator(".n-report .n-cta").getAttribute("href"),
+    );
     await goTo(page, 0.5);
     const beforeGesture = await page.evaluate(() => scrollY);
     if (touch) await drag(page, true, 1, -110);
@@ -339,7 +342,7 @@ export async function interactions(browser, touch, out, observe) {
       assert.ok(found, "Browser find text");
       await act(4);
       result.nativeKeyboard = true;
-      await page.goto(base + "/?audit=1&skip=1");
+      await page.goto(base + "/?audit=1&software=webgl&skip=1");
       await page.keyboard.press("Tab");
       assert.equal(await page.evaluate(() => document.activeElement.innerText), "Skip to backup setup");
       await page.keyboard.press("Enter");
@@ -366,8 +369,11 @@ export async function interactions(browser, touch, out, observe) {
     await waitSupply("battery");
     await stable(page);
     const steady = await snapshot(page);
-    await page.waitForTimeout(220);
-    assert.equal((await snapshot(page)).fan, steady.fan);
+    // A full software-rendered frame can exceed 220ms under load.
+    await page.waitForFunction((frame) => window.__heltron().frames >= frame + 2, steady.frames);
+    const rotating = await snapshot(page);
+    assert.deepEqual(rotating.camera, steady.camera);
+    assert.notEqual(rotating.fan, steady.fan, "Powered fan stopped in reduced motion");
     result.reducedMotion = true;
     for (const id of ["ceiling-fan", "led-bulb-9w", "smart-tv", "wifi-router"])
       await press(page.locator('[data-device="' + id + '"] > button'));

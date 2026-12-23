@@ -1,14 +1,17 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { supportsScene } from "./graphicsQuality";
+import { checkpointNavigation } from "./checkpoints";
 import type { SectionPosition } from "./SectionStill";
 import {
-  acts,
+  stackedStage,
+  compositionAt,
+  spaceAt,
   chapterAt,
   cutawayExtra,
   phaseAt,
   opticalAt,
   railProgress,
   storyPosition,
-  clamp,
   type Events,
   type Optical,
   type SceneHandle,
@@ -19,7 +22,7 @@ export function useStage(
   root: RefObject<HTMLDivElement | null>,
   mount: RefObject<HTMLDivElement | null>,
   state: SceneState,
-  events: Events & { view: (mode: Optical) => void },
+  events: Events & { view: (mode: Optical) => void; closeInspection: () => void },
 ) {
   const handle = useRef<SceneHandle | null>(null);
   const sectionPosition = useRef<SectionPosition>({ at: 0 });
@@ -45,9 +48,36 @@ export function useStage(
     const railView = rail.parentElement!;
     const beats = el.querySelectorAll<HTMLElement>(".n-beat");
     const sheets = el.querySelectorAll<HTMLElement>(".n-sheet");
+    // An opacity-only inactive panel remains findable, but otherwise Tab
+    // can focus a previous chapter and scroll the reader backwards. Avoid
+    // inert, which would also remove its headings from find-in-page.
+    function tabStops(sheet: HTMLElement, enabled: boolean) {
+      if (enabled) {
+        for (const node of sheet.querySelectorAll<HTMLElement>("[data-inactive-tab]")) {
+          const prior = node.dataset.inactiveTab;
+          if (prior) node.setAttribute("tabindex", prior);
+          else node.removeAttribute("tabindex");
+          delete node.dataset.inactiveTab;
+        }
+      } else {
+        for (const node of sheet.querySelectorAll<HTMLElement>("a,button,input,select,summary")) {
+          if (node.tabIndex < 0 || node.hasAttribute("data-inactive-tab")) continue;
+          node.dataset.inactiveTab = node.getAttribute("tabindex") ?? "";
+          node.tabIndex = -1;
+        }
+      }
+    }
+    // A new control can be mounted after a chapter goes inactive, e.g.
+    // when the pedestal actions switch back to the appliance selector.
+    const panelChanges = new MutationObserver((records) => {
+      for (const record of records) {
+        if (!record.addedNodes.length || !(record.target instanceof Element)) continue;
+        const sheet = record.target.closest<HTMLElement>(".n-sheet");
+        if (sheet && sheet !== sheets[chapter]) tabStops(sheet, false);
+      }
+    });
+    for (const sheet of sheets) panelChanges.observe(sheet, { childList: true, subtree: true });
     const art = host.parentElement!;
-    const progress = el.querySelector<HTMLElement>(".n-progress i")!;
-    const hint = el.querySelector<HTMLElement>(".n-hint")!;
     const stories = el.querySelector<HTMLElement>(".n-stories")!;
     let height = 1,
       start = 0,
@@ -59,29 +89,102 @@ export function useStage(
       busy = false,
       loaded = false,
       pos = 0,
+      reduced = latest.current.state.reduce,
       stacked = false,
       railDistance = 0;
     let startedMap = false;
-    let reading: boolean | undefined;
+    let idleTimer = 0,
+      poseFrame = 0,
+      poseProgress = 0,
+      pendingLanding = 0,
+      landingStart = 0;
+    const cancelPose = () => {
+      clearTimeout(idleTimer);
+      cancelAnimationFrame(poseFrame);
+      idleTimer = poseFrame = 0;
+    };
+    const navigation = checkpointNavigation(el, {
+      top: () => start,
+      lastY: () => y,
+      length: () => height,
+      reduce: () => latest.current.state.reduce,
+      inspecting: () => latest.current.state.focus !== null,
+      closeInspection: () => latest.current.events.closeInspection(),
+      interrupt: cancelPose,
+    });
+    // CSS and the camera use one visual position. The document, active
+    // chapter, addresses, controls and native 1:1 rail always use scrollY.
+    const compose = (p: number) => {
+      const spacing = String(spaceAt(p, chapter));
+      const sheet = sheets[chapter];
+      if (art.style.getPropertyValue("--scroll-shift") !== spacing)
+        art.style.setProperty("--scroll-shift", spacing);
+      if (sheet.style.getPropertyValue("--scroll-shift") !== spacing)
+        sheet.style.setProperty("--scroll-shift", spacing);
+      const composition = compositionAt(p);
+      const offset = latest.current.state.reduce ? 0 : composition.offset;
+      const approach = offset ? (-offset * 4).toFixed(2) + "px" : "0px";
+      if (sheet.style.getPropertyValue("--approach") !== approach)
+        sheet.style.setProperty("--approach", approach);
+      return composition.landing;
+    };
+    const startPose = () => {
+      idleTimer = 0;
+      const tick = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - landingStart) / 300));
+        poseProgress = t * t * (3 - 2 * t);
+        compose(pos + (pendingLanding - pos) * poseProgress);
+        handle.current?.compose(pendingLanding, poseProgress);
+        poseFrame = t < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      poseFrame = requestAnimationFrame(tick);
+    };
     let view: Optical = "Studio";
+    const moveRail = () => {
+      if (chapter !== 5) return;
+      stories.style.setProperty("--read", String(pos));
+      const amount = (reduced ? phase / 3 : railProgress(pos)) * railDistance;
+      rail.style.transform = stacked
+        ? "translate3d(0," + -amount + "px,0)"
+        : "translate3d(" + -amount + "px,0,0)";
+    };
     const setPosition = () => {
-      if (y === window.scrollY) return;
-      y = window.scrollY;
-      pos = storyPosition(y - start, height - cutawayExtra);
-      const a = chapterAt(pos);
-      const prefs = latest.current.state;
-      const mode = opticalAt(pos);
-      if (mode === "Cutaway") {
-        sectionPosition.current.at = pos;
-        sectionPosition.current.refresh?.();
+      const nextY = navigation.visualY(window.scrollY);
+      const next = storyPosition(nextY - start, height - cutawayExtra);
+      const motion = latest.current.state.reduce;
+      // A width change or the canvas mounting can resize the text rail.
+      // Preserve the finished pose (or the current easing clock) in that
+      // case. Only a change to the actual timeline starts a new landing.
+      if (y === nextY && pos === next && reduced === motion) {
+        moveRail();
+        return;
       }
+      cancelPose();
+      poseProgress = 0;
+      const up = y > nextY;
+      y = nextY;
+      pos = next;
+      reduced = motion;
+      const a = chapterAt(pos);
+      const mode = opticalAt(pos);
+      sectionPosition.current.at = pos;
+      sectionPosition.current.guided = navigation.busy;
+      sectionPosition.current.refresh?.();
+      sectionPosition.current.film?.();
       if (mode !== view) {
         view = mode;
         latest.current.events.view(mode);
       }
       if (a !== chapter) {
-        if (chapter >= 0) sheets[chapter].style.removeProperty("--scroll-shift");
+        if (chapter < 0) {
+          for (const [i, sheet] of sheets.entries()) if (a !== i) tabStops(sheet, false);
+        } else {
+          sheets[chapter].style.removeProperty("--scroll-shift");
+          tabStops(sheets[chapter], false);
+        }
+        tabStops(sheets[a], true);
         chapter = a;
+        sheets[chapter].style.setProperty("--incoming", up ? "-16px" : "16px");
         setActive(a);
         el.dataset.chapter = String(a);
         for (let i = 0; i < beats.length; i++) beats[i].classList.toggle("is-current", i === a);
@@ -90,84 +193,41 @@ export function useStage(
         startedMap = true;
         setMapReady(true);
       }
-      const next = phaseAt(pos);
-      if (next !== phase) {
-        phase = next;
-        setPhase(next);
+      const nextPhase = phaseAt(pos);
+      if (nextPhase !== phase) {
+        phase = nextPhase;
+        setPhase(nextPhase);
       }
       const pedestal = a === 2 && pos >= 0.374;
       if (arrived !== pedestal) {
         arrived = pedestal;
         setArrived(arrived);
       }
-      const act = acts[a];
-      const local = (pos - act.start) / (act.end - act.start);
-      // Text and navigation always reflect native scroll, with no interpolated lag.
-      const inView = a === 0 || a === 5 ? 1 : a === 6 ? clamp((pos - 0.923) * 90) : clamp(local * 15);
-      const out =
-        a >= 5
-          ? 1
-          : a === 0
-            ? 1 - clamp((local - 0.36) * 4.0)
-            : a === 1
-              ? clamp((0.276 - pos) / 0.006)
-              : a === 2
-                ? clamp((1 - local) * 10)
-                : clamp((0.932 - local) * 12);
-      // Change the next caption's space while no copy is visible. The first
-      // two moving shots pass through a full-bleed window before closing.
-      const shift =
-        a === 0
-          ? clamp((pos - 0.092) / 0.014)
-          : a === 1
-            ? clamp((pos - 0.276) / 0.004)
-            : a === 2
-              ? clamp((pos - 0.338) / 0.01)
-              : a === 6
-                ? clamp((pos - 0.886) / 0.027)
-                : clamp((local - 0.938) / 0.062);
-      // Keep continuous scroll values at their consumers. An inherited value
-      // on the root invalidates every control and hidden chapter on every tick.
-      const spacing = String(prefs.reduce ? (a === 6 ? 1 : 0) : shift * shift * (3 - 2 * shift));
-      art.style.setProperty("--scroll-shift", spacing);
-      sheets[a].style.setProperty("--scroll-shift", spacing);
-      const travel =
-        a === 2 && local > 0.24 && local < 0.69
-          ? Math.max(0, 1 - Math.min(local - 0.24, 0.69 - local) * 15)
-          : 1;
-      const opacity = prefs.reduce ? 1 : Math.min(inView, out, travel);
-      sheets[a].style.setProperty("--heltron-opacity", String(opacity));
-      if (a === 0) hint.style.opacity = String(opacity);
-      // The view expands only after all adjacent words have cleared.
-      // The document itself never changes dimensions.
-      const dolly =
-        a === 0
-          ? Math.min(clamp((local - 0.61) * 7), clamp((1 - local) * 10))
-          : a === 2
-            ? Math.min(clamp((local - 0.31) * 11), clamp((0.62 - local) * 10))
-            : a === 6
-              ? Math.min(clamp((pos - 0.882) / 0.013), clamp((0.922 - pos) / 0.014))
-              : 0;
-      art.style.setProperty("--scroll-opening", String(prefs.reduce ? 0 : dolly * dolly * (3 - 2 * dolly)));
-      progress.style.transform = "scaleX(" + clamp((y - start) / height) + ")";
-      if (reading !== opacity > 0.25) {
-        reading = opacity > 0.25;
-        el.dataset.reading = String(reading);
+      pendingLanding = compose(pos);
+      if (!navigation.busy && !reduced && pendingLanding !== pos) {
+        // Account for slow frames. Expensive GPU work must not extend the
+        // hold or restart an interrupted landing on the next available frame.
+        landingStart = performance.now() + 125;
+        idleTimer = window.setTimeout(startPose, 125);
       }
-      if (a === 5) {
-        stories.style.setProperty("--read", String(pos));
-        const amount = (prefs.reduce ? phase / 3 : railProgress(pos)) * railDistance;
-        rail.style.transform = stacked
-          ? "translate3d(0," + -amount + "px,0)"
-          : "translate3d(" + -amount + "px,0,0)";
-      }
-      handle.current?.scroll(pos);
+      moveRail();
+      handle.current?.scroll(pos, navigation.busy);
     };
+    const stackedMedia = window.matchMedia(stackedStage);
     const measure = () => {
+      const oldHeight = height;
       const frame = el.querySelector<HTMLElement>(".n-stage")!;
       height = Math.max(cutawayExtra + 1, el.offsetHeight - frame.offsetHeight);
       start = el.getBoundingClientRect().top + window.scrollY;
-      stacked = window.matchMedia("(max-width: 760px) and (orientation:portrait), (max-width:599px)").matches;
+      stacked = stackedMedia.matches;
+      // A rotation changes the number of native pixels per chapter.
+      // Keep the same story coordinate. The fixed-depth section is
+      // included only once. Browser chrome changes leave the run alone.
+      if (oldHeight > 1 && height !== oldHeight && y >= start && y <= start + oldHeight) {
+        const top = navigation.reflow(pos);
+        if (Math.abs(top - window.scrollY) > 0.5)
+          window.scrollTo({ top, behavior: "instant" });
+      }
       railDistance = (height - cutawayExtra) * 0.14;
       // Card centers are one-third of the actual native travel apart. The
       // track moves exactly one pixel for each vertical scroll pixel.
@@ -176,16 +236,15 @@ export function useStage(
         "--rail-window",
         (stacked ? railView.clientHeight : railView.clientWidth) + "px",
       );
-      y = -1;
       setPosition();
     };
+    const capability = new AbortController();
     let firstX = -1,
       firstY = -1;
     const warm = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       firstX = e.clientX;
       firstY = e.clientY;
-      void load();
     };
     const load = async () => {
       if (busy || disposed || loaded) return;
@@ -196,19 +255,28 @@ export function useStage(
         ready: (value) => latest.current.events.ready(value),
         editing: (value) => latest.current.events.editing(value),
         fail: (message) => latest.current.events.fail(message),
-        progress: (ratio, label) => latest.current.events.progress?.(ratio, label),
       };
       try {
+        if (!(await supportsScene(capability.signal))) {
+          if (!disposed) cb.fail("Using rendered views on this device");
+          loaded = true;
+          window.removeEventListener("pointermove", warm);
+          return;
+        }
+        if (disposed) return;
         const { connect } = await import("./stage/engine");
         if (disposed) return;
         handle.current = connect(host, latest.current.state, cb, pos);
+        // Native input and CSS can finish a landing during driver startup.
+        // Adopt that exact pose before the first draw without moving scrollY.
+        if (poseProgress > 0) handle.current.compose(pendingLanding, poseProgress);
         window.removeEventListener("pointermove", warm);
         if (firstX >= 0) handle.current.prime(firstX, firstY);
         loaded = true;
       } catch (e) {
         // A disabled WebGL context cannot be recovered by trying to create
         // a new canvas for every wheel, focus and pointer event.
-        if (e instanceof DOMException && e.name === "NotSupportedError") {
+        if (!disposed) {
           loaded = true;
           window.removeEventListener("pointermove", warm);
         }
@@ -218,9 +286,9 @@ export function useStage(
       }
     };
     measure();
-    // Paint the instant poster first, then kick off the deduplicated preload right away
-    // instead of waiting 1.9 s idle before requesting 3D assets.
-    const timer = window.setTimeout(() => void load(), 32);
+    // The opening is already animating in HTML. Let the headline and the
+    // first video frames paint before parsing Three. Direct links start now.
+    const timer = window.setTimeout(() => void load(), 550);
     const scroll = () => {
       // Native scroll events run before rAF. Update the aperture before the
       // renderer draws so its projection and backing buffer agree this frame.
@@ -231,6 +299,7 @@ export function useStage(
     window.addEventListener("scroll", scroll, { passive: true });
     window.addEventListener("resize", measure, { passive: true });
     refresh.current = measure;
+    el.addEventListener("pointerdown", cancelPose, { passive: true });
     el.addEventListener("pointerdown", load, { once: true, passive: true });
     el.addEventListener("focusin", load, { once: true });
     const ro = new ResizeObserver(measure);
@@ -239,6 +308,12 @@ export function useStage(
     if (pos > 0) void load();
     return () => {
       disposed = true;
+      navigation.destroy();
+      capability.abort();
+      panelChanges.disconnect();
+      for (const sheet of sheets) tabStops(sheet, true);
+      cancelPose();
+      el.removeEventListener("pointerdown", cancelPose);
       clearTimeout(timer);
       ro.disconnect();
       window.removeEventListener("pointermove", warm);

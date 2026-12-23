@@ -1,4 +1,4 @@
-/** Compare the working folder to the original nested app, not HEAD.
+/** Compare the working folder to the original nested app manifest.
  * Parent Git metadata remains untouched. No file names or hashes from
  * credentials, dependency directories or transient tooling are exported. */
 import { createHash } from "node:crypto";
@@ -11,6 +11,10 @@ const dir = "artifacts/audit/";
 const load = async (path) => JSON.parse(await readFile(dir + path, "utf8"));
 const baseline = await load("baseline.json");
 const moved = new Set(await load("archived.json"));
+const [value, archive] = (await readFile(dir + "snapshot.sha256", "utf8")).trim().split(/\s+/);
+const seamless = archive === "_legacy-backup/before-seamless.tar.gz";
+assert.ok(seamless || archive === "_legacy-backup/pre-v2.tar.gz");
+const archiveRoot = seamless ? "_legacy-backup/before-seamless/" : "_legacy-backup/v1/";
 const inventory = dir + "changes.json";
 const paths = new Set();
 async function visit(folder = "") {
@@ -19,6 +23,7 @@ async function visit(folder = "") {
     if (
       [
         ".tools",
+        ".ruff_cache",
         ".work",
         "node_modules",
         ".next",
@@ -45,21 +50,25 @@ await visit();
 const unchanged = [],
   modified = [],
   archived = [],
+  superseded = [],
   absent = [],
   added = [],
   evidence = [],
   assets = [];
 for (const [path, entry] of Object.entries(baseline)) {
-  const copy = "_legacy-backup/v1/" + path;
-  if (moved.has(path)) {
+  const copy = archiveRoot + path;
+  // Stills were replaced in place. Verify both versions and count their
+  // originals once, alongside the other modified files.
+  const replaced = seamless && /^public\/experience\/arrival-(portrait|wide)\.avif$/.test(path);
+  if (replaced || moved.has(path)) {
     if (!paths.has(copy)) absent.push(path);
     else {
       const sha256 = await hash(copy);
       assert.equal(sha256, entry.sha256, "Archive mismatch " + copy);
-      archived.push({ path, to: copy, sha256 });
+      (replaced ? superseded : archived).push({ path, to: copy, sha256 });
       paths.delete(copy);
     }
-    if (!paths.has(path)) continue;
+    if (!replaced && !paths.has(path)) continue;
   }
   if (!paths.has(path)) {
     absent.push(path);
@@ -76,14 +85,12 @@ for (const path of Array.from(paths).sort()) {
   else if (path.startsWith("public/") || path.startsWith("design/")) assets.push(path);
   else added.push(path);
 }
-const [value, archive] = (await readFile(dir + "snapshot.sha256", "utf8")).trim().split(/\s+/);
-assert.equal(archive, "_legacy-backup/pre-v2.tar.gz");
 const snapshot = {
   path: archive,
   sha256: value,
   status: existsSync(archive) ? "verified" : "local original only",
 };
-if (existsSync(archive)) assert.equal(await hash(archive), value);
+if (seamless || existsSync(archive)) assert.equal(await hash(archive), value);
 const counts = {
   baseline: Object.keys(baseline).length,
   unchanged: unchanged.length,
@@ -94,7 +101,18 @@ const counts = {
   evidence: evidence.length,
   missing: absent.length,
 };
-const report = { counts, snapshot, added, assets, modified, archived, evidence, unchanged, absent };
+const report = {
+  counts,
+  snapshot,
+  added,
+  assets,
+  modified,
+  archived,
+  superseded,
+  evidence,
+  unchanged,
+  absent,
+};
 await writeFile(inventory, JSON.stringify(report, null, 2) + "\n");
 console.log(counts, snapshot.status);
 assert.deepEqual(absent, []);

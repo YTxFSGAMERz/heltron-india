@@ -78,7 +78,6 @@ async function measure({ url, build, documentHash }, viewport) {
             Math.abs(s.native - expected) * (document.documentElement.scrollHeight - innerHeight) < 0.6 &&
             s.settled &&
             !s.pending.length &&
-            !s.motor &&
             Math.abs(scrollY - top) < 0.6 &&
             s.appliedOptical === view
           );

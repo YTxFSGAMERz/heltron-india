@@ -7,7 +7,7 @@ import sharp from "sharp";
 import { base, followSystemMotion, launch, nvidia, rendererName, readTrack } from "./browser.mjs";
 
 const viewport = { width: 390, height: 844 };
-const crop = { left: 133, top: 79, width: 129, height: 290 };
+const crop = { left: 122, top: 83, width: 150, height: 331 };
 const runs = [
   ["Studio", [0.446, 0.65]],
   ["All optics", [0.473, 0.503, 0.534, 0.446, 0.65]],
@@ -31,7 +31,7 @@ let reference;
 // pale plate surfaces, blue electrolyte, casing and printed red label
 // separately. Checking only the outer silhouette misses a floating decal.
 function measure(pixels) {
-  const bands = [0, 17, 47, 98, 140, 182, 218, crop.height];
+  const bands = [0, 24, 53, 113, 166, 215, 258, crop.height];
   const areas = [];
   let label = 0;
   let maxDelta = 0;
@@ -47,7 +47,19 @@ function measure(pixels) {
       if (b === 6 && r - g > 60) label++;
       const present = b === 0 ? blue < 28 : b === 5 ? blue - r > 48 && g - r > 40 : r > 65 && g > 64;
       if (present) area++;
-      if (reference) for (let c = i; c < i + 3; c++) difference += Math.abs(pixels[c] - reference[c]);
+      // Count coverage on every pixel. In the three ion paths, compare
+      // static material separately from the animated cyan particles. The
+      // lid, straps, shell and printed label are always compared in full.
+      if (reference) {
+        const particle =
+          b >= 2 &&
+          b <= 5 &&
+          ((blue - r > 45 && g - r > 36 && blue >= g) ||
+            (reference[i + 2] - reference[i] > 45 &&
+              reference[i + 1] - reference[i] > 36 &&
+              reference[i + 2] >= reference[i + 1]));
+        if (!particle) for (let c = i; c < i + 3; c++) difference += Math.abs(pixels[c] - reference[c]);
+      }
     }
     areas.push(area);
     maxDelta = Math.max(maxDelta, difference / (end - start));
@@ -68,8 +80,7 @@ async function visit(sequence) {
     for (;;) {
       await new Promise(requestAnimationFrame);
       const s = window.__heltron();
-      if (s.ready && s.settled && !s.motor && !s.pending.length && Math.abs(s.native - position) < 0.0001)
-        break;
+      if (s.ready && s.settled && !s.pending.length && Math.abs(s.native - position) < 0.0001) break;
       if (performance.now() > limit) throw Error("Unsettled assembly at " + position);
     }
   }
@@ -106,7 +117,8 @@ try {
       assert.equal(status.model, "pulse1600");
       assert.equal(status.dpr, 1);
       assert.equal(status.spread, 1);
-      assert.equal(status.motor, false);
+      // The ion stream is live between the stationary layers.
+      assert.equal(status.motor, true);
       assert.ok(status.drawCalls > 0 && status.drawCalls < 100);
       const png = await page.screenshot();
       const pixels = await sharp(png).extract(crop).removeAlpha().raw().toBuffer();

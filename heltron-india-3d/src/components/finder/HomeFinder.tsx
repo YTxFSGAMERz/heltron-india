@@ -1,19 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  MapPin,
-  Menu,
-  MessageCircle,
-  Recycle,
-  Settings2,
-  Volume2,
-  VolumeX,
-  X,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MapPin, Menu, Recycle, X } from "lucide-react";
 import Link from "next/link";
 import { brand, whatsappLink } from "@/config/brand.config";
 import { formatRuntime } from "@/lib/power";
@@ -38,17 +25,12 @@ import {
   type SceneState,
 } from "./journey";
 import { isDownlight, type CeilingLed } from "./fixtures";
-import {
-  readQuality,
-  chooseQuality,
-  readMotion,
-  chooseMotion,
-  type GraphicsQuality,
-  type MotionMode,
-} from "./graphicsQuality";
-import { RoomSound } from "./sound";
+import { automaticQuality } from "./graphicsQuality";
+import { eras, pedestal } from "./checkpoints";
+import { ShotFilm } from "./ShotFilm";
 import { useStage } from "./useStage";
-import { withV2Version } from "./stage/v2Preloader";
+import Arrival from "./Arrival";
+import { FrameView, type Angle } from "./FrameView";
 import { SectionStill } from "./SectionStill";
 import { Lab, Runtime, Studio } from "./Studio";
 import RoomPlanner, { deviceIcon } from "./RoomPlanner";
@@ -87,19 +69,6 @@ const stills = [
   ["smart_lifepo4", "The four-cell lithium concept pack"],
   ["lounge", "The lit lounge"],
 ] as const;
-const stages = ["garden", "lounge", "threshold", "pulse1600", "pulse1600-separated", "auto_smf", "lounge"];
-// Match the object-fit:cover crop before the first live frame.
-function posterDoor(picture: HTMLElement, x: number, y: number) {
-  const image = picture.querySelector("img");
-  if (!image?.naturalWidth) return false;
-  const rect = image.getBoundingClientRect();
-  const scale = Math.max(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
-  const u = (x - rect.left - rect.width / 2) / (image.naturalWidth * scale) + 0.5;
-  const v = (y - rect.top - rect.height / 2) / (image.naturalHeight * scale) + 0.5;
-  return image.naturalWidth < image.naturalHeight
-    ? u > 0.65 && u < 0.778 && v > 0.44 && v < 0.644
-    : u > 0.65 && u < 0.778 && v > 0.412 && v < 0.702;
-}
 function jump(id: string, reduced: boolean) {
   document.getElementById(id)?.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
 }
@@ -116,7 +85,6 @@ function Overline({ children }: { children: ReactNode }) {
 export default function HomeFinder({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null),
     mount = useRef<HTMLDivElement>(null);
-  const audio = useRef<RoomSound | null>(null);
   const [options, setOptions] = useState<Settings>(visualDefaults);
   const [energy, setEnergy] = useState(initialEnergy);
   // Start each visit powered. Switching off never erases the appliance plan
@@ -124,17 +92,12 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
   const [inverterOn, setInverterOn] = useState(true);
   const output = inverterOn ? energy.supply : "off";
   const [hydrated, setHydrated] = useState(false);
-  const [motion, setMotion] = useState<MotionMode>("animated");
-  const [systemReduced, setSystemReduced] = useState(false);
-  const reduced = motion === "still" || (motion === "system" && systemReduced);
+  const [reduced, setReduced] = useState(false);
+  const [angle, setAngle] = useState<Angle>("front");
   const [orbit, setOrbit] = useState(false);
-  const [sound, setSound] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState("");
-  const [loadPct, setLoadPct] = useState(0);
-  const [loadLabel, setLoadLabel] = useState("Loading 3D experience…");
   const [menu, setMenu] = useState(false);
-  const settingsDialog = useRef<HTMLDialogElement>(null);
   const specifications = useRef<HTMLDetailsElement>(null);
   // Lock to a native CSS pixel, independently of camera progress or easing.
   const manualAt = useRef<number | null>(null);
@@ -160,17 +123,12 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
   }
   function outage(replay = false) {
     if (!match.watts || output !== (replay ? "battery" : "mains")) return;
-    if (!reduced) audio.current?.blackout();
-    setEnergy((old) => {
-      const off = changeSupply(old, replay ? "replay" : "test");
-      return reduced ? changeSupply(off, "restore") : off;
-    });
+    setEnergy((old) => changeSupply(old, replay ? "replay" : "test"));
   }
   function toggleInverter() {
     // Commit the backup source if a visitor switches off mid-transfer.
     // This cancels the delayed relay without re-energizing the output.
     if (output === "blackout") setEnergy((old) => changeSupply(old, "restore"));
-    if (!inverterOn) audio.current?.relay();
     setInverterOn((on) => !on);
   }
   function enter() {
@@ -178,7 +136,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
     jump("builder", reduced);
   }
   function select(device: Device) {
-    audio.current?.tick();
     switch (device) {
       case "door":
         enter();
@@ -202,36 +159,31 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
   const { active, phase, arrived, handle, mapReady, sectionPosition } = useStage(root, mount, state, {
     select,
     inspect,
+    closeInspection: () => {
+      patch({ focus: null, spread: null });
+      handle.current?.reset();
+    },
     view: (mode) => setOptions((old) => ({ ...old, optical: mode, straightCut: false, slice: null })),
     ready: (v) => {
       setReady(v);
-      if (v) {
-        setLoadPct(100);
-        setFailed("");
-      }
+      if (v) setFailed("");
     },
     fail: (message) => {
       setFailed(message);
       setReady(false);
-    },
-    progress: (ratio, label) => {
-      setLoadPct(Math.round(ratio * 100));
-      setLoadLabel(label);
     },
     editing: setOrbit,
   });
   useEffect(() => {
     try {
       setEnergy(readEnergy(localStorage.getItem(energyStorageKey) ?? localStorage.getItem(legacyEnergyKey)));
-      setOptions((o) => ({ ...o, quality: readQuality() }));
     } catch {
       /* The planner works without storage. */
     }
+    setOptions((o) => ({ ...o, quality: automaticQuality(navigator) }));
     setHydrated(true);
-    audio.current = new RoomSound();
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    setMotion(readMotion());
-    const update = () => setSystemReduced(media.matches);
+    const update = () => setReduced(media.matches);
     update();
     media.addEventListener("change", update);
     const resume = () => {
@@ -293,7 +245,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
       window.removeEventListener("keydown", escape);
       window.removeEventListener("scroll", scroll);
       media.removeEventListener("change", update);
-      audio.current?.close();
     };
   }, [handle]);
   useEffect(() => {
@@ -304,17 +255,14 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
   }, [energy, hydrated]);
   useEffect(() => {
     if (energy.supply !== "blackout") return;
-    const id = window.setTimeout(
-      () => {
-        audio.current?.relay();
-        setEnergy((old) => changeSupply(old, "restore"));
-      },
-      reduced ? 0 : 400,
-    );
+    const id = window.setTimeout(() => {
+      setEnergy((old) => changeSupply(old, "restore"));
+    }, 400);
     return () => clearTimeout(id);
-  }, [energy.supply, reduced]);
+  }, [energy.supply]);
   useEffect(() => {
     setMenu(false);
+    setAngle("front");
     if (active !== 4) manualAt.current = null;
     if (active !== 4)
       setOptions((o) =>
@@ -327,34 +275,21 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
 
   const study = options.edition !== "catalog";
   const showingSection = active === 3 && state.optical === "Cutaway";
-  const post =
-    active === 5
-      ? ["pulse1600", "pulse1600-separated", "auto_smf", "smart_lifepo4"][phase]
-      : active === 3 && !study
-        ? (match.model ?? "pulse1600")
-        : active === 2 && arrived
-          ? (match.model ?? "pulse1600")
-          : stages[active];
+  const model = study && (active === 3 || active === 4) ? "pulse1600" : (match.model ?? "pulse1600");
   const enabled = appliances.filter((a) => energy.quantities[a.id]);
   const selected = appliances.find((a) => a.id === energy.follow)!;
   const settings = { state, patch, handle, orbit };
   const location = brand.showroom;
   const area = location ? location.latitude + "," + location.longitude : brand.area;
   const mapURL = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(area);
-  const showQuality = (value: GraphicsQuality) => {
-    chooseQuality(value);
-    patch({ quality: value });
-  };
-  const clickTone = (target: EventTarget) => {
-    if (target instanceof Element && target.closest("button:not([data-sound],.n-lens), a"))
-      audio.current?.tick();
-  };
   const chapters = [
     <div className="n-opening" key="garden">
       <Overline>Heltron home power</Overline>
       <h1>
-        After
-        <br /> dusk<em>.</em>
+        After <br />
+        <span>
+          dusk<em>.</em>
+        </span>
       </h1>
       <p>When the power goes out, what should stay on in your home?</p>
       <noscript>
@@ -379,8 +314,7 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
     />,
     <div className="n-current" key="current">
       <Overline>
-        03 / 07 &nbsp;{" "}
-        {arrived || !inverterOn || !match.watts || reduced ? "The connection" : "Scroll along the wire ↓"}
+        03 / 07 &nbsp; {arrived || !inverterOn || !match.watts ? "The connection" : "Scroll along the wire ↓"}
       </Overline>
       <h2 aria-live={active === 2 ? "polite" : undefined}>
         {!inverterOn ? "Inverter off" : arrived ? "Your power source" : "Follow the current"}
@@ -474,7 +408,7 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
         </>
       )}
     </div>,
-    <Studio key="studio" {...settings} fallback={!!failed} />,
+    <Studio key="studio" {...settings} fallback={!!failed} angle={angle} setAngle={setAngle} />,
     <Lab key="anatomy" {...settings} inspect={inspect} />,
     <div className="n-history" key="legacy">
       <Overline>06 / 07 &nbsp; Technologies</Overline>
@@ -535,7 +469,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
                 aria-pressed={options.coverOpen}
                 tabIndex={phase === 2 ? 0 : -1}
                 onClick={() => {
-                  audio.current?.tick();
                   handle.current?.reset();
                   patch({ coverOpen: !options.coverOpen });
                 }}
@@ -573,7 +506,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
                 tabIndex={phase === 3 ? 0 : -1}
                 aria-pressed={options.boardView}
                 onClick={() => {
-                  audio.current?.tick();
                   handle.current?.reset();
                   patch({ boardView: !options.boardView });
                 }}
@@ -669,7 +601,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
       data-failed={!!failed}
       data-orbit={orbit}
       data-edition={options.edition}
-      onClick={(e) => clickTone(e.target)}
     >
       <a className="n-skip" href="#builder">
         Skip to backup setup
@@ -692,7 +623,13 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
               ),
             )}
           </nav>
-          <a className="n-talk" href={whatsappLink(match.message)} target="_blank" rel="noreferrer">
+          <a
+            className="n-talk"
+            data-quote
+            href={whatsappLink(match.message)}
+            target="_blank"
+            rel="noreferrer"
+          >
             Talk to Heltron <ArrowUpRight size={16} />
           </a>
           <button
@@ -709,147 +646,41 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
           className="n-art"
           data-art
           role="group"
-          aria-label={acts[active].name + (failed && !showingSection ? " still view" : " interactive view")}
+          aria-label={acts[active].name + (failed ? " frame view" : " interactive view")}
         >
           <div className="n-mount" ref={mount} />
           {(!ready || failed) && showingSection && (
-            <SectionStill
-              model={post}
+            <SectionStill model={model} position={sectionPosition} fallback={!!failed} manual={state.slice} />
+          )}
+          {active === 0 && (
+            <Arrival position={sectionPosition} ready={ready} reduced={reduced} enter={enter} />
+          )}
+          {!ready && active > 0 && !showingSection && (
+            <FrameView
+              state={state}
+              active={active}
+              phase={phase}
+              model={model}
               position={sectionPosition}
-              fallback={!!failed}
-              manual={state.slice}
-              reduced={reduced}
+              angle={angle}
+              select={select}
+              inspect={inspect}
             />
           )}
-          {(!ready || failed) && !showingSection && (
-            <picture
-              className="n-poster"
-              data-poster={post}
-              onClick={
-                post === "garden"
-                  ? (event) => {
-                      if (posterDoor(event.currentTarget, event.clientX, event.clientY)) select("door");
-                    }
-                  : undefined
-              }
-              onPointerMove={
-                post === "garden"
-                  ? (event) => {
-                      event.currentTarget.style.cursor = posterDoor(
-                        event.currentTarget,
-                        event.clientX,
-                        event.clientY,
-                      )
-                        ? "pointer"
-                        : "";
-                    }
-                  : undefined
-              }
-            >
-              {post === "garden" && (
-                <>
-                  <source
-                    media="(max-width: 760px)"
-                    srcSet={withV2Version("/experience/arrival-portrait.avif")}
-                    type="image/avif"
-                  />
-                  <source srcSet={withV2Version("/experience/arrival-wide.avif")} type="image/avif" />
-                </>
-              )}
-              <img
-                src={withV2Version("/experience/" + post + ".webp")}
-                width={1320}
-                height={825}
-                alt={
-                  post === "garden"
-                    ? "A timber and glass home at dusk"
-                    : "Heltron " + acts[active].name + " study"
-                }
-                fetchPriority="high"
-              />
-            </picture>
-          )}
-          {(!ready && !failed) && (
-            <div className="n-preload" role="status" aria-live="polite" aria-label={loadLabel}>
-              <div>
-                <span>{loadLabel}</span>
-                <strong>{loadPct}%</strong>
-              </div>
-              <i><b style={{ width: `${Math.max(4, loadPct)}%` }} /></i>
-            </div>
+          {!ready && (failed || active === 0) && !showingSection && (
+            <ShotFilm
+              state={state}
+              model={model}
+              active={active}
+              phase={phase}
+              angle={angle}
+              position={sectionPosition}
+            />
           )}
         </div>
         <a href="#builder" className="n-hint" hidden={active !== 0}>
           <ArrowDown size={15} /> Scroll to explore
         </a>
-        {failed && (
-          <div className="n-lite" role="status">
-            {showingSection ? "Frame view · Drag the slider" : "Still views · Planner available"}
-          </div>
-        )}
-        <footer className="n-controls">
-          <div className="n-utility">
-            <button
-              data-sound
-              aria-label={sound ? "Sound on, mute sound" : "Sound off, enable sound"}
-              aria-pressed={sound}
-              onClick={() => setSound(audio.current?.enable(!sound) ?? false)}
-            >
-              {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
-              <span>Sound {sound ? "on" : "off"}</span>
-            </button>
-            <button
-              aria-label="Display settings"
-              className="n-settings"
-              onClick={() => settingsDialog.current?.showModal()}
-            >
-              <Settings2 size={18} />
-            </button>
-            {active > 0 && active < 6 && (
-              <div className="n-status" role="status">
-                <i />
-                {output === "off"
-                  ? "Off"
-                  : output === "mains"
-                    ? "Grid"
-                    : output === "blackout"
-                      ? "Grid off"
-                      : "Backup"}{" "}
-                <span />
-                {isPowered(output) ? match.watts : 0} W
-              </div>
-            )}
-          </div>
-          <nav className="n-chapters" aria-label="Experience chapters">
-            {acts.map((a, i) => (
-              <a
-                href={"#" + a.id}
-                key={a.name}
-                aria-current={active === i ? "step" : undefined}
-                aria-label={"0" + (i + 1) + " " + a.name}
-              >
-                <span>0{i + 1}</span> <strong>{a.name}</strong>
-              </a>
-            ))}
-          </nav>
-          <a
-            className="n-quote"
-            aria-label="Get exact quote on WhatsApp"
-            data-quote
-            href={whatsappLink(match.message)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={18} />
-            <span>
-              Get exact quote <span>on WhatsApp</span>
-            </span>
-            <ArrowUpRight size={16} />
-          </a>
-          <div className="n-progress">
-            <i />
-          </div>
-        </footer>
       </div>
       <main>
         {acts.map((a, i) => (
@@ -888,14 +719,11 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
           </section>
         ))}
         {[
-          ["working-cell", 0.663],
+          ["working-cell", acts[4].stop],
           ["inverter", 0.355],
-          ["pedestal", 0.393],
+          ["pedestal", pedestal],
           ...optical.map((mode) => ["view-" + mode, studioStops[mode]]),
-          ["era-0", 0.742],
-          ["era-1", 0.74 + 0.14 / 3],
-          ["era-2", 0.74 + 0.28 / 3],
-          ["era-3", 0.8795],
+          ...eras.map((at, i) => ["era-" + i, at]),
         ].map(([id, p]) => (
           <i
             id={String(id)}
@@ -905,58 +733,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
           />
         ))}
       </main>
-      <dialog ref={settingsDialog} className="n-dialog" aria-labelledby="display-title">
-        <button
-          className="n-close"
-          aria-label="Close settings"
-          onClick={() => settingsDialog.current?.close()}
-        >
-          <X />
-        </button>
-        <h2 id="display-title">Display settings</h2>
-        <h3>Motion</h3>
-        <div className="n-switches" role="group" aria-label="Motion">
-          {(["animated", "system", "still"] as const).map((mode, i) => (
-            <button
-              key={mode}
-              aria-pressed={motion === mode}
-              onClick={() => {
-                setMotion(mode);
-                chooseMotion(mode);
-              }}
-            >
-              {["Animated", "System", "Still"][i]}
-            </button>
-          ))}
-        </div>
-        <p className="n-note" aria-live="polite">
-          {motion === "animated"
-            ? "Camera movement stays on even if your device limits motion."
-            : motion === "still"
-              ? "Views change instantly. All controls stay available."
-              : systemReduced
-                ? "Your device has reduced motion on. Views change instantly."
-                : "Motion follows your device. Animations are on."}
-        </p>
-        <h3>Graphics quality</h3>
-        <div className="n-switches" role="group" aria-label="Graphics quality">
-          {(["auto", "high", "efficient"] as const).map((mode, i) => (
-            <button key={mode} aria-pressed={options.quality === mode} onClick={() => showQuality(mode)}>
-              {["Automatic", "High", "Efficient"][i]}
-            </button>
-          ))}
-        </div>
-        <p className="n-note">
-          {options.quality === "auto"
-            ? "Automatic keeps detail high and adjusts if frames slow down."
-            : options.quality === "high"
-              ? "High keeps fine detail sharp during movement and uses more power."
-              : "Efficient draws fewer pixels to save power. All controls stay available."}
-        </p>
-        <Link href="/products" prefetch={false} className="n-textlink">
-          Skip to products <ArrowUpRight size={14} />
-        </Link>
-      </dialog>
       <noscript>
         <link rel="stylesheet" href="/experience/static.css" />
       </noscript>

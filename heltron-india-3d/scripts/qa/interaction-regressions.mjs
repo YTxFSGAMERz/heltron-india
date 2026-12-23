@@ -22,7 +22,7 @@ async function beforeLoad(browser, width, height) {
   observe(page);
   const rec = { width, height };
   const blocked = Promise.withResolvers();
-  await page.route("**/models/dusk_home_stage.glb", async (route) => {
+  await page.route(/\/models\/dusk_home_stage\.glb(?:\?.*)?$/, async (route) => {
     await blocked.promise;
     await route.continue();
   });
@@ -144,7 +144,7 @@ async function reducedResize(browser) {
   const samples = [];
   try {
     await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/?audit=1&software=webgl");
     await goTo(page, 0.5);
     for (let i = 0; i < 4; i++) {
       await page.getByRole("button", { name: "Cutaway", exact: true }).click();

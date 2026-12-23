@@ -49,7 +49,7 @@ try {
       if (r.status() >= 400) report.errors.push([profile, r.status(), r.url()]);
     });
     await page.addInitScript(startVitals);
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/?audit=1&software=webgl");
     const shots = [],
       attempt = { width, height, shots, route: [], cut: {}, rail: [] };
     report.profiles.push(attempt);

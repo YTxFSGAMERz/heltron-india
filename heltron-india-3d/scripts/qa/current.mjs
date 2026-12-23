@@ -81,6 +81,7 @@ async function wheel(page, record) {
           y: scrollY,
           p: s.p,
           native: s.native,
+          planner: s.native < 0.28,
           eye: s.camera,
           frame: s.frames,
           top: rect.y,
@@ -91,11 +92,9 @@ async function wheel(page, record) {
     window.sampling = requestAnimationFrame(sample);
     return scrollY;
   });
-  for (let i = 0; i < 27; i++) {
-    await page.mouse.wheel(0, 72);
-    await page.waitForTimeout(110);
-  }
-  await page.waitForFunction((y) => Math.abs(scrollY - y) <= 1, start + 27 * 72);
+  const track = await readTrack(page);
+  await page.mouse.wheel(0, 1);
+  await page.waitForFunction((y) => Math.abs(scrollY - y) <= 1, track.at(0.3));
   await settle(page);
   const frames = await page.evaluate(() => {
     cancelAnimationFrame(window.sampling);
@@ -107,7 +106,8 @@ async function wheel(page, record) {
     last = room.at(-1);
   const travel = delta(first.eye, last.eye);
   const intervals = room.slice(1).map((s, i) => s.t - room[i].t);
-  const rowTops = room.map((s) => s.top);
+  const rowTops = room.filter((s) => s.planner).map((s) => s.top);
+  assert.ok(rowTops.length > 1);
   const drift = Math.max(...rowTops) - Math.min(...rowTops);
   const samples = [];
   let anchor = first;
@@ -119,7 +119,7 @@ async function wheel(page, record) {
   const details = (record.wheel = {
     durationMs: +(last.t - first.t).toFixed(1),
     pixels: last.y - first.y,
-    inputPixels: 27 * 72,
+    inputPixels: 1,
     nativePixels: frames.at(-1).y - start,
     metres: +travel.toFixed(4),
     maxFrameMs: +Math.max(...intervals).toFixed(1),
@@ -129,7 +129,7 @@ async function wheel(page, record) {
   console.log("Room", details);
   assert.ok(travel > 0.52 && samples.length >= 4 && samples.every((n) => n > 0.065));
   assert.ok(drift < 0.5 && frames.every((f) => f.ready));
-  assert.equal(details.nativePixels, details.inputPixels);
+  assert.equal(details.nativePixels, track.at(0.3) - start);
   await writeFile(out + "/wheel.json", JSON.stringify(frames, null, 2) + "\n");
 }
 
@@ -140,7 +140,7 @@ async function run(name, width, height, dpr, touch, still) {
     deviceScaleFactor: dpr,
     isMobile: touch,
     hasTouch: touch,
-    reducedMotion: "reduce",
+    reducedMotion: still ? "reduce" : "no-preference",
   });
   page.setDefaultTimeout(software ? 100000 : 26000);
   const record = (report.profiles[name] = {
@@ -169,7 +169,9 @@ async function run(name, width, height, dpr, touch, still) {
   if (still) await page.addInitScript(followSystemMotion);
   const press = (el) => (touch ? el.tap() : el.click());
   const btn = (label) => page.getByRole("button", { name: label, exact: true });
-  const watts = () => page.locator("[data-watts]").innerText();
+  // The planner remains in HTML but its offscreen layout is deferred.
+  // Check its actual value even while following a wire in the next chapter.
+  const watts = () => page.locator("[data-watts]").textContent();
   const href = () => page.locator("[data-planner-quote]").getAttribute("href");
   const message = async () => {
     const url = new URL(await href());
@@ -205,7 +207,7 @@ async function run(name, width, height, dpr, touch, still) {
     return frame;
   };
   try {
-    await page.goto(base + "/?audit=1#builder");
+    await page.goto(base + "/?audit=1&software=webgl#builder");
     await goTo(page, 0.178);
     record.renderer = await rendererName(page);
     if (nvidia) console.log(name, record.renderer);
@@ -297,14 +299,18 @@ async function run(name, width, height, dpr, touch, still) {
       const wire = await measureWire(page);
       assert.ok(wire.pixels >= 20, id);
       await shot("04-" + id, "Ceiling light " + id.split("-").at(-1));
-      const { camera: ledCamera, geometry } = await read(page);
+      const { camera: ledCamera, geometry, circuitGeometry, glowGeometry } = await read(page);
+      assert.ok(Number.isInteger(circuitGeometry));
+      assert.equal(circuitGeometry, glowGeometry, "Two buffers for one wire");
       assert.ok(record.picks.every((other) => delta(other.camera, ledCamera) > 0.12));
-      record.picks.push({ id, camera: ledCamera, wire, geometries: geometry });
+      record.picks.push({ id, camera: ledCamera, wire, geometries: geometry, circuitGeometry });
     }
     // All lights share the same load. Rebinding the live route must not
     // allocate another WebGL geometry for every fitting.
     const lightGeometry = record.picks.filter((p) => p.id.startsWith("ceiling-led-"));
-    assert.equal(new Set(lightGeometry.map((p) => p.geometries)).size, 1, "Extra geometry per light");
+    // A moving camera can expose a previously culled furnishing. Test the
+    // identity of the actual trace mesh independently of other room draws.
+    assert.equal(new Set(lightGeometry.map((p) => p.circuitGeometry)).size, 1, "Extra geometry per light");
     await goTo(page, 0.178);
     await pressObject(page, "led-bulb-9w", touch);
     await settle(page, 0.3);
@@ -390,14 +396,13 @@ async function run(name, width, height, dpr, touch, still) {
     await shot("06-inverter", "Inverter · " + (await watts()));
     let size = null,
       tabTop = null;
-    const track = await readTrack(page);
     const modesForward = async (sequence, reverse) => {
       for (const [mode, fraction] of sequence) {
         if (touch || still) await goTo(page, fraction);
         else {
-          const dist = track.at(fraction) - (await page.evaluate(() => scrollY));
+          // A nudge should reach the next mode, without precomputing its distance.
           await page.mouse.move(width * 0.81, height * 0.36);
-          await page.mouse.wheel(0, dist);
+          await page.mouse.wheel(0, reverse ? -1 : 1);
           await settle(page, fraction);
         }
         const s = await tabState(mode);

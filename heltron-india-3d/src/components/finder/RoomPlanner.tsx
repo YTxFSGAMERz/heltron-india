@@ -127,7 +127,7 @@ export default function RoomPlanner({
           );
         })}
       </div>
-      <div className="n-setting">
+      <div className="n-setting n-paired">
         <span>Fan</span>
         <div className="n-switches" role="group" aria-label="Fan technology">
           <button aria-pressed={e.fan === "standard"} onClick={() => set({ ...e, fan: "standard" })}>
@@ -138,7 +138,7 @@ export default function RoomPlanner({
           </button>
         </div>
       </div>
-      <div className="n-setting">
+      <div className="n-setting n-paired">
         <span>Backup</span>
         <div className="n-switches" role="group" aria-label="Backup duration">
           {[...new Set([1, 4, 10, e.hours])]

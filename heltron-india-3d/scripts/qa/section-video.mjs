@@ -78,15 +78,14 @@ try {
       const track = await readTrack(page);
       const visit = async (p) => page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), track.at(p));
       await visit(0.491);
-      await wait(still ? 50 : 28);
+      await wait(28);
       const low = await frame("low");
-      if (still) assert.equal(low.full, first.full);
-      else assert.notEqual(low.full, first.full);
+      assert.notEqual(low.full, first.full);
       await visit(0.515);
-      await wait(still ? 50 : 72);
+      await wait(72);
       const high = await frame("high");
       assert.equal(low.top, high.top);
-      if (!still) assert.notEqual(high.full, low.full);
+      assert.notEqual(high.full, low.full);
       await visit(0.503);
       await wait(50);
       assert.deepEqual(await frame("back"), first);
@@ -116,7 +115,11 @@ try {
         await wait(97);
       }
       await visit(0.446);
-      await page.waitForFunction(() => !document.querySelector(".n-art video"));
+      await page.waitForFunction(
+        () =>
+          !document.querySelector(".n-section-still video") &&
+          !!document.querySelector('.n-shot-film[data-take$="-front"] video[data-show]'),
+      );
       assert.ok(files.size >= 2 && [...files].every((path) => /\.(mp4|webp)$/.test(path)));
       report.profiles.push({ name, width, height, still, files: [...files], seek, returnedIdentical: true });
       console.log(name, seek);
