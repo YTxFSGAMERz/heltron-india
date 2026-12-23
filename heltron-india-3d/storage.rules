@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads, scan decisions and downloads are mediated by server identities.
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

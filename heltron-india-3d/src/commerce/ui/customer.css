@@ -1,0 +1,193 @@
+/* Forms, editorial and customer history */
+.ht-order .ht-pair {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.ht-order blockquote {
+  border-left: 3px solid var(--red);
+  background: var(--paper);
+  color: #333;
+  font-size: 0.93rem;
+  padding: 16px 20px;
+}
+.ht-order .ht-pair h2 {
+  font-size: 1.6rem;
+}
+.ht .ht-timeline {
+  padding-left: 8px;
+}
+.ht-timeline li {
+  position: relative;
+  padding: 0 0 22px 24px;
+  border-left: 1px solid #bcbcbc;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.ht-timeline li::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: white;
+  border: 2px solid #555;
+  display: block;
+  position: absolute;
+  top: 6px;
+  left: -6px;
+  border-radius: 50%;
+}
+.ht-timeline li:first-child::before {
+  background: var(--red);
+  border-color: var(--red);
+}
+.ht-timeline small {
+  display: block;
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.ht-offer p {
+  margin: 12px 0;
+  font-size: 0.91rem;
+}
+.ht-offer small {
+  color: var(--dim);
+}
+.ht .ht-help summary,
+.ht-order details summary {
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+}
+.ht-help summary::after,
+.ht-order details summary::after {
+  content: "+";
+  float: right;
+}
+.ht-help[open] summary::after,
+.ht-order details[open] summary::after {
+  content: "−";
+}
+@media (max-width: 800px) {
+  .ht-order .ht-pair {
+    grid-template-columns: 1fr;
+  }
+  .ht-order .ht-summary {
+    grid-row: 1;
+  }
+}
+.ht-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  min-height: 540px;
+  background: var(--paper);
+  border-radius: 22px;
+}
+.ht-auth-lead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  gap: 36px;
+  color: white;
+  background: var(--red);
+  padding: clamp(28px, 4.5vw, 64px);
+}
+.ht-auth-lead::after {
+  content: "";
+  position: absolute;
+  right: -24%;
+  bottom: -41%;
+  width: 130%;
+  aspect-ratio: 1.8;
+  transform: rotate(-16deg);
+  border-top: 10px solid white;
+  border-radius: 50%;
+  z-index: -1;
+}
+.ht-auth-lead .ht-display {
+  font-size: clamp(2.7rem, 5vw, 4.6rem);
+  margin: 20px 0;
+}
+.ht-auth-lead .ht-mark::before,
+.ht-auth-lead .ht-eyebrow i {
+  background: white;
+}
+.ht-auth-lead p {
+  max-width: 420px;
+}
+.ht-auth-lead .ht-link:hover {
+  color: white;
+}
+.ht-auth-form {
+  align-self: center;
+  width: min(100%, 480px);
+  margin: auto;
+  padding: clamp(24px, 4vw, 44px);
+}
+.ht-staff-login {
+  max-width: 1040px;
+  min-height: min(600px, 82vh);
+  margin: 6vh auto;
+  border: 1px solid var(--line);
+}
+.ht-staff-login .ht-auth-lead {
+  background: #101010;
+}
+.ht-staff-login .ht-auth-lead::after {
+  border-color: var(--red);
+  bottom: -37%;
+  border-width: 25px;
+}
+.ht-staff-login .ht-auth-lead > div {
+  margin-bottom: 60px;
+}
+.ht .ht-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.ht-tabs a,
+.ht-tabs button {
+  padding: 11px 0 15px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ht-tabs [aria-current="page"],
+.ht-tabs [aria-pressed="true"] {
+  box-shadow: 0 3px 0 var(--red);
+  color: var(--red);
+}
+.ht-account-rows h3 {
+  margin: 8px 0;
+}
+.ht-account-rows code {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .ht-auth {
+    grid-template-columns: 1fr;
+  }
+  .ht-staff-login {
+    margin: 12px;
+  }
+  .ht-staff-login .ht-auth-lead > div {
+    margin: 0;
+  }
+  .ht-auth-lead {
+    gap: 12px;
+  }
+  .ht-auth-lead::after {
+    display: none;
+  }
+  .ht .ht-tabs {
+    gap: 8px 17px;
+  }
+  .ht-tabs a,
+  .ht-tabs button {
+    font-size: 0.78rem;
+  }
+}

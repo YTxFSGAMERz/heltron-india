@@ -1,0 +1,132 @@
+# Heltron storefront and operations
+
+The implementation lives in the nested Next.js app. The [approved blueprint](https://chatgpt.com/space/page_000d0746d60c81918b5717f191da1176) contains the route map, business decisions and release criteria. Use this guide for the new commerce API in place of historical Firebase client-write instructions.
+
+## Local verification on 23 December 2026
+
+The review server for this session uses [port 3219](http://127.0.0.1:3219/products) and [staff access](http://127.0.0.1:3219/admin). The separate demo command below defaults to 3217. Both depend on local emulators. Use one set of emulators at a time.
+
+| Check | Result |
+| --- | --- |
+| Clean install, Next.js production build, TypeScript, commerce ESLint, domain tests, nine commerce tests and asset inspection | Passed |
+| Route inventory and search | 59 public and signed-out paths, 49 linked assets and destinations, 36 public URLs, 15 social images and 21 private pages verified |
+| Responsive and automated accessibility checks | Chrome passed 145 layouts across five widths. A focused rerun passed 20 layouts after reserving loading space. Firefox passed 58 layouts. Enlarged text passed 116 layout checks. |
+| Purchase | Chrome, Firefox and WebKit completed the retry, callback, revised offer, approval and revocation exercise. Chrome also passed 30 signed-in staff and account views and 14 intake forms. |
+| Data | Direct access denied by Firestore and Storage rules. Emulator tests passed for claims, reservations, adjustments, concurrent approvals, payment reconciliation, returns, publications, private files and a ten-row synthetic recovery exercise. |
+| Storefront lab | Ten local samples across product list, detail, checkout, account and admin had no WebGL canvas or scene downloads. Largest recorded layout shift was 0.011. |
+| Homepage | Same-canvas return, accessibility, fallback layout, direct controls, power switch, current, cold scroll, hardware return on Radeon 660M and SwiftShader motion checks passed. 351 protected files matched the original hashes. |
+| Lighthouse on the homepage | First run under concurrent test load exceeded desktop blocking time and mobile paint budgets. The isolated production rerun passed all budgets, with 100 in each category for both lab profiles. Desktop LCP was 467 ms and mobile LCP was 1,357 ms. |
+
+The [local gallery](../artifacts/commerce/index.html) and [test evidence](../artifacts/commerce/verified/) are ignored workstation outputs. Tests used synthetic records and browser emulation. They do not replace physical phone, assistive technology, second GPU, production identity, malware scanning, messaging, live recovery or business sign-off checks.
+
+## Review locally
+
+Use Node 24.12, Java 21, the Firebase CLI and Google Chrome. From a clean copy of this directory, with ports 3217, 8085, 9099 and 9199 available, run
+
+```sh
+npm ci
+npm run demo:commerce
+```
+
+The demo starts Auth, Firestore and Storage for `demo-heltron-nexus`. It has no live records. Closing the emulators discards their state. The demo credentials work only there. Use the loopback address exactly as shown for cookies.
+
+- [Products](http://127.0.0.1:3217/products) has search, filters and comparison. [Quick order](http://127.0.0.1:3217/shop) is the list for known model numbers.
+- [Load calculator](http://127.0.0.1:3217/load-calculator) reads saved room plans. The calculator keeps edits separate from the 3D room.
+- [Customer account](http://127.0.0.1:3217/account) uses an Indian mobile number. For local testing use 9000003219. Press Send code, then run `node scripts/commerce/demo-code.mjs` in the nested app to retrieve the current code from the local emulator. [Track](http://127.0.0.1:3217/track) opens a single private order. A reference alone grants no access.
+- [Staff](http://127.0.0.1:3217/admin) starts in Daily operations. Use `owner@heltron.example` with `local-demo-only-3217`. Substitute sales, inventory, finance, dispatch, service, partners, enquiries, recruitment, editor, publisher or reports for owner to check access boundaries. Never provision these identities in a real project.
+- The storefront uses the existing public contact number. Opening WhatsApp prepares a message to a real number. Use the callback path for exercises. The automated tests restrict traffic to loopback.
+
+### Review a revised offer
+
+1. Select the 150 Ah tall tubular battery and request one exchange. The ₹11,999 estimate becomes ₹9,999 with the provisional credit. Save the request, reload it and request a callback.
+2. Open the task in a separate staff browser, claim it and record contact and inspection. Prepare a revised offer with ₹1,500 exchange credit, no additional charge and a future expiry. Check the location, available stock, delivery scope and ₹10,499 total before confirming.
+3. Reopen the order in the original browser or issue a private link after checking ownership. A replacement link invalidates the previous guest session. Opening the link does not approve a change. The customer can accept the displayed revision or question it. Sales can record a matching WhatsApp response with evidence. A disputed revision needs review.
+4. Inventory reserves complete sets manually. A due time requests review. Release, extend or dispatch explicitly. Finance verifies receipts separately from delivery and cash collection. Online methods remain disabled. No payment gateway, automated WhatsApp, email delivery or real SMS was exercised.
+5. Use Service for registrations and claims, Enquiries for contact work, Recruitment for applications and Content or Catalogue to preview, publish or restore a revision. Review changes with a separate publisher. Use Reports for aggregate reconciliation and Settings to audit changes.
+
+## Verification
+
+For a clean build in a separate checkout with no live environment file, run the following checks before starting the demo. The rules command starts and stops its own emulators.
+
+```sh
+npm run lint
+npm run lint:commerce
+npm run test:domain
+npm run test:commerce
+npm run test:rules
+npm run assets:inspect
+npm run build
+```
+
+With the demo running, open a second terminal here and run `npm run verify:commerce`. It requires the demo-only health response, loads deny rules, checks the rendered pages, exercises the five legacy APIs and new workflows, rehearses a synthetic restore and runs Chrome journeys and axe. It creates synthetic test records. Use a disposable empty project. The default sweep can take several minutes. For the production-mode equivalent replace the dev command in the emulator invocation with `npm start -- --hostname 127.0.0.1 --port 3217` after building. The required local variables are exported in `scripts/commerce/emulator.mjs`. Keep the build and runtime project IDs aligned.
+
+For Firefox or WebKit install the matching Playwright browsers and set `HELTRON_ENGINE=firefox` or `HELTRON_ENGINE=webkit`. The tests use the same loopback origin. For focused checks run `HELTRON_URL=http://127.0.0.1:3217 npm run qa:pages -- --zoom` or `npm run verify:commerce` with `HELTRON_WIDTHS=390,1440`. Run the homepage checks from AGENTS.md separately against a production server with HELTRON_URL set. Automated checks cannot certify WCAG conformance or physical device performance.
+
+## Fast2SMS delivery
+
+The account form uses Heltron's own phone challenge. The server submits one ten-digit Indian number and the generated six digits to the [Fast2SMS DLT SMS endpoint](https://docs.fast2sms.com/reference/dlt-sms-single) over HTTPS. Only the delivery adapter reads the [API key](https://www.fast2sms.com/app/settings/api-key). There is no provider-generated code, delivery fallback or automatic retry. Acceptance means queued. Check the Fast2SMS delivery report for actual receipt.
+
+Before sending, confirm Heltron's principal entity registration, approved header, content template and telemarketer chain with the provider under [TRAI's sender guidance](https://www.trai.gov.in/advice-to-senders/). Use a service OTP template approved for this purpose with a single variable for the six digits, Heltron branding and a five-minute validity if stated. Match its wording and variable position exactly in DLT Manager. The application cannot verify external registration, consent or template approval.
+
+| Server variable | Value |
+| --- | --- |
+| FAST2SMS_API_KEY | Private Fast2SMS authorization key. Use a sensitive Vercel Production variable. |
+| FAST2SMS_SENDER_ID | Approved 3–6 letter header in its exact registered case. |
+| FAST2SMS_MESSAGE_ID | Numeric Fast2SMS **Message ID** mapped in DLT Manager, distinct from the telecom DLT template ID. |
+| FAST2SMS_TEST_NUMBER | Local live testing only. Restrict delivery to one consenting ten-digit Indian number without +91. |
+
+From the nested app, run `python3 scripts/commerce/setup-credentials.py local vercel` to enter the settings interactively. The optional `github` target adds the Fast2SMS settings as repository Actions secrets only if a trusted workflow needs them. Existing remote settings are preserved unless `--replace-sms` is given for SMS rotation. The local test number stays on this machine.
+
+Never prefix these values with NEXT_PUBLIC. Keep them out of source control, browser code, URLs, logs and screenshots. Never enable request-body tracing on the verification or provider endpoints.
+
+1. With the local Firestore emulator running, use `npm run test:sms` for a mock-only integration test. It never contacts a carrier.
+2. For a real, potentially billable development test, set the four variables in the nested app's ignored `.env.local`. Run `npm run dev:sms`. Open [the local account](http://127.0.0.1:3222/account). Request one SMS and enter it in the form. Confirm access to order history, sign out and check the delivery report. The terminal-only command below never sends SMS.
+3. For Vercel production, set the first three variables plus the release settings below and redeploy. GET /api/credentials should report `sms: true`. This flag only checks configuration. Verify a controlled handset before public launch. Check account funding, sender authorization and spending alerts. No SMS is sent to an alternate provider on failure.
+4. SMS accounts use their own identity and one possession factor. Previously registered password accounts remain available through the alternate sign-in button. Do not infer ownership from a matching number.
+
+## Local server-generated phone codes
+
+From the nested app run `npm run dev:otp` and open [the local account page](http://127.0.0.1:3220/account). Use a synthetic ten-digit Indian mobile number. Select Generate code, then enter the six digits from the server terminal line marked `[Heltron local OTP]`. No SMS or WhatsApp messages are sent. The first successful verification creates an emulator customer. Later sign-ins during the same run reuse it. A new server run uses a fresh local key.
+
+The development switch requires Next development mode, the isolated emulator project, a loopback host and no Vercel environment. The local code uses the same five-minute expiry, single-use transaction, cooldown and retry limits as delivered codes. It verifies development flow only and cannot establish phone ownership. Keep the terminal private. Never publish development logs.
+
+## Read-only Vercel preview
+
+A preview can run without live Firebase access. Set NEXT_PUBLIC_HELTRON_READ_ONLY=true for the preview build and runtime and leave HELTRON_ENV unset. The static catalogue remains browsable. Staff and customer logins, submissions and order creation stay disabled. Local emulator credentials do not work on Vercel. Remove the preview flag and rebuild for a fully configured staging environment. Verify real Firebase Admin token verification on that runtime before a production release.
+
+## Existing Firebase project and staged release
+
+The existing project is `heltron-india-prod`. Its default database has 15 ready composite indexes. The deployed compatibility rules and indexes are in [ops/firebase-transition](../ops/firebase-transition). They preserve public catalogue reads and legacy form creation while denying client reads, edits and deletions of private records. Treat all legacy intake as untrusted. Retire the old writers before deploying the final deny rules. The previous order rules permitted public reads. Review available historical access logs and document the exposure assessment.
+
+Hosted commerce collections sit under `heltronCommerce/v1/`. The emulator uses root collections for isolated fixtures. Existing root records have no automatic mapping into this namespace. TTL policies, production phone sign-in and uploads remain off. Keep staff access disabled until the owner authorizes enrolment.
+
+### Customer release build
+
+The latest protected deployment uses `--prod --skip-domain`. The earlier read-only preview and the retired authenticator prototype must stay out of the public alias. The Vercel production identity now has Firestore data read/write access to the default database through the heltron-vercel pool and website provider. The web app separates new collections from legacy intake with the prefix above. Staff endpoints remain disabled. There is no public phone OTP flow in this build.
+
+Set `NEXT_PUBLIC_HELTRON_ACCOUNTS=true` and `NEXT_PUBLIC_HELTRON_FILES_DISABLED=true` for both build and runtime. Leave `NEXT_PUBLIC_HELTRON_READ_ONLY` and `HELTRON_WRITES_PAUSED` unset. The production runtime requires `HELTRON_FIREBASE_WIF=true`, `HELTRON_ENV=production`, `HELTRON_ORIGIN=https://heltron-india.vercel.app` and `HELTRON_APPROVED_PROJECT`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID` and `FIREBASE_ADMIN_PROJECT_ID` set to the existing project ID. The exact deployment URL is also accepted for same-origin protected testing. Retain the existing sensitive `HELTRON_MFA_KEY`. Changing it without migrating account identifiers will disconnect customers from their accounts. The build flags for the protected release were supplied per deployment. Carry them into future releases. Never promote a build lacking these settings.
+
+- For email, configure a sending-only `RESEND_API_KEY` and `HELTRON_OTP_FROM` containing one plain email address on a verified domain.
+- For WhatsApp, configure a sensitive `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_AUTH_TEMPLATE` and `WHATSAPP_TEMPLATE_LANGUAGE`. The template must be approved for authentication and accept one numeric code in its body and copy-code button. Check provider pricing before enabling traffic.
+- Enable at least one channel and redeploy. GET /api/credentials returns configuration flags only. Complete signup, sign-out, sign-in and recovery with a controlled real inbox or number before public launch. Each channel identifies a separate account. Never merge orders on contact matches alone.
+- The server uses a random six-digit code, a keyed verifier and a browser-bound challenge. It enforces expiry after five minutes, five attempts, a one-minute send cooldown and transactionally consumes a successful challenge. Passwords use scrypt with a unique salt. A separate one-time recovery key plus a new code resets the password and revokes old sessions. The browser receives the recovery key once after signup or recovery. Never log request bodies or cookies. Email verification alone does not provide phishing-resistant MFA.
+- With local demo emulator variables exported, run `node --import tsx scripts/commerce/customer-mfa.mjs`. Both providers are mocked in memory. The Vercel firewall applies a separate per-IP cap of 120 requests per minute on /api/. Monitor rate limits, message volume, provider spend and database usage. Configure TTL or an approved cleanup job for expired challenges, sessions and rate limits. Expiry checks run on every use even without TTL.
+
+## Release controls
+
+| Area | Required setup |
+| --- | --- |
+| Vercel | Set the root to heltron-india-3d and the runtime to Node 24. Separate preview and production settings. Restrict previews. Check the canonical www domain and redirect to one HTTPS origin. |
+| Firebase | Use separate projects. Set HELTRON_ENV to staging or production, HELTRON_ORIGIN to the exact origin without a trailing slash, HELTRON_APPROVED_PROJECT and FIREBASE_ADMIN_PROJECT_ID to this environment’s ID, HELTRON_PRODUCTION_PROJECT to the production ID and FIREBASE_BUCKET to its actual project bucket. Remove all emulator settings. |
+| Identity | Keep the current federated runtime keyless. The separate Firebase Admin credential path is for future staff and storage integration. Configure NEXT_PUBLIC_FIREBASE_PROJECT_ID, NEXT_PUBLIC_FIREBASE_API_KEY, NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN and NEXT_PUBLIC_FIREBASE_APP_ID before building. Never ship server secrets in public variables. |
+| Access | Install firestore.rules, storage.rules and firestore.indexes.json. Verify indexes and expiry policies before enabling writes. All browser access goes through the server. Enable phone sign-in, approved domains, SMS budgets and staff email verification with TOTP. Enrol the first owner out of band and provision heltronCommerce/v1/staff/{uid} with matching id, name, roles [owner], active true and version 1. Check revocation with two browsers. |
+| Uploads | Provide a dedicated worker with updated ClamAV definitions and restricted bucket access. Run `npx tsx scripts/commerce/scan-files.ts` repeatedly on that worker. A batch checks up to 20 quarantined objects by generation. Monitor scan age and failure. Verify a rejected and a clean sample before opening document intake. |
+| Operations | Approve contacts, locations, jobs, product imagery, SKUs, warranty terms, prices, coupons, exchange basis, taxes, installation, stock counts and COD coverage. Reconcile the static nine-product catalogue with admin revisions and the separately managed homepage. Publish reviewed policies before accepting real requests. Assign queue owners and a backup. |
+| Monitoring | Alert on save failures, denied access spikes, stale tasks, unresolved receipts, overdue reservations and scan failures. Limit logs to trace IDs and categories. Validate privacy, retention, incident response and cost limits. Review content security policy against the actual Auth and site domains before enforcing. |
+
+### Cutover and recovery
+
+- `scripts/commerce/rehearsal.mjs` uses synthetic normalized rows in an isolated collection. It proves idempotency and snapshot recovery for the fixture. It does not convert a live legacy database. Reconcile a controlled export separately, including duplicate references, timestamps, historical prices, serials, verified receipts and stock counts. Never infer ownership from phone matches. Back up private objects and test restoration with an isolated project.
+- Set HELTRON_WRITES_PAUSED=true and redeploy to pause commerce mutations while preserving sign-in and reads. Keep one active writer. Record the deployment, rules, index status and last source revision. Verify private access, the saved draft flow, coverage, service, compatibility and landing page before enabling orders.
+- If a release fails, pause writes, restore the last compatible deployment and reconcile the intervening event log. Use publication history for erroneous content. Avoid overwriting newer purchases with an old snapshot. Recheck guest revocation and processed receipts before reopening.
+- Short-lived request keys, guest access records and rate limits have expiry fields. Approve separate schedules for business records, recruitment data, attachments, audit evidence and backups. Include subcollections and related objects in any removal procedure. There is no automatic purge of business records in this build.
