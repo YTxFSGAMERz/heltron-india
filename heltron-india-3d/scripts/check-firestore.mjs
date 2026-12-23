@@ -1,30 +1,54 @@
 import { readFile } from "node:fs/promises";
-import { initializeTestEnvironment, assertFails, assertSucceeds } from "@firebase/rules-unit-testing";
-import { doc, getDoc, getDocs, collection, setDoc } from "firebase/firestore";
-const env = await initializeTestEnvironment({ projectId: "demo-heltron-nexus", firestore: {
-  host: "127.0.0.1", port: 8085, rules: await readFile("firestore.rules", "utf8"),
-} });
+import { initializeTestEnvironment, assertFails } from "@firebase/rules-unit-testing";
+import { doc, getDoc, getDocs, collection, setDoc, deleteDoc } from "firebase/firestore";
+import { ref, uploadBytes, getBytes, listAll, deleteObject } from "firebase/storage";
+import assert from "node:assert/strict";
+assert.match(process.env.FIRESTORE_EMULATOR_HOST || "", /^127\.0\.0\.1:8085$/);
+assert.equal(process.env.FIREBASE_STORAGE_EMULATOR_HOST, "127.0.0.1:9199");
+const env = await initializeTestEnvironment({
+  storage: { host: "127.0.0.1", port: 9199, rules: await readFile("storage.rules", "utf8") },
+  projectId: "demo-heltron-nexus",
+  firestore: { host: "127.0.0.1", port: 8085, rules: await readFile("firestore.rules", "utf8") },
+});
 try {
-  const guest = env.unauthenticatedContext().firestore();
-  const customer = env.authenticatedContext("customer").firestore();
-  const admin = env.authenticatedContext("staff", { admin: true }).firestore();
-  await env.withSecurityRulesDisabled(async context => {
-    await setDoc(doc(context.firestore(), "orders/test"), { customer: { phone: "private" } });
-  });
-  for (const db of [guest, customer]) {
-    await assertFails(getDoc(doc(db, "orders/test")));
-    await assertFails(getDocs(collection(db, "orders")));
-    await assertFails(setDoc(doc(db, "orders/forged"), { customer: {}, payment: { status: "PAID_VERIFIED" } }));
-    await assertFails(setDoc(doc(db, "products/tampered"), { sellingPrice: 1 }));
-    await assertFails(getDocs(collection(db, "support_tickets")));
-    await assertFails(getDocs(collection(db, "partner_inquiries")));
+  for (const user of [
+    env.unauthenticatedContext(),
+    env.authenticatedContext("customer"),
+    env.authenticatedContext("staff", { admin: true }),
+  ]) {
+    const db = user.firestore();
+    for (const name of [
+      "orders",
+      "products",
+      "cases",
+      "caseDetails",
+      "support_tickets",
+      "partner_inquiries",
+      "files",
+      "staff",
+      "subscriptions",
+      "payments",
+      "inventory",
+      "guestGrants",
+      "editorDrafts",
+      "orders/id/offers",
+    ]) {
+      const row = doc(db, name + "/test");
+      await assertFails(getDoc(row));
+      await assertFails(getDocs(collection(db, name)));
+      await assertFails(setDoc(row, { status: "forged" }));
+      await assertFails(deleteDoc(row));
+    }
+    const bucket = user.storage("gs://demo-heltron-nexus.appspot.com");
+    const file = ref(bucket, "private/application/forbidden.pdf");
+    await assertFails(uploadBytes(file, Buffer.from("local rules check")));
+    await assertFails(getBytes(file));
+    await assertFails(listAll(ref(bucket, "private/")));
+    await assertFails(deleteObject(file));
   }
-  await assertSucceeds(getDoc(doc(admin, "orders/test")));
-  await assertSucceeds(setDoc(doc(admin, "products/approved"), { sellingPrice: 12000 }));
-  await assertSucceeds(getDoc(doc(guest, "products/approved")));
-  await assertSucceeds(setDoc(doc(guest, "support_tickets/valid"), { customerName: "Test", phone: "9876543210", type: "SERVICE_TICKET" }));
-  await assertFails(setDoc(doc(guest, "support_tickets/invalid"), { customerName: "Test" }));
-  await assertSucceeds(setDoc(doc(guest, "partner_inquiries/valid"), { businessName: "Test", phone: "9876543210" }));
-  await assertFails(setDoc(doc(guest, "partner_inquiries/invalid"), { businessName: "Test", phone: "bad" }));
-  console.log("Guest, customer and admin Firestore access checks passed against the local emulator.");
-} finally { await env.cleanup(); }
+  console.log(
+    "Firestore and Storage direct reads, listing, writes and deletions denied for anonymous, customer and admin-claim clients.",
+  );
+} finally {
+  await env.cleanup();
+}

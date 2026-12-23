@@ -1,5 +1,46 @@
 # Heltron v2 delivery record
 
+## Return trip and responsive stage
+
+- [x] Reproduce the missed checkpoints when returning from the report. Track the destination across deliberate wheel gestures, group momentum and reverse from the live position. Verify full travel with fifteen successive inputs, small swipes, keyboard shortcuts and quick reversals.
+- [x] Separate initial deferred layout from native scrolling. Keep native search positions. Share orientation, viewport sizing and checkpoint rounding between the responsive presentation and the camera.
+- [x] Retain linked materials for the reverse comparisons, retire exterior-only storage past the room and use the sampled channel for occlusion. Retain compressed image sources for re-entry and context restoration. Check that idle release drops geometry and texture counts while preserving linked programs.
+- [x] Fit the planner and report on short portrait and landscape screens. Verify saved replacement households and the no-WebGL layout across 31 sizes. Check 70 sizes with first-system, replacement, power, section, part and report views.
+- [x] Preserve the current scene across thirty size changes and minimize drawing-buffer reallocations during browser toolbar movement.
+- [ ] Confirm sustained scrolling during real mobile address bar changes and thermal throttling on a physical handset.
+
+[Local preview](http://127.0.0.1:3100/) · [Measurements and limitations](../artifacts/return/report.md) · [Repeat the browser checks](../docs/after-dusk.md#one-gesture-per-shot)
+
+## Directional scrolling and animated stops
+
+The latest interaction choice takes precedence over the previous rule for settling only in gaps. Use the [preview](http://127.0.0.1:3100/), [real browser recording](../artifacts/checkpoints/one-scroll.mp4) and [desktop frames](../artifacts/checkpoints/nvidia-desktop/contact.jpg).
+
+- [x] Map the seven chapters onto 16 repeatable stops. Test every stop down and back with a single one-pixel wheel movement each time.
+- [x] Keep the document native. Group trackpad deltas and accommodate asynchronous compositor events on a loaded browser. Check an immediate reversal, a large burst, Home, End and PageDown.
+- [x] Move the camera and light while the visitor waits. Keep the route, fan, inspection scan and cell animation active. Protect a manual measurement and the optical targets from unwanted camera drift.
+- [x] Render and decode 95 fallback clips, including each fixture route and all four tubular models. Reuse the original calculated section frames. Load by scene.
+- [x] Verify the production build, pinned dependencies, domain tests, all seven GLBs and 380 published Cutaway frames. Run Lighthouse and the accessibility checks against the production preview.
+- [ ] Verify frame pacing and power consumption on a physical mid-range Android handset.
+
+See [the reproduction instructions](../docs/after-dusk.md#one-gesture-per-shot) and [handoff](../artifacts/checkpoints/handoff.md) for evidence and limitations.
+
+## Previous local release · Seamless scrolling and instant animation
+
+Use [localhost](http://127.0.0.1:3100/), the [hands-free opening](../artifacts/seamless/nvidia/opening.mp4) and the [walkthrough](../artifacts/seamless/preview.mp4). The [report](../artifacts/seamless/handoff.md) covers timings, caveats and [changed paths](../artifacts/seamless/changes.json).
+
+- [x] Restore the lockfile installation before edits, preserve the original code and confirm all 32 protected file digests.
+- [x] Remove the bottom bar, audio, preferences, floating quote and reserved height. Keep the three requested WhatsApp links.
+- [x] Start the exterior and stagger the headline before live graphics load. Test a fresh page with no input and verify the animated image path with video playback denied.
+- [x] Keep headings readable and settle only incomplete compositions. Check both directions at 779 positions per direction on each of Radeon, NVIDIA and the rendered fallback. No empty, missing, obscured or overflowing panels were detected.
+- [x] Preserve free wire, Cutaway and exploded controls, direct picks, saved households, keyboard alternatives, zoom and native touch. Verify constrained and landscape cases.
+- [x] Check the seven GLBs and all 380 Blender exposures. Revisit evicted assets twice per profile and confirm identical warm allocations on the same canvas.
+- [x] Run the production build, types, lint, domain and route checks, accessibility, 276 motion captures and Lighthouse. The isolated run met all budgets. Repeated cold starts showed timing variation, recorded in the report.
+- [ ] Confirm touch smoothness, battery draw and thermal throttling on a physical mid-range Android handset. Host GPU results and Chromium emulation do not establish phone frame rates.
+
+## Earlier release history
+
+The following entries describe previous production previews. Audio and graphics selectors were removed in the current local release. Earlier artifact paths may require the original local archive.
+
 The seven-act homepage is implemented and locally verified. [Open the local preview](http://127.0.0.1:3100/) or [review the visual summary](../artifacts/HIGHLIGHTS.jpg). The [handoff](../artifacts/HANDOFF.md) links the measurements, uncertainties and full file inventory.
 
 | Milestone | Status | Acceptance evidence |

@@ -1,22 +1,9 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Cancellation, Returns and Refund Policy | Heltron India",
-  description:
-    "Transparent cancellation and return policies for Heltron Batteries India. 7-day hassle-free replacement for transit damage, instant order cancellation, and doorstep scrap exchange terms.",
-  alternates: {
-    canonical: "https://www.heltronindia.com/cancellation-and-returns",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
-export default function CancellationAndReturnsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+import { metadataFor } from "@/commerce/meta";
+export const metadata = metadataFor(
+  "/cancellation-and-returns",
+  "Cancellations and returns",
+  "Request a change, inspection, cancellation or return. Track verified refunds.",
+);
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }

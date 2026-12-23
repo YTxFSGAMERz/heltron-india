@@ -9,7 +9,7 @@
     "lint": "tsc --noEmit",
     "test:domain": "tsx scripts/check-domain.ts",
     "test:journey": "node scripts/qa/motion-audit.mjs --interactions",
-    "test:rules": "firebase emulators:exec --only firestore --config firebase.test.json --project demo-heltron-nexus 'node scripts/check-firestore.mjs'",
+    "test:rules": "firebase emulators:exec --only firestore,storage --config firebase.test.json --project demo-heltron-nexus 'node scripts/check-firestore.mjs'",
     "assets:labels": "node scripts/graphics/render_labels.mjs",
     "assets:build": "node scripts/build-assets.mjs",
     "assets:sections": "node scripts/build-section-film.mjs",
@@ -20,6 +20,7 @@
     "qa:switch": "node scripts/qa/switch-scroll.mjs",
     "qa:current": "node scripts/qa/current.mjs",
     "qa:cutaway": "node scripts/qa/cutaway.mjs",
+    "qa:section-published": "tsx scripts/qa/section-assets.mjs --published",
     "qa:section-assets": "tsx scripts/qa/section-assets.mjs",
     "qa:section-delivery": "node scripts/qa/section-delivery.mjs",
     "qa:section-film": "node scripts/qa/section-film.mjs",
@@ -29,10 +30,20 @@
     "qa:section-evidence": "node scripts/qa/section-evidence.mjs",
     "qa:section-review": "node scripts/qa/section-review.mjs && node scripts/qa/section-review-test.mjs",
     "qa:assembly": "node scripts/qa/assembly-frames.mjs",
+    "assets:device-stills": "node scripts/graphics/device-stills.mjs",
+    "assets:frames": "node scripts/graphics/scene-frames.mjs",
+    "assets:shots": "node scripts/graphics/shot-films.mjs",
+    "qa:automatic": "node scripts/qa/automatic.mjs",
+    "qa:seamless": "node scripts/qa/seamless.mjs",
+    "qa:return": "node scripts/qa/return-trip.mjs",
+    "qa:viewport": "node scripts/qa/viewport-swipes.mjs",
+    "qa:checkpoints": "node scripts/qa/checkpoints.mjs",
+    "qa:reel": "node scripts/qa/checkpoint-reel.mjs",
     "qa:motion": "node scripts/qa/motion-audit.mjs",
     "qa:nvidia": "node scripts/qa/motion-audit.mjs --nvidia",
     "preview:nvidia": "node scripts/qa/preview.mjs --nvidia",
     "qa:performance": "node scripts/qa/performance.mjs",
+    "assets:studio": "node scripts/graphics/bake-studio.mjs",
     "assets:arrival": "node scripts/graphics/arrival.mjs",
     "qa:routes": "node scripts/qa/routes.mjs",
     "qa:layout": "node scripts/qa/layout.mjs",
@@ -49,7 +60,24 @@
     "qa:memory": "node scripts/qa/renderer-memory.mjs",
     "qa:scroll-cost": "node scripts/qa/scroll-cost.mjs",
     "qa:ktx": "node scripts/qa/ktx-preview.mjs",
-    "qa:preservation": "node scripts/qa/preservation.mjs"
+    "qa:preservation": "node scripts/qa/preservation.mjs",
+    "test:commerce": "tsx --test scripts/commerce/*.test.ts",
+    "qa:commerce": "node scripts/commerce/browser.mjs",
+    "test:api": "node src/scripts/test-api.mjs",
+    "test:sms": "node --import tsx scripts/commerce/fast2sms.mjs",
+    "dev:sms": "node scripts/commerce/phone-dev.mjs --sms",
+    "dev:otp": "node scripts/commerce/phone-dev.mjs",
+    "demo:commerce": "node scripts/commerce/demo.mjs",
+    "lint:commerce": "eslint --config eslint.commerce.mjs . --max-warnings 0",
+    "qa:discovery": "node scripts/commerce/discovery.mjs",
+    "qa:purchase": "node scripts/commerce/journey.mjs --axe",
+    "qa:staff": "node scripts/commerce/browser.mjs --axe",
+    "qa:pages": "node scripts/commerce/layout.mjs --axe",
+    "test:workflows": "node scripts/commerce/workflows.mjs",
+    "test:requests": "node scripts/commerce/requests.mjs",
+    "test:publishing": "node scripts/commerce/publications.mjs",
+    "test:seo": "node src/scripts/test-seo-architecture.mjs",
+    "verify:commerce": "node scripts/commerce/verify.mjs"
   },
   "overrides": {
     "next": {
@@ -61,6 +89,9 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@google-cloud/firestore": "9.4.1",
+    "@vercel/oidc": "6.0.7",
+    "google-auth-library": "11.4.0",
     "clsx": "^2.1.1",
     "firebase": "^13.5.0",
     "firebase-admin": "^14.6.0",
@@ -72,7 +103,8 @@
     "tailwind-merge": "^3.0.1",
     "three": "0.187.0",
     "@fontsource-variable/rubik": "^5.2.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.2.0"
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
@@ -94,9 +126,13 @@
     "lighthouse": "13.8.0",
     "sharp": "0.35.6",
     "meshoptimizer": "^1.0.1",
-    "@axe-core/playwright": "^4.10.2"
+    "@axe-core/playwright": "^4.10.2",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.77.0"
   },
   "engines": {
-    "node": ">=24.12.0"
+    "node": "24.x"
   }
 }

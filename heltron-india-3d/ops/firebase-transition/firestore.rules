@@ -1,0 +1,51 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /products/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /appliances/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /pincodes/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /dealers/{document} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /orders/{document} {
+      allow create: if request.resource.data.customer != null;
+      allow read: if false;
+      allow update, delete: if false;
+    }
+
+    match /partner_inquiries/{document} {
+      allow create: if request.resource.data.businessName != null;
+      allow read, update, delete: if false;
+    }
+
+    match /support_tickets/{document} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+
+    match /complaints/{document} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+    match /warranty_registrations/{document} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+    match /enquiries/{document} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+  }
+}

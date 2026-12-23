@@ -42,21 +42,6 @@ export function lookupPincode(pin: string): PincodeInfo {
   if (PINCODES[trimmed]) {
     return PINCODES[trimmed];
   }
-  // Fallback for valid 6-digit Indian pincodes
-  if (/^[1-9][0-9]{5}$/.test(trimmed)) {
-    return {
-      pincode: trimmed,
-      district: "Verified Serviceable District",
-      city: "Serviceable City",
-      state: "India (Pan-India Logistics)",
-      isServiceable: true,
-      deliveryDays: 3,
-      codAvailable: true,
-      freeDelivery: true,
-      freeInstallation: true,
-      hub: "Regional Hub",
-    };
-  }
   return {
     pincode: trimmed,
     district: "Unknown",

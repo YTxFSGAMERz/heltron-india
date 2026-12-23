@@ -1,5 +1,4 @@
 import { brand } from "@/config/brand.config";
-import { PRODUCTS } from "@/data/products";
 
 /** The shared graph has no draft model, guessed location, review or legal data. */
 export default function JsonLdSchema() {
@@ -30,25 +29,6 @@ export default function JsonLdSchema() {
           "https://www.linkedin.com/in/heltron-batteries-352579380/",
           "https://www.instagram.com/heltron.india/",
         ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Heltron power systems",
-          itemListElement: PRODUCTS.map((p) => ({
-            "@type": "Offer",
-            price: p.sellingPrice,
-            priceCurrency: "INR",
-            availability: "https://schema.org/" + (p.inStock ? "InStock" : "OutOfStock"),
-            url: site + "/products/" + p.slug,
-            itemOffered: {
-              "@type": "Product",
-              name: p.name,
-              sku: p.sku,
-              image: site + p.image,
-              brand: { "@type": "Brand", name: brand.name },
-              description: p.shortDescription,
-            },
-          })),
-        },
       },
     ],
   };

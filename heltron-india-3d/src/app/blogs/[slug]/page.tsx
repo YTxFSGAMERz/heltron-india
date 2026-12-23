@@ -1,162 +1,107 @@
-import React from "react";
-import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS, BlogPost } from "@/data/blogs";
-import BlogDetailClient from "@/components/blogs/BlogDetailClient";
-
-interface PageProps {
-  params: Promise<{ slug: string }>;
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { brand } from "@/config/brand.config";
+import { publicContent, liveProducts } from "@/commerce/server/catalogue";
+import { guides, resources, associated } from "@/commerce/reading";
+import { price } from "@/commerce/model";
+import { metadataFor } from "@/commerce/meta";
+import { Crumbs, Go, Label, ProductPhoto } from "@/commerce/ui/Parts";
+import { Body, EditorialImage } from "@/commerce/ui/EditorialParts";
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; topic?: string }> };
+async function get(slug: string) {
+  return guides(await publicContent()).find((x) => x.id === slug);
 }
-
-export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({
-    slug: post.slug,
-  }));
+export async function generateMetadata({ params }: Props) {
+  const e = await get((await params).slug);
+  return e
+    ? metadataFor("/blogs/" + e.id, e.title, e.summary, false, e.image || undefined)
+    : { title: "Guide unavailable", robots: { index: false } };
 }
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
-
-  if (!post) {
-    return {
-      title: "Article Not Found | Heltron India Knowledge Hub",
-      description: "The requested technical guide or engineering paper could not be found.",
-    };
-  }
-
-  const title = `${post.title} | Heltron India Knowledge Hub`;
-  const description = post.excerpt;
-  const canonicalUrl = `https://www.heltronindia.com/blogs/${post.slug}`;
-  const imageUrl = post.heroImage.startsWith("http")
-    ? post.heroImage
-    : `https://www.heltronindia.com${post.heroImage}`;
-
-  return {
-    title,
-    description,
-    keywords: [...post.tags, post.category, "Heltron India", "Battery Engineering Guide"],
-    authors: [{ name: post.author.name, url: "https://www.heltronindia.com/about-us" }],
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: "Heltron India",
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-      type: "article",
-      publishedTime: post.publishedDate,
-      modifiedTime: post.updatedDate || post.publishedDate,
-      authors: [post.author.name],
-      locale: "en_IN",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageUrl],
-    },
-  };
-}
-
-export default async function BlogDetailPage({ params }: PageProps) {
-  const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
-
-  const articleSchema = {
+export default async function Page({ params, searchParams }: Props) {
+  const { slug } = await params,
+    e = await get(slug);
+  if (!e) notFound();
+  const search = await searchParams,
+    query = new URLSearchParams();
+  for (const key of ["q", "topic"] as const)
+    if (typeof search[key] === "string") query.set(key, search[key].slice(0, 100));
+  const index = "/blogs" + (query.size ? "?" + query.toString() : "");
+  const related = (await liveProducts()).find(
+    (p) => p.sku === associated[e.id] || e.link === "/products/" + p.slug,
+  );
+  const source = Object.hasOwn(resources, e.id) ? resources[e.id] : null;
+  const author = e.author || "Heltron editorial team";
+  const schema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `https://www.heltronindia.com/blogs/${post.slug}#article`,
-    headline: post.title,
-    description: post.excerpt,
-    image: [
-      post.heroImage.startsWith("http")
-        ? post.heroImage
-        : `https://www.heltronindia.com${post.heroImage}`,
-    ],
-    datePublished: post.publishedDate,
-    dateModified: post.updatedDate || post.publishedDate,
-    author: {
-      "@type": "Person",
-      name: post.author.name,
-      jobTitle: post.author.role,
-      worksFor: {
-        "@type": "Organization",
-        name: "Heltron Batteries India Private Limited",
-        url: "https://www.heltronindia.com",
-      },
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Heltron Batteries India Private Limited",
-      url: "https://www.heltronindia.com",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://www.heltronindia.com/images/brand/heltron-logo-red.jpg",
-      },
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://www.heltronindia.com/blogs/${post.slug}`,
-    },
-    keywords: post.tags.join(", "),
+    "@type": "Article",
+    headline: e.title,
+    description: e.summary,
+    author: { "@type": "Organization", name: author },
+    dateModified: e.effective,
+    mainEntityOfPage: brand.origin + "/blogs/" + e.id,
+    image: brand.origin + (e.image || brand.logo),
   };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://www.heltronindia.com",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Knowledge Hub",
-        item: "https://www.heltronindia.com/blogs",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: post.title,
-        item: `https://www.heltronindia.com/blogs/${post.slug}`,
-      },
-    ],
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
-      <BlogDetailClient post={post} relatedPosts={relatedPosts} />
+      <Crumbs name={e.topic || "Article"} parent={["Guides", index]} />
+      <article className="ht-wrap ht-system ht-reading">
+        <header className="ht-stack">
+          <Label>{e.topic || "Heltron guide"}</Label>
+          <h1>{e.title}</h1>
+          <p>{e.summary}</p>
+          <small>
+            {author} · Updated <time dateTime={e.effective}>{e.effective}</time> ·{" "}
+            {Math.max(1, Math.ceil(e.body.split(/\s+/).length / 180))} min read
+          </small>
+        </header>
+        {e.image && <EditorialImage src={e.image} priority />}
+        <div className="ht-reading-grid">
+          <div className="ht-stack">
+            <Body text={e.body} />
+            {source && (
+              <a href={source[1]} className="ht-link" target="_blank" rel="noopener noreferrer">
+                {source[0]} <ArrowUpRight />
+              </a>
+            )}
+            {e.link && (
+              <div>
+                <Go href={e.link} kind="black">
+                  Explore{" "}
+                  {e.link.includes("calculator")
+                    ? "the calculator"
+                    : e.link.includes("support")
+                      ? "support"
+                      : "the range"}
+                </Go>
+              </div>
+            )}
+            <Link href={index} className="ht-link">
+              <ArrowLeft />
+              All guides
+            </Link>
+          </div>
+          {related && (
+            <aside className="ht-story-product">
+              <ProductPhoto p={related} />
+              <div className="ht-stack">
+                <Label>{related.sku}</Label>
+                <h2>{related.name}</h2>
+                <p>{related.warranty}</p>
+                <b>{price(related.sellingPrice)} estimate</b>
+                <Go href={"/products/" + related.slug} kind="small">
+                  View model
+                </Go>
+              </div>
+            </aside>
+          )}
+        </div>
+      </article>
     </>
   );
 }

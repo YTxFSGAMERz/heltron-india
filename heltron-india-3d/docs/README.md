@@ -4,6 +4,8 @@ Welcome to the central documentation and engineering repository for **Heltron In
 
 ---
 
+For the redesigned storefront, staff dashboard and Firebase cutover, see [Commerce setup and launch checks](commerce.md).
+
 ## 🧭 Documentation Map
 
 ```

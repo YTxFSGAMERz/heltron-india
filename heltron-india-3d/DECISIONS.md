@@ -1,5 +1,53 @@
 # After dusk • implementation decisions
 
+## Reverse travel, memory and phone framing
+
+The previous production preview is kept in `.work/return/pre` for matched browser measurements. The parent still owns Git. No changes to product assets, animation samples, accounts, renderer resolution limits or the live site were needed.
+
+- In the starting build, fifteen upward wheel inputs spaced 490 ms apart reached only X-ray from the report. Use the last intended stop for a fresh gesture in the same direction. Reverse from the live position. During continuous input, keep the peak impulse to distinguish a steady two-finger stroke from a decaying tail. Compare two groups of four softer deltas to detect a sustained lower speed after a strong first impulse. A decaying flick still lands on one shot. After 580 ms, a held stroke can pass a checkpoint even at low speed. Measure distance from normalized wheel deltas. A native landing can advance scrollY by hundreds of pixels during a delayed wheel event. Treating that movement as input repeatedly advanced the camera on the throttled browser. Start a full mouse notch after 96 ms of quiet. Allow 170 ms for the first fine delta and 210 ms for a stream. Native motion begins immediately. Touch momentum no longer extends the settle delay on every compositor frame. Save the destination at touch-down, including when a previous swipe has not started its landing yet. Slow swipes and rapid swipes advance by the same number of stops.
+- A swipe on a rendered poster can cross into Cutaway before the finger lifts. The original poster then leaves the document. Listen for the end or cancellation on the touched node itself and remove both listeners on completion. Release detached playback surfaces when the matching scene takes over.
+- On the low-memory profile, disposing the house while the user inspected Anatomy caused a model fetch, shader linking and a pause approaching one second on return. Release inactive vertex buffers, instance data, GPU maps and decoded images after the idle delay. Keep the scene nodes, linked materials and compressed WebP sources. Decode on the approach, upload one texture per frame and wait for required sources on direct jumps. Dispose a replaced SKU or an unmounted scene fully.
+- Release outdoor-only storage beyond the lounge, keeping materials shared with the interior. Use R8 for standalone glTF occlusion, which samples just the red channel. Preserve the original resolution and mipmaps. Close static lighting, normal, AO and comparison bitmaps after upload. Restore shared UV sources together after context loss. Start decoding Cutaway during the reverse approach while the layers retract.
+- Keep hidden panels at their native search coordinates. Defer their layout only on initial arrival. Give the masked location image its own composited layer so the report's fractional movement does not rasterize it on every frame.
+- Use the same portrait rule for the stage, preload, entrance media and timeline. Landscape screens at least 480 CSS pixels wide use side-by-side framing. Project the camera against the current art rectangle and keep small appliance targets inside it. Keep the rendered fallback's fit and hit coordinates aligned.
+- On rotation, recompute the checkpoint from its original story coordinate with the extra Cutaway travel included once. On height-only changes, immediately update the visible viewport and projection. Reserve a bounded number of drawing-buffer rows for browser controls, then trim to the exact height 180 ms after the last change. Keep resolution ceilings, model geometry and animation samples unchanged.
+
+## Directional checkpoints and living scenes
+
+A new visitor choice supersedes the earlier rule about settling only incomplete shots. A vertical wheel gesture or swipe advances to one of 16 authored positions. Identify it from where the gesture started so a tiny movement always advances, and a long burst cannot skip a mode. The first scroll from a selected layer restores the assembly. Trackpad zoom, horizontal orbit, focused range controls, keyboard navigation, scrollbar positioning and search retain their browser behaviour.
+
+The stage observes input passively. The browser performs the destination scroll and Three.js limits camera speed along the existing route. The optional short correction for other input still affects only framing. At rest the camera follows a bounded arc with a separate light cycle. Parked pointers leave the battery moving and slow down the view over a layer name. Orbit and measured section changes take precedence. When a camera is moving, discard the previous antialiasing history buffer. A static pose may allocate one again.
+
+The lightweight path uses 95 silent H.264 clips recorded from the live renderer on an RTX 3050. Only request relevant takes. Keep the stills as interaction surfaces and the existing 95 depth samples per SKU for the measured section. No model, pricing, contact, dependency or account changes were required. The original working files and hashes are in `.work/stops/pre/`. The parent continues to own the branch and index.
+
+## Previous release • Seamless scrolling and automatic graphics
+
+This entry supersedes the earlier control bar, audio, user quality selectors, opacity windows and initial preload strategy. Entries below describe the builds in which those choices were made.
+
+### Scope and recovery
+
+The reference checkout owns Git. It was on `master` at `7eeffbb81c4438112254fd2a84135be74303c034` with a clean target at the start of this pass. No separate branch, index change, push or deployment took place. All local work lives in `heltron-india-3d`.
+
+Before implementation we saved the input tree, build and checksums in `.work/seam/pre`. A staged project-local `npm ci` with Node 24.12.0 restored the lockfile versions. The mismatched installation remains in `.work/seam/original-modules`. The previous two arrival AVIFs and audio source remain at their original relative paths under `_legacy-backup/before-seamless`. The seven GLBs, all 24 published Cutaway files and the package lock match their original SHA-256 digests.
+
+### Reading and interaction
+
+We removed the footer, progress line, status badge, chapter shortcuts, settings, audio engine and floating quote from the experience. The header, planner and report share a WhatsApp draft populated from the current household. Safe-area insets and the header determine the usable viewport. The planner and report keep their keyboard controls, including on a 320 × 568 screen.
+
+Native scroll position selects a complete HTML panel. Each new panel enters with a short rise while its heading stays readable. The shared `compositionAt` function limits settling to the doorway, utility-bay dissolve, product wipes and return to the room. After a 125 ms pause, the camera and panel offset settle over 300 ms toward the nearest complete framing. Input cancels that move. The scrollbar, active anchors, saved selection and one-to-one rail stay tied to the document. Wire tracing, Cutaway and assembly separation never settle automatically. Reduced motion retains a gentle outdoor breeze and uses direct camera changes.
+
+The timeline retains settling progress while the graphics probe or JavaScript is loading. An arriving renderer adopts the current framing before its first draw. A width-only resize recalculates the rail without resetting the pose. The delayed-start test holds the driver probe until the HTML has finished settling and checks both the camera and the scroll position before and after a resize.
+
+### First paint and GPU work
+
+CSS begins the headline on first paint. A responsive exterior still and a muted video captured from the same scene cover warm-up. Animated WebP covers denied video playback. The loop leaves the DOM after the first live frame. Never request audio permission or wait for an input event to start.
+
+The worker checks WebGL availability before the Three.js import. Software-only drivers and browsers without WebGL use on-demand rendered views with object picking and fixed viewpoints. The software WebGL path is exercised separately in QA. Saving data or reporting at most two cores or 2 GiB selects a lighter profile. Other hardware adapts to frame cost. Preserve the single scene canvas on context recovery.
+
+The live path prepares the house first, warms materials in small batches and requests later models near their chapters. The studio uses a compressed, prefiltered room probe with runtime generation as a fallback. Large displays request high-resolution label maps derived from the previous high-resolution assets. Model fetches deduplicate only in-flight work. Distant equipment retires after 12 seconds of rest, or 3.5 seconds on constrained devices. Compare the same visible models after each traversal because residency changes intentionally during idle periods.
+
+See the [local verification report](artifacts/seamless/handoff.md) and [rebuild instructions](docs/after-dusk.md).
+
 ## Baseline, 13 December 2026
 
 The nested project has no separate .git directory. The read-only parent owns codex/heltron-nexus at dbb43dd. Creating feat/top10-3d-upgrade here would change the parent. No checkout, index update, new nested repository or reset. An older sibling directory is outside this build. The nested working tree began with 32 modified and 16 untracked files. The complete local snapshot and SHA-256 manifest cover 440 files, including three .blend scenes and the existing five meshopt GLBs. No secrets or node_modules are in the snapshot.

@@ -1,6 +1,6 @@
 # After Dusk development guide
 
-The site runs independently from the parent reference. The [release report](../artifacts/HANDOFF.md) has the measurements for this build. The [preservation manifest](../artifacts/audit/changes.json) lists relocated assets with hashes. Keep all commands in the nested project.
+Run commands inside `heltron-india-3d`. The parent owns the reference site and Git metadata. The [return and screen-fit results](../artifacts/return/report.md) and [file inventory](../artifacts/checkpoints/files.json) are generated evidence, excluded from deployment.
 
 ## Local preview
 
@@ -11,7 +11,7 @@ export NEXT_TELEMETRY_DISABLED=1
 npm run lint
 npm run test:domain
 npm run assets:inspect
-npm run assets:inspect -- --gpu
+npm run qa:section-published
 npm run build
 npm start -- --hostname 127.0.0.1 --port 3100
 ```
@@ -20,22 +20,56 @@ npm start -- --hostname 127.0.0.1 --port 3100
 
 ## Explore it
 
-**Display settings → Graphics quality** starts on **Automatic**. It uses the display’s pixel density up to 1.75 and reduces it to 1.25 if sustained rendering work exceeds the frame budget. **High** maintains the upper setting when moving. **Efficient** caps density at 1.1 and skips refinement. All three retain the same interactions. See the [before and after viewer](../artifacts/graphics/index.html) for actual browser captures.
+Graphics selection is automatic. A compatible driver gets real-time WebGL. The stage starts at the display’s pixel density up to 1.75 and can drop to 1.25 during heavy work. A data saver, at most two reported cores or at most 2 GB of reported device memory selects lighter shading and a 1.1 cap. A CPU rasterizer or unavailable driver gets rendered views with direct appliance picks, a working simulator and distinct inspection angles. Only the visible stop loads.
 
-1. Move the mouse across the garden to see the view and glass reflections respond. Enter via the glass door, **Step inside**, or native scrolling. The keyboard skip link leads to the planner. Display settings and sound are in the bottom bar. Sound needs an explicit gesture.
+On arrival the still, headline and supporting text appear before the 3D bundle. The muted exterior loop runs under its own clock. If autoplay is denied, the matching animated WebP carries the motion. When the home is drawn the poster dissolves and the opening media element is released. The camera stays in the garden until someone enters or scrolls.
+
+1. Move the mouse across the garden to see the view and glass reflections respond. Enter via the glass door, **Step inside**, or native scrolling. The keyboard skip link leads to the planner. The header, planner and report each offer a WhatsApp draft for the selected household.
 2. Set appliance counts in the planner and compare the 75 W and 30 W fans. The initial room uses 208 W unless the browser has a saved household. Select **WhatsApp quote** to check a draft for the current choices. A replacement with an unknown inverter gets an example and a label-check request. There is no automatic send.
 3. Use **View inverter** or go to [chapter three](http://127.0.0.1:3100/#pedestal). The inverter starts on every visit. Press the power symbol to switch off. The LCD, current trail and appliances go dark. Press again to resume the same load and supply. **Simulate power cut** runs a separate 400 ms outage and transfer to backup. Follow a powered appliance, then return to the room. Use **Replay blackout** to repeat the outage.
 4. Select a physical appliance on mains or backup. The camera moves close. Selecting an appliance that is off adds one unit. Selecting a powered appliance keeps its quantity. The floor lamp and each recessed fitting have different paths on the shared Lights circuit. Scroll along the wire or use **Trace to battery**. Click the case or scroll to inspect it. Studio, X-ray, Cutaway and Thermal follow one another in either direction. Each tab jumps to that view’s native position. Drag the section slider to hold a depth until the next mode. Horizontal dragging or the arrow controls orbit the model. Vertical scrolling remains native.
-5. In **Anatomy**, separate the layers by scrolling or using the slider. Hover a layer or focus its number to see the name. Click the part or press Enter to move closer. Orbit the detail. Scroll 8 CSS pixels up or down, press Escape or select the same part again to return. Switching parts directly keeps the assembly in view. The charge or discharge selection persists.
+5. In **Anatomy**, separate the layers by scrolling or using the slider. Hover a layer or focus its number to see the name. Click the part or press Enter to move closer. Orbit the detail. From a close-up, one scroll in either direction returns to the full assembly. Escape or selecting the same part also works. Switching parts directly keeps the assembly in view. The charge or discharge selection persists.
 6. In the technology section, try the three lens states, lift the cover to see the cast straps, and switch from the 4S cells to the controller. The last section compares runtime estimates and opens a prefilled WhatsApp draft. Check its text without sending.
 
-**Display settings → Motion** starts on **Animated** even when the device limits motion. **System** follows live changes to the device setting. **Still** always offers framed views and instant controls. The browser saves the selected mode under `heltron-motion`. With JavaScript and no WebGL, the planner uses stills. Without JavaScript, the HTML contains the seven readable chapters, product and component descriptions, working anchors and ordinary links.
+## One gesture per shot
+
+A small vertical wheel gesture or swipe moves one shot forward. Up goes back over the same path. The 16 destinations are the garden, glass doorway, evening planner, chosen appliance, conduit, inverter, Studio, X-ray, Cutaway, Thermal, exploded assembly, heritage, tall tubular, SMF, lithium and final home report. Waiting never advances a shot. Selecting a device or tab goes directly to its own spot on the same track.
+
+[Checkpoint navigation](../src/components/finder/checkpoints.ts) observes real wheel and touch input with passive listeners. It groups trackpad impulses, ignores zoom and horizontal gestures and issues a native scroll to the adjacent anchor. The camera and text stay on that shot if momentum crosses a second boundary. Reversing direction changes the destination. The browser still handles PageDown, Home, End, scrollbar dragging and find-in-page. For those precise inputs the older short framing adjustment from [journey.ts](../src/components/finder/journey.ts) still applies between compositions.
+
+When the next wheel gesture arrives before the previous one has landed, advance from that destination. A sustained wheel motion can continue through the route. A gentle continuous trackpad stroke can cross a stop once it reaches it. A fading tail stays on its first stop. Landscape screens at least 480 CSS pixels wide place the controls next to the scene. Narrow and portrait screens stack them. Rotating the phone preserves the current position, including the fixed 960 px depth scan.
+
+The camera follows its own path and speed limits, including when the browser disables smooth scrolling. The OS reduced-motion preference instead uses direct changes with gentle object and lighting motion. The scene pauses on hidden tabs. Aiming at a physical switch, orbiting a model or dragging the section slider takes priority over the ambient motion.
+
+The rendered version loads clips by scene and saved household. The 95 clips under `public/experience/motion` are alternate takes, including different circuits and products. Each uses the real scene and camera. Static exposures stay available when data saving is on or playback fails. The precision Cutaway still uses the original Blender section sequence. To rebuild clips locally, start the production preview and run `npm run assets:shots -- --nvidia` with Chrome and FFmpeg available. Set `SHOTS` to a regular expression to rebuild a subset.
+
+Run the following from the project with the production preview running. The default checkpoint check disables WebGL. The GPU passes verify the same shots in both directions and sample motion during each hold.
+
+```sh
+npm run qa:return
+npm run qa:return -- --nvidia
+npm run qa:checkpoints
+npm run qa:checkpoints -- --mobile --throttle
+npm run qa:checkpoints -- --hardware --mobile
+npm run qa:checkpoints -- --nvidia
+npm run qa:checkpoints -- --nvidia --reduce
+npm run qa:checkpoints -- --nvidia --instant
+npm run qa:reel -- --nvidia
+npm run qa:reel -- --reverse --nvidia
+npm run qa:reel -- --reverse --mobile --nvidia
+```
+
+The return-trip test waits at the report through its resource timeout, sends fifteen upward gestures, then checks sustained input, delayed events and a decaying flick. It counts wheel deltas separately from native landing animations so the browser cannot advance its own destination. It compares the lounge and three batteries at a fixed animation time across two WebGL context resets. It also covers 30 rotations and resizes, two 36-step browser toolbar changes and both exits from an idle Anatomy view with a simulated 2 GB device-memory hint. The final touch test makes three upward moves from the report with overlapping and delayed swipes.
+
+Run `node scripts/qa/idle-release.mjs --nvidia` to check that two idle cycles free textures and geometry without any model requests or shader relinking on re-entry. On a computer with a single GPU, omit `--nvidia`. The memory hint selects the constrained profile on the test computer. Use a physical phone for sustained device frame rate, browser chrome and thermal checks. See [measurements and limits](../artifacts/return/report.md).
+
+Forward recordings and contact sheets live under `artifacts/checkpoints/`. Reverse recordings start on the report after a full idle interval and are saved in `artifacts/return/`. Use `npm run qa:reel -- --mobile --frames` to record the phone layout without WebGL.
 
 ## Cutaway pacing
 
-Open [Cutaway at 50%](http://127.0.0.1:3100/#view-Cutaway) in Animated mode. At 1190 × 509, scrolling down by 120 CSS pixels takes the section to 55%. Another 120 pixels takes it to 60%. From the midpoint, the same upward movements give 45% and 40%. An actual wheel or trackpad can send different distances. Dragging the slider or using its arrow keys holds the chosen depth, from 3% through 97%, until you leave Cutaway. Returning to it resumes the automatic scan.
+Open [Cutaway at 50%](http://127.0.0.1:3100/#view-Cutaway). At 1190 × 509, moving the scrollbar down by 120 CSS pixels takes the section to 55%. Another 120 pixels takes it to 60%. From the midpoint, the same upward movements give 45% and 40%. A wheel gesture lands at the next inspection mode. A vertical touch drag sweeps the cut until you release it. Dragging the slider or using its arrow keys holds the chosen depth, from 3% through 97%, until you leave Cutaway. Returning to it resumes the automatic scan.
 
-Only the automatic 21–79% scan gets 960 extra CSS pixels. The HTML anchors include that distance before hydration. The stage converts the physical offset back to the original story position. Keep the footer progress bar tied to document travel. Keep the legacy rail tied to the original run so it still moves one pixel per pixel of vertical scrolling.
+Only the automatic 21–79% scan gets 960 extra CSS pixels. The HTML anchors include that distance before hydration. The stage converts the physical offset back to the original story position. Keep the legacy rail tied to the original run so it still moves one pixel per pixel of vertical scrolling.
 
 Run `npm run qa:cutaway` against the production preview. Add `-- --nvidia` for the RTX. The test uses both reported pointer positions, tracks the first plane when entering from either direction, moves the slider by keyboard, sends mobile touch events and checks Still mode. It writes screenshots and results under `artifacts/cutaway/`. The [browser test helpers](../scripts/qa/browser.mjs) distinguish a story position from an absolute scrollbar percentage. For a 50% screenshot use `goTo(page, 0.5, true)`. For a centered cut use the Cutaway tab or `goTo(page, 0.503)`.
 
@@ -71,8 +105,8 @@ Omit the model list on the first command to rebuild all four. Use `BLENDER_BIN` 
 - For editing or export, `npm run assets:section-png` reconstructs the four 1152 × 1152 sequences from the shipped bytes. Each archive under `artifacts/sections` expands to 95 transparent PNGs named `003.png` to `097.png`. The number is the section depth. This optional local export uses GNU tar and xz. Allow 510 MB of temporary space, plus the archives. Import the files in numerical order at 24 fps to reproduce the review playback. [Archive sizes and hashes](../artifacts/sections/exports.json).
 - The first plate supplies the case, lid, terminals and silhouette. The encoder stores the changing 16 × 8 pixel blocks inside the six bays. It packs them into one WebP and a sparse undo list in an HFS1 file. The browser maintains a single 16-bit tile table, seeks in either direction and closes the decoded bitmap after upload.
 - On the largest sequence, a compatible WebCodecs decoder can transfer packed BGRA or RGBA. The GPU reads the native order directly. The decoded surface closes before upload and the temporary byte array is released when the upload finishes. Smaller and unsupported views use ImageBitmap. The test repeats the 3%, 50% and 97% desktop screenshots with WebCodecs disabled and compares the complete displayed image. [Upload and memory measurements](../artifacts/sections/upload.json) keep timing trials separate from the release render tests.
-- Only the chosen model and one resolution load around the section. The standard heights are 1152 and 768 px. The 576 px version is used for Efficient, Automatic with data saving and the larger WebP base meshes. The WebGL shader samples the original frame coordinates before blending. Dragging switches to instanced solids and a fixed depth projection. The projection, atlas, address table and extra mesh are disposed on exit or replacement.
-- Without WebGL, the upper shell stays in a 768 px transparent poster. A silent H.264 crop seeks to the selected frame inside the bay aperture. Its decoder surface is at most 320 px high. The fixed 50% view remains when motion is disabled. The keyboard and slider can still select individual frames. The ordinary WebGL path does not play this video.
+- Only the chosen model and one resolution load near the section. The site chooses 576 px on small or constrained screens and 768 px otherwise. The offline inspector also includes the 1152 px originals.
+- Without WebGL, the upper shell stays in a transparent poster. A muted H.264 crop seeks to the requested depth inside the aperture. The keyboard and slider work from 3% through 97%.
 - `npm run qa:section-assets` inspects each orbit GLB, texture and instance table. It checks the actual video frame counts, reconstructs all exposures using the runtime index and verifies exact reverse and random seeks. The 25 MiB estimate includes the base asset, matched orbit geometry, atlas, address texture and projection target. It excludes application code, the room, shared lighting and screen buffers.
 
 ### Review motion
@@ -112,7 +146,7 @@ To compare with a saved build, serve its copy of `.next` and `public` on a separ
 | Semantic product reference, headings and metadata | [page.tsx](../src/app/page.tsx) and [HomeFinder.tsx](../src/components/finder/HomeFinder.tsx) |
 | Act timings, layer names, overlays and layout | [journey.ts](../src/components/finder/journey.ts) and [nexus.css](../src/components/finder/nexus.css) |
 | Camera, lighting, gesture handoff, resources and optics | [stage directory](../src/components/finder/stage/) |
-| Sound envelopes | [sound.ts](../src/components/finder/sound.ts) |
+| Opening and non-WebGL controls | [Arrival.tsx](../src/components/finder/Arrival.tsx) and [FrameView.tsx](../src/components/finder/FrameView.tsx) |
 | Model generation, decals and packing | [Blender scripts](../scripts/blender/), [printing](../scripts/graphics/render_labels.mjs), [packing](../scripts/build-assets.mjs) |
 
 ## Rebuild the physical assets
@@ -128,9 +162,23 @@ The full build renders the 2048 × 1024 stickers, runs the assembly scripts, pac
 
 For a repeatability check, keep a copy of the previous seven GLBs in a fresh directory inside `.work` before rebuilding. Pass that directory to `node scripts/qa/rebuild-check.mjs .work/previous-models`. It checks hashes first. If two exports differ, it checks transforms, instancing, oriented surfaces and decoded RGBA differences. The test allows reordered and retriangulated flat caps with matching boundaries, winding, area and vertices.
 
-### GPU textures and repeatable packing
+### Lighting, entrance and fallback views
 
-The local Linux x86-64 tool is installed under `.tools/ktx`. To provision it in a clean folder, use `npm run tools:ktx`, which verifies the pinned Khronos 4.4.2 download before local extraction. A compatible existing KTX 4.4+ on PATH also works.
+Run `npm run assets:studio -- --nvidia` before the web build when changing the studio cards or Three.js version. The script uses the pinned renderer and the same [studio probe](../src/components/finder/stage/studioProbe.ts) as the runtime recovery path. It writes six mip levels per face, filtered in linear light. The program keeps the original roughness mapping, then quantises four low mantissa bits and gzips the RGBA16F data. The uploaded map is 1,048,320 bytes. Older browsers can regenerate it locally.
+
+After rebuilding the site, start localhost and capture the corresponding views with the following commands. Rebuild once more to include the projected hit coordinates.
+
+```sh
+npm run assets:arrival -- --nvidia
+npm run assets:frames -- --nvidia
+npm run assets:device-stills -- --nvidia
+```
+
+The Wide, Cinema and Portrait loops are 96 frames each. FFmpeg builds silent video and animated WebP from the same camera. The 142 staged WebPs are independent files so an appliance change never downloads the whole sequence. The four larger catalog decals are reserved for high-resolution product inspection.
+
+### Optional GPU texture packing
+
+KTX is optional for the current WebP release. To provision the local Linux build tool, run `npm run tools:ktx` for the pinned Khronos 4.4.2 download. Keep the experimental output separate from the production loader.
 
 After the WebP build, run the following commands from this directory. GPU and portable files share the raw assemblies. The last four commands create and compare isolated copies. They leave both public sets intact.
 
@@ -143,9 +191,9 @@ npm run assets:build -- --gpu --pack-only --verify
 node scripts/qa/rebuild-check.mjs .work/repack/gpu --gpu
 ```
 
-On supported WebGL 2 devices, `/gpu/models` uses UASTC for equipment including the label plates, the two-circuit lounge light map, normals and occlusion. Repeating garden colours use ETC1S. Basis JS and WASM live under `public/basis`. One worker handles each loading batch and retires after 360 ms idle. A device without suitable compressed texture formats requests the portable WebP set directly. A failed compressed load also switches to the portable set. Keep the GPU path and fallback in sync whenever a decal or assembly changes.
+The optional GPU set requires matching textures and Basis transcoders. The current production preview uses the WebP GLBs in `public/models` across compatible devices.
 
-After updating the public sets, refresh the critical posters with `npm run assets:arrival -- --nvidia` against the current WebGL preview. Check both sizes and rebuild the application. Run `node scripts/qa/blender-sheet.mjs` to refresh the proof sheet from the 13 Cycles renders.
+If repacking changes scene appearance, refresh the public stills and clips with the steps above.
 
 ### Optional smaller KTX2 comparison
 
@@ -202,7 +250,7 @@ npm run qa:memory -- --compare=http://127.0.0.1:3102 --nvidia
 npm run qa:memory -- --compare=http://127.0.0.1:3102
 ```
 
-The [scroll test](../scripts/qa/scroll-cost.mjs) records style, layout, script and task time per native scroll event on forward and reverse sweeps. It also checks that planner controls stay in place and the progress bar tracks the scrollbar. The [memory test](../scripts/qa/renderer-memory.mjs) uses a separate local profile for each build with DevTools network recording disabled. It returns to the same 208 W Studio after each five-swap cycle. Medians use cycles two through ten. Avoid other benchmarks during these runs. Inspect [scroll timings](../artifacts/graphics/scroll/) and [long visits](../artifacts/graphics/memory/) separately from the frame and visual checks.
+The [scroll test](../scripts/qa/scroll-cost.mjs) records style, layout, script and task time per native scroll event on forward and reverse sweeps. It also checks that planner controls stay in place and the renderer tracks the scrollbar. The [memory test](../scripts/qa/renderer-memory.mjs) uses a separate local profile for each build with DevTools network recording disabled. It returns to the same 208 W Studio after each five-swap cycle. Medians use cycles two through ten. Avoid other benchmarks during these runs. Inspect [scroll timings](../artifacts/graphics/scroll/) and [long visits](../artifacts/graphics/memory/) separately from the frame and visual checks.
 
 The memory test records the program count when the Studio first becomes still. The browser may still be compiling hidden layers in idle callbacks. The test then visits X-ray, Cutaway, Thermal and Anatomy before taking its measurements in Studio. Resource equality is checked on samples with the same rendering history, including the count of compiled programs.
 
@@ -236,6 +284,24 @@ ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i "$CAPTURE_DIR/list.txt"
 ```
 
 ## Repeat QA
+
+Start with a production build on the loopback address. These browser checks run one at a time. They test the no-click introduction, 779 native positions in each direction, rapid reversals, blocked autoplay, small displays, stored loads, and CPU and network throttling.
+
+```sh
+npm run qa:seamless
+npm run qa:seamless -- --hardware
+npm run qa:seamless -- --nvidia
+npm run qa:automatic
+npm run qa:automatic -- --software
+npm run qa:automatic -- --hardware
+npm run qa:automatic -- --nvidia
+npm run qa:section-published
+npm run qa:section-delivery
+npm run qa:section-review
+node scripts/qa/walkthrough.mjs --current --software
+```
+
+The motion suite records memory twice at every turnaround. It keeps the raw endpoint, where idle resources may be released, and checks exact counts after restoring identical visible models. [The current report](../artifacts/seamless/handoff.md) explains the additional 50-swap and lighting comparisons. A mobile viewport on a host adapter is an emulation. Record physical phone results separately.
 
 Run in another terminal while the preview is active. `HELTRON_URL` defaults to the loopback address on port 3100. For reproducible local output, run the browser tests sequentially.
 
@@ -272,7 +338,7 @@ The [circuit audit](../scripts/qa/current.mjs) replays 27 wheel events over the 
 
 The [switch and wheel test](../scripts/qa/switch-scroll.mjs) recreates the reported 858 × 601 viewport with a saved 228 W household on backup. It clicks the marked point at (698, 174), verifies the source and quote on restore and checks that an interrupted transfer stays off. It also measures native wheel travel and intermediate camera positions in all seven chapters with system motion disabled. [View the results](../artifacts/direct/switch-scroll/results.json).
 
-The [entrance test](../scripts/qa/entry-timing.mjs) samples camera updates as the door opens at 858 × 601 and 1440 × 900. It checks a click and a series of wheel steps with system motion disabled. It runs without video capture so a delay sending screenshots to the recorder cannot distort the [camera measurements](../artifacts/direct/entry-timing.json).
+The [entrance test](../scripts/qa/entry-timing.mjs) samples camera updates as the door opens at 858 × 601 and 1440 × 900. It checks a click and a series of wheel steps using ordinary motion. It runs without video capture so a delay sending screenshots to the recorder cannot distort the [camera measurements](../artifacts/direct/entry-timing.json).
 
 The [first approach](../scripts/qa/first-approach.mjs) runs the 228 W setup in two separate Chromium processes. One starts at the wiring and the other visits the house and lounge first. After a 2.1 second reading pause, both use the mouse wheel to approach the inverter. The [sampled frames](../artifacts/direct/first-approach.json) track the number of shader programs and any delay between rendered frames. This catches stalls that can disappear on the second visit.
 
@@ -318,4 +384,10 @@ For the optional Firestore rules check, the local test environment has a project
 )
 ```
 
-Refresh dependency reports with `npm audit --json` and `npm audit --omit=dev --json`. The stored evidence uses `artifacts/audit/npm-all.json` and `artifacts/audit/npm-production.json`. After both renderer runs, the KTX2 preview and the other reports, `node scripts/qa/handoff.mjs` checks the test outputs against the served HTML, build files and model sizes. Run `npm run qa:preservation` last to verify the local snapshot hash, byte-compare archived paths, and regenerate the complete file inventory.
+### Local verification records
+
+The [previous seamless release handoff](../artifacts/seamless/handoff.md) gives the measured timings and links to the recordings. Check the [file inventory](../artifacts/seamless/changes.json) against the same working tree. The earlier `scripts/qa/handoff.mjs` collector expects a historic KTX2 preview and its matching evidence.
+
+Use `node scripts/qa/idle-release.mjs` and repeat with `--nvidia` to compare the same warmed assemblies before and after two idle periods. The efficient profile returns through the exterior so that all garden resources have been used before comparing counts.
+
+Run `npm run qa:preservation` last on the original workstation. It reads the local baseline, archived paths and snapshot checksum in `artifacts/audit/`. The current archive, `_legacy-backup/before-seamless.tar.gz`, contains all 438 original tracked files in this subdirectory. The previous stills and removed audio source also have individual copies in `_legacy-backup/before-seamless/`. The generated reports and recovery copies are local and stay outside the deployed site.

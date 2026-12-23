@@ -1,35 +1,25 @@
 import { NextResponse } from "next/server";
-import { PRODUCTS } from "@/data/products";
-
+import { configured } from "@/commerce/server/firebase";
+import { catalogue } from "@/commerce/server/catalogue";
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const category = searchParams.get("category");
-  const search = searchParams.get("q")?.toLowerCase();
-  const featured = searchParams.get("featured");
-
-  let filtered = [...PRODUCTS];
-
-  if (category) {
-    filtered = filtered.filter((p) => p.category === category);
-  }
-
-  if (featured === "true") {
-    filtered = filtered.filter((p) => p.featured);
-  }
-
-  if (search) {
-    filtered = filtered.filter(
+  const params = new URL(request.url).searchParams;
+  const category = params.get("category"),
+    q = params.get("q")?.trim().slice(0, 100).toLowerCase();
+  try {
+    const products = (await catalogue()).filter(
       (p) =>
-        p.name.toLowerCase().includes(search) ||
-        p.shortDescription.toLowerCase().includes(search) ||
-        p.capacity.toLowerCase().includes(search) ||
-        p.sku.toLowerCase().includes(search)
+        (!category || p.category === category) &&
+        (params.get("featured") !== "true" || p.featured) &&
+        (!q || [p.name, p.shortDescription, p.capacity, p.sku].join(" ").toLowerCase().includes(q)),
+    );
+    return NextResponse.json(
+      { success: true, total: products.length, products },
+      { headers: { "Cache-Control": "no-store", "X-Heltron-Catalogue": configured() ? "firestore" : "bundled" } },
+    );
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "The catalogue is temporarily unavailable." },
+      { status: 503 },
     );
   }
-
-  return NextResponse.json({
-    success: true,
-    total: filtered.length,
-    products: filtered,
-  });
 }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Heltron Design"
+  short_description: "Design and check Heltron storefront and staff screens"
+  default_prompt: "Use $heltron-design for this Heltron screen and verify its key interaction on mobile and desktop."

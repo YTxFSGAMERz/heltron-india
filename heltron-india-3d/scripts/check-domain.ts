@@ -17,6 +17,9 @@ import {
   storyPosition,
   studioStops,
 } from "../src/components/finder/journey";
+import { atCheckpoint, checkpoints, checkpointIndex, pixelAt, wheelPace } from "../src/components/finder/checkpoints";
+import { automaticQuality } from "../src/components/finder/graphicsQuality";
+import { compositionAt } from "../src/components/finder/journey";
 import { displayScale, resolutionMeter } from "../src/components/finder/stage/resolution";
 import { downlights } from "../src/components/finder/fixtures";
 import { sizeHome } from "../src/components/finder/sizing";
@@ -24,6 +27,36 @@ import { prepareOrder } from "../src/lib/orderRequest";
 import { PRODUCTS } from "../src/data/products";
 
 import { emptyRoom, evening } from "../src/components/finder/sizing";
+
+// A hard flick should coast to one stop. Sustained fine movement after
+// the same first notch must still be able to cross another checkpoint.
+const pace = wheelPace();
+assert.equal(pace(80, false), false);
+// Only the four impulses at the head of the flick keep the initial pace.
+// They arrive within the minimum hold. The tail must never renew it.
+for (let i = 1; i <= 30; i++) assert.equal(pace(Math.round(80 * 0.91 ** i), true), i <= 4);
+assert.equal(pace(40, false), false);
+for (let i = 0; i < 7; i++) assert.equal(pace(8, true), false);
+assert.equal(pace(8, true), true);
+assert.equal(pace(8, true), true);
+
+for (const run of [8800, 14400, 25361, 40000]) {
+  const pixels = checkpoints.map((p) => pixelAt(p, run));
+  assert.equal(pixels.length, 16);
+  assert.equal(pixels.at(-1), run + cutawayExtra);
+  for (const [i, y] of pixels.entries()) {
+    assert.ok(atCheckpoint(storyPosition(y, run)));
+    for (const delta of [-1, 0, 1]) {
+      assert.equal(checkpointIndex(y + delta, 1, pixels), Math.min(i + 1, pixels.length - 1));
+      assert.equal(checkpointIndex(y + delta, -1, pixels), Math.max(i - 1, 0));
+    }
+    if (i > 0) {
+      const between = (y + pixels[i - 1]) / 2;
+      assert.equal(checkpointIndex(between, 1, pixels), i);
+      assert.equal(checkpointIndex(between, -1, pixels), i - 1);
+    }
+  }
+}
 import { estimateProduct, formatRuntime, runtime, sizeLoad } from "../src/lib/power";
 import { calculateLoadSizing } from "../src/lib/calculator";
 import { whatsappLink } from "../src/config/brand.config";
@@ -215,8 +248,25 @@ assert.throws(() =>
   }),
 );
 const meter = resolutionMeter();
-assert.equal(displayScale(1.6, "high", true), 1.6);
-assert.equal(displayScale(3, "high", false), 1.75);
+assert.equal(automaticQuality({}), "auto");
+assert.equal(automaticQuality({ deviceMemory: 2, hardwareConcurrency: 8 }), "efficient");
+assert.equal(automaticQuality({ hardwareConcurrency: 2 }), "efficient");
+assert.equal(automaticQuality({ connection: { saveData: true } }), "efficient");
+assert.equal(automaticQuality({ deviceMemory: 6, hardwareConcurrency: 8 }), "auto");
+assert.equal(compositionAt(0.119).landing, 0.108);
+assert.equal(compositionAt(0.121).landing, 0.132);
+assert.equal(compositionAt(0.415).landing, 0.398);
+assert.equal(compositionAt(0.424).landing, 0.442);
+for (const t of [0.81, 0.74 + (0.14 * 2.5) / 3, 0.889]) {
+  assert.ok(compositionAt(t - 0.001).landing < t - 0.004);
+  assert.ok(compositionAt(t + 0.001).landing > t + 0.004);
+}
+for (const p of [
+  0, 0.175, 0.28, 0.3, 0.35, 0.393, 0.446, 0.473, 0.487, 0.503, 0.519, 0.534, 0.56, 0.621, 0.693, 0.74, 0.82,
+  0.879, 0.94, 1,
+])
+  assert.equal(compositionAt(p).landing, p);
+assert.equal(displayScale(3, "auto", false), 1.75);
 assert.equal(displayScale(2, "efficient", false), 1.1);
 assert.equal(displayScale(1, "auto", false), 1);
 function draw(frames: number, elapsed: number, work = 0) {

@@ -1,32 +1,9 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Commercial & Industrial Power Solutions | Heltron India",
-  description:
-    "Industrial 3-phase online UPS systems, high-capacity tubular battery banks & commercial solar backup for hospitals, datacenters and manufacturing plants.",
-  keywords: [
-    "commercial online UPS 3 phase",
-    "industrial battery bank Bangalore",
-    "hospital power backup system",
-    "datacenter UPS India",
-    "factory power backup Peenya",
-  ],
-  alternates: {
-    canonical: "https://www.heltronindia.com/commercial-solutions",
-  },
-  openGraph: {
-    title: "Commercial & Industrial Power Solutions | Heltron India",
-    description:
-      "Industrial 3-phase online UPS systems, high-capacity tubular battery banks & commercial solar backup for hospitals, datacenters and manufacturing plants.",
-    url: "https://www.heltronindia.com/commercial-solutions",
-    images: ["/images/corporate/datacenter-ups-rack.jpg"],
-  },
-};
-
-export default function CommercialSolutionsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+import { metadataFor } from "@/commerce/meta";
+export const metadata = metadataFor(
+  "/commercial-solutions",
+  "Commercial power systems",
+  "Compare enterprise UPS, battery bank and commercial solar models. Request an engineering quotation.",
+);
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
 }
