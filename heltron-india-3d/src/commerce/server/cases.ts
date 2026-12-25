@@ -11,6 +11,9 @@ import { digest } from "./firebase";
 import { requireRole, notFound, type Actor } from "./session";
 import { uploadWindow } from "./files";
 const companies = B2B_PRODUCTS.flatMap((p) => p.models.map((m) => m.sku));
+type CaseDetails = Intake & {
+  snapshot?: { sku: string; version: number; warranty: string }[];
+};
 export function legacyIntake(body: unknown, partner: boolean) {
   if (partner) {
     const input = z
@@ -168,22 +171,6 @@ export async function submitCase(c: Change, value: unknown, legacy = false) {
     at: c.now,
   });
   for (const f of b.files) c.tx.update(doc("files", f), { attached: id });
-  if (k === "warranty")
-    b.serials.forEach((serial, i) => {
-      c.tx.create(doc("warranty_registrations", id + "_" + i), {
-        id: id + "_" + i,
-        case: id,
-        ref,
-        serial,
-        sku: products[0]?.sku || "",
-        purchase: b.date,
-        proof: b.reference,
-        warranty: products[0]?.warranty || "Under review",
-        customerId: row.customerId,
-        status: "received",
-        updatedAt: c.now,
-      });
-    });
   if (k === "partner")
     c.tx.create(doc("partner_inquiries", id), { leadId: ref, status: "NEW_LEAD", id, createdAt: c.now });
   if (["warranty", "service", "claim"].includes(k))
@@ -227,13 +214,17 @@ export async function caseEvent(c: Change, id: string, body: unknown) {
     row.version === d.version && steps(row.kind, row.status).includes(d.status),
     "This request has changed. Check the next step.",
   );
-  const b = await read<Intake>(c.tx, "caseDetails", id);
+  const b = await read<CaseDetails>(c.tx, "caseDetails", id);
   if (!b) notFound();
   if (d.status === "scheduled") ensure(d.visit, "Record the appointment.", 422);
   if (d.certificate)
     ensure(row.kind === "recycling" && d.status === "collected", "Verify collection first.");
   if (d.quote) ensure(["fleet", "quotation", "survey"].includes(row.kind), "Select a quotation first.");
   const close = await finishTask(c.tx, id + "_" + row.kind);
+  const units =
+    row.kind === "warranty" && b.serials.length
+      ? await c.tx.getAll(...b.serials.map((_, i) => doc("warranty_registrations", id + "_" + i)))
+      : [];
   const resolved = ["resolved", "verified", "declined"].includes(d.status);
   if (row.kind === "warranty" && d.status === "verified") {
     ensure(
@@ -256,10 +247,26 @@ export async function caseEvent(c: Change, id: string, body: unknown) {
     );
     keys.forEach((s) => c.tx.set(s.ref, { case: id, at: c.now }));
   }
-  if (row.kind === "warranty")
-    b.serials.forEach((_, i) =>
-      c.tx.update(doc("warranty_registrations", id + "_" + i), { status: d.status, updatedAt: c.now }),
-    );
+  if (row.kind === "warranty") {
+    const product = b.snapshot?.[0];
+    units.forEach((unit, i) => {
+      if (unit.exists) c.tx.update(unit.ref, { status: d.status, updatedAt: c.now });
+      else if (d.status === "verified")
+        c.tx.create(unit.ref, {
+          id: unit.id,
+          case: id,
+          ref: row.ref,
+          serial: b.serials[i],
+          sku: product?.sku || "",
+          purchase: b.date,
+          proof: b.reference,
+          warranty: product?.warranty || "Under review",
+          customerId: row.customerId,
+          status: d.status,
+          updatedAt: c.now,
+        });
+    });
+  }
   const change = {
     status: d.status,
     version: row.version + 1,
