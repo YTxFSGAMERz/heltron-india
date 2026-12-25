@@ -8,6 +8,12 @@ import type { NextRequest } from "next/server";
 
 const cooldownMs = 60_000;
 const lifetimeMs = 300_000;
+const attemptWindowMs = 900_000;
+const attestationAction = "credential-initiation";
+const smsBudgets = [
+  { name: "hour", milliseconds: 3_600_000, limit: 100 },
+  { name: "day", milliseconds: 86_400_000, limit: 500 },
+] as const;
 
 export function developmentPhone(req: NextRequest) {
   return (
@@ -23,10 +29,24 @@ export function developmentPhone(req: NextRequest) {
     /^127\.0\.0\.1:\d{4,5}$/.test(req.headers.get("host") || "")
   );
 }
-export function deliveryChannels() {
+const smsAttestationRequired = () =>
+  process.env.HELTRON_ENV === "production" &&
+  process.env.NODE_ENV === "production" &&
+  (!process.env.VERCEL || process.env.VERCEL_ENV === "production");
+function smsAttestationSettings() {
+  const siteKey = process.env.TURNSTILE_SITE_KEY?.trim();
+  const secretKey = process.env.TURNSTILE_SECRET_KEY?.trim();
+  if (!siteKey || !secretKey || !/^[\w-]{20,100}$/.test(siteKey) || !/^[\w-]{20,100}$/.test(secretKey))
+    return;
+  return { siteKey, secretKey };
+}
+const smsAttestationContext = (req: NextRequest) => digest("sms-attestation/" + browserId(req));
+export function deliveryChannels(req?: NextRequest) {
   const e = process.env;
+  const attestation = smsAttestationSettings();
+  const sms = smsEnabled() && (!smsAttestationRequired() || !!attestation);
   return {
-    sms: smsEnabled(),
+    sms,
     email: !!(e.RESEND_API_KEY && z.email().safeParse(e.HELTRON_OTP_FROM).success),
     whatsapp: !!(
       e.WHATSAPP_ACCESS_TOKEN &&
@@ -34,6 +54,9 @@ export function deliveryChannels() {
       e.WHATSAPP_AUTH_TEMPLATE &&
       e.WHATSAPP_TEMPLATE_LANGUAGE
     ),
+    ...(sms && smsAttestationRequired() && attestation
+      ? { attestation: { siteKey: attestation.siteKey, context: req ? smsAttestationContext(req) : "" } }
+      : {}),
   };
 }
 type Channel = "email" | "whatsapp";
@@ -50,6 +73,45 @@ const derive = (password: string, salt: string) =>
   );
 const failure = () =>
   new CommerceError("Check your credentials and code, or request a new code.", 401, "credentials");
+async function verifySmsAttestation(req: NextRequest, token: string | undefined) {
+  if (!smsAttestationRequired()) return;
+  const config = smsAttestationSettings();
+  if (!config) unavailable();
+  ensure(token, "Complete the security check before requesting a code.", 403, "abuse_check");
+  let response: Response, result: unknown;
+  try {
+    response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(8000),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret: config.secretKey, response: token }),
+    });
+    result = await response.json();
+  } catch {
+    unavailable();
+  }
+  if (!response.ok) unavailable();
+  const checked = z
+    .object({
+      success: z.literal(true),
+      hostname: z.string(),
+      action: z.literal(attestationAction),
+      cdata: z.string(),
+      challenge_ts: z.string(),
+    })
+    .safeParse(result);
+  let hostname = "";
+  try {
+    hostname = new URL(req.headers.get("origin") || "").hostname;
+  } catch {}
+  ensure(
+    checked.success && checked.data.hostname === hostname && checked.data.cdata === smsAttestationContext(req),
+    "Complete the security check before requesting a code.",
+    403,
+    "abuse_check",
+  );
+}
 async function deliver(channel: Channel, to: string, code: string) {
   const e = process.env;
   const mail = channel === "email";
@@ -106,6 +168,7 @@ const phoneRequest = z.strictObject({
     .string()
     .trim()
     .regex(/^[6-9]\d{9}$/),
+  attestation: z.string().max(2048).optional(),
 });
 const verify = z.strictObject({
   mode: z.literal("verify"),
@@ -141,9 +204,7 @@ export async function credentials(req: NextRequest, body: unknown) {
       }
       const ref = db().collection("credentials").doc(row.name);
       const current = (await tx.get(ref)).data();
-      const slot = db().collection("accountAttempts").doc(row.name);
-      const state = (await tx.get(slot)).data();
-      if (state?.latest !== challengeRef.id || (current?.version ?? 0) !== row.version) return null;
+      if ((current?.version ?? 0) !== row.version) return null;
       const uid = current?.uid ?? "u" + secret();
       const phone = row.mode === "phone";
       const version = phone ? 1 : row.mode === "login" ? row.version : row.version + 1;
@@ -174,10 +235,11 @@ export async function credentials(req: NextRequest, body: unknown) {
     return response;
   }
   const phone = (body as { mode?: string })?.mode === "phone";
-  if (phone && !developmentPhone(req) && !smsEnabled()) unavailable();
+  const channels = deliveryChannels(req);
+  if (phone && !developmentPhone(req) && !channels.sms) unavailable();
   const d = phone ? phoneRequest.parse(body) : request.parse(body);
   const channel = d.mode === "phone" ? (developmentPhone(req) ? "development-phone" : "sms") : d.channel;
-  if (channel !== "development-phone" && !deliveryChannels()[channel]) unavailable();
+  if (channel !== "development-phone" && !channels[channel]) unavailable();
   const to =
     channel === "email"
       ? z.email().parse(d.contact.toLowerCase())
@@ -187,22 +249,13 @@ export async function credentials(req: NextRequest, body: unknown) {
           .regex(/^[6-9]\d{9}$/)
           .parse(d.contact);
   await throttle(req, "credentials", 10);
+  if (channel === "sms") await verifySmsAttestation(req, d.mode === "phone" ? d.attestation : undefined);
   const name = mac("account/" + channel + "/" + to);
   const slot = db().collection("accountAttempts").doc(name);
   const challenge = secret(),
     challengeRef = db().collection("loginChallenges").doc(digest(challenge));
   const ref = db().collection("credentials").doc(name);
-  const existing = await db().runTransaction(async (tx) => {
-    const prev = (await tx.get(slot)).data();
-    const now = Date.now();
-    const fresh = !prev || prev.until <= now;
-    const count = fresh ? 0 : prev.count;
-    ensure(count < 8, "Please wait before requesting another code.", 429);
-    const until = fresh ? now + 900000 : prev.until;
-    const current = (await tx.get(ref)).data();
-    tx.set(slot, { count: count + 1, until, expiresAt: new Date(until) }, { merge: true });
-    return current;
-  });
+  const existing = (await ref.get()).data();
   const salt = d.mode === "login" && existing ? existing.salt : secret();
   const hash = d.mode === "phone" ? undefined : await derive(d.password, salt);
   const allowed =
@@ -214,18 +267,88 @@ export async function credentials(req: NextRequest, body: unknown) {
           ? !existing
           : existing && d.recovery && digest(d.recovery) === existing.backup;
   // Give no account-existence signal in the response. Invalid attempts have no usable challenge.
-  if (!allowed) return reply({ challenge });
+  if (!allowed) {
+    if (!phone)
+      await db().runTransaction(async (tx) => {
+        const prev = (await tx.get(slot)).data();
+        const now = Date.now();
+        const fresh = !prev || prev.until <= now;
+        const count = fresh ? 0 : prev.count;
+        ensure(Number.isSafeInteger(count) && count >= 0 && count < 8, "Please wait before requesting another code.", 429);
+        const until = fresh ? now + attemptWindowMs : prev.until;
+        tx.set(slot, { count: count + 1, until, expiresAt: new Date(until) }, { merge: true });
+      });
+    return reply({ challenge });
+  }
   const code = randomInt(1000000).toString().padStart(6, "0");
+  // Phone attempt windows are browser-scoped so another browser cannot spend the victim's allowance.
+  const attemptSlot = phone
+    ? db().collection("accountAttempts").doc(mac("browser/" + name + "/" + browser))
+    : slot;
   const issued = await db().runTransaction(async (tx) => {
-    const prev = (await tx.get(slot)).data();
     const now = Date.now();
+    const current = (await tx.get(ref)).data();
+    const contact = (await tx.get(slot)).data();
+    const sameSlot = attemptSlot.path === slot.path;
+    const previousAttempt = sameSlot ? contact : (await tx.get(attemptSlot)).data();
+    const budgets =
+      channel === "sms"
+        ? smsBudgets.map((budget) => {
+            const bucket = Math.floor(now / budget.milliseconds);
+            return {
+              ...budget,
+              ref: db()
+                .collection("rateLimits")
+                .doc(digest("provider/sms/" + budget.name + "/" + bucket)),
+              expiresAt: new Date((bucket + 2) * budget.milliseconds),
+            };
+          })
+        : [];
+    const budgetStates = await Promise.all(budgets.map(async ({ ref }) => (await tx.get(ref)).data()));
+    ensure((current?.version ?? 0) === (existing?.version ?? 0), "The account changed. Request a new code.", 409);
+    const fresh = !previousAttempt || previousAttempt.until <= now;
+    const count = fresh ? 0 : previousAttempt.count;
+    ensure(Number.isSafeInteger(count) && count >= 0 && count < 8, "Please wait before requesting another code.", 429);
+    const until = fresh ? now + attemptWindowMs : previousAttempt.until;
     ensure(
-      !prev?.sent || prev.sent + cooldownMs <= now,
+      !contact?.sent || contact.sent + cooldownMs <= now,
       "Wait one minute before requesting another code.",
       429,
     );
-    // Keep the previous code usable while the carrier decides whether to accept a resend.
-    tx.update(slot, { sent: now, [channel === "sms" ? "pending" : "latest"]: challengeRef.id });
+    budgetStates.forEach((state, index) => {
+      const used = state?.count ?? 0;
+      ensure(
+        Number.isSafeInteger(used) && used >= 0 && used < budgets[index].limit,
+        "Verification messages are temporarily busy. Please try again later.",
+        429,
+      );
+    });
+    const attempt = { count: count + 1, until, expiresAt: new Date(until) };
+    if (sameSlot)
+      tx.set(
+        slot,
+        { ...attempt, sent: now, ...(channel === "sms" ? { pending: challengeRef.id } : {}) },
+        { merge: true },
+      );
+    else {
+      tx.set(attemptSlot, attempt);
+      tx.set(
+        slot,
+        {
+          sent: now,
+          expiresAt: new Date(now + attemptWindowMs),
+          ...(channel === "sms" ? { pending: challengeRef.id } : {}),
+        },
+        { merge: true },
+      );
+    }
+    budgets.forEach((budget, index) =>
+      tx.set(
+        budget.ref,
+        { count: (budgetStates[index]?.count ?? 0) + 1, expiresAt: budget.expiresAt },
+        { merge: true },
+      ),
+    );
     tx.create(challengeRef, {
       name,
       browser,
@@ -248,7 +371,7 @@ export async function credentials(req: NextRequest, body: unknown) {
       await db().runTransaction(async (tx) => {
         const pending = (await tx.get(slot)).get("pending");
         if (pending !== challengeRef.id) unavailable();
-        tx.update(slot, { latest: challengeRef.id, pending: null });
+        tx.update(slot, { pending: null });
         tx.update(challengeRef, { accepted: true });
       });
     } else await deliver(channel, to, code);

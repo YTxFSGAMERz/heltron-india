@@ -51,7 +51,7 @@ We use selected models, quantities, delivery PIN, order details and contact info
 
 ## Accounts, links and local storage
 
-For account security, Heltron stores a contact identifier, a password hash and a recovery key hash in Google Firestore. Sessions expire after 24 hours. When you request a sign-in code, our delivery provider processes your email address or mobile number for SMS or WhatsApp. Codes expire in five minutes. Signing in is optional for shopping. A private tracking link can open one order. Keep it private. Sign out on a shared device.
+For account security, Heltron stores a contact identifier, a password hash and a recovery key hash in Google Firestore. Sessions expire after 24 hours. Before a production SMS request, Cloudflare Turnstile processes security-check and network information to detect automated abuse. When you request a sign-in code, our delivery provider processes your email address or mobile number for SMS or WhatsApp. Codes expire in five minutes. Signing in is optional for shopping. A private tracking link can open one order. Keep it private. Sign out on a shared device.
 
 This browser can store your room plan, cart, shortlist and latest draft identifier. Essential cookies identify the browser and support sign-in and private tracking. Access to a draft from a shared browser can persist until you sign out or clear site data.
 
@@ -61,7 +61,7 @@ Warranty and service teams may need serial numbers, proof of purchase, photos an
 
 ## Service providers and sharing
 
-Vercel hosts this website. Firebase provides authentication, records and file storage. Authorised staff and service partners may receive details needed for your request. Opening WhatsApp takes you to a separate service with its own privacy terms. Review the prepared message before sending it.
+Vercel hosts this website. Firebase provides authentication, records and file storage. Cloudflare provides automated-abuse checks for production SMS requests. Authorised staff and service partners may receive details needed for your request. Opening WhatsApp takes you to a separate service with its own privacy terms. Review the prepared message before sending it.
 
 ## Retention and requests
 

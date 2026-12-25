@@ -3,7 +3,8 @@ import { randomBytes, createHash } from "node:crypto";
 import { NextRequest } from "next/server";
 import { env, demoOnly } from "./emulator.mjs";
 import { route } from "../../src/commerce/server/router.ts";
-import { db } from "../../src/commerce/server/firebase.ts";
+import { deliveryChannels } from "../../src/commerce/server/customerAuth.ts";
+import { db, digest } from "../../src/commerce/server/firebase.ts";
 import { sendSms, smsEnabled } from "../../src/commerce/server/fast2sms.ts";
 assert.ok(!process.env.VERCEL && !process.env.VERCEL_ENV);
 Object.assign(process.env, env);
@@ -19,18 +20,22 @@ Object.assign(process.env, {
   FAST2SMS_SENDER_ID: "TSTSMS",
   FAST2SMS_MESSAGE_ID: "12345",
 });
-const origin = "http://127.0.0.1:3220",
-  headers = { origin, host: "127.0.0.1:3220", "content-type": "application/json" };
-const get = (path, h = headers) => route(new NextRequest(origin + "/api/" + path, { headers: h }));
-const ctx = await get("context");
-headers.cookie = ctx.headers.get("set-cookie").split(";")[0];
-headers["x-heltron-csrf"] = (await ctx.json()).csrf;
+const origin = "http://127.0.0.1:3220";
+const get = (path, h) => route(new NextRequest(origin + "/api/" + path, { headers: h }));
+const browser = async () => {
+  const h = { origin, host: "127.0.0.1:3220", "content-type": "application/json" };
+  const ctx = await get("context", h);
+  h.cookie = ctx.headers.get("set-cookie").split(";")[0];
+  h["x-heltron-csrf"] = (await ctx.json()).csrf;
+  return h;
+};
+const headers = await browser();
 const mobile = { mode: "phone", contact: number };
-const post = async (payload, status = 200) => {
+const post = async (payload, status = 200, h = headers) => {
   const response = await route(
     new NextRequest(origin + "/api/credentials", {
       method: "POST",
-      headers,
+      headers: h,
       body: JSON.stringify(payload),
     }),
   );
@@ -67,12 +72,12 @@ global.fetch = async (url, options) => {
   return Response.json({ return: true, request_id: "test-id" });
 };
 try {
-  assert.equal((await (await get("credentials")).json()).sms, true);
+  assert.equal((await (await get("credentials", headers)).json()).sms, true);
   await post({ ...mobile, contact: "1111111111" }, 422);
   await post({ ...mobile, contact: "8" + number.slice(1) }, 503);
   assert.equal(count, 0);
-  const send = async () => {
-    const { data } = await post(mobile);
+  const send = async (h = headers) => {
+    const { data } = await post(mobile, 200, h);
     assert.deepEqual(Object.keys(data).sort(), ["challenge", "expiresMs", "resendMs", "success"]);
     assert.equal(data.expiresMs - data.resendMs, 240000);
     const id = createHash("sha256").update(data.challenge).digest("hex");
@@ -86,12 +91,14 @@ try {
     return { ref, slot, check: { mode: "verify", challenge: data.challenge, code } };
   };
   const first = await send();
+  const beforeCooldown = (await first.slot.get()).data();
   await post(mobile, 429);
   assert.equal(count, 1);
+  assert.deepEqual((await first.slot.get()).data(), beforeCooldown);
   await post({ ...first.check, code: code === "000000" ? "111111" : "000000" }, 401);
-  const identity = async (check) => {
-    const { cookie } = await post(check);
-    const response = await get("session", { ...headers, cookie });
+  const identity = async (check, h = headers) => {
+    const { cookie } = await post(check, 200, h);
+    const response = await get("session", { ...h, cookie });
     assert.equal(response.status, 200);
     return (await response.json()).id;
   };
@@ -103,18 +110,17 @@ try {
   await post(expired.check, 401);
   await first.slot.update({ sent: 0 });
   const again = await send();
-  const previous = (await first.slot.get()).get("latest");
   for (outcome of ["reject", "unauthorized", "timeout", "malformed"]) {
     await first.slot.update({ sent: 0 });
     const { data } = await post(mobile, 503);
     assert.ok(!JSON.stringify(data).includes(code));
     const state = await first.slot.get();
-    assert.equal(state.get("latest"), previous);
-    const latest = state.get("pending");
+    assert.equal((await again.ref.get()).exists, true);
+    const pending = state.get("pending");
     assert.equal(
       (
         await db()
-          .doc("loginChallenges/" + latest)
+          .doc("loginChallenges/" + pending)
           .get()
       ).exists,
       false,
@@ -122,21 +128,38 @@ try {
   }
   assert.equal(await identity(again.check), uid);
   assert.equal(count, 7);
-  // Start a separate synthetic number to avoid bypassing the per-account attempt limit.
   outcome = "success";
+  const firstBrowser = await browser();
+  const secondBrowser = await browser();
+  // Advance the contact cooldown left by the simulated provider failures.
+  await first.slot.update({ sent: 0 });
+  const old = await send(firstBrowser);
+  await old.slot.update({ sent: 0 });
+  const concurrent = await send(secondBrowser);
+  assert.equal(await identity(old.check, firstBrowser), uid);
+  assert.equal(await identity(concurrent.check, secondBrowser), uid);
+  await post(old.check, 401, firstBrowser);
+  await post(concurrent.check, 401, secondBrowser);
   number = "7" + number.slice(1);
   mobile.contact = number;
   process.env.FAST2SMS_TEST_NUMBER = number;
-  const old = await send();
-  await old.slot.update({ sent: 0 });
-  const replacement = await send();
-  await post(old.check, 401);
-  assert.ok(await identity(replacement.check));
-  await post(replacement.check, 401);
+  const hour = 3_600_000;
+  const bucket = Math.floor(Date.now() / hour);
+  const budget = db().doc("rateLimits/" + digest("provider/sms/hour/" + bucket));
+  await budget.set({ count: 100, expiresAt: new Date((bucket + 2) * hour) });
+  const sendsBeforeBudget = count;
+  await post(mobile, 429, await browser());
+  assert.equal(count, sendsBeforeBudget);
+  await budget.delete();
   process.env.NODE_ENV = "production";
   assert.equal(smsEnabled(), false);
   process.env.HELTRON_ENV = "production";
   assert.equal(smsEnabled(), true);
+  assert.equal(deliveryChannels().sms, false);
+  process.env.TURNSTILE_SITE_KEY = "test-turnstile-site-key-0001";
+  process.env.TURNSTILE_SECRET_KEY = "test-turnstile-secret-key-0001";
+  assert.equal(deliveryChannels().sms, true);
+  assert.equal(deliveryChannels().attestation.siteKey, process.env.TURNSTILE_SITE_KEY);
   outcome = "success";
   await sendSms(number, "001234");
   assert.equal(code, "001234");
