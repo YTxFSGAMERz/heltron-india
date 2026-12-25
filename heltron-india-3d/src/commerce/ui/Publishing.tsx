@@ -275,7 +275,8 @@ function RecordEditor({
   done: (id?: string) => void;
   s: Staff;
 }) {
-  const can = permitted(s, "publisher");
+  const canEdit = permitted(s, "editor"),
+    canPublish = permitted(s, "publisher");
   const history = useData<{ rows: Publication[] }>(
     old ? "/admin/" + area + "/" + encodeURIComponent(id) + "/history" : null,
   );
@@ -314,16 +315,18 @@ function RecordEditor({
               <Preview value={old} />
             </Panel>
           )}
-          {can ? (
-            <div className="ht-record">
+          <div className="ht-record">
+            {canPublish && draft.by !== s.id ? (
               <div className="ht-box">
                 {control("publish", draft.value.published ? "Publish draft" : "Archive entry")}
               </div>
-              <div className="ht-box">{control("discard", "Discard draft")}</div>
-            </div>
-          ) : (
-            <p>Waiting for an authorised publisher.</p>
-          )}
+            ) : (
+              <div className="ht-box">
+                <p>Waiting for a separate authorised publisher.</p>
+              </div>
+            )}
+            {canPublish && <div className="ht-box">{control("discard", "Discard draft")}</div>}
+          </div>
         </>
       ) : (
         <>
@@ -332,33 +335,35 @@ function RecordEditor({
               <Preview value={old} />
             </Panel>
           )}
-          <div className="ht-box ht-stack">
-            <h2>{old ? "Edit a copy" : "Create draft"}</h2>
-            <Command
-              path={area}
-              label="Save and preview"
-              done={(r) => done(r.id)}
-              body={(v: Values, f: FormData) => edit(area, id, old, v, f)}
-            >
-              {!old && (
-                <Input
-                  name="id"
-                  label="Permanent ID"
-                  hint="Use a lowercase slug. Match an existing page slug to override its content."
-                />
-              )}
-              {area === "catalogue" ? (
-                <ProductInputs p={old as SaleProduct | undefined} />
-              ) : (
-                <EntryInputs v={old as Entry | undefined} />
-              )}
-              <label className="ht-check">
-                <input type="checkbox" name="published" defaultChecked={old?.published ?? true} />
-                Visible after publishing
-              </label>
-              <Input name="reason" label="Describe this change" type="note" />
-            </Command>
-          </div>
+          {canEdit && (
+            <div className="ht-box ht-stack">
+              <h2>{old ? "Edit a copy" : "Create draft"}</h2>
+              <Command
+                path={area}
+                label="Save and preview"
+                done={(r) => done(r.id)}
+                body={(v: Values, f: FormData) => edit(area, id, old, v, f)}
+              >
+                {!old && (
+                  <Input
+                    name="id"
+                    label="Permanent ID"
+                    hint="Use a lowercase slug. Match an existing page slug to override its content."
+                  />
+                )}
+                {area === "catalogue" ? (
+                  <ProductInputs p={old as SaleProduct | undefined} />
+                ) : (
+                  <EntryInputs v={old as Entry | undefined} />
+                )}
+                <label className="ht-check">
+                  <input type="checkbox" name="published" defaultChecked={old?.published ?? true} />
+                  Visible after publishing
+                </label>
+                <Input name="reason" label="Describe this change" type="note" />
+              </Command>
+            </div>
+          )}
         </>
       )}
       {old && (
@@ -367,11 +372,12 @@ function RecordEditor({
           {history.data?.rows.map((r) => (
             <Panel title={"Version " + r.value.version + " · " + r.reason} key={r.value.version}>
               <p>
-                {r.by} · {r.at ? dateText(r.at) : "Catalogue"}
+                {r.proposedBy ? `Proposed by ${r.proposedBy} · Published by ${r.by}` : r.by} ·{" "}
+                {r.at ? dateText(r.at) : "Catalogue"}
               </p>
               <Preview value={r.value} />
               {!draft &&
-                can &&
+                canPublish &&
                 r.value.version !== old.version &&
                 control("restore", "Restore as a new version", r.value.version)}
             </Panel>
@@ -385,6 +391,7 @@ function RecordEditor({
 export function Publishing({ area, s }: { area: Section; s: Staff }) {
   const [id, choose] = useState(""),
     [term, set] = useState("");
+  const canEdit = permitted(s, "editor");
   const q = useData<List>("/admin/" + area);
   const list = q.data?.rows ?? [],
     drafts = q.data?.drafts ?? [];
@@ -427,9 +434,11 @@ export function Publishing({ area, s }: { area: Section; s: Staff }) {
               />
               <div className="ht-inline">
                 <Reload reload={q.reload} />
-                <button onClick={() => choose("+")} className="ht-btn small">
-                  Create draft
-                </button>
+                {canEdit && (
+                  <button onClick={() => choose("+")} className="ht-btn small">
+                    Create draft
+                  </button>
+                )}
               </div>
             </div>
             <div className="ht-work-list">

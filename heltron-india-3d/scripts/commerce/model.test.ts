@@ -11,11 +11,13 @@ import {
   actionFor,
   paymentAllowed,
   money,
+  CommerceError,
   type PublicOrder,
   type SaleProduct,
   type Basket,
   type Staff,
 } from "../../src/commerce/model";
+import { recent } from "../../src/commerce/server/session";
 import { sizeHome, evening } from "../../src/components/finder/sizing";
 import { readEnergy } from "../../src/components/finder/energyState";
 import { sizeLoad } from "../../src/lib/power";
@@ -176,6 +178,18 @@ test("staff permissions, service handoffs and reopen paths", () => {
   assert(steps("service", "visit missed").includes("scheduled"));
   assert(steps("claim", "resolved").includes("reopened"));
   assert(!steps("contact", "in progress").includes("repaired"));
+});
+test("sensitive staff actions require recent authentication", () => {
+  assert.doesNotThrow(() => recent({ browser: "test", authTime: Date.now() / 1000 }));
+  assert.throws(
+    () => recent({ browser: "test", authTime: (Date.now() - 16 * 60000) / 1000 }),
+    (error) => {
+      assert(error instanceof CommerceError);
+      assert.equal(error.status, 401);
+      assert.equal(error.code, "reauth");
+      return true;
+    },
+  );
 });
 test("five articles, four policy defaults and hidden article tombstones", () => {
   const items = guides([]);
