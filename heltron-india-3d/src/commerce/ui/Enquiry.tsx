@@ -53,7 +53,10 @@ export function Enquiry({
   const [ref, set] = useState(""),
     [progress, stage] = useState("");
   const action = useAction();
-  const upload = useRef(new Map<File, { key: string; id?: string }>());
+  const upload = useRef(
+    new Map<File, { identity: string; key: string; reservation?: string; id?: string }>(),
+  );
+  const formReservation = useRef("");
   const panel = useRef<HTMLDivElement>(null);
   const application = k === "application",
     warranty = k === "warranty",
@@ -84,10 +87,15 @@ export function Enquiry({
       panel.current?.scrollIntoView({ block: "center" });
     });
   }
-  async function fileId(file: File) {
-    const cached = upload.current.get(file) || { key: crypto.randomUUID() };
+  async function fileId(file: File, reservation: string) {
+    let cached = upload.current.get(file) || {
+      identity: crypto.randomUUID(),
+      key: crypto.randomUUID(),
+    };
+    if (cached.reservation && cached.reservation !== reservation)
+      cached = { identity: cached.identity, key: crypto.randomUUID() };
     upload.current.set(file, cached);
-    if (cached.id) return cached.id;
+    if (cached.id && cached.reservation === reservation) return cached.id;
     if (file.size > 3 * 1024 * 1024 || file.size < 1)
       throw new Error("Each file must be non-empty and no larger than 3 MB.");
     const allowed = application ? ["application/pdf"] : ["application/pdf", "image/jpeg", "image/png"];
@@ -95,11 +103,17 @@ export function Enquiry({
       throw new Error(application ? "Choose a PDF résumé." : "Choose a PDF, JPEG or PNG file.");
     const { id } = await send<{ id: string }>(
       "/files",
-      { type: file.type, size: file.size, purpose: k === "claim" ? "service" : k },
+      {
+        type: file.type,
+        size: file.size,
+        purpose: k === "claim" ? "service" : k,
+        reservation,
+      },
       cached.key,
     );
     await send("/files/" + id, file, cached.key, "PUT");
     cached.id = id;
+    cached.reservation = reservation;
     return id;
   }
   function submit(form: HTMLFormElement) {
@@ -143,19 +157,22 @@ export function Enquiry({
     action.run(
       async (key) => {
         try {
+          const reservation = files.length ? formReservation.current || key : key;
+          if (files.length) formReservation.current = reservation;
           const ids = [];
           for (const [i, file] of files.entries()) {
             stage("Uploading file " + (i + 1) + " of " + files.length + "…");
-            ids.push(await fileId(file));
+            ids.push(await fileId(file, reservation));
           }
           stage("Saving…");
           const response = await send<{ ref: string }>(
             application ? "/applications" : "/enquiries",
             { ...data, files: ids },
-            key,
+            reservation,
           );
           set(response.ref);
           upload.current.clear();
+          formReservation.current = "";
           focus();
         } finally {
           stage("");
@@ -164,8 +181,9 @@ export function Enquiry({
       [
         data,
         files.map((f) => {
-          if (!upload.current.has(f)) upload.current.set(f, { key: crypto.randomUUID() });
-          return upload.current.get(f)?.key;
+          if (!upload.current.has(f))
+            upload.current.set(f, { identity: crypto.randomUUID(), key: crypto.randomUUID() });
+          return upload.current.get(f)?.identity;
         }),
       ],
     );

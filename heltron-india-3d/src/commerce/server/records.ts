@@ -70,11 +70,16 @@ export async function finishTask(tx: Transaction, id: string) {
       tx.update(doc("tasks", id), { open: false, updatedAt: Date.now(), version: previous.version + 1 });
   };
 }
+export const operationKeyPattern = /^[\w-]{8,128}$/;
 export function opKey(request: Request, input?: unknown) {
   const key =
     request.headers.get("idempotency-key") || String((input as { requestId?: string })?.requestId ?? "");
-  ensure(/^[\w-]{8,128}$/.test(key), "A valid request key is required. Please retry.", 400, "request_key");
+  ensure(operationKeyPattern.test(key), "A valid request key is required. Please retry.", 400, "request_key");
   return key;
+}
+export function operationId(actor: Actor, action: string, key: string) {
+  const scope = actor.staff?.id || actor.browser || actor.uid || "legacy";
+  return digest(JSON.stringify([scope, action, key]));
 }
 export async function change<T extends object>(
   actor: Actor,
@@ -83,8 +88,7 @@ export async function change<T extends object>(
   input: unknown,
   write: (c: Change) => Promise<T>,
 ): Promise<T> {
-  const scope = actor.staff?.id || actor.browser || actor.uid || "legacy";
-  const op = digest(JSON.stringify([scope, action, key]));
+  const op = operationId(actor, action, key);
   const fingerprint = digest(JSON.stringify(input));
   const receipt = doc("requestKeys", op);
   return db().runTransaction(async (tx) => {
