@@ -9,6 +9,7 @@ import { getProducts, type Entry } from "./catalogue";
 import { type Change, audit, doc, issue, read, task, finishTask } from "./records";
 import { digest } from "./firebase";
 import { requireRole, notFound, type Actor } from "./session";
+import { uploadWindow } from "./files";
 const companies = B2B_PRODUCTS.flatMap((p) => p.models.map((m) => m.sku));
 export function legacyIntake(body: unknown, partner: boolean) {
   if (partner) {
@@ -131,9 +132,10 @@ export async function submitCase(c: Change, value: unknown, legacy = false) {
         f &&
           f.owner === c.actor.browser &&
           f.purpose === (k === "claim" ? "service" : k) &&
+          f.reservation === c.op &&
           !f.attached &&
           ["quarantined", "clean"].includes(f.state) &&
-          f.createdAt > c.now - 86400000,
+          f.createdAt > c.now - uploadWindow,
         "A file is missing, rejected or expired. Upload it again.",
         422,
       );

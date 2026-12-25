@@ -92,9 +92,11 @@ export type Uploaded = {
   purpose: "warranty" | "application" | "service" | "media";
   owner: string;
   size: number;
-  state: "pending" | "quarantined" | "clean" | "rejected";
+  state: "pending" | "quarantined" | "clean" | "rejected" | "deleting";
   path: string;
   attached: string;
   createdAt: number;
+  reservation?: string;
+  capacityHeld?: boolean;
   generation?: string;
 };

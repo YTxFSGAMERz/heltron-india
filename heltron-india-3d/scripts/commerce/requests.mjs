@@ -27,8 +27,13 @@ const fleet = (await customer.request("/products")).products.find((x) => x.sku =
 const enterprise = JSON.parse(await readFile("src/config/catalog.json", "utf8")).enterprise.flatMap((p) =>
   p.models.map((x) => x.sku),
 );
-const file = async (purpose, bytes, media) => {
-  const start = await post(customer, "/files", { type: media, purpose, size: bytes.length });
+const file = async (purpose, bytes, media, reservation) => {
+  const start = await post(customer, "/files", {
+    type: media,
+    purpose,
+    size: bytes.length,
+    reservation,
+  });
   const endpoint = "/files/" + start.id;
   const send = (c, body, expected) =>
     c.request(endpoint, {
@@ -54,9 +59,9 @@ const event = async (actor, id, status, patch = {}, expected) => {
     expected,
   );
 };
-async function send(kind, patch, role, expected = 200) {
+async function send(kind, patch, role, expected = 200, requestKey = id()) {
   const data = { ...entry, kind, ...patch };
-  const key = id(),
+  const key = requestKey,
     endpoint = kind === "application" ? "/applications" : "/enquiries";
   const first = await customer.request(endpoint, { body: data, expected, key });
   if (expected !== 200) return;
@@ -103,12 +108,39 @@ assert.equal((await subs.docs[0].ref.get()).get("subscribed"), false);
 await outsider.request("/subscriptions", { expected: 404 });
 
 console.log("Testing private files, interrupted uploads and two-unit dealer warranty.");
-await post(customer, "/files", { purpose: "application", type: "image/png", size: 1 }, 422);
-await post(customer, "/files", { purpose: "warranty", type: "image/gif", size: 10 }, 422);
-await post(customer, "/files", { purpose: "warranty", type: "image/png", size: 3 * 1024 * 1024 + 1 }, 422);
-const proof = await file("warranty", await readFile("public/finder/heltron-wordmark.png"), "image/png");
+const invalidFileKey = id();
+await post(
+  customer,
+  "/files",
+  { purpose: "application", type: "image/png", size: 1, reservation: invalidFileKey },
+  422,
+);
+await post(
+  customer,
+  "/files",
+  { purpose: "warranty", type: "image/gif", size: 10, reservation: invalidFileKey },
+  422,
+);
+await post(
+  customer,
+  "/files",
+  {
+    purpose: "warranty",
+    type: "image/png",
+    size: 3 * 1024 * 1024 + 1,
+    reservation: invalidFileKey,
+  },
+  422,
+);
+const warrantyKey = id();
+const proof = await file(
+  "warranty",
+  await readFile("public/finder/heltron-wordmark.png"),
+  "image/png",
+  warrantyKey,
+);
 const registration = { models: [product.id], serials: [id(), id()], files: [proof], date: today };
-const w = await send("warranty", registration, "service");
+const w = await send("warranty", registration, "service", 200, warrantyKey);
 await send("warranty", registration, "service", 422);
 await send("warranty", { ...registration, serials: ["dup", "DUP"] }, "service", 422);
 await event(care, w.id, "acknowledged");
@@ -141,13 +173,16 @@ assert(visible.some((x) => x.ref === w.ref));
 assert(!visible.some((x) => [quote.ref, pickup.ref].includes(x.ref)));
 assert(!JSON.stringify(visible).includes(mobile));
 console.log("Testing private hiring workflow and permissions.");
+const applicationKey = id();
 const cv = await file(
   "application",
   Buffer.from("%PDF-1.4\n%Local test fixture\n%%EOF\n"),
   "application/pdf",
+  applicationKey,
 );
-await send("application", { job: "no-such-position", files: [cv] }, "recruitment", 409);
-const apply = await send("application", { job: "general", files: [cv] }, "recruitment");
+await send("application", { job: "general", files: [cv] }, "recruitment", 422);
+await send("application", { job: "no-such-position", files: [cv] }, "recruitment", 409, applicationKey);
+const apply = await send("application", { job: "general", files: [cv] }, "recruitment", 200, applicationKey);
 assert.equal((await details(recruiter, apply.id)).details.files[0], cv);
 await sales.request("/admin/cases/" + apply.id, { expected: 403 });
 await care.request("/admin/files/" + cv, { expected: 403 });
