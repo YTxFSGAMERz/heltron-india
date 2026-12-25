@@ -28,7 +28,16 @@ import {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, total, subtotal, discount, couponDiscount, couponCode, clearCart } = useCart();
+  const {
+    items,
+    total,
+    subtotal,
+    discount,
+    couponDiscount,
+    couponCode,
+    clearCart,
+    stageOrderConfirmation,
+  } = useCart();
 
   // Form State
   const [formData, setFormData] = useState({
@@ -164,17 +173,14 @@ export default function CheckoutPage() {
         ...orderPayload,
         serverTimestamp: serverTimestamp(),
       });
-    } catch (firebaseErr) {
-      console.warn("Firestore sync error (proceeding with local storage confirmation):", firebaseErr);
+    } catch {
+      setErrorMessage("We could not confirm your order. Your items are still in the cart. Please contact support before retrying.");
+      setIsSubmitting(false);
+      return;
     }
 
-    // 2. Save to local storage for instant retrieval on confirmation page
-    try {
-      localStorage.setItem(`heltron_order_${orderNumber}`, JSON.stringify(orderPayload));
-      localStorage.setItem("heltron_latest_order", JSON.stringify(orderPayload));
-    } catch {
-      // ignore localstorage error
-    }
+    // 2. Keep the confirmation details only in memory for this client-side navigation.
+    stageOrderConfirmation(orderPayload);
 
     // 3. Clear the active cart and navigate to Order Confirmation
     clearCart();

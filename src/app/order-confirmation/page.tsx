@@ -3,6 +3,7 @@
 import React, { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useCart, type OrderConfirmationData } from "@/context/CartContext";
 import { 
   CheckCircle2, 
   Truck, 
@@ -17,65 +18,34 @@ import {
   Calendar
 } from "lucide-react";
 
-interface OrderData {
-  orderId: string;
-  createdAt: string;
-  customer: {
-    fullName: string;
-    phone: string;
-    email: string;
-  };
-  shippingAddress: {
-    line1: string;
-    line2?: string;
-    landmark?: string;
-    pincode: string;
-    city: string;
-    state: string;
-  };
-  installation: {
-    slot: string;
-    date: string;
-  };
-  payment: {
-    method: string;
-    status: string;
-    amount: number;
-    currency: string;
-  };
-  orderSummary: {
-    items: Array<{
-      id: string;
-      name: string;
-      sku: string;
-      capacity: string;
-      quantity: number;
-      unitPrice: number;
-    }>;
-    mrpTotal: number;
-    discount: number;
-    couponDiscount?: number;
-    scrapRebate?: number;
-    totalPayable: number;
-  };
-}
-
 function OrderConfirmationContent() {
   const searchParams = useSearchParams();
-  const orderId = searchParams.get("orderId") || "HLT-2026-88192";
+  const orderId = searchParams.get("orderId") || "";
+  return <OrderReceipt key={orderId} orderId={orderId} />;
+}
 
-  const [order, setOrder] = useState<OrderData | null>(null);
+function OrderReceipt({ orderId }: { orderId: string }) {
+  const { consumeOrderConfirmation } = useCart();
+
+  const [confirmedOrder, setConfirmedOrder] = useState<OrderConfirmationData | null>(null);
+  const order = confirmedOrder?.orderId === orderId ? confirmedOrder : null;
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(`heltron_order_${orderId}`) || localStorage.getItem("heltron_latest_order");
-      if (saved) {
-        setOrder(JSON.parse(saved));
-      }
-    } catch {
-      // fallback
+    const stagedOrder = consumeOrderConfirmation(orderId);
+    if (stagedOrder) {
+      setConfirmedOrder(stagedOrder);
     }
-  }, [orderId]);
+  }, [consumeOrderConfirmation, orderId]);
+
+  if (!order) {
+    return (
+      <main className="mx-auto max-w-xl p-12 text-center">
+        <h1 className="text-xl font-bold">Order details unavailable</h1>
+        <p className="my-4">For your privacy, order details are only shown immediately after checkout.</p>
+        <Link href="/" className="underline">Return to the homepage</Link>
+      </main>
+    );
+  }
 
   const handlePrint = () => {
     window.print();
@@ -104,7 +74,7 @@ function OrderConfirmationContent() {
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-gray-700">
             <div className="bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl">
-              Order ID: <span className="text-heltron-red font-mono">{orderId}</span>
+              Order ID: <span className="text-heltron-red font-mono">{orderId || "Unavailable"}</span>
             </div>
             <div className="bg-gray-50 border border-gray-200 px-4 py-2 rounded-xl flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-gray-500" />
