@@ -107,7 +107,7 @@ await post(customer, "/subscriptions/withdraw", { email: entry.email, consent: t
 assert.equal((await subs.docs[0].ref.get()).get("subscribed"), false);
 await outsider.request("/subscriptions", { expected: 404 });
 
-console.log("Testing private files, interrupted uploads and two-unit dealer warranty.");
+console.log("Testing private files, interrupted uploads and reviewed dealer warranties.");
 const invalidFileKey = id();
 await post(
   customer,
@@ -132,6 +132,17 @@ await post(
   },
   422,
 );
+const bulkSerials = Array.from({ length: 25 }, (_, i) => "BULK-" + i + "-" + id());
+const bulk = await send(
+  "warranty",
+  { models: [product.id], serials: bulkSerials, reference: "Dealer invoice", date: today },
+  "service",
+);
+assert.deepEqual((await details(care, bulk.id)).details.serials, bulkSerials);
+assert.equal(
+  (await db.collection("warranty_registrations").where("case", "==", bulk.id).get()).size,
+  0,
+);
 const warrantyKey = id();
 const proof = await file(
   "warranty",
@@ -141,16 +152,21 @@ const proof = await file(
 );
 const registration = { models: [product.id], serials: [id(), id()], files: [proof], date: today };
 const w = await send("warranty", registration, "service", 200, warrantyKey);
+const pendingUnits = () => db.collection("warranty_registrations").where("case", "==", w.id).get();
+assert.equal((await pendingUnits()).size, 0);
 await send("warranty", registration, "service", 422);
 await send("warranty", { ...registration, serials: ["dup", "DUP"] }, "service", 422);
 await event(care, w.id, "acknowledged");
+assert.equal((await pendingUnits()).size, 0);
 await event(care, w.id, "verified", {}, 409);
+assert.equal((await pendingUnits()).size, 0);
 await care.request("/admin/files/" + proof, { expected: 423 });
 await sales.request("/admin/files/" + proof, { expected: 403 });
 await outsider.request("/admin/files/" + proof, { expected: 401 });
 // Trusted scanner fixture for this local PNG. Production scan is a separate release gate.
 await db.doc("files/" + proof).update({ state: "clean", scannedAt: Date.now() });
 await event(care, w.id, "verified");
+assert.equal((await pendingUnits()).size, 2);
 const units = (await customer.request("/me/warranties")).rows.filter((x) => x.ref === w.ref);
 assert.equal(units.length, 2);
 assert(units.every((x) => x.status === "verified" && x.warranty === product.warranty));
