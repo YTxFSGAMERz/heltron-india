@@ -112,6 +112,12 @@ From the nested app run `npm run dev:otp` and open [the local account page](http
 
 The development switch requires Next development mode, the isolated emulator project, a loopback host and no Vercel environment. The local code uses the same five-minute expiry, single-use transaction, cooldown and retry limits as delivered codes. It verifies development flow only and cannot establish phone ownership. Keep the terminal private. Never publish development logs.
 
+## Build runtime
+
+The [package manifest](../package.json) supports Node 24 starting at 24.12.0 and Node 26.x. Use `nvm use` for the pinned local setup or Node 26.x to match Vercel. The [Vercel commands](../vercel.json) use the committed lockfile and include the development packages required for compilation. They unset `npm_config_cache_dir` and `NPM_CONFIG_CACHE_DIR` before npm starts. The supported `npm_config_cache` setting still applies.
+
+After updating a dependency, run `npm install-scripts ls` with npm 11.21.3 or npm 12. Inspect changes to each hook before approving a new version. The existing approvals apply only to the reviewed Firebase utility, esbuild and protobufjs versions.
+
 ## Read-only Vercel preview
 
 A preview can run without live Firebase access. Set NEXT_PUBLIC_HELTRON_READ_ONLY=true for the preview build and runtime and leave HELTRON_ENV unset. The static catalogue remains browsable. Staff and customer logins, submissions and order creation stay disabled. Local emulator credentials do not work on Vercel. Remove the preview flag and rebuild for a fully configured staging environment. Verify real Firebase Admin token verification on that runtime before a production release.
@@ -153,7 +159,7 @@ Set `NEXT_PUBLIC_HELTRON_ACCOUNTS=true` and `NEXT_PUBLIC_HELTRON_FILES_DISABLED=
 
 | Area | Required setup |
 | --- | --- |
-| Vercel | Set the root to heltron-india-3d and the runtime to Node 24. Separate preview and production settings. Restrict previews. Check the canonical www domain and redirect to one HTTPS origin. |
+| Vercel | Set the root to heltron-india-3d and use Node 26.x. The [build settings](../vercel.json) apply to Git builds and staged uploads. Separate preview and production settings. Restrict previews. Check the canonical www domain and redirect to one HTTPS origin. |
 | Firebase | Use separate projects. Set HELTRON_ENV to staging or production, HELTRON_ORIGIN to the exact origin without a trailing slash, HELTRON_APPROVED_PROJECT and FIREBASE_ADMIN_PROJECT_ID to this environment’s ID, HELTRON_PRODUCTION_PROJECT to the production ID and FIREBASE_BUCKET to its actual project bucket. Remove all emulator settings. |
 | Identity | Keep the current federated runtime keyless. The separate Firebase Admin credential path is for future staff and storage integration. Configure NEXT_PUBLIC_FIREBASE_PROJECT_ID, NEXT_PUBLIC_FIREBASE_API_KEY, NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN and NEXT_PUBLIC_FIREBASE_APP_ID before building. Never ship server secrets in public variables. |
 | Access | Install firestore.rules, storage.rules and firestore.indexes.json. Verify indexes and expiry policies before enabling writes. All browser access goes through the server. Enable phone sign-in, approved domains, SMS budgets and staff email verification with TOTP. Enrol the first owner out of band and provision heltronCommerce/v1/staff/{uid} with matching id, name, roles [owner], active true and version 1. Check revocation with two browsers. |

@@ -10,8 +10,8 @@
 ## 1. Prerequisites & Environment Setup
 
 Ensure the production environment contains the following tools:
-- **Node.js**: `v20.x LTS` (or minimum `v18.18.0`)
-- **npm**: `v10.x` or **pnpm**
+- Use Node 26.x on Vercel. The local `.nvmrc` selects Node 24.12.0.
+- Use npm with the committed lockfile. See [build runtime and install scripts](../commerce.md#build-runtime).
 - **Firebase CLI**: `npm install -g firebase-tools`
 - **Git**: Configured for repository `YTxFSGAMERz/Heltron-India`
 

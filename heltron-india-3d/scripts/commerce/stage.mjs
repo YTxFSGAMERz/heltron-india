@@ -26,6 +26,7 @@ assert.equal(extra, "", "Review and track new application files before staging")
 files.push(
   "package.json",
   "package-lock.json",
+  "vercel.json",
   "next.config.ts",
   "tsconfig.json",
   "postcss.config.js",
