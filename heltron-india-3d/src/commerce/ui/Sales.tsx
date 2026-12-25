@@ -367,16 +367,17 @@ function Review({
   );
 }
 
-function Access({ o, done }: Props) {
+function Access({ o, done, readOnly = false }: Props & { readOnly?: boolean }) {
   const [url, set] = useState("");
   return (
     <Panel title="Private tracking link">
       <p>
-        Verify ownership first. A new link can be opened once within seven days. Both actions invalidate
-        previous guest access.
+        {readOnly
+          ? "Verify ownership first. Service links provide private, read-only tracking and cannot approve offers or create requests."
+          : "Verify ownership first. A new link can be opened once within seven days. Both actions invalidate previous guest access."}
       </p>
       <Command
-        label="Create private link"
+        label={readOnly ? "Create tracking link" : "Create private link"}
         confirm
         path={path(o) + "guest-links"}
         body={{ version: o.version, revoke: false }}
@@ -389,7 +390,16 @@ function Access({ o, done }: Props) {
           <input type="checkbox" required />I verified identity and the delivery channel.
         </label>
       </Command>
-      {url && <CopyText value={url} label="Share privately with the verified customer" />}
+      {url && (
+        <CopyText
+          value={url}
+          label={
+            readOnly
+              ? "Share read-only tracking with the verified customer"
+              : "Share privately with the verified customer"
+          }
+        />
+      )}
       <Command
         label="Revoke guest access"
         confirm
@@ -815,7 +825,9 @@ function OrderDesk({ s, area, detail, done }: { s: Staff; area: Area; detail: De
             )}
             {permitted(s, "dispatch") && <Handover o={o} expired={expired} allowed={allowed} done={done} />}
           </div>
-          {!!o.contactedAt && permitted(s, "sales", "service") && <Access o={o} done={done} />}
+          {!!o.contactedAt && permitted(s, "sales", "service") && (
+            <Access o={o} done={done} readOnly={s.roles.includes("service")} />
+          )}
           {sale && !!o.contactedAt && (
             <Ownership type="order" customer={o.customerId} done={done} version={o.version} id={o.id} />
           )}

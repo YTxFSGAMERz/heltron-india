@@ -352,6 +352,8 @@ export type Order = PublicOrder & {
   offerSequence?: number;
   linked?: string[];
   split?: boolean;
+  cancellationIssuer?: string;
+  returnIssuer?: string;
 };
 export type Contact = {
   name: string;

@@ -267,10 +267,25 @@ const phoneOrder = await post(sales, "/admin/phone-orders", {
 const oid = phoneOrder.id;
 assert.equal((await get(oid)).customerId, "");
 await change(sales, oid, "contact", contacts);
-const track = await guest(oid);
-await exchange(priv, track);
 const quote = await confirm(oid, { delivery: 15000 });
 const accept = { action: "accept", total: quote.total, version: quote.version };
+const supportTrack = await change(service, oid, "guest-links", { revoke: false }),
+  supportGuest = await init();
+await exchange(supportGuest, supportTrack);
+assert.equal((await record(oid, supportGuest)).order.ref, phoneOrder.ref);
+await post(supportGuest, "/orders/" + oid + "/decisions", accept, 404);
+await post(
+  supportGuest,
+  "/orders/" + oid + "/requests",
+  {
+    version: (await get(oid)).version,
+    action: "cancellation",
+    reason: "Read-only support grant",
+  },
+  404,
+);
+const track = await guest(oid);
+await exchange(priv, track);
 await post(priv, "/orders/" + oid + "/decisions", { ...accept, total: 1 }, 409);
 await post(priv, "/orders/" + oid + "/decisions", accept);
 await change(sales, oid, "whatsapp-decision", { ...accept, action: "question", note: "Conflicting reply" });
@@ -294,6 +309,19 @@ await post(
   409,
 );
 await change(finance, oid, "payment", { ...transfer, offer: second.version, amount: second.total }, 409);
+
+const separated = await request(user),
+  ownerTrack = await change(owner, separated.oid, "guest-links", { revoke: false }),
+  ownerGuest = await init();
+await exchange(ownerGuest, ownerTrack);
+await post(ownerGuest, "/orders/" + separated.oid + "/requests", {
+  version: (await get(separated.oid)).version,
+  action: "cancellation",
+  reason: "Separation of duties check",
+});
+await change(owner, separated.oid, "returns", { action: "cancel", reason: "Self approval" }, 403);
+await change(service, separated.oid, "returns", { action: "cancel", reason: "Independent review" });
+assert.equal((await get(separated.oid)).state, "cancelled");
 
 console.log("Testing COD dispatch, failure, rescheduling, collection and return with partial refund.");
 const cod = (await request(user, { cod: true, installation: true })).oid;
