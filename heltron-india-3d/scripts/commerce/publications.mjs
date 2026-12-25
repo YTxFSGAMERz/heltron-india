@@ -2,9 +2,11 @@ import { Client, base, seed, target } from "./emulator.mjs";
 import assert from "node:assert/strict";
 await target();
 await seed();
-const [reader, editor, publisher, sales] = await Promise.all([
+const [reader, editor, publisher, owner, sales] = await Promise.all([
   new Client().init(),
-  ...["editor", "publisher", "sales"].map((role) => new Client().init().then((c) => c.staff(role))),
+  ...["editor", "publisher", "owner", "sales"].map((role) =>
+    new Client().init().then((c) => c.staff(role)),
+  ),
 ]);
 const post = (c, url, body, expected) => c.request("/admin/" + url, { body, expected });
 const publish = (section, id, revision, action = "publish", source, expected) =>
@@ -37,6 +39,7 @@ const product = {
 };
 const draft = await reader.request("/drafts", { body: { items: [{ id: p.id, quantity: 1 }] } });
 await post(sales, "catalogue", product, 403);
+await post(publisher, "catalogue", product, 403);
 await post(editor, "catalogue", { ...product, sellingPrice: 0 }, 422);
 await post(editor, "catalogue", product);
 await post(editor, "catalogue", product, 409);
@@ -112,9 +115,16 @@ const id = "qa-article-" + crypto.randomUUID(),
     link: "/products",
     published: true,
   };
-await post(editor, "content", article);
+await post(publisher, "content", article, 403);
+await post(owner, "content", article);
 assert(!(await html("/blogs")).includes(article.title));
 assert(!(await html("/sitemap.xml")).includes(id));
+await post(
+  owner,
+  "publications/content",
+  { id, revision: 0, action: "publish", reason: "Self-approval must fail" },
+  403,
+);
 await publish("content", id, 0);
 assert((await html("/blogs/" + id)).includes(article.title));
 assert((await html("/sitemap.xml")).includes(id));
@@ -129,4 +139,7 @@ assert(!(await html("/blogs")).includes(article.title));
 assert(!(await html("/sitemap.xml")).includes(id));
 const history = await editor.request("/admin/content/" + id + "/history");
 assert.equal(history.rows.length, 4);
+const firstPublication = history.rows.find((row) => row.value.version === 1);
+assert.equal(firstPublication.proposedBy, "demo-owner");
+assert.equal(firstPublication.by, "demo-publisher");
 console.log("Article privacy, publication, update, restore and withdrawal passed.");

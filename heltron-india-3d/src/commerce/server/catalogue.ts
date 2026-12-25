@@ -7,7 +7,7 @@ import { checks, uses, ensure, reviewedCatalogue, type SaleProduct } from "../mo
 import { key, note, text, phone, pin } from "../contracts";
 import { configured, db } from "./firebase";
 import { doc, read, audit, type Change } from "./records";
-import { requireRole } from "./session";
+import { recent, requireRole } from "./session";
 
 const publication = z.strictObject({
   id: key,
@@ -68,6 +68,7 @@ export type Publication = {
   value: Entry | SaleProduct;
   reason: string;
   by: string;
+  proposedBy?: string;
   at: number;
 };
 export const stockKey = (location: string, id: string) => location + "__" + id;
@@ -108,7 +109,7 @@ export function overlay<T>(
   return [...data.values()];
 }
 export async function savePublication(c: Change, group: "content" | "products", body: unknown) {
-  const staff = requireRole(c.actor, "editor", "publisher");
+  const staff = requireRole(c.actor, "editor");
   const input = group === "products" ? productInput.parse(body) : contentInput.parse(body);
   const { id, version, reason, ...fields } = input;
   const assets = [input.image];
@@ -199,12 +200,20 @@ export async function savePublication(c: Change, group: "content" | "products", 
 export async function publish(c: Change, group: "content" | "products", body: unknown) {
   const staff = requireRole(c.actor, "publisher");
   const { id, action, revision, reason, source } = publication.parse(body);
+  if (action !== "discard") recent(c.actor);
   const ref = doc(group, id);
   const current =
     (await read<SaleProduct | Entry>(c.tx, group, id)) ?? (group === "products" ? initial(id) : undefined);
   const pending = doc("editorDrafts", group + "_" + id);
   const proposal = (await c.tx.get(pending)).data() as Publication | undefined;
   ensure(revision === (current?.version ?? 0), "This record has changed. Reload it.");
+  if (action === "publish")
+    ensure(
+      proposal?.by && proposal.by !== staff.id,
+      "A separate publisher must approve this draft.",
+      403,
+      "access",
+    );
   if (action === "discard") {
     ensure(proposal, "No draft remains.");
     c.tx.delete(pending);
@@ -235,6 +244,7 @@ export async function publish(c: Change, group: "content" | "products", body: un
       value: updated,
       reason,
       by: staff.id,
+      ...(proposal ? { proposedBy: proposal.by } : {}),
       at: c.now,
     });
     c.tx.delete(pending);
