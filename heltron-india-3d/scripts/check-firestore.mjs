@@ -5,10 +5,16 @@ import { ref, uploadBytes, getBytes, listAll, deleteObject } from "firebase/stor
 import assert from "node:assert/strict";
 assert.match(process.env.FIRESTORE_EMULATOR_HOST || "", /^127\.0\.0\.1:8085$/);
 assert.equal(process.env.FIREBASE_STORAGE_EMULATOR_HOST, "127.0.0.1:9199");
+const firestoreRules = await readFile("firestore.rules", "utf8");
+assert.equal(
+  await readFile("ops/firebase-transition/firestore.rules", "utf8"),
+  firestoreRules,
+  "the production transition config must use the canonical deny-all rules",
+);
 const env = await initializeTestEnvironment({
   storage: { host: "127.0.0.1", port: 9199, rules: await readFile("storage.rules", "utf8") },
   projectId: "demo-heltron-nexus",
-  firestore: { host: "127.0.0.1", port: 8085, rules: await readFile("firestore.rules", "utf8") },
+  firestore: { host: "127.0.0.1", port: 8085, rules: firestoreRules },
 });
 try {
   for (const user of [
@@ -24,6 +30,9 @@ try {
       "caseDetails",
       "support_tickets",
       "partner_inquiries",
+      "complaints",
+      "warranty_registrations",
+      "enquiries",
       "files",
       "staff",
       "subscriptions",
