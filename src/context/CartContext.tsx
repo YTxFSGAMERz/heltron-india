@@ -1,11 +1,55 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Product } from "@/data/products";
 
 export interface CartItem {
   product: Product;
   quantity: number;
+}
+
+export interface OrderConfirmationData {
+  orderId: string;
+  createdAt: string;
+  customer: {
+    fullName: string;
+    phone: string;
+    email: string;
+  };
+  shippingAddress: {
+    line1: string;
+    line2?: string;
+    landmark?: string;
+    pincode: string;
+    city: string;
+    state: string;
+  };
+  installation: {
+    slot: string;
+    date: string;
+  };
+  payment: {
+    method: string;
+    status: string;
+    amount: number;
+    currency: string;
+  };
+  orderSummary: {
+    items: Array<{
+      id: string;
+      name: string;
+      sku: string;
+      capacity: string;
+      quantity: number;
+      unitPrice: number;
+    }>;
+    mrpTotal: number;
+    discount: number;
+    couponDiscount?: number;
+    couponCode?: string | null;
+    scrapRebate?: number;
+    totalPayable: number;
+  };
 }
 
 interface CartContextType {
@@ -23,6 +67,8 @@ interface CartContextType {
   couponDiscount: number;
   isCartDrawerOpen: boolean;
   setIsCartDrawerOpen: (open: boolean) => void;
+  stageOrderConfirmation: (order: OrderConfirmationData) => void;
+  consumeOrderConfirmation: (orderId: string) => OrderConfirmationData | null;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -32,10 +78,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [couponCode, setCouponCode] = useState<string>("");
   const [couponDiscount, setCouponDiscount] = useState<number>(0);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
+  const pendingOrderConfirmation = useRef<OrderConfirmationData | null>(null);
 
-  // Load cart from localStorage on client
+  // Remove PII retained by the retired confirmation flow, then load the non-sensitive cart.
   useEffect(() => {
     try {
+      for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+        const key = localStorage.key(index);
+        if (key === "heltron_latest_order" || key?.startsWith("heltron_order_")) {
+          localStorage.removeItem(key);
+        }
+      }
       const saved = localStorage.getItem("heltron_cart");
       if (saved) {
         setItems(JSON.parse(saved));
@@ -91,6 +144,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCouponDiscount(0);
   };
 
+  const stageOrderConfirmation = useCallback((order: OrderConfirmationData) => {
+    pendingOrderConfirmation.current = order;
+  }, []);
+
+  const consumeOrderConfirmation = useCallback((orderId: string) => {
+    const order = pendingOrderConfirmation.current;
+    pendingOrderConfirmation.current = null;
+    return order?.orderId === orderId ? order : null;
+  }, []);
+
   const applyCoupon = (code: string): boolean => {
     const clean = code.trim().toUpperCase();
     if (clean === "HELTRON50" || clean === "DIWALI500" || clean === "POWER500") {
@@ -124,6 +187,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         couponDiscount,
         isCartDrawerOpen,
         setIsCartDrawerOpen,
+        stageOrderConfirmation,
+        consumeOrderConfirmation,
       }}
     >
       {children}
