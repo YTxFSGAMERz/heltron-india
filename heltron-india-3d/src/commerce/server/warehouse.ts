@@ -2,7 +2,7 @@ import { z } from "zod";
 import { FieldValue } from "firebase-admin/firestore";
 import { key, note, revision, text, amount } from "../contracts";
 import { canClearExpiredSchedule, ensure, paymentAllowed, type Stock } from "../model";
-import { requireRole, canRead, notFound } from "./session";
+import { requireRole, canManage, guestIssuer, notFound } from "./session";
 import { getProducts, stockKey } from "./catalogue";
 import { audit, doc, read, task, finishTask, type Change } from "./records";
 import { batches, loadOrder, update } from "./orders";
@@ -295,7 +295,7 @@ export async function requestHelp(c: Change, id: string, input: unknown) {
     })
     .parse(input);
   const o = await loadOrder(c, id);
-  if (!canRead(c.actor, o)) notFound();
+  if (!canManage(c.actor, o)) notFound();
   ensure(
     o.version === d.version && !["cancelled", "declined", "draft"].includes(o.state),
     "Check your latest order status first.",
@@ -305,7 +305,8 @@ export async function requestHelp(c: Change, id: string, input: unknown) {
     ensure(!after && !o.cancellation, "Contact Heltron about this delivery.");
   if (d.action === "return") ensure(after && !o.returnState, "Contact Heltron about this return.");
   const row = doc("orders", id).collection("requests").doc();
-  c.tx.create(row, { ...d, policy: o.offer?.policy || "terms-base", at: c.now });
+  const issuer = guestIssuer(c.actor, o);
+  c.tx.create(row, { ...d, policy: o.offer?.policy || "terms-base", guestIssuer: issuer, at: c.now });
   task(c, id, o.ref, d.action, "service", "Review " + d.action + " request");
   return update(
     c,
@@ -313,9 +314,9 @@ export async function requestHelp(c: Change, id: string, input: unknown) {
     {
       memo: d.reason,
       ...(d.action === "return"
-        ? { returnState: "requested" }
+        ? { returnState: "requested", returnIssuer: issuer }
         : d.action === "cancellation"
-          ? { cancellation: "requested" }
+          ? { cancellation: "requested", cancellationIssuer: issuer }
           : {}),
     },
     "help",
@@ -353,7 +354,13 @@ export async function reviewReturn(c: Change, id: string, input: unknown) {
     );
   }
   if (a === "cancel" || (a === "refuse" && o.cancellation === "requested")) {
-    requireRole(c.actor, "service");
+    const reviewer = requireRole(c.actor, "service");
+    ensure(
+      !o.cancellationIssuer || o.cancellationIssuer !== reviewer.id,
+      "A different service colleague must review this cancellation.",
+      403,
+      "access",
+    );
     ensure(
       o.cancellation === "requested" && ["waiting", "scheduled"].includes(o.fulfilment),
       "Check the cancellation request.",
@@ -381,7 +388,13 @@ export async function reviewReturn(c: Change, id: string, input: unknown) {
     );
   }
   if (a === "refuse" || a === "collect" || a === "receive") {
-    requireRole(c.actor, "service");
+    const reviewer = requireRole(c.actor, "service");
+    ensure(
+      !o.returnIssuer || o.returnIssuer !== reviewer.id,
+      "A different service colleague must review this return.",
+      403,
+      "access",
+    );
     ensure(o.returnState === (a === "receive" ? "collecting" : "requested"), "Check the return request.");
     const done = await finishTask(c.tx, id + "_return");
     const state = a === "refuse" ? "denied" : a === "collect" ? "collecting" : "received";

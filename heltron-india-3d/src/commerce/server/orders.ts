@@ -26,7 +26,7 @@ import {
   type Terms,
   type Task,
 } from "../model";
-import { canRead, notFound, requireRole, type Actor } from "./session";
+import { canManage, canRead, notFound, requireRole, type Actor } from "./session";
 import { db, digest, secret } from "./firebase";
 import { doc, read, issue, task, audit, finishTask, type Change } from "./records";
 import { getProducts, stockKey } from "./catalogue";
@@ -291,7 +291,7 @@ export async function legacyOrder(c: Change, body: unknown) {
 export async function callback(c: Change, id: string, body: unknown) {
   const input = z.strictObject({ phone, consent: z.literal(true) }).parse(body),
     o = await loadOrder(c, id);
-  if (!canRead(c.actor, o)) notFound();
+  if (!canManage(c.actor, o)) notFound();
   ensure(
     ["draft", "received"].includes(o.state) && !o.contactedAt,
     "This order has moved forward. Review its status.",
@@ -527,7 +527,7 @@ export async function decide(c: Change, id: string, body: unknown, viaStaff = fa
   if (viaStaff) {
     requireRole(c.actor, "sales");
     ensure(input.note, "Record the customer's WhatsApp reply.", 422);
-  } else if (!canRead(c.actor, o)) notFound();
+  } else if (!canManage(c.actor, o)) notFound();
   ensure(
     t && t.version === input.version && t.total === input.total,
     "This is an older offer. Review the latest amount.",
@@ -596,6 +596,7 @@ export async function issueGuest(a: Actor, id: string, revoke: boolean, version:
         rev,
         until,
         by: s.id,
+        authority: s.roles.includes("service") ? "read" : "customer",
         expiresAt: new Date(until),
       });
     update(
@@ -617,13 +618,24 @@ export async function exchangeGuest(input: unknown) {
       snap = await tx.get(grant);
     if (!snap.exists || snap.get("until") <= Date.now()) notFound();
     const id = snap.get("id"),
-      o = await read<Order>(tx, "orders", id);
-    if (!o || snap.get("rev") !== o.grantVersion) notFound();
+      o = await read<Order>(tx, "orders", id),
+      authority = snap.get("authority"),
+      issuer = snap.get("by");
+    if (
+      !o ||
+      snap.get("rev") !== o.grantVersion ||
+      (authority !== "read" && authority !== "customer") ||
+      typeof issuer !== "string" ||
+      !issuer
+    )
+      notFound();
     tx.delete(grant);
     tx.create(doc("guestSessions", digest(session)), {
       id,
       rev: o.grantVersion,
       until,
+      authority,
+      issuer,
       expiresAt: new Date(until),
     });
     return id;
@@ -745,7 +757,7 @@ export async function split(c: Change, id: string, value: unknown) {
 export async function editDraft(c: Change, id: string, body: unknown) {
   const d = z.strictObject({ version: revision, items: z.array(line).min(1).max(24) }).parse(body);
   const o = await loadOrder(c, id);
-  if (!canRead(c.actor, o)) notFound();
+  if (!canManage(c.actor, o)) notFound();
   ensure(
     o.version === d.version && o.state === "draft" && !o.handoff && !o.contactedAt,
     "The draft has changed or is already shared. Refresh and review it.",
@@ -773,7 +785,7 @@ export async function editDraft(c: Change, id: string, body: unknown) {
 export async function markHandoff(c: Change, id: string, body: unknown) {
   const input = z.strictObject({ version: revision, channel: z.enum(["phone", "whatsapp"]) }).parse(body);
   const o = await loadOrder(c, id);
-  if (!canRead(c.actor, o)) notFound();
+  if (!canManage(c.actor, o)) notFound();
   ensure(
     o.state === "draft" && o.version === input.version,
     "Refresh your order before sharing.",

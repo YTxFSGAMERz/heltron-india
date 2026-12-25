@@ -9,7 +9,13 @@ export type Actor = {
   uid?: string;
   staff?: Staff;
   authTime?: number;
-  guest?: { id: string; rev: number; until: number };
+  guest?: {
+    id: string;
+    rev: number;
+    until: number;
+    authority: "read" | "customer";
+    issuer: string;
+  };
 };
 export const cookieName = (n: string) => (local() ? "" : "__Host-") + "ht-" + n;
 export function setCookie(r: NextResponse, key: string, value: string, seconds: number) {
@@ -204,8 +210,18 @@ export async function actor(req: NextRequest, access?: Access): Promise<Actor> {
     const snap = await db()
       .doc("guestSessions/" + digest(guest))
       .get();
-    if (snap.exists && snap.get("until") > Date.now())
-      a.guest = { id: snap.get("id"), rev: snap.get("rev"), until: snap.get("until") };
+    if (snap.exists && snap.get("until") > Date.now()) {
+      const issuer = snap.get("issuer"),
+        authority = snap.get("authority");
+      a.guest = {
+        id: snap.get("id"),
+        rev: snap.get("rev"),
+        until: snap.get("until"),
+        // Sessions issued before capability levels existed retain tracking access only.
+        authority: authority === "customer" && typeof issuer === "string" && issuer ? "customer" : "read",
+        issuer: typeof issuer === "string" ? issuer : "",
+      };
+    }
   }
   return a;
 }
@@ -226,12 +242,23 @@ export function recent(a: Actor) {
     "reauth",
   );
 }
-export function canRead(a: Actor, o: Order) {
+function owns(a: Actor, o: Order) {
+  return Boolean((a.uid && o.customerId === a.uid) || (a.browser && o.browser === a.browser));
+}
+function guestAccess(a: Actor, o: Order) {
   return Boolean(
-    (a.uid && o.customerId === a.uid) ||
-      (a.browser && o.browser === a.browser) ||
-      (a.guest && a.guest.id === o.id && a.guest.rev === o.grantVersion && a.guest.until > Date.now()),
+    a.guest && a.guest.id === o.id && a.guest.rev === o.grantVersion && a.guest.until > Date.now(),
   );
+}
+export function canRead(a: Actor, o: Order) {
+  return owns(a, o) || guestAccess(a, o);
+}
+export function guestIssuer(a: Actor, o: Order) {
+  if (owns(a, o)) return "";
+  return guestAccess(a, o) && a.guest?.authority === "customer" ? a.guest.issuer : "";
+}
+export function canManage(a: Actor, o: Order) {
+  return owns(a, o) || Boolean(guestIssuer(a, o));
 }
 export function notFound(): never {
   throw new CommerceError(
