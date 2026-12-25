@@ -1241,3 +1241,35 @@
     font-size: 0.77rem;
   }
 }
+
+.ht .ht-phone-order {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+.ht .ht-phone-order h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.ht .ht-phone-order p {
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.ht .ht-phone-order ul {
+  margin: 0;
+  padding: 0;
+  max-height: 12rem;
+  overflow: auto;
+}
+.ht .ht-phone-order li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--line);
+}

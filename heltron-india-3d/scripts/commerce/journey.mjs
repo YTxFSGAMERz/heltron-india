@@ -26,7 +26,9 @@ async function page(width, label) {
     ...(recording ? { recordVideo: { dir, size } } : {}),
   });
   await ctx.route("**/*", (r) =>
-    [base, "http://127.0.0.1:9099"].includes(new URL(r.request().url()).origin) ? r.continue() : r.abort(),
+    [base, "http://127.0.0.1:9099"].includes(new URL(r.request().url()).origin)
+      ? r.continue()
+      : r.abort(),
   );
   const p = await ctx.newPage();
   p.on("dialog", (d) => (d.type() === "confirm" ? d.accept() : d.dismiss()));
@@ -98,6 +100,7 @@ try {
   await shot(shop, "cart");
   await press(shop.getByRole("link", { name: "Review order", exact: true }));
   await shop.locator(".ht-save button").first().waitFor();
+  await shop.waitForFunction(() => document.title === "Review your request | Heltron India");
   await press(by(shop, "Online payment Coming soon"));
   for (const name of ["UPI", "Credit or debit card", "Net banking"])
     assert(await shop.getByRole("button", { name: new RegExp(name) }).isDisabled());
@@ -113,8 +116,14 @@ try {
   });
   await press(by(shop, "Order on WhatsApp"));
   await shop.locator(".ht-save .ht-note.is-error").waitFor();
+  const phoneOrder = shop.getByRole("region", { name: "Order by phone" });
+  assert.match(await phoneOrder.innerText(), /HTB-150TT/);
+  assert.equal(
+    await phoneOrder.getByRole("link", { name: "Call Heltron" }).getAttribute("href"),
+    "tel:+917975319194",
+  );
   await shot(shop, "lost-response");
-  await press(by(shop, "Order on WhatsApp"));
+  await press(by(shop, "Retry saving draft"));
   await shop.waitForURL("**/order-confirmation?**");
   await shop.locator(".ht-order h1").waitFor();
   assert.equal(saved.length, 2);
@@ -134,7 +143,10 @@ try {
   await press(by(shop, "Confirm callback"));
   await shop.getByText(/Callback requested. Heltron/).waitFor();
   await shot(shop, "callback");
-  console.log("Keyboard checkout, disabled payments, saved-once retry, reload and callback passed.", ref);
+  console.log(
+    "Keyboard checkout, disabled payments, saved-once retry, reload and callback passed.",
+    ref,
+  );
 
   const staff = await page(1380, "operations");
   await staff.goto(base + "/admin");
@@ -164,7 +176,10 @@ try {
     city: "Bengaluru",
     address: "Local test only",
   });
-  await command(staff, "Record check", "checks", { kind: "inspection", note: "Inspected demo exchange" });
+  await command(staff, "Record check", "checks", {
+    kind: "inspection",
+    note: "Inspected demo exchange",
+  });
   await command(staff, "Save offer", "offers", {
     credit: "1500",
     scope: "Delivery included",
@@ -183,6 +198,8 @@ try {
     body: { version: info.version, revoke: false },
   });
   const guest = await page(390, "approval");
+  // A device clock ahead of the deadline must not block a currently valid server offer.
+  await guest.clock.install({ time: new Date(info.offer.expires + 86400000) });
   await guest.goto(base + grant.path);
   await by(guest, "Open private order").waitFor();
   assert.equal(new URL(guest.url()).hash, "");
@@ -193,10 +210,50 @@ try {
   assert(body.includes("₹9,999") && body.includes("₹10,499"));
   assert.equal((await roles.request(path)).order.approved, null);
   await shot(guest, "approval");
+  async function expireOffer() {
+    await guest.clock.fastForward(72 * 3600 * 1000);
+    await guest.getByRole("heading", { name: "Offer expired" }).waitFor();
+    assert.equal(await by(guest, "Approve ₹10,499").count(), 0);
+    for (const name of ["Reply on WhatsApp", "Arrange on WhatsApp"])
+      assert.equal(await guest.getByRole("link", { name }).count(), 0);
+    const renewal = guest.getByRole("link", { name: "Request on WhatsApp" });
+    const url = new URL(await renewal.getAttribute("href"));
+    assert.equal(url.hostname, "wa.me");
+    assert.ok(await renewal.evaluate(el => el.getBoundingClientRect().top < window.innerHeight));
+    await guest.getByText("On hold", { exact: true }).waitFor();
+    assert.ok(url.searchParams.get("text") === "Please review the price and stock for " + ref + " and send me a new offer.");
+    assert.equal(await guest.locator(".ht-renew a[href^='tel:']").count(), 1);
+  }
+  await expireOffer();
+  await shot(guest, "expired");
+  assert.equal((await roles.request(path)).order.approved, null);
+  // Refresh against the real emulator clock and continue the same offer.
+  await press(by(guest, "Refresh"));
+  await by(guest, "Approve ₹10,499").waitFor();
   await press(by(guest, "Approve ₹10,499"));
   await guest.getByText(/Arrange payment with Heltron/).waitFor();
   assert.equal((await roles.request(path)).order.approved, 1);
   await shot(guest, "accepted");
+  await expireOffer();
+  assert.equal((await roles.request(path)).order.approved, 1);
+  console.log("Server clock, expiry before and after approval, and new offer contact passed.");
+  const agreed = (await roles.request(path)).order;
+  await roles.request(path + "/fulfilment", {
+    body: { version: agreed.version, action: "schedule", note: "Agreed delivery window" },
+  });
+  await staff.clock.install();
+  await staff.reload();
+  await waitForOrder(staff, "Verify a receipt");
+  await staff.clock.fastForward(72 * 3600 * 1000);
+  await waitForOrder(staff, "Offer expired.");
+  for (const text of ["Verify a receipt", "Customer reply on WhatsApp", "Schedule delivery"])
+    assert.equal(await staff.getByText(text, { exact: true }).count(), 0);
+  await by(staff, "Clear expired schedule").waitFor();
+  await db.doc("orders/" + oid).update({ "offer.expires": Date.now() - 1000 });
+  await command(staff, "Clear expired schedule", "fulfilment", { note: "Review expired terms" });
+  await waitForOrder(staff, "Prepare revised offer");
+  assert.equal((await roles.request(path)).order.scheduled, "");
+  console.log("Expired staff controls closed and dispatch returned the order for review.");
   await shop.reload();
   await shop.getByText("Open your private order link", { exact: true }).waitFor();
   console.log("Restricted link, explicit guest approval and prior access revocation passed.");
@@ -208,7 +265,10 @@ try {
       if (!p.isClosed()) {
         const text = await p.locator(".ht-note.is-error").allTextContents();
         console.error(new URL(p.url()).pathname, text.slice(0, 3));
-        await p.screenshot({ path: dir + "/failure-" + p.viewportSize().width + ".jpg", fullPage: true });
+        await p.screenshot({
+          path: dir + "/failure-" + p.viewportSize().width + ".jpg",
+          fullPage: true,
+        });
       }
   throw error;
 } finally {

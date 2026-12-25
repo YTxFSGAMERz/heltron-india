@@ -8,7 +8,7 @@ import { sendSms, smsEnabled } from "../../src/commerce/server/fast2sms.ts";
 assert.ok(!process.env.VERCEL && !process.env.VERCEL_ENV);
 Object.assign(process.env, env);
 demoOnly();
-const number = "9" + String(Date.now()).slice(-9);
+let number = "9" + String(Date.now()).slice(-9);
 const key = randomBytes(24).toString("hex");
 Object.assign(process.env, {
   HELTRON_MFA_KEY: randomBytes(32).toString("hex"),
@@ -73,7 +73,8 @@ try {
   assert.equal(count, 0);
   const send = async () => {
     const { data } = await post(mobile);
-    assert.deepEqual(Object.keys(data).sort(), ["challenge", "success"]);
+    assert.deepEqual(Object.keys(data).sort(), ["challenge", "expiresMs", "resendMs", "success"]);
+    assert.equal(data.expiresMs - data.resendMs, 240000);
     const id = createHash("sha256").update(data.challenge).digest("hex");
     const ref = db().doc("loginChallenges/" + id);
     const row = (await ref.get()).data();
@@ -102,12 +103,14 @@ try {
   await post(expired.check, 401);
   await first.slot.update({ sent: 0 });
   const again = await send();
-  assert.equal(await identity(again.check), uid);
+  const previous = (await first.slot.get()).get("latest");
   for (outcome of ["reject", "unauthorized", "timeout", "malformed"]) {
     await first.slot.update({ sent: 0 });
     const { data } = await post(mobile, 503);
     assert.ok(!JSON.stringify(data).includes(code));
-    const latest = (await first.slot.get()).get("latest");
+    const state = await first.slot.get();
+    assert.equal(state.get("latest"), previous);
+    const latest = state.get("pending");
     assert.equal(
       (
         await db()
@@ -117,7 +120,19 @@ try {
       false,
     );
   }
+  assert.equal(await identity(again.check), uid);
   assert.equal(count, 7);
+  // Start a separate synthetic number to avoid bypassing the per-account attempt limit.
+  outcome = "success";
+  number = "7" + number.slice(1);
+  mobile.contact = number;
+  process.env.FAST2SMS_TEST_NUMBER = number;
+  const old = await send();
+  await old.slot.update({ sent: 0 });
+  const replacement = await send();
+  await post(old.check, 401);
+  assert.ok(await identity(replacement.check));
+  await post(replacement.check, 401);
   process.env.NODE_ENV = "production";
   assert.equal(smsEnabled(), false);
   process.env.HELTRON_ENV = "production";

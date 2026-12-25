@@ -387,6 +387,20 @@ export type Task = {
   version: number;
 };
 export type EventView = { time: number; text: string };
+export function canClearExpiredSchedule(o: Order, now: number) {
+  return !!(
+    o.state === "confirmed" &&
+    o.fulfilment === "scheduled" &&
+    o.offer &&
+    o.confirmed === o.offer.version &&
+    o.offer.expires <= now &&
+    !o.paid &&
+    !o.cash &&
+    !o.refundPending &&
+    !o.returnState &&
+    o.cancellation !== "requested"
+  );
+}
 export function paymentAllowed(o: PublicOrder, now = Date.now()) {
   return !!(
     o.offer &&

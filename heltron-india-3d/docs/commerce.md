@@ -44,6 +44,10 @@ The demo starts Auth, Firestore and Storage for `demo-heltron-nexus`. It has no 
 4. Inventory reserves complete sets manually. A due time requests review. Release, extend or dispatch explicitly. Finance verifies receipts separately from delivery and cash collection. Online methods remain disabled. No payment gateway, automated WhatsApp, email delivery or real SMS was exercised.
 5. Use Service for registrations and claims, Enquiries for contact work, Recruitment for applications and Content or Catalogue to preview, publish or restore a revision. Review changes with a separate publisher. Use Reports for aggregate reconciliation and Settings to audit changes.
 
+The order page uses the server timestamp and the remaining offer lifetime. Once an unpaid, undispatched offer expires, ask Heltron for new terms by phone or WhatsApp. The customer must review any revised amount. Expiry leaves inventory holds in place for staff review. If delivery was already scheduled, dispatch must use **Clear expired schedule** and provide a reason. The server closes the dispatch and follow-up tasks and opens a sales review. Prepare a new offer, confirm it, and obtain fresh approval even if the total is unchanged. Orders with verified payments or dispatched goods follow the existing reconciliation and fulfilment rules.
+
+The purchase test runs the browser clock ahead of the server, moves past expiry both before and after approval, and checks that renewal links contain only the reference and request. It also checks that receipt, WhatsApp decision and dispatch actions disappear for staff. The workflow tests separately submit expired decisions and payments against the server.
+
 ## Verification
 
 For a clean build in a separate checkout with no live environment file, run the following checks before starting the demo. The rules command starts and stops its own emulators.
@@ -77,12 +81,30 @@ Before sending, confirm Heltron's principal entity registration, approved header
 
 From the nested app, run `python3 scripts/commerce/setup-credentials.py local vercel` to enter the settings interactively. The optional `github` target adds the Fast2SMS settings as repository Actions secrets only if a trusted workflow needs them. Existing remote settings are preserved unless `--replace-sms` is given for SMS rotation. The local test number stays on this machine.
 
+Run these commands in the linked checkout with the Node version in `.nvmrc`. Use the [Fast2SMS API key dashboard](https://www.fast2sms.com/app/settings/api-key) and the approved DLT Manager entry. Enter credentials at the prompts only.
+
+```sh
+cd heltron-india-3d
+vercel whoami
+python3 scripts/commerce/setup-credentials.py vercel --dry-run
+python3 scripts/commerce/setup-credentials.py local vercel
+npm run dev:sms
+```
+
+For a workflow that needs real delivery, check `gh auth status` and use `python3 scripts/commerce/setup-credentials.py local vercel github` in place of the setup command above. This targets Actions secrets on `YTxFSGAMERz/heltron-india`. Simulated tests need no provider credentials. Keep the production MFA key in Vercel. Local phone testing generates its own temporary key and uses Firebase emulators.
+
 Never prefix these values with NEXT_PUBLIC. Keep them out of source control, browser code, URLs, logs and screenshots. Never enable request-body tracing on the verification or provider endpoints.
 
 1. With the local Firestore emulator running, use `npm run test:sms` for a mock-only integration test. It never contacts a carrier.
 2. For a real, potentially billable development test, set the four variables in the nested app's ignored `.env.local`. Run `npm run dev:sms`. Open [the local account](http://127.0.0.1:3222/account). Request one SMS and enter it in the form. Confirm access to order history, sign out and check the delivery report. The terminal-only command below never sends SMS.
 3. For Vercel production, set the first three variables plus the release settings below and redeploy. GET /api/credentials should report `sms: true`. This flag only checks configuration. Verify a controlled handset before public launch. Check account funding, sender authorization and spending alerts. No SMS is sent to an alternate provider on failure.
 4. SMS accounts use their own identity and one possession factor. Previously registered password accounts remain available through the alternate sign-in button. Do not infer ownership from a matching number.
+
+### Signing in during checkout
+
+Customers can choose **Sign in or join** before saving a draft when a verification channel is available. The account page accepts only the fixed checkout destination and returns customers to their basket after verification. They can also return without signing in. Previously saved guest orders still require an ownership review to link them.
+
+Run `npm run qa:checkout-account` with the local Firestore emulator running and the Next development server stopped. This starts a local Next server on port 3226, intercepts Fast2SMS delivery in memory and uses a temporary key. It verifies the checkout round trip, delivery PIN and exchange preferences, order history, and denial of access after sign-out. Repeat with `HELTRON_ENGINE=webkit` or `HELTRON_ENGINE=firefox`. This test does not confirm carrier delivery.
 
 ## Local server-generated phone codes
 
@@ -102,7 +124,22 @@ Hosted commerce collections sit under `heltronCommerce/v1/`. The emulator uses r
 
 ### Customer release build
 
-The latest protected deployment uses `--prod --skip-domain`. The earlier read-only preview and the retired authenticator prototype must stay out of the public alias. The Vercel production identity now has Firestore data read/write access to the default database through the heltron-vercel pool and website provider. The web app separates new collections from legacy intake with the prefix above. Staff endpoints remain disabled. There is no public phone OTP flow in this build.
+If a Git deployment returns HTTP 503 for `/api/session` or a bundled catalogue, check Vercel Production configuration separately from SMS delivery. The setup utility and staging command use the same [non-secret settings](../scripts/commerce/production-runtime.json).
+
+```sh
+python3 scripts/commerce/setup-credentials.py vercel --dry-run
+python3 scripts/commerce/setup-credentials.py vercel --runtime-only
+```
+
+The first command only inspects names. The second adds missing runtime settings for future builds, preserves existing values, and never prompts for a messaging key. Check any conflicting values in the Vercel dashboard. The current deployment remains unchanged until a new release is deployed. Keep the staff dashboard closed and verify the guest order queue has an operator before enabling public intake.
+
+Run `HELTRON_URL=http://127.0.0.1:3217 npm run qa:outage` against the local demo. It simulates an unavailable account backend, staff access denial and checkout interruptions. The purchase test separately drops a real emulator response after a successful write and checks that retrying returns the original reference.
+
+Run `node scripts/commerce/stage.mjs` from the nested app to check the linked project and upload inventory. Run `npm run stage:commerce` to package the current working copies of tracked source, public assets and runtime configuration in a fresh local folder and deploy without assigning the public domain. The command excludes local secrets and tests. It does not reuse the old `.work/commerce-deploy` snapshot. New application paths must be reviewed and tracked before packaging. The script uses the local Vercel project link and the existing Vercel production variables. Run `npm run check:release -- <deployment-url>` with the exact URL printed by Vercel, then `npm run check:release` for the public alias. These read-only checks exit unsuccessfully for a bundled catalogue, a session backend outage, unexpected staff access behaviour, a missing account page or missing SMS configuration. A successful result cannot confirm delivery or a real order.
+
+For phone UX checks, run `HELTRON_URL=http://127.0.0.1:3222 npm run qa:phone` against the local SMS development server. The browser fixture intercepts credential requests and exercises number correction, offline retry, expiry, keyboard navigation, zoom and reduced motion. Set `HELTRON_ENGINE` to `firefox` or `webkit` for the other engines. Use `npm run test:sms` to check the server and emulator separately. The previous unexpired SMS code remains valid if a replacement is rejected. An accepted replacement supersedes it.
+
+The latest protected deployment uses `--prod --skip-domain`. The earlier read-only preview and the retired authenticator prototype must stay out of the public alias. The Vercel production identity now has Firestore data read/write access to the default database through the heltron-vercel pool and website provider. The web app separates new collections from legacy intake with the prefix above. Staff endpoints remain disabled. SMS sign-in appears when the deployment has a complete Fast2SMS configuration. Until then the guest path remains available.
 
 Set `NEXT_PUBLIC_HELTRON_ACCOUNTS=true` and `NEXT_PUBLIC_HELTRON_FILES_DISABLED=true` for both build and runtime. Leave `NEXT_PUBLIC_HELTRON_READ_ONLY` and `HELTRON_WRITES_PAUSED` unset. The production runtime requires `HELTRON_FIREBASE_WIF=true`, `HELTRON_ENV=production`, `HELTRON_ORIGIN=https://heltron-india.vercel.app` and `HELTRON_APPROVED_PROJECT`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID` and `FIREBASE_ADMIN_PROJECT_ID` set to the existing project ID. The exact deployment URL is also accepted for same-origin protected testing. Retain the existing sensitive `HELTRON_MFA_KEY`. Changing it without migrating account identifiers will disconnect customers from their accounts. The build flags for the protected release were supplied per deployment. Carry them into future releases. Never promote a build lacking these settings.
 

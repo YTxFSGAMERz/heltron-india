@@ -10,6 +10,8 @@ function run(...args) {
   if (child.status !== 0) throw new Error(args.join(" ") + " failed");
 }
 run("scripts/check-firestore.mjs");
+run("--import", "tsx", "scripts/commerce/fast2sms.mjs");
+run("--import", "tsx", "scripts/commerce/customer-mfa.mjs");
 run("scripts/qa/routes.mjs");
 run("src/scripts/test-seo-architecture.mjs");
 run("src/scripts/test-api.mjs");
@@ -21,6 +23,7 @@ for (const test of [
   "discovery",
   "browser",
   "journey",
+  "outage",
   "layout",
 ]) {
   run("scripts/commerce/" + test + ".mjs", "--axe");

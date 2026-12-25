@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { LockKeyhole, ArrowRight } from "lucide-react";
 import { Field, Label, Notice, Submit, Busy } from "./Parts";
@@ -12,6 +12,9 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
   const [mode, setMode] = useState<Mode>("login");
   const [channel, setChannel] = useState<"whatsapp" | "email">("whatsapp");
   const [challenge, setChallenge] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [timing, setTiming] = useState({ now: 0, resend: 0, expires: 0 });
+  const input = useRef<HTMLInputElement>(null);
   const [backup, setBackup] = useState("");
   const action = useAction();
   const login = mode === "login",
@@ -20,6 +23,29 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
   const sms = channels.data?.sms && !alternate;
   const phone = channels.data?.phone || sms;
   const whatsapp = channels.data?.whatsapp && (!channels.data.email || channel === "whatsapp");
+  const remaining = Math.max(0, Math.ceil((timing.expires - timing.now) / 1000));
+  const wait = Math.max(0, Math.ceil((timing.resend - timing.now) / 1000));
+  const expired = !!challenge && phone && !remaining;
+  useEffect(() => {
+    if (!phone || !challenge) return;
+    input.current?.focus();
+    const timer = window.setInterval(() => {
+      const now = Date.now();
+      setTiming((t) => ({ ...t, now }));
+      if (now >= timing.expires) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [challenge, phone, timing.expires]);
+  async function requestPhone(contact: string) {
+    const result = await send<{ challenge: string; resendMs: number; expiresMs: number }>(
+      "/credentials",
+      { mode: "phone", contact },
+    );
+    const now = Date.now();
+    setMobile(contact);
+    setTiming({ now, resend: now + result.resendMs, expires: now + result.expiresMs });
+    setChallenge(result.challenge);
+  }
   function change(next: Mode) {
     setChallenge("");
     setMode(next);
@@ -27,6 +53,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
   }
   async function submit(form: HTMLFormElement) {
     const d = new FormData(form);
+    if (expired) return;
     if (challenge) {
       const result = await send<{ recovery: string }>("/credentials", {
         mode: "verify",
@@ -36,19 +63,15 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
       if (result.recovery) setBackup(result.recovery);
       else onDone();
     } else {
-      const result = await send<{ challenge: string }>(
-        "/credentials",
-        phone
-          ? { mode: "phone", contact: d.get("contact") }
-          : {
-              mode,
-              channel: whatsapp ? "whatsapp" : "email",
-              contact: d.get("contact"),
-              password: d.get("password"),
-              consent: true,
-              ...(recover ? { recovery: d.get("recovery") } : {}),
-            },
-      );
+      if (phone) return requestPhone(String(d.get("contact")));
+      const result = await send<{ challenge: string }>("/credentials", {
+        mode,
+        channel: whatsapp ? "whatsapp" : "email",
+        contact: d.get("contact"),
+        password: d.get("password"),
+        consent: true,
+        ...(recover ? { recovery: d.get("recovery") } : {}),
+      });
       setChallenge(result.challenge);
     }
   }
@@ -99,7 +122,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
         ) : (
           <form
             className="ht-stack"
-            key={mode + Boolean(challenge) + channel}
+            key={mode + challenge + channel + (alternate ? "-alternate" : "")}
             onSubmit={(e) => {
               e.preventDefault();
               const form = e.currentTarget;
@@ -120,19 +143,25 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
             </h2>
             {challenge ? (
               <>
-                <p>
-                  {sms
-                    ? "Enter the code sent by SMS."
-                    : phone
-                      ? "Find the six-digit code in the local server terminal. No message was sent."
-                      : "If your details match, you’ll receive a code by " +
-                        (whatsapp ? "WhatsApp" : "email") +
-                        "."}{" "}
-                  It expires in five minutes.
+                <p role="status" id="ht-code-instructions">
+                  {expired
+                    ? "This code has expired. Request a new code to continue."
+                    : sms
+                      ? "Enter the latest SMS code for the number ending in " + mobile.slice(-4) + "."
+                      : phone
+                        ? "Find the six-digit code in the local server terminal. No message was sent."
+                        : "If your details match, you’ll receive a code by " +
+                          (whatsapp ? "WhatsApp" : "email") +
+                          "."}{" "}
+                  {!phone && "It expires in five minutes."}
                 </p>
                 <Field label="Six-digit code">
                   <input
+                    ref={input}
                     name="code"
+                    className="ht-otp-input"
+                    aria-describedby="ht-code-instructions"
+                    disabled={expired}
                     required
                     pattern="[0-9]{6}"
                     inputMode="numeric"
@@ -140,6 +169,12 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                     maxLength={6}
                   />
                 </Field>
+                {phone && !expired && (
+                  <span className="ht-otp-clock" role="timer">
+                    Code expires in {Math.floor(remaining / 60)}:
+                    {String(remaining % 60).padStart(2, "0")}
+                  </span>
+                )}
               </>
             ) : phone ? (
               <>
@@ -153,6 +188,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                 >
                   <input
                     name="contact"
+                    defaultValue={mobile}
                     type="tel"
                     autoComplete="tel-national"
                     required
@@ -245,13 +281,15 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
               </>
             )}
             <Notice error>{action.error}</Notice>
-            <Submit pending={action.pending}>
-              {challenge
-                ? "Verify code"
-                : channels.data?.phone
-                  ? "Generate code"
-                  : "Send verification code"}
-            </Submit>
+            {!expired && (
+              <Submit pending={action.pending}>
+                {challenge
+                  ? "Verify code"
+                  : channels.data?.phone
+                    ? "Generate code"
+                    : "Send verification code"}
+              </Submit>
+            )}
             {!challenge && channels.data?.sms && (channels.data.whatsapp || channels.data.email) && (
               <button
                 type="button"
@@ -265,7 +303,33 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                 {alternate ? "Use SMS instead" : "Use an existing password account"}
               </button>
             )}
-            {challenge ? (
+            {challenge && phone ? (
+              <div className="ht-otp-actions">
+                <button
+                  type="button"
+                  className={expired ? "ht-btn" : "ht-link"}
+                  disabled={action.pending || wait > 0}
+                  onClick={() => action.run(() => requestPhone(mobile))}
+                >
+                  {wait ? "Resend in " + wait + "s" : "Resend code"}
+                </button>
+                <button
+                  className="ht-link"
+                  disabled={action.pending}
+                  type="button"
+                  onClick={() => {
+                    change(mode);
+                    requestAnimationFrame(() =>
+                      document
+                        .querySelector<HTMLInputElement>(".ht-auth-form input[name=contact]")
+                        ?.focus(),
+                    );
+                  }}
+                >
+                  Change number
+                </button>
+              </div>
+            ) : challenge ? (
               <button
                 className="ht-link"
                 disabled={action.pending}

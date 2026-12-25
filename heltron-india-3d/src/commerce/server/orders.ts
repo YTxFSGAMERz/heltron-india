@@ -124,7 +124,7 @@ export async function detail(a: Actor, id: string, staff = false) {
   const offers = (await record.collection("offers").orderBy("version", "desc").limit(20).get()).docs.map(
     (s) => s.data(),
   );
-  if (!staff) return { order: publicView(o), events, offers };
+  if (!staff) return { order: publicView(o), events, offers, serverTime: Date.now() };
   const s = requireRole(a, "sales", "inventory", "finance", "dispatch", "service");
   const contact = permitted(s, "sales", "dispatch", "service")
     ? ((await doc("orderContacts", o.id).get()).data() ?? null)
@@ -144,6 +144,7 @@ export async function detail(a: Actor, id: string, staff = false) {
     ? (await record.collection("requests").orderBy("at", "desc").limit(30).get()).docs.map((d) => d.data())
     : [];
   return {
+    serverTime: Date.now(),
     requests,
     order: {
       ...staffView,

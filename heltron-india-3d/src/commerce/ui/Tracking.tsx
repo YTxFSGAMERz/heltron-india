@@ -19,7 +19,40 @@ import { Busy, Call, Label, Notice, Row, Submit, Field, Go, Empty } from "./Part
 import { Cost, Demo } from "./Buy";
 import { Qty } from "./Catalogue";
 
-type Response = { order: PublicOrder; events: EventView[]; offers: Terms[] };
+type Response = { order: PublicOrder; events: EventView[]; offers: Terms[]; serverTime: number };
+
+// Use elapsed time since the server snapshot. Long offers can exceed the browser timer limit.
+export function useOfferStatus(order?: PublicOrder, serverTime?: number) {
+  const deadline = order?.offer?.expires;
+  const [reached, setReached] = useState<PublicOrder>();
+  useEffect(() => {
+    if (!order || !deadline || !serverTime || deadline <= serverTime) return;
+    const start = performance.now();
+    const lifetime = deadline - serverTime;
+    let timer: number;
+    const check = () => {
+      const remaining = lifetime - (performance.now() - start);
+      if (remaining <= 0) setReached(order);
+      else timer = window.setTimeout(check, Math.min(86400000, Math.ceil(remaining)));
+    };
+    check();
+    return () => window.clearTimeout(timer);
+  }, [order, serverTime, deadline]);
+  if (!order || !deadline || !serverTime) return { expired: false, allowed: false, open: false };
+  const now = reached === order ? deadline : serverTime;
+  const open =
+    deadline > now &&
+    !order.paid &&
+    order.fulfilment === "waiting" &&
+    order.cancellation !== "requested" &&
+    order.state === "confirmed";
+  const expired =
+    deadline <= now &&
+    !order.paid &&
+    ["waiting", "scheduled"].includes(order.fulfilment) &&
+    ["offered", "confirmed"].includes(order.state);
+  return { expired, allowed: paymentAllowed(order, now), open };
+}
 export function TermsView({ offer: t, previous }: { offer: Terms; previous: number | null }) {
   return (
     <div className="ht-offer">
@@ -32,8 +65,8 @@ export function TermsView({ offer: t, previous }: { offer: Terms; previous: numb
           {money(l.unit * l.quantity)}
         </Row>
       ))}
-      <Row label="Discount">− {money(t.discount)}</Row>
-      <Row label="Exchange credit">− {money(t.credit)}</Row>
+      {t.discount > 0 && <Row label="Discount">− {money(t.discount)}</Row>}
+      {t.credit > 0 && <Row label="Exchange credit">− {money(t.credit)}</Row>}
       <Row label="Delivery">{money(t.delivery)}</Row>
       <Row label="Installation">{money(t.installation)}</Row>
       {t.adjustment !== 0 && <Row label="Adjustment">{money(t.adjustment)}</Row>}
@@ -53,7 +86,7 @@ export function TermsView({ offer: t, previous }: { offer: Terms; previous: numb
             "/terms-and-conditions?v=" + (t.policy === "terms-base" ? "0" : t.policy.replace("terms-", ""))
           }
         >
-          Terms {t.policy.replace("terms-", "")}
+          {t.policy === "terms-base" ? "Terms and conditions" : "Terms " + t.policy.replace("terms-", "")}
         </Link>
       </small>
     </div>
@@ -289,6 +322,7 @@ function Help({ o, reload }: { o: PublicOrder; reload: () => void }) {
 }
 export function OrderView({ id, updated = false }: { id: string; updated?: boolean }) {
   const { data, busy, error, reload } = useData<Response>(id ? "/orders/" + encodeURIComponent(id) : null);
+  const { allowed, expired, open } = useOfferStatus(data?.order, data?.serverTime);
   useEffect(() => {
     function refresh() {
       if (!document.hidden) reload();
@@ -324,23 +358,15 @@ export function OrderView({ id, updated = false }: { id: string; updated?: boole
     );
   const o = data.order,
     t = o.offer,
-    live = t && t.version === o.confirmed,
-    allowed = paymentAllowed(o),
-    expired = t && t.expires < Date.now() && !o.paid && ["waiting", "scheduled"].includes(o.fulfilment);
-  const pending =
-    live &&
-    t.needsApproval &&
-    o.decision === "waiting" &&
-    !expired &&
-    o.cancellation !== "requested" &&
-    o.state === "confirmed";
+    live = t && t.version === o.confirmed;
+  const pending = live && t.needsApproval && o.decision === "waiting" && open;
   const unconfirmed = ["draft", "received"].includes(o.state);
   return (
     <div className="ht-wrap ht-section ht-order">
       <div className="ht-heading">
         <div>
           <Label>Reference {o.ref}</Label>
-          <h1 className="ht-display">{states[o.state]}</h1>
+          <h1 className="ht-display">{expired ? "Offer expired" : states[o.state]}</h1>
         </div>
         <div className="ht-actions ht-no-print">
           <button className="ht-link" onClick={reload} disabled={busy}>
@@ -351,9 +377,31 @@ export function OrderView({ id, updated = false }: { id: string; updated?: boole
           </button>
         </div>
       </div>
+      {expired && t && o.cancellation !== "requested" && (
+        <section className="ht-between ht-renew" aria-labelledby="ht-renew-title">
+          <div>
+            <h2 id="ht-renew-title">Request a new offer</h2>
+            <p role="status">
+              Offer {t.version} has expired. Ask Heltron to confirm the current price and stock before you
+              pay.
+            </p>
+          </div>
+          <div className="ht-actions ht-no-print">
+            <Go
+              href={whatsappLink(
+                "Please review the price and stock for " + o.ref + " and send me a new offer.",
+              )}
+              external
+            >
+              Request on WhatsApp
+            </Go>
+            <Call />
+          </div>
+        </section>
+      )}
       <div className="ht-pair">
         <div className="ht-stack">
-          {updated && (
+          {updated && unconfirmed && (
             <Notice error>
               Your estimate or product checks changed. Review the saved details before sending.
             </Notice>
@@ -371,7 +419,7 @@ export function OrderView({ id, updated = false }: { id: string; updated?: boole
                       : o.state === "closed"
                         ? "Order complete"
                         : expired
-                          ? "Offer expired"
+                          ? "Order details"
                           : allowed
                             ? "Confirmed by Heltron"
                             : "Under review"}
@@ -399,13 +447,11 @@ export function OrderView({ id, updated = false }: { id: string; updated?: boole
                     </div>
                   )}
                 </>
-              ) : (
+              ) : expired ? null : (
                 <p>
-                  {expired
-                    ? "Ask Heltron to review the price and stock again."
-                    : o.decision === "questioned" || o.decision === "declined"
-                      ? "Your reply is with Heltron. No payment is due."
-                      : "Contact Heltron with your reference for the next step."}
+                  {o.decision === "questioned" || o.decision === "declined"
+                    ? "Your reply is with Heltron. No payment is due."
+                    : "Contact Heltron with your reference for the next step."}
                 </p>
               )}
               {o.estimate.required.map((r) => (
@@ -413,8 +459,16 @@ export function OrderView({ id, updated = false }: { id: string; updated?: boole
                   {o.completed.includes(r) ? "Checked" : "Pending"}
                 </Row>
               ))}
-              <Row label="Delivery">{o.fulfilment === "waiting" ? "Awaiting dispatch" : o.fulfilment}</Row>
-              {o.scheduled && <Row label="Schedule">{o.scheduled}</Row>}
+              <Row label="Delivery">
+                {expired
+                  ? "On hold"
+                  : o.fulfilment !== "waiting"
+                    ? o.fulfilment
+                    : allowed
+                      ? "Awaiting dispatch"
+                      : "Not scheduled"}
+              </Row>
+              {!expired && o.scheduled && <Row label="Schedule">{o.scheduled}</Row>}
               {o.tracking && <Row label="Tracking">{o.tracking}</Row>}
               {o.cancellation && <Row label="Cancellation">{o.cancellation}</Row>}
               {o.returnState && <Row label="Return">{o.returnState}</Row>}

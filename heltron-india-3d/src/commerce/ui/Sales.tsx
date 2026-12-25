@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import {
+  canClearExpiredSchedule,
   dateText,
   states,
   money,
   orderText,
   permitted,
-  paymentAllowed,
   uses,
   type Order,
   type Contact,
@@ -24,7 +24,7 @@ import {
 import type { Payment, Refund } from "../server/finance";
 import { useData } from "./http";
 import { Label, Notice, Row, Field } from "./Parts";
-import { TermsView } from "./Tracking";
+import { TermsView, useOfferStatus } from "./Tracking";
 import {
   Command,
   CopyText,
@@ -42,6 +42,7 @@ import {
 } from "./StaffParts";
 
 type Detail = {
+  serverTime: number;
   requests: { action: string; reason: string; policy: string; at: number }[];
   order: Order;
   contact: Contact | null;
@@ -117,7 +118,13 @@ function OrderEntry() {
   );
 }
 
-function Review({ o, contact, done }: { contact: Contact | null } & Props) {
+function Review({
+  o,
+  contact,
+  done,
+  expired,
+  open,
+}: { contact: Contact | null; expired: boolean; open: boolean } & Props) {
   const t = o.offer,
     version = o.version,
     canEdit = ["draft", "review", "received"].includes(o.state);
@@ -288,7 +295,7 @@ function Review({ o, contact, done }: { contact: Contact | null } & Props) {
                 <Input name="reason" label="Explain this price to the customer" />
               </Command>
             </Panel>
-            {t && o.state === "offered" && (
+            {t && !expired && o.state === "offered" && (
               <Panel title="Confirm this offer" open>
                 <Command
                   path={path(o) + "confirm"}
@@ -304,10 +311,10 @@ function Review({ o, contact, done }: { contact: Contact | null } & Props) {
                 </Command>
               </Panel>
             )}
-            {t && o.confirmed === t.version && (
+            {t && !expired && o.confirmed === t.version && (
               <Panel title="Customer reply on WhatsApp" open={o.decision === "waiting"}>
                 <CopyText value={orderText(o)} label="Message to share manually" />
-                {t.needsApproval && ["waiting", "accepted"].includes(o.decision) && (
+                {open && t.needsApproval && ["waiting", "accepted"].includes(o.decision) && (
                   <Command
                     path={path(o) + "whatsapp-decision"}
                     done={done}
@@ -450,10 +457,25 @@ function Holds({ o, done }: Props) {
   );
 }
 
-function Handover({ o, done }: Props) {
+function Handover({ o, done, allowed, expired }: Props & { allowed: boolean; expired: boolean }) {
   const [selected, set] = useState("");
   const t = o.offer;
-  if (!t || !paymentAllowed(o) || o.state !== "confirmed") return null;
+  if (expired && t && canClearExpiredSchedule(o, t.expires))
+    return (
+      <Panel title="Delivery on hold" open>
+        <p>Clear the old schedule to send this order back to sales. Any stock reservation will stay in place.</p>
+        <Command
+          path={path(o) + "fulfilment"}
+          done={done}
+          confirm
+          label="Clear expired schedule"
+          body={(v: Values) => ({ version: o.version, action: "unschedule", note: v.note })}
+        >
+          <Input name="note" label="Reason for clearing this schedule" />
+        </Command>
+      </Panel>
+    );
+  if (!t || !allowed || o.state !== "confirmed") return null;
   const actions: [string, string][] = [];
   if (["waiting", "scheduled"].includes(o.fulfilment))
     actions.push(["schedule", "Schedule delivery"], ["dispatch", "Dispatch"]);
@@ -560,12 +582,18 @@ function Returns({ o, s, done }: Props & { s: Staff }) {
   );
 }
 
-function Finance({ o, ledger, refunds, done }: Props & Pick<Detail, "ledger" | "refunds">) {
+function Finance({
+  o,
+  ledger,
+  refunds,
+  done,
+  allowed,
+}: Props & { allowed: boolean } & Pick<Detail, "ledger" | "refunds">) {
   const t = o.offer,
     version = o.version;
   return (
     <>
-      {t && o.state === "confirmed" && paymentAllowed(o) && t.total > o.paid && (
+      {t && o.state === "confirmed" && allowed && t.total > o.paid && (
         <Panel title="Verify a receipt">
           <Command
             path={path(o) + "payment"}
@@ -635,7 +663,12 @@ function Finance({ o, ledger, refunds, done }: Props & Pick<Detail, "ledger" | "
                   label="Reconcile refund"
                   done={done}
                   confirm
-                  body={(v: Values) => ({ version, refund: r.id, result: v.result, evidence: v.evidence })}
+                  body={(v: Values) => ({
+                    version,
+                    refund: r.id,
+                    result: v.result,
+                    evidence: v.evidence,
+                  })}
                 >
                   <Select name="result" label="Actual outcome" choices={["sent", "failed"]} />
                   <Input name="evidence" label="Transfer or failure reference" />
@@ -656,6 +689,7 @@ function Finance({ o, ledger, refunds, done }: Props & Pick<Detail, "ledger" | "
 function OrderDesk({ s, area, detail, done }: { s: Staff; area: Area; detail: Detail; done: () => void }) {
   const { order: o, contact, events, offers } = detail,
     t = o.offer;
+  const { allowed, expired, open } = useOfferStatus(o, detail.serverTime);
   const sale = permitted(s, "sales");
   return (
     <>
@@ -715,6 +749,13 @@ function OrderDesk({ s, area, detail, done }: { s: Staff; area: Area; detail: De
             </p>
             {t && (
               <>
+                {expired && (
+                  <Notice error>
+                    {o.fulfilment === "scheduled"
+                      ? "Offer expired. Dispatch must clear the old schedule before sales can prepare a new offer."
+                      : "Offer expired. Review stock and prepare new terms before confirming or collecting payment."}
+                  </Notice>
+                )}
                 <TermsView offer={t} previous={o.previous} />
                 <Row label="Customer decision">{o.decision}</Row>
               </>
@@ -761,12 +802,18 @@ function OrderDesk({ s, area, detail, done }: { s: Staff; area: Area; detail: De
         <div className="ht-stack">
           <div key={o.version} className="ht-stack">
             <Returns s={s} o={o} done={done} />
-            {sale && <Review o={o} contact={contact} done={done} />}
+            {sale && <Review o={o} open={open} expired={expired} contact={contact} done={done} />}
             {permitted(s, "inventory") && <Holds o={o} done={done} />}
             {permitted(s, "finance") && (
-              <Finance o={o} ledger={detail.ledger} refunds={detail.refunds} done={done} />
+              <Finance
+                o={o}
+                allowed={allowed}
+                ledger={detail.ledger}
+                refunds={detail.refunds}
+                done={done}
+              />
             )}
-            {permitted(s, "dispatch") && <Handover o={o} done={done} />}
+            {permitted(s, "dispatch") && <Handover o={o} expired={expired} allowed={allowed} done={done} />}
           </div>
           {!!o.contactedAt && permitted(s, "sales", "service") && <Access o={o} done={done} />}
           {sale && !!o.contactedAt && (

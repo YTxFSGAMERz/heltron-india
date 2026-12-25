@@ -6,6 +6,9 @@ import { CommerceError, ensure } from "../model";
 import { browserId, reply, setCookie, throttle } from "./session";
 import type { NextRequest } from "next/server";
 
+const cooldownMs = 60_000;
+const lifetimeMs = 300_000;
+
 export function developmentPhone(req: NextRequest) {
   return (
     process.env.NODE_ENV === "development" &&
@@ -213,26 +216,28 @@ export async function credentials(req: NextRequest, body: unknown) {
   // Give no account-existence signal in the response. Invalid attempts have no usable challenge.
   if (!allowed) return reply({ challenge });
   const code = randomInt(1000000).toString().padStart(6, "0");
-  await db().runTransaction(async (tx) => {
+  const issued = await db().runTransaction(async (tx) => {
     const prev = (await tx.get(slot)).data();
     const now = Date.now();
     ensure(
-      !prev?.sent || prev.sent + 60000 <= now,
+      !prev?.sent || prev.sent + cooldownMs <= now,
       "Wait one minute before requesting another code.",
       429,
     );
-    tx.update(slot, { sent: now, latest: challengeRef.id });
+    // Keep the previous code usable while the carrier decides whether to accept a resend.
+    tx.update(slot, { sent: now, [channel === "sms" ? "pending" : "latest"]: challengeRef.id });
     tx.create(challengeRef, {
       name,
       browser,
       proof: mac("otp/" + challenge + "/" + code),
       attempts: 0,
-      expiresAt: new Date(now + 300000),
+      expiresAt: new Date(now + lifetimeMs),
       mode: d.mode,
       ...(phone ? { delivery: channel } : {}),
       version: existing?.version ?? 0,
       ...(hash ? { salt, hash: hash.toString("hex") } : {}),
     });
+    return now;
   });
   try {
     if (channel === "development-phone") {
@@ -240,11 +245,24 @@ export async function credentials(req: NextRequest, body: unknown) {
       console.info("[Heltron local OTP] ending " + to.slice(-4) + " · " + code);
     } else if (channel === "sms") {
       await sendSms(to.slice(2), code);
-      await challengeRef.update({ accepted: true });
+      await db().runTransaction(async (tx) => {
+        const pending = (await tx.get(slot)).get("pending");
+        if (pending !== challengeRef.id) unavailable();
+        tx.update(slot, { latest: challengeRef.id, pending: null });
+        tx.update(challengeRef, { accepted: true });
+      });
     } else await deliver(channel, to, code);
   } catch {
     await challengeRef.delete();
     unavailable();
+  }
+  if (phone) {
+    const age = Math.max(0, Date.now() - issued);
+    return reply({
+      challenge,
+      resendMs: Math.max(0, cooldownMs - age),
+      expiresMs: Math.max(0, lifetimeMs - age),
+    });
   }
   return reply({ challenge });
 }

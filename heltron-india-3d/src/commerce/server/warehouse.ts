@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { FieldValue } from "firebase-admin/firestore";
 import { key, note, revision, text, amount } from "../contracts";
-import { ensure, paymentAllowed, type Stock } from "../model";
+import { canClearExpiredSchedule, ensure, paymentAllowed, type Stock } from "../model";
 import { requireRole, canRead, notFound } from "./session";
 import { getProducts, stockKey } from "./catalogue";
 import { audit, doc, read, task, finishTask, type Change } from "./records";
@@ -138,7 +138,7 @@ export async function hold(
 
 const delivery = z.strictObject({
   version: revision,
-  action: z.enum(["schedule", "dispatch", "failed", "retry", "deliver", "install", "cash"]),
+  action: z.enum(["schedule", "unschedule", "dispatch", "failed", "retry", "deliver", "install", "cash"]),
   note,
   serials: z.array(text(80)).max(250).default([]),
   cash: amount.default(0),
@@ -148,6 +148,25 @@ export async function fulfil(c: Change, id: string, input: unknown) {
   const d = delivery.parse(input),
     o = await loadOrder(c, id, d.version),
     t = o.offer;
+  if (d.action === "unschedule") {
+    ensure(
+      canClearExpiredSchedule(o, c.now) && !d.cash && !d.serials.length,
+      "Only an expired unpaid delivery schedule can be cleared.",
+    );
+    const closeDelivery = await finishTask(c.tx, id + "_delivery");
+    const closeFollowup = await finishTask(c.tx, id + "_followup");
+    closeDelivery();
+    closeFollowup();
+    task(c, id, o.ref, "review", "sales", "Review price and stock after offer expiry");
+    return update(
+      c,
+      o,
+      { fulfilment: "waiting", scheduled: "" },
+      "unschedule",
+      d.note,
+      "Delivery schedule cleared after offer expiry. A new offer is required.",
+    );
+  }
   ensure(
     t && paymentAllowed(o, c.now) && o.state === "confirmed",
     "Verify the confirmed, accepted offer first.",

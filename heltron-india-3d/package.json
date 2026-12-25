@@ -37,6 +37,8 @@
     "qa:seamless": "node scripts/qa/seamless.mjs",
     "qa:return": "node scripts/qa/return-trip.mjs",
     "qa:viewport": "node scripts/qa/viewport-swipes.mjs",
+    "qa:revisit": "node scripts/qa/revisit.mjs",
+    "qa:route-memory": "node scripts/qa/route-memory.mjs",
     "qa:checkpoints": "node scripts/qa/checkpoints.mjs",
     "qa:reel": "node scripts/qa/checkpoint-reel.mjs",
     "qa:motion": "node scripts/qa/motion-audit.mjs",
@@ -77,7 +79,12 @@
     "test:requests": "node scripts/commerce/requests.mjs",
     "test:publishing": "node scripts/commerce/publications.mjs",
     "test:seo": "node src/scripts/test-seo-architecture.mjs",
-    "verify:commerce": "node scripts/commerce/verify.mjs"
+    "verify:commerce": "node scripts/commerce/verify.mjs",
+    "qa:outage": "node scripts/commerce/outage.mjs",
+    "qa:phone": "node scripts/commerce/phone-ui.mjs",
+    "qa:checkout-account": "node scripts/commerce/checkout-account.mjs",
+    "check:release": "node scripts/commerce/check-release.mjs",
+    "stage:commerce": "node scripts/commerce/stage.mjs --deploy"
   },
   "overrides": {
     "next": {

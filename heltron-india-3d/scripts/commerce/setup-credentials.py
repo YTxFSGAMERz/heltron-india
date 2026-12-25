@@ -13,15 +13,7 @@ APP = Path(__file__).resolve().parents[2]
 REPO = "YTxFSGAMERz/heltron-india"
 PROJECT = "prj_eIxHHN8qiyK8KwbfEzoTuPYb7Sau"
 FILE = APP / ".env.local"
-CONFIG = {
-    "HELTRON_ENV": "production",
-    "HELTRON_APPROVED_PROJECT": "heltron-india-prod",
-    "FIREBASE_ADMIN_PROJECT_ID": "heltron-india-prod",
-    "HELTRON_FIREBASE_WIF": "true",
-    "HELTRON_ORIGIN": "https://heltron-india.vercel.app",
-    "NEXT_PUBLIC_HELTRON_ACCOUNTS": "true",
-    "NEXT_PUBLIC_HELTRON_FILES_DISABLED": "true",
-}
+CONFIG = json.loads(Path(__file__).with_name("production-runtime.json").read_text())
 
 def run(*cmd, value=None):
     result = subprocess.run(cmd, cwd=APP, input=value, text=True, capture_output=True)
@@ -46,7 +38,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("targets", nargs="+", choices=["local", "vercel", "github"])
     parser.add_argument("--replace-sms", action="store_true", help="Replace existing remote Fast2SMS values only.")
+    parser.add_argument("--runtime-only", action="store_true",
+                        help="Configure Vercel runtime settings without reading SMS credentials.")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="List missing Vercel runtime settings without modifying the project.")
     args = parser.parse_args()
+    if (args.runtime_only or args.dry_run) and args.targets != ["vercel"]:
+        parser.error("Use vercel as the sole target for a runtime check or runtime-only setup.")
     os.umask(0o077)
     warnings.simplefilter("error", getpass.GetPassWarning)
     vercel = "vercel" in args.targets
@@ -58,21 +56,28 @@ def main():
         names = {r["key"] for r in rows}
         if "HELTRON_MFA_KEY" not in names or "NEXT_PUBLIC_FIREBASE_PROJECT_ID" not in names:
             raise SystemExit("Existing production identity settings are missing. Check project access.")
+        if args.dry_run:
+            missing = sorted(set(CONFIG) - names)
+            print("Missing Production names:", ", ".join(missing) or "none")
+            print("Existing values were not inspected.")
+            return
     if github:
         existing = set(run("gh","secret","list","--repo",REPO,"--json","name","--jq",".[].name").splitlines())
-    key = getpass.getpass("Fast2SMS API key (hidden): ").strip()
-    sender = input("Approved sender ID (exact case): ").strip()
-    message = input("Fast2SMS DLT Manager Message ID: ").strip()
-    if not re.fullmatch(r"[A-Za-z0-9_.+/=~-]+",key):
-        raise SystemExit("Enter the raw key without quotes or a Bearer prefix.")
-    if not re.fullmatch("[a-zA-Z]{3,6}",sender) or not re.fullmatch("[1-9][0-9]{0,15}",message) or int(message)>9007199254740991:
-        raise SystemExit("Check sender ID and numeric Fast2SMS Message ID.")
-    sms = {"FAST2SMS_API_KEY":key,"FAST2SMS_SENDER_ID":sender,"FAST2SMS_MESSAGE_ID":message}
-    if "local" in args.targets:
-        number = input("Consenting test mobile, 10 digits without +91: ").strip()
-        if not re.fullmatch("[6-9][0-9]{9}",number):
-            raise SystemExit("Invalid mobile number.")
-        local_write({**sms, "FAST2SMS_TEST_NUMBER": number})
+    sms = {}
+    if not args.runtime_only:
+        key = getpass.getpass("Fast2SMS API key (hidden): ").strip()
+        sender = input("Approved sender ID (exact case): ").strip()
+        message = input("Fast2SMS DLT Manager Message ID: ").strip()
+        if not re.fullmatch(r"[A-Za-z0-9_.+/=~-]+",key):
+            raise SystemExit("Enter the raw key without quotes or a Bearer prefix.")
+        if not re.fullmatch("[a-zA-Z]{3,6}",sender) or not re.fullmatch("[1-9][0-9]{0,15}",message) or int(message)>9007199254740991:
+            raise SystemExit("Check sender ID and numeric Fast2SMS Message ID.")
+        sms = {"FAST2SMS_API_KEY":key,"FAST2SMS_SENDER_ID":sender,"FAST2SMS_MESSAGE_ID":message}
+        if "local" in args.targets:
+            number = input("Consenting test mobile, 10 digits without +91: ").strip()
+            if not re.fullmatch("[6-9][0-9]{9}",number):
+                raise SystemExit("Invalid mobile number.")
+            local_write({**sms, "FAST2SMS_TEST_NUMBER": number})
     if vercel:
         for name,value in {**CONFIG,**sms}.items():
             if name in names and not (args.replace_sms and name in sms):

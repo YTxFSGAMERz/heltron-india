@@ -203,14 +203,14 @@ export async function route(req: NextRequest): Promise<Response> {
     if (method !== "GET") checkOrigin(req, legacy);
     if (process.env.NEXT_PUBLIC_HELTRON_READ_ONLY === "true")
       throw new CommerceError("Sign-in and submissions are disabled in this preview.", 503, "preview");
-    if (process.env.HELTRON_FIREBASE_WIF === "true") db();
-    else app();
     if (
       !local() &&
       process.env.HELTRON_STAFF_ENABLED !== "true" &&
       (area === "admin" || (area === "session" && id === "staff"))
     )
       notFound();
+    if (process.env.HELTRON_FIREBASE_WIF === "true") db();
+    else app();
     if (
       !local() &&
       process.env.NEXT_PUBLIC_HELTRON_FILES_DISABLED === "true" &&

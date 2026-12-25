@@ -1,10 +1,11 @@
 "use client";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, LogOut } from "lucide-react";
+import { ArrowRight, LogOut, RefreshCw } from "lucide-react";
 import { Login, logout } from "./Login";
 import { useAction, useData } from "./http";
-import { Busy, Empty, Go, Notice, Label } from "./Parts";
+import { Call, Busy, Empty, Go, Notice, Label } from "./Parts";
 import { OrderView } from "./Tracking";
 import { states, money, dateText, type PublicOrder } from "../model";
 import { caseTitles, type CaseRow } from "../cases";
@@ -24,14 +25,61 @@ type Warranty = {
   purchase: string;
 };
 type Line =
-  PublicOrder | Warranty | Pick<CaseRow, "kind" | "id" | "ref" | "next" | "status" | "visit" | "updatedAt">;
-export function Account({ section = "orders", id }: { section?: keyof typeof views; id?: string }) {
+  | PublicOrder
+  | Warranty
+  | Pick<CaseRow, "kind" | "id" | "ref" | "next" | "status" | "visit" | "updatedAt">;
+export function Account({
+  section = "orders",
+  id,
+  fromCheckout = false,
+}: {
+  section?: keyof typeof views;
+  id?: string;
+  fromCheckout?: boolean;
+}) {
+  const router = useRouter();
+  const back = fromCheckout && (
+    <Link href="/checkout" replace className="ht-link ht-back-checkout">
+      Return to checkout <ArrowRight />
+    </Link>
+  );
   const auth = useData<{ id: string }>("/session"),
     action = useAction();
   const [after, show] = useState("");
   const history = useData<{ rows: Line[]; after: string }>(
     auth.data && !id ? "/me/" + section + (after ? "?after=" + after : "") : null,
   );
+  if (!auth.busy && auth.error && auth.error.status !== 401) {
+    return (
+      <div className="ht-wrap ht-section ht-account-shell">
+        {back}
+        <section className="ht-auth">
+          <div className="ht-auth-lead">
+            <div>
+              <Label>Your Heltron account</Label>
+              <h1 className="ht-display">Orders &amp; service</h1>
+              <p>Need help with a purchase? Have your order reference ready when you call.</p>
+            </div>
+            <Link href="/products" className="ht-link">
+              Browse products <ArrowRight />
+            </Link>
+          </div>
+          <div className="ht-auth-form ht-stack">
+            <h2>We couldn’t open your account</h2>
+            <p role="alert">
+              {auth.error.status === 0
+                ? "Check your connection and try again."
+                : "Account access is temporarily unavailable. Try again in a moment or call our team."}
+            </p>
+            <button type="button" className="ht-btn" onClick={auth.reload}>
+              Try again <RefreshCw />
+            </button>
+            <Call />
+          </div>
+        </section>
+      </div>
+    );
+  }
   if (!auth.data)
     return auth.busy ? (
       <div className="ht-wrap ht-section ht-account-shell">
@@ -39,11 +87,13 @@ export function Account({ section = "orders", id }: { section?: keyof typeof vie
       </div>
     ) : (
       <div className="ht-wrap ht-section ht-account-shell">
-        <Login onDone={auth.reload} />
+        {back}
+        <Login onDone={fromCheckout ? () => router.replace("/checkout") : auth.reload} />
       </div>
     );
   return (
     <div className="ht-wrap ht-section ht-account-shell">
+      {back}
       <div className="ht-heading">
         <div>
           <Label>My account</Label>

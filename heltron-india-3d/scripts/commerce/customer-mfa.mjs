@@ -163,7 +163,7 @@ console.info = (text) => {
 };
 try {
   const { j } = await call(mobile);
-  assert.deepEqual(Object.keys(j).sort(), ["challenge", "success"]);
+  assert.deepEqual(Object.keys(j).sort(), ["challenge", "expiresMs", "resendMs", "success"]);
   assert.match(localCode, /^\d{6}$/);
   const ref = db().doc("loginChallenges/" + hash(j.challenge));
   const stored = (await ref.get()).data();

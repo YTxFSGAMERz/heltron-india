@@ -191,3 +191,70 @@
     font-size: 0.78rem;
   }
 }
+
+.ht .ht-auth-form .ht-otp-input {
+  text-align: center;
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  padding-inline: 0;
+}
+.ht .ht-otp-clock {
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  font-size: 0.875rem;
+  margin-top: -12px;
+}
+.ht .ht-otp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.ht .ht-otp-actions .ht-link:disabled {
+  text-decoration: none;
+  color: var(--dim);
+  cursor: default;
+  opacity: 1;
+}
+
+.ht .ht-back-checkout {
+  margin-bottom: 20px;
+}
+.ht-checkout-account {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: clamp(16px, 2vw, 24px);
+}
+.ht-checkout-account > div {
+  flex: 1 1 260px;
+}
+.ht-checkout-account p {
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: 0.94rem;
+}
+
+.ht-order .ht-renew {
+  padding: clamp(18px, 3vw, 32px);
+  margin-bottom: 24px;
+  gap: 20px;
+  border-radius: 18px;
+  background: var(--paper);
+}
+.ht-renew > div:first-child {
+  flex: 1 1 380px;
+}
+.ht-renew p {
+  max-width: 55ch;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .ht-renew .ht-actions,
+  .ht-renew .ht-btn {
+    width: 100%;
+  }
+}

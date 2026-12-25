@@ -1,0 +1,9 @@
+{
+  "HELTRON_ENV": "production",
+  "HELTRON_APPROVED_PROJECT": "heltron-india-prod",
+  "FIREBASE_ADMIN_PROJECT_ID": "heltron-india-prod",
+  "HELTRON_FIREBASE_WIF": "true",
+  "HELTRON_ORIGIN": "https://heltron-india.vercel.app",
+  "NEXT_PUBLIC_HELTRON_ACCOUNTS": "true",
+  "NEXT_PUBLIC_HELTRON_FILES_DISABLED": "true"
+}

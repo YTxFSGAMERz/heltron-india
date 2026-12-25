@@ -308,7 +308,16 @@ export function Admin({ area }: { area: Area }) {
       </div>
     ) : (
       <main className="ht-admin-login">
-        <Login staff onDone={auth.reload} />
+        {auth.error?.status === 401 ? (
+          <Login staff onDone={auth.reload} />
+        ) : (
+          <section className="ht-wrap ht-section ht-stack">
+            <Mark />
+            <h1 className="ht-display">{auth.error?.status === 404 ? "Staff access is closed" : "Staff access is unavailable"}</h1>
+            {auth.error?.status !== 404 && <button type="button" className="ht-btn" onClick={auth.reload}>Try again</button>}
+            <Link href="/account" className="ht-link">Customer account <ArrowRight /></Link>
+          </section>
+        )}
       </main>
     );
   const permittedAreas = nav(s),

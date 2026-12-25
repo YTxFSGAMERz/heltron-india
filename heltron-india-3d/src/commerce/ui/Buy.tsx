@@ -28,7 +28,7 @@ import {
   type Basket,
   type Estimate,
 } from "../model";
-import { get, send, useAction, failure } from "./http";
+import { ApiError, get, send, useAction, useData, failure } from "./http";
 import { Crumbs, Label, ProductPhoto, Field, Go, Notice, Busy, Row, Empty, Call } from "./Parts";
 import { Cards, CompareCheck, Qty } from "./Catalogue";
 
@@ -109,7 +109,11 @@ function remember(body: Basket, fallback: string) {
   const selection = JSON.stringify(body);
   try {
     const previous = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (previous?.selection === selection && previous?.key && Date.now() - previous.started < 24 * 3600000)
+    if (
+      previous?.selection === selection &&
+      previous?.key &&
+      Date.now() - previous.started < 24 * 3600000
+    )
       return previous.key as string;
     sessionStorage.setItem(key, JSON.stringify({ selection, key: fallback, started: Date.now() }));
   } catch {
@@ -128,7 +132,9 @@ export function Save({
 }) {
   const router = useRouter(),
     action = useAction(),
-    [committed, set] = useState("");
+    [committed, set] = useState(""),
+    [interrupted, setInterrupted] = useState("");
+  const retry = interrupted === JSON.stringify(b) && !!action.error;
   if (process.env.NEXT_PUBLIC_HELTRON_READ_ONLY === "true")
     return (
       <div className="ht-save">
@@ -146,7 +152,20 @@ export function Save({
         onClick={() =>
           action.run(async (fallback) => {
             const key = remember(b, fallback);
-            const saved = await send<{ id: string; ref: string; estimate: Estimate }>("/drafts", b, key);
+            let saved: { id: string; ref: string; estimate: Estimate };
+            try {
+              saved = await send<typeof saved>("/drafts", b, key);
+            } catch (error) {
+              if (error instanceof ApiError && (!error.status || error.status >= 500)) {
+                setInterrupted(JSON.stringify(b));
+                throw new Error(
+                  "We couldn’t confirm your draft. Retry with the same selection to check for a saved reference.",
+                  { cause: error },
+                );
+              }
+              setInterrupted("");
+              throw error;
+            }
             try {
               localStorage.setItem("heltron-last-order", saved.id);
               sessionStorage.removeItem("heltron-draft-request");
@@ -161,22 +180,48 @@ export function Save({
           }, b)
         }
       >
-        {action.pending ? "Saving your draft…" : actionFor(estimate.required)}
+        {action.pending
+          ? "Saving your draft…"
+          : retry
+            ? "Retry saving draft"
+            : actionFor(estimate.required)}
         {action.pending ? <LoaderCircle className="ht-spin" /> : <ArrowRight />}
       </button>
-      <Notice error>{action.error}</Notice>
-      {action.error && (
-        <div className="ht-actions">
-          <button className="ht-link" onClick={() => router.refresh()}>
-            Refresh prices
-          </button>
+      <Notice error>{!interrupted || retry ? action.error : ""}</Notice>
+      {retry ? (
+        <section className="ht-phone-order" aria-label="Order by phone">
+          <h3>Order by phone</h3>
+          <p>
+            Read these model codes and quantities to Heltron. Ask the team to check for an existing
+            request first.
+          </p>
+          <ul>
+            {estimate.lines.map((line) => (
+              <li key={line.id}>
+                <strong>{line.sku}</strong>
+                <span>Qty {line.quantity}</span>
+              </li>
+            ))}
+          </ul>
           <Call />
-        </div>
+        </section>
+      ) : (
+        !interrupted &&
+        action.error && (
+          <div className="ht-actions">
+            <button className="ht-link" onClick={() => router.refresh()}>
+              Refresh prices
+            </button>
+            <Call />
+          </div>
+        )
       )}
-      <small>
-        Your reference is saved first. Review the message before sending it, or use the same reference by
-        phone.
-      </small>
+      {!retry && (
+        <small>
+          Your reference is saved first. Review the message before sending it, or use the same reference
+          by phone.
+        </small>
+      )}
     </div>
   );
 }
@@ -212,8 +257,8 @@ function Technical({ p }: { p: SaleProduct }) {
             </div>
           ) : (
             <p className="ht-muted">
-              Check the stated voltage and equipment requirements with the Heltron team before selecting a
-              system.
+              Check the stated voltage and equipment requirements with the Heltron team before selecting
+              a system.
             </p>
           )}
         </div>
@@ -273,7 +318,10 @@ export function ProductDetail({
           <ProductPhoto p={p} large priority />
           <div className="ht-between">
             <CompareCheck p={p} />
-            <Link className="ht-link" href={cart.compare.includes(p.id) ? "/compare" : "#specifications"}>
+            <Link
+              className="ht-link"
+              href={cart.compare.includes(p.id) ? "/compare" : "#specifications"}
+            >
               {cart.compare.includes(p.id) ? "View comparison" : "Technical details"}
               <ArrowRight />
             </Link>
@@ -330,7 +378,11 @@ export function ProductDetail({
           </div>
           {estimate && exchangeEligible(p) && (
             <label className="ht-check">
-              <input type="checkbox" checked={exchange} onChange={(e) => setExchange(e.target.checked)} />
+              <input
+                type="checkbox"
+                checked={exchange}
+                onChange={(e) => setExchange(e.target.checked)}
+              />
               Request an exchange · up to {money(Math.min(200000, estimate.subtotal))} provisional credit
             </label>
           )}
@@ -398,6 +450,31 @@ export function Cost({ estimate }: { estimate: Estimate }) {
     </div>
   );
 }
+function CheckoutAccount() {
+  const auth = useData<{ id: string }>("/session");
+  const channels = useData<{ phone?: boolean; sms?: boolean; email?: boolean; whatsapp?: boolean }>(
+    auth.error?.status === 401 ? "/credentials" : null,
+  );
+  const options = channels.data;
+  if (!auth.data && !(options?.phone || options?.sms || options?.email || options?.whatsapp))
+    return null;
+  return (
+    <div className="ht-between ht-checkout-account">
+      <div>
+        <strong>{auth.data ? "Signed in" : "Guest checkout"}</strong>
+        <p>
+          {auth.data
+            ? "Your new order will appear in your account."
+            : "Sign in before saving to keep this order in your account."}
+        </p>
+      </div>
+      <Link className="ht-link" href={auth.data ? "/account" : "/account?from=checkout"}>
+        {auth.data ? "My account" : "Sign in or join"} <ArrowRight />
+      </Link>
+    </div>
+  );
+}
+
 export function BasketPage({
   products,
   checkout = false,
@@ -435,6 +512,7 @@ export function BasketPage({
         ) : (
           <div className="ht-pair">
             <div className="ht-stack">
+              {checkout && process.env.NEXT_PUBLIC_HELTRON_READ_ONLY !== "true" && <CheckoutAccount />}
               {checkout && (
                 <div className="ht-between">
                   <h2>Selected products</h2>
@@ -587,7 +665,11 @@ export function BasketPage({
                         Share your contact and delivery details with Heltron on WhatsApp or by phone.
                         Payment follows confirmation of the stock, total and delivery terms.
                       </p>
-                      <Save b={b} estimate={estimate} disabled={!!b.pin && !/^[1-9]\d{5}$/.test(b.pin)} />
+                      <Save
+                        b={b}
+                        estimate={estimate}
+                        disabled={!!b.pin && !/^[1-9]\d{5}$/.test(b.pin)}
+                      />
                       <p className="ht-muted">
                         Review the{" "}
                         <Link href="/terms-and-conditions" className="ht-inline-link">

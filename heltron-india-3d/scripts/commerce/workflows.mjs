@@ -356,4 +356,56 @@ const report = (await finance.request("/admin/reports?export=true")).report;
 assert.equal(report.net, report.received - report.repaid);
 assert(report.repaid >= 20000);
 assert.equal((await ledger()).order.refundPending, 0);
+console.log("Testing expiry of an approved order with a delivery schedule and reserved inventory.");
+const renewal = (await request(user)).oid;
+const initialTerms = await confirm(renewal, { delivery: 12000, cod: true });
+const decideRenewal = (t, expected) =>
+  post(
+    user,
+    "/orders/" + renewal + "/decisions",
+    { action: "accept", total: t.total, version: t.version },
+    expected,
+  );
+await decideRenewal(initialTerms);
+await change(inventory, renewal, "reserve", {
+  until: Date.now() + 86400000,
+  location: "main",
+  reason: "Keep reserved",
+});
+const scheduled = { action: "schedule", note: "Initial delivery window" };
+const clear = { action: "unschedule", note: "Customer requested updated terms" };
+await change(dispatch, renewal, "fulfilment", scheduled);
+await change(dispatch, renewal, "fulfilment", clear, 409);
+const held = (await stock("main", cell)).reserved;
+assert.ok(held > 0);
+await db.doc("orders/" + renewal).update({ "offer.expires": Date.now() - 1000 });
+await change(dispatch, renewal, "fulfilment", { ...shipment, serials: [id()] }, 409);
+await change(
+  finance,
+  renewal,
+  "payment",
+  { ...transfer, evidence: id(), offer: initialTerms.version, amount: initialTerms.total },
+  409,
+);
+await change(sales, renewal, "fulfilment", clear, 403);
+await change(dispatch, renewal, "fulfilment", clear);
+await change(dispatch, renewal, "fulfilment", clear, 409);
+const cleared = await get(renewal);
+assert.equal(cleared.fulfilment, "waiting");
+assert.equal(cleared.scheduled, "");
+assert.ok(cleared.hold);
+assert.equal((await stock("main", cell)).reserved, held);
+for (const name of ["delivery", "followup", "review"]) {
+  const item = await db.doc("tasks/" + renewal + "_" + name).get();
+  assert.equal(item.get("open"), name === "review");
+}
+const newTerms = await confirm(renewal, { delivery: 12000, cod: true });
+assert.equal(newTerms.total, initialTerms.total);
+assert.ok(newTerms.needsApproval && newTerms.version > initialTerms.version);
+await decideRenewal(initialTerms, 409);
+await change(dispatch, renewal, "fulfilment", scheduled, 409);
+await decideRenewal(newTerms);
+await change(dispatch, renewal, "fulfilment", scheduled);
+await change(inventory, renewal, "release", { reason: "End of test" });
+assert.equal((await stock("main", cell)).reserved, held - 1);
 console.log("Order, inventory and finance workflows passed.");
