@@ -20,7 +20,6 @@ export default function Arrival({
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [animatedImage, setAnimatedImage] = useState(false);
-  const [clip, setClip] = useState("");
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (ready) return;
@@ -40,27 +39,6 @@ export default function Arrival({
       if (sampling.refresh === refresh) sampling.refresh = undefined;
     };
   }, [position, ready]);
-  // Give the matching image priority over the entire clip on slow networks.
-  // CSS starts the headline immediately, independent of either decode.
-  useEffect(() => {
-    // A skipped <source media> can emit an error even when the next
-    // candidate plays. Pick one URL so only a real failure uses WebP.
-    if (ready || animatedImage) return;
-    const narrow = matchMedia(portrait);
-    const broad = matchMedia(cinema);
-    const refresh = () => {
-      const shape = narrow.matches ? "portrait" : broad.matches ? "cinema" : "wide";
-      setClip("/experience/arrival-" + shape + ".mp4");
-    };
-    const id = requestAnimationFrame(refresh);
-    narrow.addEventListener("change", refresh);
-    broad.addEventListener("change", refresh);
-    return () => {
-      cancelAnimationFrame(id);
-      narrow.removeEventListener("change", refresh);
-      broad.removeEventListener("change", refresh);
-    };
-  }, [ready, animatedImage]);
   const [released, setReleased] = useState(ready);
   useEffect(() => {
     if (!ready) {
@@ -76,20 +54,46 @@ export default function Arrival({
     el.playbackRate = reduced ? 0.65 : 1;
     // The muted attribute must also be a property on hydrated iOS video.
     el.muted = true;
+    const narrow = matchMedia(portrait);
+    const broad = matchMedia(cinema);
     const play = () => {
       if (document.hidden || step > 0) el.pause();
-      else if (el.paused)
+      else if (el.error) setAnimatedImage(true);
+      else
         void el.play().catch((error) => {
           if (error.name !== "AbortError" && el.isConnected) setAnimatedImage(true);
         });
     };
-    play();
+    // Let the browser start the matching film before hydration. Re-select
+    // only when crossing to a different crop after a viewport change.
+    let requested = "";
+    const updateCrop = () => {
+      const kind = narrow.matches ? "portrait" : broad.matches ? "cinema" : "wide";
+      if (kind === requested) return;
+      requested = kind;
+      const file = "/experience/arrival-" + kind + ".mp4";
+      if (el.currentSrc && !el.currentSrc.endsWith(file)) {
+        el.src = file;
+      }
+      play();
+    };
+    updateCrop();
+    // During source selection Chrome briefly reports NETWORK_NO_SOURCE.
+    // Check in the next task, including a failure before hydration.
+    const check = window.setTimeout(() => {
+      if (el.networkState === el.NETWORK_NO_SOURCE && el.isConnected) setAnimatedImage(true);
+    }, 0);
+    narrow.addEventListener("change", updateCrop);
+    broad.addEventListener("change", updateCrop);
     document.addEventListener("visibilitychange", play);
     return () => {
+      clearTimeout(check);
+      narrow.removeEventListener("change", updateCrop);
+      broad.removeEventListener("change", updateCrop);
       document.removeEventListener("visibilitychange", play);
       releaseVideo(el);
     };
-  }, [released, reduced, clip, animatedImage, step]);
+  }, [released, reduced, animatedImage, step]);
   if (released && ready) return null;
   return (
     <div
@@ -125,20 +129,26 @@ export default function Arrival({
           <img src="/experience/arrival-wide.webp" alt="" width={736} height={616} />
         </picture>
       ) : (
-        clip && (
-          <video
-            src={clip}
-            onError={() => setAnimatedImage(true)}
-            aria-hidden="true"
-            ref={video}
-            muted
-            autoPlay
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-          ></video>
-        )
+        <video
+          aria-hidden="true"
+          ref={video}
+          muted
+          autoPlay
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          onError={(event) => {
+            // Some browsers emit error on skipped candidates. The video
+            // itself or the last source is the end of the fallback chain.
+            if (event.target === event.currentTarget || event.target === event.currentTarget.lastElementChild)
+              setAnimatedImage(true);
+          }}
+        >
+          <source media={portrait} src="/experience/arrival-portrait.mp4" type="video/mp4" />
+          <source media={cinema} src="/experience/arrival-cinema.mp4" type="video/mp4" />
+          <source src="/experience/arrival-wide.mp4" type="video/mp4" />
+        </video>
       )}
       {step > 0 && (
         <picture aria-hidden="true" data-approach-pose>

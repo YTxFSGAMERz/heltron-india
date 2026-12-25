@@ -158,7 +158,21 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
     changing = false,
     active = false;
 
-  function release() {
+  // Reversing the trip should not download the same pair a second time.
+  // Hold only the last valid compressed sources for a short return visit.
+  // Never retain a decoded image, mesh, texture or page table on exit.
+  let cachedName = "";
+  let cachedVariant = "";
+  let frames: ArrayBuffer | undefined;
+  let orbitData: ArrayBuffer | undefined;
+  let expiry = 0;
+  function clearSources() {
+    frames = orbitData = undefined;
+    cachedName = cachedVariant = "";
+  }
+  function release(keepSources = false) {
+    window.clearTimeout(expiry);
+    if (!keepSources) clearSources();
     window.clearTimeout(timeout);
     request?.abort();
     request = undefined;
@@ -177,7 +191,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
   }
   async function read(path: string, signal: AbortSignal) {
     try {
-      const source = await fetchDedupedBuffer(path, signal);
+      const source = frames ?? (await fetchDedupedBuffer(path, signal));
       if (signal.aborted) return;
       const index = sectionIndex(source);
       const image = await decodeAtlas(source, index, signal);
@@ -195,6 +209,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
         next.dispose();
         throw error;
       }
+      frames = source;
       loaded = next;
       uniforms.pixels.value = loaded.pixels;
       uniforms.bgra.value = loaded.bgra;
@@ -205,17 +220,30 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
       if (signal.aborted) return;
       // The interactive stencil stays available offline, in a browser
       // without ImageBitmap or after an incomplete asset transfer.
+      frames = undefined;
       status = "live";
     }
     wake();
   }
+  async function readOrbit(key: string, signal: AbortSignal) {
+    const source = orbitData ?? (await fetchDedupedBuffer("/sections/section_" + key + ".glb", signal));
+    const mesh = await sectionOrbit(source, signal);
+    if (mesh && !signal.aborted) orbitData = source;
+    return mesh;
+  }
   function prepare(key: string, variant: "" | "-small" | "-lite") {
     if (!key) {
-      if (url) release();
+      if (url) {
+        release(true);
+        expiry = window.setTimeout(clearSources, 60_000);
+      }
       return;
     }
     if (key === model && suffix === variant) return;
-    release();
+    release(cachedName === key);
+    if (cachedVariant !== variant) frames = undefined;
+    cachedName = key;
+    cachedVariant = variant;
     const controller = new AbortController();
     request = controller;
     model = key;
@@ -236,7 +264,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
       if (!signal.aborted && !preparingOrbit) window.clearTimeout(timeout);
     });
     preparingOrbit = true;
-    void sectionOrbit(key, signal)
+    void readOrbit(key, signal)
       .then((model) => {
         if (!model) return;
         if (signal.aborted) return model.dispose();
@@ -244,6 +272,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
         scene.add(model.group);
       })
       .catch(() => {
+        if (!signal.aborted) orbitData = undefined;
         // The physical stencil remains interactive if the orbit mesh was interrupted.
       })
       .finally(() => {
@@ -334,6 +363,7 @@ export function sectionFilm(scene: THREE.Scene, renderer: THREE.WebGLRenderer, w
           : null,
         orbit: !!relief,
         solid: !!relief?.group.visible,
+        cachedBytes: (frames?.byteLength ?? 0) + (orbitData?.byteLength ?? 0),
         transfer: loaded?.transfer ?? 0,
         allocation: (loaded?.allocation ?? 0) + (projection?.allocation ?? 0),
         indexBytes: loaded?.index.bytes ?? 0,

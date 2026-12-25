@@ -244,15 +244,20 @@ export function connect(
     const generation = restores;
     const current = () => alive && !lost && generation === restores;
     const fresh: NonNullable<typeof renderer.info.programs> = [];
-    const jobs: Promise<unknown>[] = [];
+    // Keep a small window of links in flight. Larger batches increased
+    // Chrome’s GPU process memory even after the house finished loading.
+    const jobs = new Set<Promise<unknown>>();
     let failure: unknown;
     const compile = (submit: () => Promise<unknown>) => {
       const start = renderer.info.programs?.length ?? 0;
-      jobs.push(
-        submit().catch((cause) => {
+      const job = submit()
+        .catch((cause) => {
           failure = cause;
-        }),
-      );
+        })
+        .finally(() => {
+          jobs.delete(job);
+        });
+      jobs.add(job);
       // Other GLBs can load while yielding. Only inspect our own programs.
       if (renderer.info.programs) fresh.push(...renderer.info.programs.slice(start));
     };
@@ -268,14 +273,24 @@ export function connect(
       for (const object of surfaces) {
         if (!current()) return;
         compile(() => renderer.compileAsync(object, rig.camera, scene));
+        if (jobs.size >= 4) {
+          // Refill as each link finishes, without waiting for the slowest
+          // surface. Keep the time budget for synchronous driver work.
+          await Promise.race(jobs);
+          if (failure) throw failure;
+        }
         if (performance.now() - start >= 8) {
           await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
           start = performance.now();
         }
       }
-      if (current() && residence) compile(() => residence.reflection.prepare(renderer, scene));
       await Promise.all(jobs);
       if (failure) throw failure;
+      if (current() && residence) {
+        compile(() => residence.reflection.prepare(renderer, scene));
+        await Promise.all(jobs);
+        if (failure) throw failure;
+      }
       if (current()) await warmPrograms(fresh);
     } catch (cause) {
       if (current()) console.warn("Using first-draw shader compilation", cause);
@@ -801,7 +816,10 @@ export function connect(
     // The measured cut keeps its projection angle. Breathe the focal length
     // of both cameras together, without changing a single depth sample.
     const autoLens = guidedCut && travelling && !s.reduce && !take;
-    lens = towards(lens, autoLens ? 1.011 + 0.011 * Math.sin(clock) : 1, 7, dt, quick || !section);
+    // Return to the exact calibrated focal length before a manual slice
+    // settles. Leaving the centre hold used to change a final row of pixels
+    // after the depth slider had already stopped.
+    lens = towards(lens, autoLens ? 1.011 + 0.011 * Math.sin(clock) : 1, autoLens ? 7 : 14, dt, quick || !section);
     if (rig.camera.zoom !== lens) {
       rig.camera.zoom = lens;
       rig.camera.updateProjectionMatrix();
@@ -870,6 +888,7 @@ export function connect(
       power === electricity &&
       spread === assembling &&
       slice === depth &&
+      (autoLens || lens === 1) &&
       !film.changing &&
       !moving &&
       !inspecting &&
@@ -1252,6 +1271,9 @@ export function connect(
       renderer.renderLists.dispose();
       renderer.resetState();
       canvas.remove();
+      // Keep one renderer for client-side navigation, without holding the
+      // full colour, depth and stencil buffers while reading another page.
+      renderer.setDrawingBufferSize(1, 1, 1);
     },
   };
 }

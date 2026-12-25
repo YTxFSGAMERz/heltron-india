@@ -121,12 +121,21 @@ function stock(name: string): keyof typeof finish | undefined {
   if (name.includes("Gauntlet")) return "woven";
   if (name.includes("Electrolyte")) return "electrolyte";
 }
+// All opaque finishes have the same inputs. A uniform selects the original
+// formula once per draw, keeping derivatives uniform within every fragment
+// group. Keep optical layers and the printed foil on their own programs.
+const opaque = ["metal", "shell", "lid", "woven", "membrane", "wrap", "reading", "substrate"] as const;
+const shared = opaque.map((key, i) =>
+  (i ? "else " : "") + "if (stockFinish == " + i + ") {" + finish[key] + "}"
+).join("\n");
+
 export function finishHardware(material: THREE.MeshStandardMaterial) {
   const kind = stock(material.name);
   if (!kind) return;
   const compile = material.onBeforeCompile.bind(material);
   const key = material.customProgramCacheKey();
-  material.customProgramCacheKey = () => key + "-" + kind;
+  const slot = opaque.findIndex((key) => key === kind);
+  material.customProgramCacheKey = () => key + "-" + (slot === -1 ? kind : "opaque");
   material.onBeforeCompile = (shader: Shader, renderer) => {
     compile(shader, renderer);
     shader.vertexShader =
@@ -153,11 +162,12 @@ export function finishHardware(material: THREE.MeshStandardMaterial) {
          #endif`,
       );
     }
+    if (slot !== -1) shader.uniforms.stockFinish = { value: slot };
     shader.fragmentShader =
-      prelude +
+      (slot === -1 ? "" : "uniform int stockFinish;\n") + prelude +
       shader.fragmentShader.replace(
         "#include <opaque_fragment>",
-        finish[kind] + "\n#include <opaque_fragment>",
+        (slot === -1 ? finish[kind] : shared) + "\n#include <opaque_fragment>",
       );
   };
 }

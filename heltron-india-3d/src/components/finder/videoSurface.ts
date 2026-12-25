@@ -26,5 +26,12 @@ export function releaseVideo(video: HTMLVideoElement) {
   if (video.isConnected) return;
   video.pause();
   video.removeAttribute("src");
+  // A detached <video> can still be reached through the media queries
+  // on its <source> children. Unregister them before resetting the decoder.
+  for (const source of video.querySelectorAll("source")) {
+    source.removeAttribute("media");
+    source.removeAttribute("src");
+    source.remove();
+  }
   video.load();
 }

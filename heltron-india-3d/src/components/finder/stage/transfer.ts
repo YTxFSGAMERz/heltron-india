@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { changeovers, comparisonHalf as half } from "../journey";
 import type { Companion, Tubular } from "./hardware";
-import type { Response } from "./response";
+import { response, type Response } from "./response";
 import { finishHardware } from "./finishes";
 
 // The samples share a bench, a camera and a physical metre. A fine inspection
@@ -10,6 +10,9 @@ import { finishHardware } from "./finishes";
 export function inspectionLine(group: THREE.Group, effects?: Response[], feature?: Response) {
   const plane = new THREE.Vector4(0, 0, 100, 1);
   const clip = { value: plane };
+  // The companion models can use the same linked programs as the main
+  // battery. A static surface stays fully visible with zero hover strength.
+  const fixed = response();
   const materials = new Set<THREE.MeshStandardMaterial>();
   group.traverse((mesh) => {
     if (!(mesh instanceof THREE.Mesh) || !(mesh.material instanceof THREE.MeshStandardMaterial)) return;
@@ -39,12 +42,9 @@ export function inspectionLine(group: THREE.Group, effects?: Response[], feature
           );
     };
     finishHardware(mesh.material);
-    if (effects) effects[mesh.userData.index].bind(mesh.material);
-    if (
-      feature &&
-      /^(Optical_glass|Lens_bezel|Optical_reading|Busbar_[123]|Balance_tracks|Shunts)$/.test(mesh.name)
-    )
-      feature.bind(mesh.material);
+    const subject = /^(Optical_glass|Lens_bezel|Optical_reading|Busbar_[123]|Balance_tracks|Shunts)$/.test(mesh.name);
+    const highlight = effects?.[mesh.userData.index] ?? (subject && feature ? feature : fixed);
+    highlight.bind(mesh.material);
   });
   return plane;
 }

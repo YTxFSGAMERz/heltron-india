@@ -156,10 +156,39 @@ function glazingProbe(
   probe.position.set(0, 1.48, 2.612);
   probe.lookAt(0, 1.48, -9.5);
   probe.layers.set(1);
+  // The glass capture uses a different output colour space from the
+  // screen. Its programs are used only once per context. Give them their
+  // own material lifetime while sharing the actual geometry and maps.
+  const originals = new Map<THREE.Mesh, THREE.Material>();
+  const reflections = new Map<THREE.Material, THREE.Material>();
+  function useCaptureMaterials() {
+    outside.traverse((mesh) => {
+      if (!(mesh instanceof THREE.Mesh) || Array.isArray(mesh.material)) return;
+      const source = mesh.material as THREE.Material;
+      let copy = reflections.get(source);
+      if (!copy) {
+        copy = source.clone();
+        copy.onBeforeCompile = source.onBeforeCompile;
+        copy.customProgramCacheKey = source.customProgramCacheKey;
+        reflections.set(source, copy);
+      }
+      originals.set(mesh, source);
+      mesh.material = copy;
+    });
+  }
+  function restoreMaterials() {
+    for (const [mesh, material] of originals) mesh.material = material;
+    originals.clear();
+  }
+  function disposeCapture() {
+    for (const material of reflections.values()) material.dispose();
+    reflections.clear();
+  }
   let dirty = true;
   return {
     texture: target.texture,
     invalidate() {
+      disposeCapture();
       dirty = true;
     },
     prepare(renderer: THREE.WebGLRenderer, scene: THREE.Scene) {
@@ -167,6 +196,7 @@ function glazingProbe(
       const previous = renderer.getRenderTarget();
       renderer.setRenderTarget(target);
       try {
+        useCaptureMaterials();
         // The sky is a sibling of the garden. Both have a different
         // output colour space in the reflection target than on screen.
         return Promise.all([
@@ -174,6 +204,7 @@ function glazingProbe(
           renderer.compileAsync(sky, probe, scene),
         ]);
       } finally {
+        restoreMaterials();
         // Restore synchronously. No other draw may see the probe target.
         renderer.setRenderTarget(previous);
       }
@@ -192,6 +223,7 @@ function glazingProbe(
       const phase = breeze.value;
       const shadow = renderer.shadowMap.needsUpdate;
       try {
+        useCaptureMaterials();
         breeze.value = 0;
         renderer.shadowMap.needsUpdate = false;
         renderer.setRenderTarget(target);
@@ -200,9 +232,12 @@ function glazingProbe(
         renderer.setRenderTarget(previous);
         renderer.shadowMap.needsUpdate = shadow;
         breeze.value = phase;
+        restoreMaterials();
+        disposeCapture();
       }
     },
     dispose() {
+      disposeCapture();
       target.dispose();
     },
   };
@@ -389,9 +424,10 @@ export function residence(group: THREE.Group, twilight: THREE.Texture, efficient
     rotor: { value: 0 },
     selectedLight: { value: new THREE.Vector3() },
   };
-  const shade = (m: THREE.MeshStandardMaterial, key: string, code: string) => {
+  const shade = (m: THREE.MeshStandardMaterial, key: string, code: string, index?: number) => {
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u);
+      if (index !== undefined) s.uniforms.finishIndex = { value: index };
       s.vertexShader =
         "varying vec3 locationWS;\n" +
         s.vertexShader.replace(
@@ -437,6 +473,7 @@ export function residence(group: THREE.Group, twilight: THREE.Texture, efficient
         );
       }
       s.fragmentShader =
+        (index === undefined ? "" : "uniform int finishIndex;\n") +
         surfaces.prelude +
         (key === "keyboard" ? "uniform sampler2D legends;\n" : "") +
         (key === "wattage" ? surfaces.readoutFunctions : key === "lounge" ? surfaces.rearWindow : "") +
@@ -444,35 +481,48 @@ export function residence(group: THREE.Group, twilight: THREE.Texture, efficient
     };
     m.customProgramCacheKey = () => "heltron-home-" + key;
   };
+  // Share a program only across surfaces with the same vertex and lighting
+  // inputs. The selector is uniform for the draw, including derivatives used
+  // to filter the grain, so each mesh retains its own finish and texture.
+  function shadeSet(key: string, parts: [string, ...THREE.MeshStandardMaterial[]][]) {
+    const code = parts.map(([formula], i) =>
+      (i ? "else " : "") + "if (finishIndex == " + i + ") {" + formula + "}"
+    ).join("\n");
+    parts.forEach(([, ...materials], i) => {
+      for (const material of materials) shade(material, key, code, i);
+    });
+  }
   const panelling = physical(group, "Utility_panel");
   const cabinet = physical(group, "Inverter_cabinet");
   const bezel = physical(group, "Control_bezel");
   bezel.material = bezel.material.clone();
   bezel.material.roughness = 0.23;
-  shade(cabinet.material, "utility", surfaces.cabinet);
-  shade(bezel.material, "fascia", surfaces.smokedGlass);
   const keyButton = physical(group, "Power_key");
   keyButton.material = keyButton.material.clone();
   shade(keyButton.material, "powerKey", surfaces.inverterKey);
   const plinth = physical(group, "Plinth_cap");
   panelling.material = panelling.material.clone();
   plinth.material = plinth.material.clone();
-  shade(panelling.material, "service", surfaces.serviceWood);
-  shade(plinth.material, "shelf", surfaces.utilityShelf);
+  shadeSet("inverter", [
+    [surfaces.serviceWood, panelling.material],
+    [surfaces.cabinet, cabinet.material],
+    [surfaces.smokedGlass, bezel.material],
+    [surfaces.utilityShelf, plinth.material],
+  ]);
   shade(windowGlass, "window", surfaces.glass);
-  shade(ground, "lawn", surfaces.grass);
+  shadeSet("garden", [
+    [surfaces.grass, ground],
+    [surfaces.pathStone, patioPath.material],
+    [surfaces.fence, fence.material],
+  ]);
   const tips = physical(group, "Fine_grasses").material;
   tips.color.multiplyScalar(0.44);
   shade(tips, "grassTips", surfaces.grass);
   shade(physical(group, "Orchard_leaf").material, "fallen", surfaces.grass);
-  shade(curtain, "screen", surfaces.curtainGlow);
-  shade(patioPath.material, "path", surfaces.pathStone);
-  shade(fence.material, "fence", surfaces.fence);
   shade(lamp, "lampshade", surfaces.shadeLinen);
   shade(physical(group, "Three_walnut_blades").material, "rotor", surfaces.bladeWood);
   shade(link, "network", surfaces.network);
   shade(keyboard.material, "keyboard", surfaces.keyboard);
-  shade(ceilingBoards.material, "ceiling", surfaces.soffit);
   shade(lcd, "wattage", surfaces.display);
   const gardenMats = new Set<THREE.MeshStandardMaterial>();
   outside.traverse((o) => {
@@ -489,11 +539,13 @@ export function residence(group: THREE.Group, twilight: THREE.Texture, efficient
   });
   const sill = physical(group, "Bay__Limewash").material;
   sill.color.multiplyScalar(0.71);
-  shade(sill, "limewash", surfaces.limewash);
   const reveal = physical(group, "Bay__Reveal").material;
   reveal.color.multiplyScalar(0.63);
-  shade(reveal, "reveals", surfaces.thresholdLight);
-  shade(downlight, "diffusers", surfaces.thresholdLight);
+  shadeSet("facade", [
+    [surfaces.limewash, sill],
+    [surfaces.thresholdLight, reveal, downlight],
+    [surfaces.curtainGlow, curtain],
+  ]);
   shade(physical(group, "Liriope").material, "planting", surfaces.sprigs);
   if (lightField.emissiveMap) lightField.emissiveMap.anisotropy = 4;
   shade(lightField, "lounge", surfaces.lounge);
@@ -503,8 +555,11 @@ export function residence(group: THREE.Group, twilight: THREE.Texture, efficient
     if (leather.emissiveMap) leather.emissiveMap.anisotropy = 4;
     shade(leather, "leather", surfaces.leather);
   }
-  shade(timber, "joinery", surfaces.joinery);
-  shade(limestone, "limestone", surfaces.patio);
+  shadeSet("cladding", [
+    [surfaces.soffit, ceilingBoards.material],
+    [surfaces.joinery, timber],
+    [surfaces.patio, limestone],
+  ]);
   // The shelf stays put as the architectural lighting falls away around it.
   const dissolve = { value: 0 };
   const hoverSurfaces = [
