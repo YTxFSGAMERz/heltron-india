@@ -1,6 +1,6 @@
 // Real browser playback. Frame timestamps retain the pauses between inputs.
 import { execFileSync } from "node:child_process";
-import { mkdir, writeFile, mkdtempDisposable } from "node:fs/promises";
+import { copyFile, mkdir, writeFile, mkdtempDisposable } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 import sharp from "sharp";
@@ -127,9 +127,15 @@ if (returning) {
   const height = Math.round(width * viewport.height / viewport.width);
   const gap = 3;
   const tiles = [];
+  const stops = resolve(out, "stops");
+  await mkdir(stops, { recursive: true });
   for (const [index, frame] of holds.entries()) {
     assert.ok(frame);
-    const input = await sharp(resolve(dir, frame.path)).resize(width, height).png().toBuffer();
+    // Keep native-resolution review stills separate from the small contact
+    // sheet. They stay under artifacts and are never sent to site visitors.
+    const source = resolve(dir, frame.path);
+    await copyFile(source, resolve(stops, slug + "-" + index + ".jpg"));
+    const input = await sharp(source).resize(width, height).png().toBuffer();
     tiles.push({ input, left: (index % 4) * (width + gap), top: Math.floor(index / 4) * (height + gap) });
   }
   await sharp({

@@ -12,6 +12,9 @@ import { sitesForComparison } from "./test-builds.mjs";
 
 const out = process.env.MEMORY_OUT || "artifacts/graphics/memory";
 const sites = await sitesForComparison(base);
+// Alternate which fresh browser sees a cold driver first. Always publish
+// the data in reference, current order so the comparison is unambiguous.
+const currentFirst = sites.length > 1 && process.argv.includes("--current-first");
 const viewport = { width: 609, height: 509, deviceScaleFactor: 1.6 };
 const flags = chromeArgs([
   "--enable-gpu",
@@ -23,6 +26,7 @@ const results = {
   viewport,
   flags,
   networkEnabled: false,
+  currentFirst,
   method:
     "Chrome on Linux. A fresh local profile per build. After five swaps, exercise all optics and the separated assembly before returning to the same 208 W Studio. Same Studio checkpoint. Memory in bytes after test-only garbage collection. Median over cycles two to ten. Renderer, browser and GPU process PSS include a proportional share of shared pages. GPU process PSS does not measure physical VRAM.",
   visits: [],
@@ -195,7 +199,8 @@ async function measure({ url, build, documentHash }) {
 await mkdir(".work/tmp", { recursive: true });
 await mkdir(out, { recursive: true });
 try {
-  for (const site of sites) await measure(site);
+  for (const site of currentFirst ? sites.toReversed() : sites) await measure(site);
+  if (currentFirst) results.visits.reverse();
   if (sites.length === 2) {
     const [before, after] = results.visits;
     assert.equal(before.renderer, after.renderer);

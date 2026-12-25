@@ -22,7 +22,7 @@ npm start -- --hostname 127.0.0.1 --port 3100
 
 Graphics selection is automatic. A compatible driver gets real-time WebGL. The stage starts at the display’s pixel density up to 1.75 and can drop to 1.25 during heavy work. A data saver, at most two reported cores or at most 2 GB of reported device memory selects lighter shading and a 1.1 cap. A CPU rasterizer or unavailable driver gets rendered views with direct appliance picks, a working simulator and distinct inspection angles. Only the visible stop loads.
 
-On arrival the still, headline and supporting text appear before the 3D bundle. The muted exterior loop runs under its own clock. If autoplay is denied, the matching animated WebP carries the motion. When the home is drawn the poster dissolves and the opening media element is released. The camera stays in the garden until someone enters or scrolls.
+On arrival the still, headline and supporting text appear before the 3D bundle. The initial HTML contains the muted exterior loop. The browser can start the correct portrait, wide or cinema crop before hydration, then change it when the screen turns. If autoplay is denied, the matching animated WebP carries the motion. When the home is drawn the poster dissolves and the opening media element is released. The camera stays in the garden until someone enters or scrolls.
 
 1. Move the mouse across the garden to see the view and glass reflections respond. Enter via the glass door, **Step inside**, or native scrolling. The keyboard skip link leads to the planner. The header, planner and report each offer a WhatsApp draft for the selected household.
 2. Set appliance counts in the planner and compare the 75 W and 30 W fans. The initial room uses 208 W unless the browser has a saved household. Select **WhatsApp quote** to check a draft for the current choices. A replacement with an unknown inverter gets an example and a label-check request. There is no automatic send.
@@ -32,6 +32,8 @@ On arrival the still, headline and supporting text appear before the 3D bundle. 
 6. In the technology section, try the three lens states, lift the cover to see the cast straps, and switch from the 4S cells to the controller. The last section compares runtime estimates and opens a prefilled WhatsApp draft. Check its text without sending.
 
 ## One gesture per shot
+
+[Open the final report in the local preview](http://127.0.0.1:3100/#battery-match). Pause for 13 seconds and scroll up once. The four-cell pack should enter immediately. Keep scrolling up one gesture at a time. The fifteenth reaches the house. Watch [the same 15 inputs on both versions](../artifacts/return/comparison.mp4) or compare the [desktop and phone recordings](../artifacts/return/review.html) and the [narrow, landscape and compact layouts](../artifacts/return/review.html#fit) offline. The player uses the neighbouring media files, so keep the folder together.
 
 A small vertical wheel gesture or swipe moves one shot forward. Up goes back over the same path. The 16 destinations are the garden, glass doorway, evening planner, chosen appliance, conduit, inverter, Studio, X-ray, Cutaway, Thermal, exploded assembly, heritage, tall tubular, SMF, lithium and final home report. Waiting never advances a shot. Selecting a device or tab goes directly to its own spot on the same track.
 
@@ -48,6 +50,15 @@ Run the following from the project with the production preview running. The defa
 ```sh
 npm run qa:return
 npm run qa:return -- --nvidia
+npm run qa:viewport
+npm run qa:viewport -- --nvidia
+npm run qa:viewport -- --frames
+npm run qa:revisit
+npm run qa:revisit -- --nvidia
+npm run qa:revisit -- --frames
+npm run qa:route-memory
+npm run qa:route-memory -- --nvidia
+npm run qa:route-memory -- --frames
 npm run qa:checkpoints
 npm run qa:checkpoints -- --mobile --throttle
 npm run qa:checkpoints -- --hardware --mobile
@@ -59,11 +70,17 @@ npm run qa:reel -- --reverse --nvidia
 npm run qa:reel -- --reverse --mobile --nvidia
 ```
 
-The return-trip test waits at the report through its resource timeout, sends fifteen upward gestures, then checks sustained input, delayed events and a decaying flick. It counts wheel deltas separately from native landing animations so the browser cannot advance its own destination. It compares the lounge and three batteries at a fixed animation time across two WebGL context resets. It also covers 30 rotations and resizes, two 36-step browser toolbar changes and both exits from an idle Anatomy view with a simulated 2 GB device-memory hint. The final touch test makes three upward moves from the report with overlapping and delayed swipes.
+The return-trip test waits at the report through its resource timeout, sends fifteen upward gestures, then checks sustained input, a strong first impulse followed by a softer stroke, delayed events and a decaying flick. It counts wheel deltas separately from native landing animations so the browser cannot advance its own destination. It compares the lounge and three batteries at a fixed animation time across two WebGL context resets. It also covers 30 rotations and resizes, two 36-step browser toolbar changes and both exits from an idle Anatomy view with a simulated 2 GB device-memory hint. The final touch test makes three upward moves from the report with overlapping and delayed swipes.
+
+The viewport test sends 22 real browser touch sequences with portrait and landscape size changes. It covers moving browser controls on a fixed track, changing page height and rotating mid-swipe. Verify all three rendering paths. Each gesture should land on the adjacent checkpoint with the camera sized to its new container. The results are saved as `artifacts/return/swipes-*.json`. The frames run also delays the JavaScript bundles and checks the opening movie advances, follows six viewport changes and falls back to moving WebP when the browser cannot load MP4.
+
+The revisit test repeats the full trip eight times in the same tab, alternating 390 × 844 and 844 × 390. Each return uses fifteen touch gestures. It checks allocation counts against the previous visit at the same aspect ratio. A short return reuses a single compressed Cutaway sequence and its matching orbit mesh. The test waits for the 60-second expiry and verifies the compressed copies are gone. The measurements are stored in `artifacts/return/repeat-*.json`. WebGL runs opt out of following system battery saver in the disposable test browser so its frame intervals can be compared with the desktop refresh rate. No user settings are changed.
+
+The route test visits Warranty and returns six times. The test uses weak references to identify any retained homepage after garbage collection. It checks that the renderer shrinks its drawing buffer to 1 × 1 while off the homepage and restores its full resolution on the same canvas. Results are in `artifacts/return/navigation-*.json`. For manual profiling, avoid retaining DOM nodes in the browser console.
 
 Run `node scripts/qa/idle-release.mjs --nvidia` to check that two idle cycles free textures and geometry without any model requests or shader relinking on re-entry. On a computer with a single GPU, omit `--nvidia`. The memory hint selects the constrained profile on the test computer. Use a physical phone for sustained device frame rate, browser chrome and thermal checks. See [measurements and limits](../artifacts/return/report.md).
 
-Forward recordings and contact sheets live under `artifacts/checkpoints/`. Reverse recordings start on the report after a full idle interval and are saved in `artifacts/return/`. Use `npm run qa:reel -- --mobile --frames` to record the phone layout without WebGL.
+Forward recordings and contact sheets live under `artifacts/checkpoints/`. Reverse recordings start on the report after a full idle interval and are saved in `artifacts/return/`. Each reverse recording has a matching `-journey.jpg` showing the 16 complete stops in order, sampled at the end of each hold. Use `npm run qa:reel -- --mobile --frames` to record the phone layout without WebGL.
 
 ## Cutaway pacing
 
@@ -251,6 +268,10 @@ npm run qa:memory -- --compare=http://127.0.0.1:3102
 ```
 
 The [scroll test](../scripts/qa/scroll-cost.mjs) records style, layout, script and task time per native scroll event on forward and reverse sweeps. It also checks that planner controls stay in place and the renderer tracks the scrollbar. The [memory test](../scripts/qa/renderer-memory.mjs) uses a separate local profile for each build with DevTools network recording disabled. It returns to the same 208 W Studio after each five-swap cycle. Medians use cycles two through ten. Avoid other benchmarks during these runs. Inspect [scroll timings](../artifacts/graphics/scroll/) and [long visits](../artifacts/graphics/memory/) separately from the frame and visual checks.
+
+To compare process memory across cold browsers, run each paired memory check twice in each order. Append `--current-first` to reverse the start order. Set `MEMORY_OUT` to a different project-local folder for each additional pair. Results always list the reference build first. Chrome’s combined proportional set size can vary between fresh processes, even with the same WebGL allocations.
+
+The home and comparison packs prepare up to four surface jobs at a time. Each job frees a place as soon as it finishes. The reflection starts after the other surfaces are ready. When adding a new finish, share a program only if the materials have the same lighting path, UV and vertex inputs. Keep the per-draw selector uniform so the derivative calculations inside each formula remain valid.
 
 The memory test records the program count when the Studio first becomes still. The browser may still be compiling hidden layers in idle callbacks. The test then visits X-ray, Cutaway, Thermal and Anatomy before taking its measurements in Studio. Resource equality is checked on samples with the same rendering history, including the count of compiled programs.
 

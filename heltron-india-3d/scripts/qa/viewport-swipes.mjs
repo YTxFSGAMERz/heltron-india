@@ -25,7 +25,63 @@ const cases = [
   [14, -1, "turn", 7], [1, 1, "turn", 9], [11, -1, "turn", 10, landscape, phone],
   [8, 1, "turn", 4, tablet, wide], [5, -1, "turn", 5, split, phone],
 ];
+async function checkOpening() {
+  // Hold JavaScript until the native, muted entrance has already advanced.
+  // The same unassisted tab then rotates through all three crops.
+  const entry = await browser.newPage({ viewport: phone, isMobile: true, hasTouch: true });
+  const { promise: scripts, resolve: resume } = Promise.withResolvers();
+  const films = [];
+  await entry.route(/\/_next\/static\/.*\.js(?:\?.*)?$/, async (route) => {
+    await scripts;
+    await route.continue();
+  });
+  entry.on("pageerror", (event) => result.errors.push(event.message));
+  entry.on("request", (event) => {
+    const path = new URL(event.url()).pathname;
+    if (/arrival-.+\.mp4$/.test(path)) films.push(path);
+  });
+  const check = async (crop) => {
+    await entry.waitForFunction((crop) => {
+      const video = document.querySelector(".n-arrival video");
+      return video?.currentSrc.endsWith("/arrival-" + crop + ".mp4") &&
+        video.currentTime > 0.08 && !video.paused && video.muted;
+    }, crop, { timeout: 10000 });
+    assert.equal(await entry.evaluate(() => scrollY), 0);
+  };
+  try {
+    await entry.goto(base + "/?audit=1", { waitUntil: "commit" });
+    await check("portrait");
+    result.initialFilm = await entry.evaluate(() => document.querySelector(".n-arrival video").currentTime);
+    assert.deepEqual([...new Set(films)], ["/experience/arrival-portrait.mp4"]);
+    resume();
+    await entry.waitForSelector("[data-failed=true]");
+    const changes = [
+      [landscape, "cinema"], [{ width: 900, height: 640 }, "wide"], [phone, "portrait"],
+      [{ width: 460, height: 360 }, "portrait"], [landscape, "cinema"], [phone, "portrait"],
+    ];
+    for (const [size, crop] of changes) {
+      await entry.setViewportSize(size);
+      await check(crop);
+    }
+    result.films = films;
+  } finally {
+    resume();
+    await entry.close();
+  }
+  const fallback = await browser.newPage({ viewport: phone, isMobile: true });
+  await fallback.route(/\/experience\/arrival-.+\.mp4$/, (route) => route.abort());
+  try {
+    await fallback.goto(base + "/?audit=1");
+    await fallback.waitForFunction(() => document.querySelector("[data-loop] img")?.naturalWidth > 0, null, { timeout: 10000 });
+    result.withoutVideo = await fallback.locator("[data-loop] img").evaluate((img) => new URL(img.currentSrc).pathname);
+    assert.ok(result.withoutVideo.endsWith("/arrival-portrait.webp"));
+  } finally {
+    await fallback.close();
+  }
+}
+
 try {
+  if (frames) await checkOpening();
   const page = await browser.newPage({ viewport: phone, deviceScaleFactor: 2.5, hasTouch: true, isMobile: true });
   page.on("pageerror", (e) => result.errors.push(e.message));
   page.on("console", (e) => {

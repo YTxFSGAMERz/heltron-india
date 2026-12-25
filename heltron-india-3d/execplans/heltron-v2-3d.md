@@ -2,11 +2,23 @@
 
 ## Return trip and responsive stage
 
+The [local build](http://127.0.0.1:3100/#battery-match) passed [133 checks](../artifacts/return/report.md#verification). In the [side-by-side recording](../artifacts/return/comparison.mp4), the same 15 upward wheel inputs leave the original at Cutaway and return the update to the house. The [interactive review](../artifacts/return/review.html) shows each checkpoint at desktop and phone sizes with WebGL on and off.
+
+After 50 model changes per trial, the combined median memory footprint of Chrome, the renderer and the GPU process fell by 17.55 MiB on the RTX 3050 and 25.00 MiB on the Radeon 660M over four fresh pairs each. The updated scene retained 6.63 MiB of decoded images after visiting every model, down from 20.52 MiB. The standard Lighthouse runs passed. One of five extra desktop starts recorded 195 ms of blocking time against the 150 ms target. The four Android emulation runs hit 60 of 60 return stops across 16 rotations. Physical phone checks remain open.
+
 - [x] Reproduce the missed checkpoints when returning from the report. Track the destination across deliberate wheel gestures, group momentum and reverse from the live position. Verify full travel with fifteen successive inputs, small swipes, keyboard shortcuts and quick reversals.
 - [x] Separate initial deferred layout from native scrolling. Keep native search positions. Share orientation, viewport sizing and checkpoint rounding between the responsive presentation and the camera.
 - [x] Retain linked materials for the reverse comparisons, retire exterior-only storage past the room and use the sampled channel for occlusion. Retain compressed image sources for re-entry and context restoration. Check that idle release drops geometry and texture counts while preserving linked programs.
 - [x] Fit the planner and report on short portrait and landscape screens. Verify saved replacement households and the no-WebGL layout across 31 sizes. Check 70 sizes with first-system, replacement, power, section, part and report views.
 - [x] Preserve the current scene across thirty size changes and minimize drawing-buffer reallocations during browser toolbar movement.
+- [x] Keep the same active finger when browser bars change the track or the device rotates. Verify 22 gesture and resize combinations on each of the RTX, Radeon and pre-rendered paths. Keep explicit touch cancellation, touch zoom and native scrolling available.
+- [x] Test a firm impulse followed by sustained lighter scrolling. Verify forward, reverse, coalesced and inertial input. Capture all 16 return stops individually on desktop and phone, with and without WebGL.
+- [x] Share compatible finishes and dispose the single-use glass capture materials. Check fixed-time images and the linked shader count. Preserve the ambient fan, foliage, contact shadows and glass movement.
+- [x] Start the three-crop exterior film before hydration. Check the portrait and landscape handoff, blocked playback, failed video and persistent planner state.
+- [x] Retire the large Cutaway textures on exit and reuse a single compressed pair for short return trips. Check shell stability through a full sweep.
+- [x] Test eight round trips with a 2 GB device-memory hint on both graphics adapters and repeat with WebGL unavailable. Verify stable resource counts per orientation and compressed source expiry.
+- [x] Verify six returns from Warranty on each renderer. Release previous HTML stages, responsive media queries and the full-size drawing buffer while off the homepage.
+- [x] Limit simultaneous surface compilation and group compatible house finishes. Check the image output and return path on both GPUs and the software renderer.
 - [ ] Confirm sustained scrolling during real mobile address bar changes and thermal throttling on a physical handset.
 
 [Local preview](http://127.0.0.1:3100/) · [Measurements and limitations](../artifacts/return/report.md) · [Repeat the browser checks](../docs/after-dusk.md#one-gesture-per-shot)

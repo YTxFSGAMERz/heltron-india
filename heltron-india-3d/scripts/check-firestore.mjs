@@ -30,6 +30,7 @@ try {
       "payments",
       "inventory",
       "guestGrants",
+      ...["credentials","customerSessions","loginChallenges","accountAttempts","customers","guestSessions","orderContacts"].flatMap(name=>[name,"heltronCommerce/v1/"+name]),
       "editorDrafts",
       "orders/id/offers",
     ]) {
