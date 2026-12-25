@@ -22,8 +22,13 @@ const checks = [
   [
     "/api/credentials",
     200,
-    (json) => json.success && json.sms === true && !json.phone,
-    "Fast2SMS configuration",
+    (json) =>
+      json.success &&
+      json.sms === true &&
+      !json.phone &&
+      typeof json.attestation?.siteKey === "string" &&
+      json.attestation.siteKey.length >= 20,
+    "Fast2SMS and abuse-check configuration",
   ],
   ["/account", 200, (_, h) => h.get("content-type")?.includes("text/html"), "Account page"],
 ];

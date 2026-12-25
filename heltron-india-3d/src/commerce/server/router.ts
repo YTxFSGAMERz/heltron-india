@@ -196,7 +196,7 @@ export async function route(req: NextRequest): Promise<Response> {
       method = req.method;
     if (method === "GET" && area === "context") return context(req);
     if (method === "GET" && area === "credentials")
-      return reply(developmentPhone(req) ? { phone: true } : deliveryChannels());
+      return reply(developmentPhone(req) ? { phone: true } : deliveryChannels(req));
     if (method === "GET" && area === "orders" && !id)
       throw new CommerceError("Authenticated order lookup is required.", 403, "access");
     const legacy = parts.length === 1 && ["partner", "support", "orders"].includes(area);

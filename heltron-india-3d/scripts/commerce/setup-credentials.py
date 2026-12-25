@@ -14,6 +14,10 @@ REPO = "YTxFSGAMERz/heltron-india"
 PROJECT = "prj_eIxHHN8qiyK8KwbfEzoTuPYb7Sau"
 FILE = APP / ".env.local"
 CONFIG = json.loads(Path(__file__).with_name("production-runtime.json").read_text())
+DELIVERY_NAMES = {
+    "FAST2SMS_API_KEY", "FAST2SMS_SENDER_ID", "FAST2SMS_MESSAGE_ID",
+    "TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY",
+}
 
 def run(*cmd, value=None):
     result = subprocess.run(cmd, cwd=APP, input=value, text=True, capture_output=True)
@@ -37,7 +41,8 @@ def local_write(values):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("targets", nargs="+", choices=["local", "vercel", "github"])
-    parser.add_argument("--replace-sms", action="store_true", help="Replace existing remote Fast2SMS values only.")
+    parser.add_argument("--replace-sms", action="store_true",
+                        help="Replace existing remote SMS delivery and abuse-check values only.")
     parser.add_argument("--runtime-only", action="store_true",
                         help="Configure Vercel runtime settings without reading SMS credentials.")
     parser.add_argument("--dry-run", action="store_true",
@@ -57,13 +62,14 @@ def main():
         if "HELTRON_MFA_KEY" not in names or "NEXT_PUBLIC_FIREBASE_PROJECT_ID" not in names:
             raise SystemExit("Existing production identity settings are missing. Check project access.")
         if args.dry_run:
-            missing = sorted(set(CONFIG) - names)
+            missing = sorted((set(CONFIG) | DELIVERY_NAMES) - names)
             print("Missing Production names:", ", ".join(missing) or "none")
             print("Existing values were not inspected.")
             return
     if github:
         existing = set(run("gh","secret","list","--repo",REPO,"--json","name","--jq",".[].name").splitlines())
     sms = {}
+    attestation = {}
     if not args.runtime_only:
         key = getpass.getpass("Fast2SMS API key (hidden): ").strip()
         sender = input("Approved sender ID (exact case): ").strip()
@@ -73,17 +79,23 @@ def main():
         if not re.fullmatch("[a-zA-Z]{3,6}",sender) or not re.fullmatch("[1-9][0-9]{0,15}",message) or int(message)>9007199254740991:
             raise SystemExit("Check sender ID and numeric Fast2SMS Message ID.")
         sms = {"FAST2SMS_API_KEY":key,"FAST2SMS_SENDER_ID":sender,"FAST2SMS_MESSAGE_ID":message}
+        if vercel:
+            site_key = input("Turnstile site key: ").strip()
+            secret_key = getpass.getpass("Turnstile secret key (hidden): ").strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", site_key) or not re.fullmatch(r"[A-Za-z0-9_-]{20,100}", secret_key):
+                raise SystemExit("Check the Turnstile site and secret keys.")
+            attestation = {"TURNSTILE_SITE_KEY":site_key,"TURNSTILE_SECRET_KEY":secret_key}
         if "local" in args.targets:
             number = input("Consenting test mobile, 10 digits without +91: ").strip()
             if not re.fullmatch("[6-9][0-9]{9}",number):
                 raise SystemExit("Invalid mobile number.")
             local_write({**sms, "FAST2SMS_TEST_NUMBER": number})
     if vercel:
-        for name,value in {**CONFIG,**sms}.items():
-            if name in names and not (args.replace_sms and name in sms):
+        for name,value in {**CONFIG,**sms,**attestation}.items():
+            if name in names and not (args.replace_sms and name in {**sms,**attestation}):
                 print("Kept existing Vercel",name)
                 continue
-            flags = ["--sensitive"] if name == "FAST2SMS_API_KEY" else ["--no-sensitive"]
+            flags = ["--sensitive"] if name in ["FAST2SMS_API_KEY","TURNSTILE_SECRET_KEY"] else ["--no-sensitive"]
             if name in names:
                 flags.append("--force")
             run("vercel","env","add",name,"--environment","production","--yes",*flags,value=value)

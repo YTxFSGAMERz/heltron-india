@@ -1,14 +1,85 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import Script from "next/script";
 import { LockKeyhole, ArrowRight } from "lucide-react";
 import { Field, Label, Notice, Submit, Busy } from "./Parts";
-import { send, useAction, useData } from "./http";
+import { send, session, useAction, useData } from "./http";
 type Mode = "login" | "register" | "recover";
-export function CustomerAccess({ onDone }: { onDone: () => void }) {
-  const channels = useData<{ phone?: boolean; sms?: boolean; whatsapp: boolean; email: boolean }>(
-    "/credentials",
+type SmsAttestation = { siteKey: string; context: string };
+type TurnstileApi = {
+  render: (
+    host: HTMLElement,
+    options: {
+      sitekey: string;
+      action: string;
+      cData: string;
+      callback: (token: string) => void;
+      "expired-callback": () => void;
+      "error-callback": () => void;
+    },
+  ) => string;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+function SmsAbuseCheck({ config, onToken }: { config: SmsAttestation; onToken: (token: string) => void }) {
+  const host = useRef<HTMLDivElement>(null);
+  const widget = useRef<string>("");
+  const render = useCallback(() => {
+    if (!host.current || !window.turnstile || widget.current) return;
+    widget.current = window.turnstile.render(host.current, {
+      sitekey: config.siteKey,
+      action: "credential-initiation",
+      cData: config.context,
+      callback: onToken,
+      "expired-callback": () => onToken(""),
+      "error-callback": () => onToken(""),
+    });
+  }, [config, onToken]);
+  useEffect(() => {
+    render();
+    return () => {
+      if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = "";
+      onToken("");
+    };
+  }, [onToken, render]);
+  return (
+    <>
+      <Script
+        id="heltron-turnstile"
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        strategy="afterInteractive"
+        onReady={render}
+      />
+      <div ref={host} aria-label="Security check" />
+    </>
   );
+}
+export function CustomerAccess({ onDone }: { onDone: () => void }) {
+  const [contextReady, setContextReady] = useState(false);
+  useEffect(() => {
+    let active = true;
+    session()
+      .catch(() => undefined)
+      .then(() => {
+        if (active) setContextReady(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const channels = useData<{
+    phone?: boolean;
+    sms?: boolean;
+    whatsapp: boolean;
+    email: boolean;
+    attestation?: SmsAttestation;
+  }>(contextReady ? "/credentials" : null);
   const [mode, setMode] = useState<Mode>("login");
   const [channel, setChannel] = useState<"whatsapp" | "email">("whatsapp");
   const [challenge, setChallenge] = useState("");
@@ -16,6 +87,8 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
   const [timing, setTiming] = useState({ now: 0, resend: 0, expires: 0 });
   const input = useRef<HTMLInputElement>(null);
   const [backup, setBackup] = useState("");
+  const [attestation, setAttestation] = useState("");
+  const [attestationRound, setAttestationRound] = useState(0);
   const action = useAction();
   const login = mode === "login",
     recover = mode === "recover";
@@ -37,14 +110,23 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
     return () => window.clearInterval(timer);
   }, [challenge, phone, timing.expires]);
   async function requestPhone(contact: string) {
-    const result = await send<{ challenge: string; resendMs: number; expiresMs: number }>(
-      "/credentials",
-      { mode: "phone", contact },
-    );
-    const now = Date.now();
-    setMobile(contact);
-    setTiming({ now, resend: now + result.resendMs, expires: now + result.expiresMs });
-    setChallenge(result.challenge);
+    const required = !!channels.data?.attestation;
+    if (required && !attestation) throw new Error("Complete the security check before requesting a code.");
+    try {
+      const result = await send<{ challenge: string; resendMs: number; expiresMs: number }>(
+        "/credentials",
+        { mode: "phone", contact, ...(attestation ? { attestation } : {}) },
+      );
+      const now = Date.now();
+      setMobile(contact);
+      setTiming({ now, resend: now + result.resendMs, expires: now + result.expiresMs });
+      setChallenge(result.challenge);
+    } finally {
+      if (required) {
+        setAttestation("");
+        setAttestationRound((round) => round + 1);
+      }
+    }
   }
   function change(next: Mode) {
     setChallenge("");
@@ -90,7 +172,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
         </Link>
       </div>
       <div className="ht-auth-form">
-        {channels.busy ? (
+        {!contextReady || channels.busy ? (
           <Busy />
         ) : !phone && !channels.data?.whatsapp && !channels.data?.email ? (
           <div className="ht-stack">
@@ -147,7 +229,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                   {expired
                     ? "This code has expired. Request a new code to continue."
                     : sms
-                      ? "Enter the latest SMS code for the number ending in " + mobile.slice(-4) + "."
+                      ? "Enter the SMS code for the number ending in " + mobile.slice(-4) + "."
                       : phone
                         ? "Find the six-digit code in the local server terminal. No message was sent."
                         : "If your details match, you’ll receive a code by " +
@@ -280,9 +362,19 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                 </label>
               </>
             )}
+            {sms && channels.data?.attestation && (!challenge || wait === 0) && (
+              <SmsAbuseCheck
+                key={attestationRound}
+                config={channels.data.attestation}
+                onToken={setAttestation}
+              />
+            )}
             <Notice error>{action.error}</Notice>
             {!expired && (
-              <Submit pending={action.pending}>
+              <Submit
+                pending={action.pending}
+                disabled={!challenge && !!channels.data?.attestation && !attestation}
+              >
                 {challenge
                   ? "Verify code"
                   : channels.data?.phone
@@ -308,7 +400,7 @@ export function CustomerAccess({ onDone }: { onDone: () => void }) {
                 <button
                   type="button"
                   className={expired ? "ht-btn" : "ht-link"}
-                  disabled={action.pending || wait > 0}
+                  disabled={action.pending || wait > 0 || (!!channels.data?.attestation && !attestation)}
                   onClick={() => action.run(() => requestPhone(mobile))}
                 >
                   {wait ? "Resend in " + wait + "s" : "Resend code"}
