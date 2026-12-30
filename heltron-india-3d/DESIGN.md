@@ -4,11 +4,11 @@ Heltron sells power equipment. Give visitors enough information to choose a comp
 
 ## Where the brand lives
 
-Keep the 3D experience on `/` independent. Never mount the shop header, floating chat, a second canvas, scroll manager or a fixed bottom toolbar there. Scope commerce styles under `.ht`. Keep the existing cart provider and the planner's saved-state reader. The customer should return from a product to their own room and load.
+The storefront opens at `/`. Keep the opt-in 3D experience on `/experience` independent. Never mount the shop header, floating chat, a second canvas, scroll manager or a fixed bottom toolbar there. Scope commerce styles under `.ht`. Keep the existing cart provider and the planner's saved-state reader. The customer should return from a product to their own room and load.
 
 | Setting | Application | Review |
 | --- | --- | --- |
-| Signature red | Use #DF041A for one important action, the Heltron wordmark, selected controls and the rising sweep in the product photograph. Use #A80000 for a pressed red action. | White on red is 5.04 to 1. Keep normal-size labels white. |
+| Signature red | Use #DF041A for one important action, the Heltron wordmark, selected controls and the rising sweep in the product photograph. Fill primary actions black on hover, keyboard focus and press. | White on red is 5.04 to 1. Keep normal-size labels white. |
 | Working surface | Use white, black and neutral greys derived from them. Use #111 for type, #555 for secondary information and #F5F5F5 for grouping. Keep borders on inputs strong enough to distinguish them. | No blue, navy, green, yellow or gold accents, even in forms, WhatsApp, visited links, charts, warnings, autocompletion or focus rings. |
 | Technical detail | Use black panels sparingly, with white text and neutral dividers. Use a large measurement beside its unit. | Ensure the smallest secondary text is legible. Avoid red body text on black. |
 | Wordmark | Use the authentic transparent `/finder/heltron-wordmark.png` as an alpha mask in red on white or white on red and black. Keep the original proportions. Minimum width 88 px, typical 128 px. | Leave at least half the letter height clear on every side. Name the home link “Heltron India home”. Never redraw, stretch or shadow the letters. |
@@ -34,7 +34,7 @@ Find the implementation in [src/commerce/ui](src/commerce/ui) and the matching p
 | Product and price | Show model, capacity, voltage, warranty and estimated price together. Explain exchange credit separately. | Give the photograph concise alt text. Label the estimate, payment timing and availability. Explain a missing or changed model before checkout. |
 | Compare and filters | Compare up to three models by a common attribute. Use the same label order for each column. | Label inputs. Offer Clear and Apply on phones. Explain the limit before selection four. Keep filter state on return. Avoid comparing Ah directly with VA. |
 | Specifications and diagrams | Present connections, battery count and ratings in a black technical section. | Use real headings and definition lists. Include a text equivalent for any diagram. Name the unit and assumptions behind an estimate. |
-| Primary action | Use a red pill with a white label, for example “Order on WhatsApp”. Add one restrained arrow or an appropriate icon. | Aim for at least 48 px high and 44 px targets. A visible two-tone ring survives all backgrounds. Keep the name and width stable while saving. |
+| Primary action | Use the shared 8 px corner radius and a red background with a white label, for example “Order on WhatsApp”. Add one restrained arrow or an appropriate icon. | Aim for at least 48 px high and 44 px targets. A visible two-tone ring survives all backgrounds. Keep the name and width stable while saving. |
 | Other actions | Use an outlined button for “Call Heltron”, plain links for navigation and explicit wording for destructive actions. | Buttons cause changes. Links navigate. Describe disabled methods with “Coming soon”. A disabled control never collects credentials. |
 | Fields and PIN checks | Use visible labels and one short hint, with the correct autocomplete and input mode. Offer manual review when a valid PIN is missing. | Link errors to fields, announce save errors, focus the first invalid field and preserve input on retry. Do not invent delivery times or cash eligibility. |
 | Phone verification | Mask the mobile number except its last four digits. Keep one labelled numeric input for paste and autofill. | Use the server’s remaining validity and cooldown. Keep Resend and Change number visible, preserve input on failed requests, and announce expiry without reading out every second. |
@@ -45,6 +45,10 @@ Find the implementation in [src/commerce/ui](src/commerce/ui) and the matching p
 | Editorial and policies | Use short sections, useful anchor links, source dates and readable lists. Show a revision and effective date when approved. | One H1, ordered heading levels, keyboard-accessible contents and unclipped print output. Provide working enquiry and dispute paths. |
 
 ## Motion
+
+Primary buttons sweep from red to black left to right in 360 ms and reverse on exit. Use the shared rules in `src/app/globals.css`. Outlined actions use the same corners and sweep. Put the compact menu to the left of the wordmark on every page. Keep icon buttons and selectors distinct.
+
+The storefront hero slides background photos right to left while the product, copy and controls stay fixed. Pause offscreen and offer a pause button. Reduced motion keeps one still image and immediate button feedback.
 
 Use 160–220 ms for colour changes, press feedback and a 3–4 px arrow shift. A photo may move slowly by 2–3% on hover. Settle drawers, panels and comparisons in 240–320 ms with a fast start and a gentle finish. Use opacity and transform. Leave primary content visible while JavaScript loads. Keep native scrolling. Respect reduced motion by removing movement and keeping text, pressed states and feedback immediate.
 

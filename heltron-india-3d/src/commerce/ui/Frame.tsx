@@ -161,7 +161,7 @@ function Header() {
             ))}
           </nav>
           <div className="ht-tools">
-            <Link className="ht-calculator" href="/load-calculator">
+            <Link className="ht-calculator ht-btn small" href="/load-calculator">
               <Calculator />
               Load calculator
             </Link>

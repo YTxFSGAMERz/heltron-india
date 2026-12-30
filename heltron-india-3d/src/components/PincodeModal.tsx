@@ -82,7 +82,7 @@ export default function PincodeModal({ isOpen, onClose, onSelectPincode, current
               />
               <button
                 type="submit"
-                className="bg-heltron-red hover:bg-heltron-red-hover text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-md shadow-heltron-red/20"
+                className="action"
               >
                 Verify
               </button>
@@ -130,7 +130,7 @@ export default function PincodeModal({ isOpen, onClose, onSelectPincode, current
               {result.isServiceable && (
                 <button
                   onClick={handleApply}
-                  className="w-full mt-2 bg-heltron-charcoal hover:bg-black text-white py-2.5 rounded-xl text-xs font-bold transition shadow-sm"
+                  className="action w-full mt-2"
                 >
                   Deliver to this Location
                 </button>
