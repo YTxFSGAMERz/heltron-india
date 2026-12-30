@@ -135,6 +135,7 @@ export function requirements(p: SaleProduct, b: Basket, qty: number) {
     out.add("quotation");
   return [...out];
 }
+export const exchangeCreditLimitPaise = 200000;
 export function exchangeEligible(p: Product) {
   return p.category === "tubular_batteries" || p.sku === "HSB-150C10" || p.sku === "HER-120TR";
 }
@@ -217,7 +218,7 @@ export function calculate(b: Basket, products: SaleProduct[]): Estimate {
     422,
   );
   const discount = b.coupon ? Math.min(50000, subtotal) : 0,
-    credit = b.exchange ? Math.min(200000, subtotal - discount) : 0;
+    credit = b.exchange ? Math.min(exchangeCreditLimitPaise, subtotal - discount) : 0;
   return {
     lines,
     subtotal,

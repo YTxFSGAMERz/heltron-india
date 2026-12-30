@@ -43,8 +43,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["'Plus Jakarta Sans'", "system-ui", "-apple-system", "sans-serif"],
-        display: ["'Rubik'", "'Plus Jakarta Sans'", "sans-serif"],
+        sans: ["'Plus Jakarta Sans Variable'", "system-ui", "-apple-system", "sans-serif"],
+        display: ["'Rubik Variable'", "'Plus Jakarta Sans Variable'", "sans-serif"],
       },
       boxShadow: {
         glow: "0 0 25px rgba(223, 4, 26, 0.25)",
