@@ -25,7 +25,7 @@ try {
     if (lowMemory) await page.addInitScript(() => {
       Object.defineProperty(navigator, "deviceMemory", { get: () => 2 });
     });
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/experience?audit=1");
     await goTo(page, 0);
     return page;
   };
@@ -146,7 +146,7 @@ try {
   room.on("console", (m) => {
     if (m.type() === "error" || /GL_INVALID/.test(m.text())) audit.errors.push(m.text());
   });
-  await room.goto(base + "/?audit=1&capture=1");
+  await room.goto(base + "/experience?audit=1&capture=1");
   const sample = async () => {
     const pixels = {};
     for (const at of [0.178, 0.446, 0.833, 0.8795]) {

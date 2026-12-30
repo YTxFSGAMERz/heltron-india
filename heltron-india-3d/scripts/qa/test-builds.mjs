@@ -15,16 +15,17 @@ export async function sitesForComparison(base) {
     assert.ok(["127.0.0.1", "localhost", "[::1]"].includes(new URL(url).hostname));
     const next = resolve(root, ".next");
     const build = (await readFile(resolve(next, "BUILD_ID"), "utf8")).trim();
-    const response = await fetch(url + "/", { redirect: "error" });
+    const route = root === "." ? "/experience" : "/";
+    const response = await fetch(url + route, { redirect: "error" });
     assert.equal(response.status, 200);
     const hash = (data) => createHash("sha256").update(data).digest("hex");
     const documentHash = hash(await response.bytes());
     assert.equal(
       documentHash,
-      hash(await readFile(resolve(next, "server/app/index.html"))),
+      hash(await readFile(resolve(next, root === "." ? "server/app/experience.html" : "server/app/index.html"))),
       "Unexpected build on " + url,
     );
-    builds.push({ url, build, documentHash });
+    builds.push({ url: url + route, build, documentHash });
   }
   assert.equal(new Set(builds.map((b) => b.build)).size, builds.length);
   return builds;

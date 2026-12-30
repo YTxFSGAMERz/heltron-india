@@ -215,7 +215,7 @@ async function lateStart() {
       };
     });
   try {
-    await page.goto(base + "/?audit=1", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/experience?audit=1", { waitUntil: "domcontentloaded" });
     await probe;
     const track = await readTrack(page);
     const y = track.at(0.123);
@@ -269,7 +269,7 @@ try {
     const info = { width, height };
     report.profiles.push(info);
     await page.addInitScript(observe);
-    await page.goto(base + "/?audit=1", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/experience?audit=1", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(
       () =>
         document.querySelector('.nexus[data-ready="true"],.nexus[data-failed="true"]') &&

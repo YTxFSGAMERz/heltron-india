@@ -30,8 +30,8 @@ await mkdir(output, { recursive: true });
 if (!preview) {
   report.build = (await readFile(site + "/.next/BUILD_ID", "utf8")).trim();
   assert.equal(
-    hash(new Uint8Array(await (await fetch(base + "/")).arrayBuffer())),
-    hash(await readFile(site + "/.next/server/app/index.html")),
+    hash(new Uint8Array(await (await fetch(base + "/experience")).arrayBuffer())),
+    hash(await readFile(site + "/.next/server/app/experience.html")),
   );
 }
 
@@ -246,7 +246,7 @@ async function newView(kind, width, height, dpr, model = "compact100", fail = ""
     await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { get: () => 2 }));
   await page.addInitScript(installMeter);
   try {
-    await page.goto(base + "/?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await wait(page);
   } catch (error) {
@@ -442,7 +442,7 @@ async function compareDecoders(page, result) {
   await page.addInitScript(() => {
     Object.defineProperty(window, "ImageDecoder", { value: undefined });
   });
-  await page.goto(base + "/?audit=1&software=webgl&decode=bitmap#view-Cutaway", { waitUntil: "load" });
+  await page.goto(base + "/experience?audit=1&software=webgl&decode=bitmap#view-Cutaway", { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await wait(page, "Cutaway", 50);
   const info = await snapshot(page);
@@ -532,7 +532,7 @@ async function loading() {
       }
       await route.continue();
     });
-    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     assert.deepEqual(requests, []);
     // The 12 s asset deadline begins in X-ray. A full settle on a CPU
@@ -592,7 +592,7 @@ async function meshFirst() {
       await promise;
       await route.continue();
     });
-    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     const before = await snapshot(page);
     await page.getByRole("button", { name: "Cutaway", exact: true }).click();
@@ -668,7 +668,7 @@ async function crossChapter() {
             window.cutFrames.push([last, s.native, s.sectionFilm.status, s.drawCalls, s.sectionFilm.weight]);
         });
     });
-    await page.goto(base + "/?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl#view-Studio", { waitUntil: "load" });
     await wait(page, "Studio");
     const visits = [];
     for (const pos of [0.503, 0.65, 0.5, 0.35, 0.5, 0.65]) {

@@ -33,9 +33,9 @@ assert.equal(result.pages, 27);
 assert.equal(result.api, 5);
 const initial = Object.values(performance.initial.groups);
 for (const k of ["bytes", "gzip", "brotli"]) result.initial[k] = sum(initial.map((f) => f[k]));
-const page = await readFile(".next/server/app/index.html");
-assert.equal(page.length, routes.responses["/"].bytes);
-const response = await fetch(base + "/");
+const page = await readFile(".next/server/app/experience.html");
+assert.equal(page.length, routes.responses["/experience"].bytes);
+const response = await fetch(base + "/experience");
 assert.equal(response.status, 200);
 assert.equal(digest(await response.bytes()), digest(page), "A different build is running");
 result.initial.htmlSHA256 = digest(page);
@@ -64,11 +64,12 @@ for (const p of catalog.products) {
 for (const m of enterprise) assert.ok(documentBody.includes(m.sku), m.sku);
 result.initial.consumerOffers = offers.length;
 result.initial.enterpriseIdentifiers = enterprise.length;
+const storefront = await readFile(".next/server/app/index.html");
 for (const [path, record] of Object.entries(performance.initial.files)) {
   if (path === "index.html") continue;
   assert.ok(path.startsWith("/_next/static/") && !path.includes(".."));
   const entry = ".next/static/" + path.slice("/_next/static/".length);
-  assert.ok(page.includes(path));
+  assert.ok(storefront.includes(path));
   assert.equal((await stat(entry)).size, record.bytes, path);
 }
 for (const name of ["desktop", "mobile"]) {

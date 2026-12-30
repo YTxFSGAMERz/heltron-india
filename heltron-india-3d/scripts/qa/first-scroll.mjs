@@ -28,7 +28,7 @@ async function sweep(name, width, height, deviceScaleFactor) {
     if (m.type() === "error" || m.text().includes("Deferring material")) report.errors.push([name, m.text()]);
   });
   await page.addInitScript(savedReplacement);
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await goTo(page, 0.178);
   await page.waitForTimeout(1450);
   await page.mouse.move(width * 0.81, height * 0.46);

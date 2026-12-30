@@ -27,7 +27,7 @@ try {
     page.on("console", (e) => {
       if (e.type() === "error") errors.push(e.text());
     });
-    await page.goto(base + "/?audit=1&capture=1");
+    await page.goto(base + "/experience?audit=1&capture=1");
     await goTo(page, 0);
     const probe = await page.evaluate(() => window.__heltron());
     console.log(await rendererName(page), variant, probe.width, probe.height, probe.dpr);

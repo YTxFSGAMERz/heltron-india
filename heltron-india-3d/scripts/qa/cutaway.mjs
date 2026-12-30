@@ -18,8 +18,8 @@ const report = {
   passed: false,
 };
 assert.equal(
-  hash(new Uint8Array(await (await fetch(base + "/")).arrayBuffer())),
-  hash(await readFile(site + "/.next/server/app/index.html")),
+  hash(new Uint8Array(await (await fetch(base + "/experience")).arrayBuffer())),
+  hash(await readFile(site + "/.next/server/app/experience.html")),
 );
 const browser = await launch(
   software ? [] : ["--enable-gpu", "--use-angle=gl", ...(nvidia ? ["--force-high-performance-gpu"] : [])],
@@ -140,7 +140,7 @@ async function inspect(width, height, kind) {
     return s;
   };
   try {
-    await page.goto(base + "/?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await wait("Cutaway");
     const profile = {

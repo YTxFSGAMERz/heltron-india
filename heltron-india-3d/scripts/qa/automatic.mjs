@@ -71,7 +71,7 @@ try {
         if (power) steps.push([power, Math.round(performance.now())]);
       }).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-supply"] });
     }, blocked);
-    await page.goto(base + "/?audit=1", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/experience?audit=1", { waitUntil: "domcontentloaded" });
     const shot = async (name) => {
       const bin = await page.screenshot({ path: dir + "/" + width + "-" + name + ".png", scale: "css" });
       const rect = await page.locator(".n-art").boundingBox();

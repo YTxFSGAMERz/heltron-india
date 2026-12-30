@@ -112,7 +112,7 @@ async function article(mode) {
     return result;
   };
   try {
-    await page.goto(base + "/?audit=1&capture=1", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&capture=1", { waitUntil: "load" });
     if (mode === "interrupted") {
       await page.waitForSelector(".nexus[data-failed=true]");
       await page.locator(".hero").click();

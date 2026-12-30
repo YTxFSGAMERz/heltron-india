@@ -8,7 +8,7 @@ import { ledger, memory } from "./graphics-memory.mjs";
 const frames = process.argv.includes("--frames");
 const name = frames ? "frames" : nvidia ? "nvidia" : "host";
 const result = { name, trips: [], errors: [] };
-const url = new URL("/", base);
+const url = new URL("/experience", base);
 const browser = await launch(frames ? ["--disable-webgl", "--disable-gpu"] : ["--enable-gpu", "--use-angle=gl"]);
 try {
   const host = await browser.newBrowserCDPSession();

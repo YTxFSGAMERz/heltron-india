@@ -39,7 +39,7 @@ try {
     page.setDefaultTimeout(20000);
     if (!mobile) await page.addInitScript(savedReplacement);
     if (still) await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/#view-Cutaway", { waitUntil: "load" });
+    await page.goto(base + "/experience#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     const video = page.locator(".n-art video");
     const slider = page.getByRole("slider", { name: "Section depth" });

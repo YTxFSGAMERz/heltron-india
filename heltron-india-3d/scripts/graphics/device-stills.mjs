@@ -28,7 +28,7 @@ try {
       reducedMotion: "reduce",
     });
     page.setDefaultTimeout(60000);
-    await page.goto(base + "/?audit=1&capture=1");
+    await page.goto(base + "/experience?audit=1&capture=1");
     await goTo(page, 0);
     console.log(await rendererName(page));
     for (let i = 1; i <= 7; i++) {
@@ -69,7 +69,7 @@ try {
     });
     await page.waitForFunction(() => window.__heltron?.().ready && window.__heltron().width === 720);
   };
-  await page.goto(base + "/?audit=1&capture=1#builder");
+  await page.goto(base + "/experience?audit=1&capture=1#builder");
   for (let bit = 0; bit < 15; bit++) {
     // Four illumination states, two screens. Other appliances have
     // sub-pixel indicator lights and share these exposures.

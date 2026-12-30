@@ -128,7 +128,7 @@ async function notch(at, pixels, destination) {
 try {
   await page.addInitScript(startVitals);
   await page.addInitScript(savedReplacement);
-  await page.goto(base + "/?audit=1&software=webgl#pedestal");
+  await page.goto(base + "/experience?audit=1&software=webgl#pedestal");
   await ready("battery");
   assert.ok(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches));
   const marker = (await read()).key;
@@ -166,7 +166,7 @@ try {
   };
   console.log("Power", report.switch);
   // Use the public URL as well. No target projection or diagnostics here.
-  await page.goto(base + "/#pedestal");
+  await page.goto(base + "/experience#pedestal");
   const root = page.locator(".nexus");
   await page.waitForSelector('.nexus[data-ready="true"][data-chapter="2"][data-supply="battery"] canvas');
   assert.equal(await page.evaluate(() => typeof window.__heltron), "undefined");
@@ -184,7 +184,7 @@ try {
     assert.equal(await page.locator("[data-quote]").evaluate((a) => a.href), before.quote);
   }
   report.publicURL = true;
-  await page.goto(base + "/?audit=1&software=webgl#pedestal");
+  await page.goto(base + "/experience?audit=1&software=webgl#pedestal");
   await ready("battery");
   // The inverter is still visible just before the studio dissolves in.
   await goTo(page, 0.417);

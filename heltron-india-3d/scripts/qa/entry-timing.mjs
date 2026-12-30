@@ -21,7 +21,7 @@ try {
     page.on("console", (m) => {
       if (m.type() === "error") data.errors.push(m.text());
     });
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/experience?audit=1");
     for (const action of ["door", "wheel"]) {
       await goTo(page, 0);
       const { x, y } = await pointAt(page, "door");

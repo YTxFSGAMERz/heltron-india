@@ -23,7 +23,7 @@ try {
     page.on("response", (r) => {
       if (r.status() >= 400) errors.push([r.url(), r.status()]);
     });
-    await page.goto(base);
+    await page.goto(base + "/experience");
     const stats = await page.evaluate(() => {
       const bounds = [...document.querySelectorAll(".n-beat")].map((el) =>
         el.getBoundingClientRect().toJSON(),

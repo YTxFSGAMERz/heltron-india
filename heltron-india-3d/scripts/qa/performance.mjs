@@ -5,7 +5,8 @@ import lighthouse, { desktopConfig } from "lighthouse";
 import { gzipSync, brotliCompressSync } from "node:zlib";
 import assert from "node:assert/strict";
 
-const output = "artifacts/performance";
+const hardware = process.argv.includes("--hardware");
+const output = hardware ? "artifacts/performance/hardware" : "artifacts/performance";
 await mkdir(output, { recursive: true });
 const getPort = () =>
   new Promise((resolve, reject) => {
@@ -31,7 +32,7 @@ const config = {
 // active WebGL work and any cached desktop responses.
 async function measure(mode) {
   const port = await getPort();
-  const browser = await launch(["--remote-debugging-port=" + port]);
+  const browser = await launch(["--remote-debugging-port=" + port, ...(hardware ? ["--enable-gpu", "--use-angle=gl"] : [])]);
   try {
     const { lhr } = await lighthouse(
       base + "/",

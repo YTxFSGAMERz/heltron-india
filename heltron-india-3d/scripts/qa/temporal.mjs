@@ -148,7 +148,7 @@ try {
       if (m.type() === "error") report.errors.push(m.text());
     });
     await page.addInitScript(() => localStorage.setItem("heltron-graphics-quality", "high"));
-    await page.goto(base + "/?audit=1&capture=1", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&capture=1", { waitUntil: "load" });
     for (const [zone, position] of [
       ["dusk", 0],
       ["room", 0.2],

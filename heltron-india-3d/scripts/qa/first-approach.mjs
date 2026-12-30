@@ -30,7 +30,7 @@ try {
         if (m.type() === "error" || m.text().includes("Deferring material")) report.errors.push(m.text());
       });
       await page.addInitScript(savedReplacement);
-      await page.goto(base + "/?audit=1");
+      await page.goto(base + "/experience?audit=1");
       if (path === "home") {
         await goTo(page, 0);
         await goTo(page, 0.178);

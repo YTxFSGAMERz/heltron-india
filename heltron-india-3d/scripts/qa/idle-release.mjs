@@ -29,7 +29,7 @@ try {
       const path = new URL(r.url()).pathname;
       if (path.endsWith(".glb")) requests.push(path);
     });
-    await page.goto(base + "/?audit=1");
+    await page.goto(base + "/experience?audit=1");
     await goTo(page, 0);
     await page.evaluate(() => {
       window.firstSurface = document.querySelector("canvas");

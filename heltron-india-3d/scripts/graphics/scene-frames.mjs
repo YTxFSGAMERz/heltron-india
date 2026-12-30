@@ -36,7 +36,7 @@ async function pageFor(lights = 2, laptop = 0, hours = 4, hash = "nps-exterior")
       ),
     { lights, laptop, hours },
   );
-  await page.goto(base + "/?audit=1&capture=1#" + hash);
+  await page.goto(base + "/experience?audit=1&capture=1#" + hash);
   await page.addStyleTag({
     content:
       ".nexus .n-art {width:720px!important;height:720px!important;inset:80px 0 auto auto!important;transform:none!important}",

@@ -63,7 +63,7 @@ async function measure({ url, build, documentHash }, viewport) {
     });
     await page.evaluateOnNewDocument(ledger);
     await page.evaluateOnNewDocument(savedReplacement);
-    await page.goto(url + "/?audit=1#view-Studio", { waitUntil: "load" });
+    await page.goto(url + "?audit=1#view-Studio", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForFunction(() => window.__heltron?.().ready);
     const track = await readTrack(page);

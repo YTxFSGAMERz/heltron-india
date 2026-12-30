@@ -4,7 +4,7 @@ import catalog from "../../src/config/catalog.json" with { type: "json" };
 
 export async function documentChecks(browser) {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 900 } });
-  const response = await page.goto(base);
+  const response = await page.goto(base + "/experience");
   assert.equal(response.status(), 200);
   const html = await response.text();
   const doc = await page.evaluate(() => {

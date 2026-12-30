@@ -7,7 +7,7 @@ import sharp from "sharp";
 
 const root = "artifacts/graphics";
 const build = (await readFile(".next/BUILD_ID", "utf8")).trim();
-const html = await readFile(".next/server/app/index.html");
+const html = await readFile(".next/server/app/experience.html");
 const documentHash = createHash("sha256").update(html).digest("hex");
 const read = async (file) => JSON.parse(await readFile(root + "/" + file, "utf8"));
 const arg = (key, fallback) => {

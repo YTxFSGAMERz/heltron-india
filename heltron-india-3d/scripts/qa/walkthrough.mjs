@@ -58,7 +58,7 @@ try {
     if (e.type() === "error") errors.push(e.text());
   });
   if (powerDemo || circuitDemo) await page.addInitScript(savedReplacement);
-  await page.goto(base + "/?audit=1" + (software ? "&software=webgl" : ""));
+  await page.goto(base + "/experience?audit=1" + (software ? "&software=webgl" : ""));
   await goTo(page, circuitDemo ? 0.178 : powerDemo ? 0.3 : 0);
   renderer = await rendererName(page);
   if (software) assert.match(renderer, /SwiftShader/i);

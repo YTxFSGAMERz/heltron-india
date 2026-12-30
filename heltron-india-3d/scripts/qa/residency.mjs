@@ -48,7 +48,7 @@ try {
     if (path === "/basis/basis_transcoder.wasm") decoder.modules++;
   });
   await page.addInitScript(ledger);
-  await page.goto(base + "/?audit=1", { waitUntil: "load" });
+  await page.goto(base + "/experience?audit=1", { waitUntil: "load" });
   await goTo(page, 0);
   report.gpu = await rendererName(page);
   assert.doesNotMatch(report.gpu, /SwiftShader|llvmpipe/i);

@@ -73,7 +73,7 @@ try {
     });
     await page.addInitScript(startVitals);
     await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/#builder");
+    await page.goto(base + "/experience#builder");
     await page.waitForSelector("[data-failed=true]");
     await page.waitForFunction(() => document.querySelector(".nexus").dataset.chapter === "1");
     await page.evaluate(() => document.fonts.ready);

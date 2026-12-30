@@ -30,8 +30,9 @@ async function capture(name, url, path) {
   const dir = cache + "/" + name;
   await mkdir(dir, { recursive: true });
   const build = (await readFile(path + "/.next/BUILD_ID", "utf8")).trim();
-  const sha = hash(new Uint8Array(await (await fetch(url + "/")).arrayBuffer()));
-  assert.equal(sha, hash(await readFile(path + "/.next/server/app/index.html")));
+  const route = name === "after" ? "/experience" : "/";
+  const sha = hash(new Uint8Array(await (await fetch(url + route)).arrayBuffer()));
+  assert.equal(sha, hash(await readFile(path + "/.next/server/app/" + (name === "after" ? "experience" : "index") + ".html")));
   const browser = await launch([
     "--enable-gpu",
     "--use-angle=gl",
@@ -44,7 +45,7 @@ async function capture(name, url, path) {
       if (m.type() === "error") errors.push(m.text().slice(0, 300));
     });
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(url + "/?audit=1#view-Cutaway", { waitUntil: "load" });
+    await page.goto(url + route + "?audit=1#view-Cutaway", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     const rect = await page.locator(".n-art").boundingBox();
     const clip = {

@@ -1,18 +1,22 @@
-# HELTRON · After Dusk, Inside the Atom
+# Heltron storefront and After dusk
+
+The [storefront](http://127.0.0.1:3100/) opens by default. Select **Experience in 3D** for [After dusk](http://127.0.0.1:3100/experience). The loading screen follows real startup milestones and fades after the first scene is ready. Visitors without accelerated WebGL can use the rendered version. **Back to website** returns to the shop.
+
+Run `npm run qa:storefront` to check navigation, capacity selection, load estimates, exchange requests, cart persistence and asset isolation. Run `npm run qa:loader` on a WebGL-capable host to test slow and failed requests, recovery and a direct Cutaway link. `npm run qa:entry` records five cold starts per viewport. `npm run qa:performance` checks the storefront with the default software driver and `-- --hardware` records a separate accelerated comparison.
 
 [Open the local preview](http://127.0.0.1:3100/) · [Compare graphics](artifacts/graphics/index.html) · [Visual walkthrough](artifacts/HIGHLIGHTS.jpg) · [Build and test](docs/after-dusk.md) · [Verification report](artifacts/HANDOFF.md)
 
 Use Node 24.12 in this directory. The packed WebGL assets, local fonts and fallbacks are included. Start the production preview with `npm run build` followed by `npm start -- --hostname 127.0.0.1 --port 3100`. See the build guide for a fresh checkout.
 
-Move the pointer across the garden, click the glass door or scroll into the [room](http://127.0.0.1:3100/#builder). Set quantities in the planner. **WhatsApp quote** opens a draft with this household’s load, backup time and recommendation.
+Move the pointer across the garden, click the glass door or scroll into the [room](http://127.0.0.1:3100/experience#builder). Set quantities in the planner. **WhatsApp quote** opens a draft with this household’s load, backup time and recommendation.
 
 Click the fan, TV, router, laptop, floor lamp or an individual ceiling light. The camera approaches that device. Scroll along its wire to the inverter. A device set to zero switches on at one unit. Selecting an active device preserves the count. [Watch the room and circuit walkthrough](artifacts/direct/current.mp4).
 
-The inverter starts on. Press its power symbol in the [inverter view](http://127.0.0.1:3100/#pedestal) or the planner to switch off, then press again to restore the same setup. **Simulate power cut** runs the brief grid failure and automatic takeover. Use **Replay blackout** to repeat it.
+The inverter starts on. Press its power symbol in the [inverter view](http://127.0.0.1:3100/experience#pedestal) or the planner to switch off, then press again to restore the same setup. **Simulate power cut** runs the brief grid failure and automatic takeover. Use **Replay blackout** to repeat it.
 
-Scroll through [Studio](http://127.0.0.1:3100/#nps-exterior), X-ray, Cutaway and Thermal. Selecting a mode moves to its point in the sequence. The section slider gives you control over the cut until you leave Cutaway.
+Scroll through [Studio](http://127.0.0.1:3100/experience#nps-exterior), X-ray, Cutaway and Thermal. Selecting a mode moves to its point in the sequence. The section slider gives you control over the cut until you leave Cutaway.
 
-In [Cutaway](http://127.0.0.1:3100/#view-Cutaway), scroll through the six cells or drag the slider from 3% to 97%. **Stepped** uses 95 fixed-camera Blender frames for each of the four battery sizes. Drag the battery to orbit the matching 3D model. **Reset camera** returns to the same frame. **Straight** moves a single clipping plane through the original assembly.
+In [Cutaway](http://127.0.0.1:3100/experience#view-Cutaway), scroll through the six cells or drag the slider from 3% to 97%. **Stepped** uses 95 fixed-camera Blender frames for each of the four battery sizes. Drag the battery to orbit the matching 3D model. **Reset camera** returns to the same frame. **Straight** moves a single clipping plane through the original assembly.
 
 [Review the frames offline](artifacts/sections/inspect.html) to magnify the tubes and lid, step through the frames or save a transparent PNG. You can also [compare the browser recordings](artifacts/sections/comparison.mp4) or [rebuild the frames](docs/after-dusk.md#fixed-camera-cutaway).
 
@@ -33,7 +37,7 @@ With the preview server running, use `npm run preview:nvidia` to try Heltron in 
 
 Run `npm ci` and `npm run dev` to open the finder at `http://localhost:3000`. For a production preview, use `npm run build` followed by `npm start`. The existing product, warranty, support, and dealer pages retain their routes.
 
-The homepage opens on a two-storey garden house modelled around the furnished lounge. Drag to look around, then click the glass door to enter at standing height. A wheel gesture interrupts the walk, and scrolling back retraces the same camera path. Switch on the reading lamp to light the wall and sofa, then return to the garden to see it through the glazing. The fan, reading lamp, TV and router are clickable. Select **Trace lamp backup** (or the corresponding control for the fan, TV or router) to follow that appliance’s AC branch. The camera stops at the inverter. Choose **Follow DC lead** to reach the NPS-T1500, then retrace the cable or open the casing and orbit its parts. You can pause, scrub and change appliances during a trace. Every chapter is reachable by click or scroll. The in-page motion control remembers the visitor’s choice. Browsers without WebGL use landscape or portrait frames captured from the same camera, including a second lighting pass for the selected lamp. Appliance tracing uses an interactive circuit diagram in that mode. The next phases are mapped in [the home power experience plan](docs/plans/home-power-experience.md).
+The 3D experience opens on a two-storey garden house modelled around the furnished lounge. Drag to look around, then click the glass door to enter at standing height. A wheel gesture interrupts the walk, and scrolling back retraces the same camera path. Switch on the reading lamp to light the wall and sofa, then return to the garden to see it through the glazing. The fan, reading lamp, TV and router are clickable. Select **Trace lamp backup** (or the corresponding control for the fan, TV or router) to follow that appliance’s AC branch. The camera stops at the inverter. Choose **Follow DC lead** to reach the NPS-T1500, then retrace the cable or open the casing and orbit its parts. You can pause, scrub and change appliances during a trace. Every chapter is reachable by click or scroll. The in-page motion control remembers the visitor’s choice. Browsers without WebGL use landscape or portrait frames captured from the same camera, including a second lighting pass for the selected lamp. Appliance tracing uses an interactive circuit diagram in that mode. The next phases are mapped in [the home power experience plan](docs/plans/home-power-experience.md).
 
 The household selection also drives the sizing form and WhatsApp enquiry. The NPS-T1500 is an exterior visual example, its anatomy illustrates tubular construction, and the finder uses separate residential catalog entries. The story, camera path, part geometry, and inspector live in `src/components/finder`.
 

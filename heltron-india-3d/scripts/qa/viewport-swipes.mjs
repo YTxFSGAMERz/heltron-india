@@ -49,7 +49,7 @@ async function checkOpening() {
     assert.equal(await entry.evaluate(() => scrollY), 0);
   };
   try {
-    await entry.goto(base + "/?audit=1", { waitUntil: "commit" });
+    await entry.goto(base + "/experience?audit=1", { waitUntil: "commit" });
     await check("portrait");
     result.initialFilm = await entry.evaluate(() => document.querySelector(".n-arrival video").currentTime);
     assert.deepEqual([...new Set(films)], ["/experience/arrival-portrait.mp4"]);
@@ -71,7 +71,7 @@ async function checkOpening() {
   const fallback = await browser.newPage({ viewport: phone, isMobile: true });
   await fallback.route(/\/experience\/arrival-.+\.mp4$/, (route) => route.abort());
   try {
-    await fallback.goto(base + "/?audit=1");
+    await fallback.goto(base + "/experience?audit=1");
     await fallback.waitForFunction(() => document.querySelector("[data-loop] img")?.naturalWidth > 0, null, { timeout: 10000 });
     result.withoutVideo = await fallback.locator("[data-loop] img").evaluate((img) => new URL(img.currentSrc).pathname);
     assert.ok(result.withoutVideo.endsWith("/arrival-portrait.webp"));
@@ -88,7 +88,7 @@ try {
     if (e.type() === "error") result.errors.push(e.text());
   });
   const cdp = await page.context().newCDPSession(page);
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await page.waitForSelector(frames ? "[data-failed=true]" : "[data-ready=true]");
   if (!frames) {
     result.renderer = await rendererName(page);

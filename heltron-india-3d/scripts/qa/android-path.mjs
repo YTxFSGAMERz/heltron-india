@@ -63,7 +63,7 @@ const snap = async (name, position) => {
   console.log(name, s.position, s.mode, s.maxCalls, s.cls);
 };
 try {
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await snap("01-dusk", 0);
   report.gpu = await rendererName(page);
   assert.doesNotMatch(report.gpu, /SwiftShader|llvmpipe/i);

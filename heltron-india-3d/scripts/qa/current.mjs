@@ -207,7 +207,7 @@ async function run(name, width, height, dpr, touch, still) {
     return frame;
   };
   try {
-    await page.goto(base + "/?audit=1&software=webgl#builder");
+    await page.goto(base + "/experience?audit=1&software=webgl#builder");
     await goTo(page, 0.178);
     record.renderer = await rendererName(page);
     if (nvidia) console.log(name, record.renderer);

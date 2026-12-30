@@ -65,7 +65,7 @@ try {
       if (m.type() === "error") report.errors.push(m.text());
     });
     await page.addInitScript(savedReplacement);
-    await page.goto(base + "/#builder");
+    await page.goto(base + "/experience#builder");
     await page.locator('.nexus[data-ready="true"] canvas').waitFor();
     const run = { width, height, renderer: await rendererName(page), sequences: [] };
     assert.doesNotMatch(run.renderer, /SwiftShader|llvmpipe/i);

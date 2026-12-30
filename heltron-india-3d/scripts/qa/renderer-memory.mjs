@@ -73,7 +73,7 @@ async function measure({ url, build, documentHash }) {
       localStorage.setItem("heltron-motion", "still");
       performance.setResourceTimingBufferSize(1000);
     });
-    await page.goto(url + "/?audit=1", { waitUntil: "load" });
+    await page.goto(url + "?audit=1", { waitUntil: "load" });
     const track = await readTrack(page);
     const go = async (n) => {
       await page.evaluate((top) => scrollTo({ top, behavior: "instant" }), track.at(n));

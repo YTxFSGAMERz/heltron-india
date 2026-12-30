@@ -194,7 +194,7 @@ async function profile([name, width, height, reduced]) {
     }, n);
   };
   try {
-    await page.goto(base + "/?audit=1&software=webgl", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&software=webgl", { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await settle();
     await page.evaluate(() => {

@@ -68,7 +68,7 @@ async function scene({
     ceilingLed: led,
   });
   const hash = start === 0.178 ? "builder" : start === 0.3 ? "current" : "nps-exterior";
-  await page.goto(base + "/?audit=1&capture=1#" + hash);
+  await page.goto(base + "/experience?audit=1&capture=1#" + hash);
   await page.addStyleTag({
     content:
       ".nexus .n-art{width:" +

@@ -84,7 +84,7 @@ try {
     console.log(width, "empty document rAF", idle);
     if (independent) assert.ok(idle > 50, "No independent display cadence in this test browser");
     if (circuits) await page.addInitScript(savedReplacement);
-    await page.goto(base + "/?audit=1&timing=1", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1&timing=1", { waitUntil: "load" });
     await goTo(page, 0);
     const gpu = await rendererName(page);
     if (nvidia) console.log(width, gpu);

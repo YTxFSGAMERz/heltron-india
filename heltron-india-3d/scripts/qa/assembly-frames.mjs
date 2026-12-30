@@ -105,7 +105,7 @@ try {
       if (m.type() === "error") report.errors.push(m.text());
     });
     await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1#nps-exterior", { waitUntil: "load" });
+    await page.goto(base + "/experience?audit=1#nps-exterior", { waitUntil: "load" });
     await page.waitForFunction(() => window.__heltron?.()?.ready && window.__heltron().active === 3);
     const run = { label, sequence, renderer: await rendererName(page), frames: [] };
     const track = await readTrack(page);

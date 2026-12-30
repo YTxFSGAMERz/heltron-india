@@ -297,7 +297,7 @@ try {
   });
   cdp = await page.context().newCDPSession(page);
   if (low) await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await page.waitForFunction(
     () => {
       const r = document.getElementById("experience");

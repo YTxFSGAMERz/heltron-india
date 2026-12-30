@@ -2,7 +2,7 @@
 import { base, launch, rendererName } from "./browser.mjs";
 
 const check = process.argv.includes("--check");
-const url = base + (process.argv.includes("--room") ? "/#builder" : "/");
+const url = base + (process.argv.includes("--room") ? "/experience#builder" : "/experience");
 const browser = await launch(["--use-angle=gl", "--enable-gpu", "--force-high-performance-gpu"], {
   headless: check,
 });

@@ -54,7 +54,7 @@ try {
           Object.fromEntries(
             (await cdp.send("Performance.getMetrics")).metrics.map((m) => [m.name, m.value]),
           );
-        await page.goto(url + "/?audit=1", { waitUntil: "load" });
+        await page.goto(url + "?audit=1", { waitUntil: "load" });
         await goTo(page, 0.2);
         const renderer = await rendererName(page);
         assert.doesNotMatch(renderer, /SwiftShader|llvmpipe/i);

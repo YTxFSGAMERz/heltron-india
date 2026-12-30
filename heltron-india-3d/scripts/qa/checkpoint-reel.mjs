@@ -52,7 +52,7 @@ function receiveFrame({ data, metadata, sessionId }) {
 cdp.on("Page.screencastFrame", receiveFrame);
 let renderer;
 try {
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await page.waitForFunction(() => {
     const el = document.querySelector("#experience");
     return el.dataset.ready === "true" || el.dataset.failed === "true";

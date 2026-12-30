@@ -25,7 +25,7 @@ await page.route("**/models/*.glb", async (route) => {
 });
 try {
   await page.addInitScript(followSystemMotion);
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   for (const [name, p] of [
     ["home", 0],
     ["studio", 0.446],

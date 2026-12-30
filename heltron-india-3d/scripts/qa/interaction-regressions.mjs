@@ -27,7 +27,7 @@ async function beforeLoad(browser, width, height) {
     await route.continue();
   });
   try {
-    await page.goto(base + "/?audit=1", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "/experience?audit=1", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => window.__heltron?.().pending.includes("dusk_home_stage"));
     await page.waitForFunction(() => document.querySelector(".n-poster img")?.naturalWidth > 0);
     const [x, y] = await page.locator(".n-poster img").evaluate((img) => {
@@ -42,8 +42,9 @@ async function beforeLoad(browser, width, height) {
     await hit(x - 90, y);
     assert.equal(await page.evaluate(() => scrollY), 0);
     await hit(x, y);
-    await page.waitForFunction(() => document.querySelector(".nexus").dataset.chapter === "1");
-    rec.entryDuringLoad = true;
+    assert.ok(await page.locator(".nexus").evaluate((el) => el.inert));
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    rec.blockedDuringLoad = true;
     blocked.resolve();
     const ready = () =>
       page.waitForFunction(() => {
@@ -51,6 +52,8 @@ async function beforeLoad(browser, width, height) {
         return s.ready && s.settled && !s.pending.length;
       });
     await ready();
+    await page.locator(".entry-loader").first().waitFor({ state: "detached" });
+    await pressObject(page, "door", touch);
     await page.waitForFunction(() => window.__heltron().door > 1.48);
     rec.singleCanvas = (await page.locator("canvas").count()) === 1;
     assert.ok(rec.singleCanvas);
@@ -104,7 +107,7 @@ async function checkLink(browser, width, height, hash, chapter) {
   });
   observe(page);
   try {
-    await page.goto(base + "/#" + hash);
+    await page.goto(base + "/experience#" + hash);
     await page.waitForSelector('.nexus[data-ready="true"][data-chapter="' + chapter + '"] canvas');
     const top = await page.locator("#" + hash).evaluate((el) => Math.abs(el.getBoundingClientRect().top));
     assert.ok(top < 1.5, hash + " anchor inset " + top);
@@ -144,7 +147,7 @@ async function reducedResize(browser) {
   const samples = [];
   try {
     await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1&software=webgl");
+    await page.goto(base + "/experience?audit=1&software=webgl");
     await goTo(page, 0.5);
     for (let i = 0; i < 4; i++) {
       await page.getByRole("button", { name: "Cutaway", exact: true }).click();

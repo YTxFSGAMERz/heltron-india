@@ -12,9 +12,9 @@ import { ledger, memory, snapshot } from "./graphics-memory.mjs";
 const arg = (key) => process.argv.find((a) => a.startsWith("--" + key + "="))?.split("=")[1];
 const site = resolve(arg("site") || ".");
 const build = (await readFile(resolve(site, ".next/BUILD_ID"), "utf8")).trim();
-const html = await readFile(resolve(site, ".next/server/app/index.html"));
+const html = await readFile(resolve(site, ".next/server/app/experience.html"));
 const documentHash = createHash("sha256").update(html).digest("hex");
-const response = await fetch(base + "/");
+const response = await fetch(base + "/experience");
 assert.equal(response.status, 200);
 assert.equal(
   createHash("sha256")
@@ -83,7 +83,7 @@ for (let trial = 1; trial <= repeats; trial++)
       }
       if (arg("quality"))
         await page.addInitScript((q) => localStorage.setItem("heltron-graphics-quality", q), arg("quality"));
-      await page.goto(base + "/?audit=1", { waitUntil: "load" });
+      await page.goto(base + "/experience?audit=1", { waitUntil: "load" });
       await goTo(page, 0);
       const gpu = await rendererName(page);
       assert.doesNotMatch(gpu, /SwiftShader|llvmpipe/i);

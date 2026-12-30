@@ -88,18 +88,18 @@ export async function interactions(browser, touch, out, observe) {
       window.audioStarts++;
       return original.call(this);
     };
-    window.addEventListener("DOMContentLoaded", () => {
-      const root = document.querySelector(".nexus");
-      if (!root) return;
+  });
+  try {
+    await page.goto(base + "/experience?audit=1&software=webgl", { waitUntil: "load" });
+    await stable(page);
+    // The route loader can precede the hydrated scene. Observe the live node.
+    await page.locator(".entry-loader").first().waitFor({ state: "detached" });
+    await page.locator(".nexus").evaluate((root) => {
       new MutationObserver(() => window.supplyChanges.push([root.dataset.supply, performance.now()])).observe(
         root,
         { attributes: true, attributeFilter: ["data-supply"] },
       );
     });
-  });
-  try {
-    await page.goto(base + "/?audit=1&software=webgl", { waitUntil: "load" });
-    await stable(page);
     assert.equal(await watts(), "208 W");
     assert.match(await quote(), /208 W for 4 hours/);
     assert.match(await quote(), /HTB-150TT/);
@@ -342,7 +342,8 @@ export async function interactions(browser, touch, out, observe) {
       assert.ok(found, "Browser find text");
       await act(4);
       result.nativeKeyboard = true;
-      await page.goto(base + "/?audit=1&software=webgl&skip=1");
+      await page.goto(base + "/experience?audit=1&software=webgl&skip=1");
+      await page.locator(".entry-loader").first().waitFor({ state: "detached" });
       await page.keyboard.press("Tab");
       assert.equal(await page.evaluate(() => document.activeElement.innerText), "Skip to backup setup");
       await page.keyboard.press("Enter");
@@ -403,7 +404,7 @@ export async function fallback(out, observe) {
   });
   observe(page, "fallback");
   try {
-    await page.goto(base + "/#builder");
+    await page.goto(base + "/experience#builder");
     await page.waitForSelector("[data-failed=true]", { timeout: 12000 });
     await page.locator('[data-device="laptop"] > button').click();
     assert.equal(await page.locator("[data-watts]").textContent(), "273 W");

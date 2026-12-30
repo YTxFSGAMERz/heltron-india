@@ -90,7 +90,7 @@ try {
     });
     await mkdir(out + "/" + id, { recursive: true });
     await page.addInitScript(startVitals);
-    await page.goto(base + "/?audit=1&software=webgl");
+    await page.goto(base + "/experience?audit=1&software=webgl");
     const track = await readTrack(page);
     const record = { width, height, shots, aperture: [], travelling: [] };
     report.profiles.push(record);

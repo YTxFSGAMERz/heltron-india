@@ -158,7 +158,7 @@ async function run(profile, width, height, touch = false, reduced = false) {
   try {
     await page.addInitScript(startVitals);
     if (reduced) await page.addInitScript(followSystemMotion);
-    await page.goto(base + "/?audit=1&software=webgl");
+    await page.goto(base + "/experience?audit=1&software=webgl");
     await goTo(page, 0);
     assert.equal(await page.locator(".n-art button,.n-pin,.assembly-key").count(), 0);
     if (!touch) {

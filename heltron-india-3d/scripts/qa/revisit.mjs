@@ -170,7 +170,7 @@ try {
     if (event.type() === "error" || /GL_INVALID/.test(event.text())) result.errors.push(event.text());
   });
   page.on("pageerror", (e) => result.errors.push(e.message));
-  await page.goto(base + "/?audit=1");
+  await page.goto(base + "/experience?audit=1");
   await page.waitForSelector(frames ? "[data-failed=true]" : "[data-ready=true]");
   result.adapter = frames ? "Rendered frames" : await rendererName(page);
   for (let i = 0; i < 8; i++) {
