@@ -5,6 +5,7 @@ import { guides } from "@/commerce/reading";
 export const dynamic = "force-dynamic";
 const pages = [
   "",
+  "/experience",
   "/products",
   "/shop",
   "/inverters",

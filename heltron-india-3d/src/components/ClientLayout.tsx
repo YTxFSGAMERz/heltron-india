@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const CommerceFrame = dynamic(() => import("@/commerce/ui/Frame"));
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
-  const home = usePathname() === "/";
+  const path = usePathname();
+  const home = path === "/" || path === "/experience";
   return <CartProvider>{home ? children : <CommerceFrame>{children}</CommerceFrame>}</CartProvider>;
 }

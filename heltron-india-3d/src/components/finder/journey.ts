@@ -154,6 +154,7 @@ export type SceneState = {
 };
 export type Device = ApplianceId | CeilingLed | "door" | "inverter" | "lens" | "bus" | "battery";
 export type Events = {
+  progress?: (percent: number) => void;
   select: (name: Device) => void;
   inspect: (index: number) => void;
   ready: (value: boolean) => void;

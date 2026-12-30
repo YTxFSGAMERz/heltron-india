@@ -48,6 +48,7 @@ export function connect(
   initial: SceneState,
   events: Events,
   initialPos: number,
+  initialHouse?: Promise<ArrayBuffer>,
 ): SceneHandle {
   const renderer = attach(host);
   const edges = edgeFilter(renderer);
@@ -55,7 +56,7 @@ export function connect(
   const scene = new THREE.Scene(),
     rig = cameraRig(scene, events.editing);
   const light = studioLight(renderer, scene);
-  const mats = loaders(renderer);
+  const mats = loaders(renderer, initialHouse);
   const rail = comparisonRail();
   const film = sectionFilm(scene, renderer, invalidateSurface);
 
@@ -270,7 +271,9 @@ export function connect(
           surfaces.push(node);
       });
       let start = performance.now();
-      for (const object of surfaces) {
+      for (const [index, object] of surfaces.entries()) {
+        if (residence && !frames && index % 8 === 0)
+          events.progress?.(78 + Math.floor(18 * index / surfaces.length));
         if (!current()) return;
         compile(() => renderer.compileAsync(object, rig.camera, scene));
         if (jobs.size >= 4) {
@@ -301,14 +304,24 @@ export function connect(
     pending.add(name);
     let asset: THREE.Group | undefined;
     try {
-      asset = await mats.model(name);
+      const isHouse = name === "dusk_home_stage";
+      const skyTask = isHouse ? mats.image("/experience/foothills.webp") : undefined;
+      skyTask?.catch(() => {});
+      try {
+        asset = await mats.model(name);
+      } catch (cause) {
+        void skyTask?.then((sky) => sky.dispose(), () => {});
+        throw cause;
+      }
+      if (alive && !frames) events.progress?.(72);
       await light.ready;
       if (!alive) {
+        void skyTask?.then((sky) => sky.dispose(), () => {});
         disposeTree(asset);
         return;
       }
-      if (name === "dusk_home_stage") {
-        const sky = await mats.image("/experience/foothills.webp");
+      if (skyTask) {
+        const sky = await skyTask;
         if (!alive) {
           disposeTree(asset);
           sky.dispose();

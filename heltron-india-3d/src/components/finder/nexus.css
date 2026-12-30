@@ -162,7 +162,7 @@
   white-space: nowrap;
   padding: 12px 18px;
   border: 1px solid #fff4;
-  border-radius: 100px;
+  border-radius: var(--action-radius);
 }
 .n-talk:is(:hover, :focus-visible) {
   background: white;
@@ -423,9 +423,8 @@
 .n-cta {
   padding: 0 19px;
   min-height: 47px;
-  border-radius: 100px;
-  background: var(--paper);
-  color: var(--ink) !important;
+  border-radius: var(--action-radius);
+  color: white !important;
   gap: 14px;
 }
 .n-cta.hero {
@@ -441,17 +440,6 @@
 .n-cta:hover svg,
 .n-textlink:hover svg {
   transform: translateX(3px);
-}
-.n-cta:is(:hover, :focus-visible) {
-  background: #dae0e9;
-}
-.n-cta.red {
-  background: var(--primary);
-  border-color: transparent;
-  color: white !important;
-}
-.n-cta.red:is(:hover, :focus-visible) {
-  background: var(--primary-dark);
 }
 .n-small,
 .n-textlink {
@@ -1054,7 +1042,7 @@
     justify-self: end;
   }
   .n-head {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: auto 1fr auto;
     gap: 12px;
   }
   .n-toplinks[data-open="true"] {

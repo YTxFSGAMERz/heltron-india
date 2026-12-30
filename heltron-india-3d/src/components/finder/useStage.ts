@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { fetchDedupedBuffer } from "./stage/v2Preloader";
 import { supportsScene } from "./graphicsQuality";
 import { checkpointNavigation } from "./checkpoints";
 import type { SectionPosition } from "./SectionStill";
@@ -29,6 +30,7 @@ export function useStage(
   const refresh = useRef<(() => void) | null>(null);
   const latest = useRef({ state, events });
   latest.current = { state, events };
+  const [progress, setProgress] = useState(0);
   const [active, setActive] = useState(0);
   const [phase, setPhase] = useState(0);
   const [arrived, setArrived] = useState(false);
@@ -250,6 +252,9 @@ export function useStage(
       if (busy || disposed || loaded) return;
       busy = true;
       const cb: Events = {
+        progress: (value) => {
+          if (!disposed) setProgress((previous) => Math.max(previous, value));
+        },
         select: (n) => latest.current.events.select(n),
         inspect: (n) => latest.current.events.inspect(n),
         ready: (value) => latest.current.events.ready(value),
@@ -257,6 +262,7 @@ export function useStage(
         fail: (message) => latest.current.events.fail(message),
       };
       try {
+        cb.progress?.(8);
         if (!(await supportsScene(capability.signal))) {
           if (!disposed) cb.fail("Using rendered views on this device");
           loaded = true;
@@ -264,9 +270,19 @@ export function useStage(
           return;
         }
         if (disposed) return;
+        cb.progress?.(25);
+        // Overlap the first download with the engine chunk. Never request
+        // the house for a direct Studio link or a software-only browser.
+        const house = pos < 0.42 || pos > 0.845
+          ? fetchDedupedBuffer("/models/dusk_home_stage.glb", capability.signal)
+          : undefined;
+        // A request may fail before the import finishes. The loader below
+        // consumes the original rejection and selects the rendered fallback.
+        house?.catch(() => {});
         const { connect } = await import("./stage/engine");
         if (disposed) return;
-        handle.current = connect(host, latest.current.state, cb, pos);
+        cb.progress?.(45);
+        handle.current = connect(host, latest.current.state, cb, pos, house);
         // Native input and CSS can finish a landing during driver startup.
         // Adopt that exact pose before the first draw without moving scrollY.
         if (poseProgress > 0) handle.current.compose(pendingLanding, poseProgress);
@@ -286,9 +302,8 @@ export function useStage(
       }
     };
     measure();
-    // The opening is already animating in HTML. Let the headline and the
-    // first video frames paint before parsing Three. Direct links start now.
-    const timer = window.setTimeout(() => void load(), 550);
+    // Probe immediately while the loading screen covers the stage.
+    void load();
     const scroll = () => {
       // Native scroll events run before rAF. Update the aperture before the
       // renderer draws so its projection and backing buffer agree this frame.
@@ -305,7 +320,6 @@ export function useStage(
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     ro.observe(railView);
-    if (pos > 0) void load();
     return () => {
       disposed = true;
       navigation.destroy();
@@ -314,7 +328,6 @@ export function useStage(
       for (const sheet of sheets) tabStops(sheet, true);
       cancelPose();
       el.removeEventListener("pointerdown", cancelPose);
-      clearTimeout(timer);
       ro.disconnect();
       window.removeEventListener("pointermove", warm);
       window.removeEventListener("scroll", scroll);
@@ -326,5 +339,5 @@ export function useStage(
       handle.current = null;
     };
   }, [mount, root]);
-  return { active, phase, handle, arrived, mapReady, sectionPosition };
+  return { progress, active, phase, handle, arrived, mapReady, sectionPosition };
 }

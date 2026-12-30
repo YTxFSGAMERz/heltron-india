@@ -292,7 +292,7 @@ export function Planner({ products }: Props) {
             <Label>Backup planner</Label>
             <h1 className="ht-display">What needs to stay on?</h1>
           </div>
-          <Link className="ht-link" prefetch={false} href="/">
+          <Link className="ht-link" prefetch={false} href="/experience">
             Open the 3D room <ArrowRight />
           </Link>
         </div>

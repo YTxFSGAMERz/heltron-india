@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import EntryLoader from "./EntryLoader";
+import { useMemo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, MapPin, Menu, Recycle, X } from "lucide-react";
 import Link from "next/link";
 import { brand, whatsappLink } from "@/config/brand.config";
@@ -37,7 +38,7 @@ import RoomPlanner, { deviceIcon } from "./RoomPlanner";
 import "./nexus.css";
 
 const links = [
-  ["Experience", "#experience"],
+  ["Back to website", "/"],
   ["Batteries", "/products"],
   ["Find a dealer", "/store-locator"],
   ["Warranty", "/warranty-policy"],
@@ -111,8 +112,14 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
     if (options.focus === index) patch({ focus: null, spread: null });
     else patch({ focus: index });
   }
-  const match = sizeHome(energy.quantities, energy.hours, energy.buyer, energy.inverter, energy.fan);
-  const state: SceneState = { ...options, energy, match, output, reduce: reduced };
+  const match = useMemo(
+    () => sizeHome(energy.quantities, energy.hours, energy.buyer, energy.inverter, energy.fan),
+    [energy.quantities, energy.hours, energy.buyer, energy.inverter, energy.fan],
+  );
+  const state = useMemo<SceneState>(
+    () => ({ ...options, energy, match, output, reduce: reduced }),
+    [options, energy, match, output, reduced],
+  );
   function follow(id: ApplianceId, ceilingLed?: CeilingLed | null) {
     if (!isPowered(output)) return;
     // A room pick traces the physical device. Only the planner can remove
@@ -156,7 +163,7 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
     if (isDownlight(device)) follow("led-bulb-9w", device);
     else follow(device, device === "led-bulb-9w" ? null : undefined);
   }
-  const { active, phase, arrived, handle, mapReady, sectionPosition } = useStage(root, mount, state, {
+  const { progress, active, phase, arrived, handle, mapReady, sectionPosition } = useStage(root, mount, state, {
     select,
     inspect,
     closeInspection: () => {
@@ -586,7 +593,7 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
       </details>
     </div>,
   ];
-  return (
+  const experience = (
     <div
       ref={root}
       className="nexus"
@@ -607,7 +614,16 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
       </a>
       <div className="n-stage">
         <header className="n-head">
-          <a href="#experience" aria-label="Heltron home" className="n-brand">
+          <button
+            className="n-menu"
+            aria-label={menu ? "Close menu" : "Open menu"}
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-controls="heltron-menu"
+          >
+            {menu ? <X /> : <Menu />}
+          </button>
+          <a href="/" aria-label="Heltron home" className="n-brand">
             <img src={brand.wordmark} width="142" height="27" alt="HELTRON" />
           </a>
           <nav className="n-toplinks" data-open={menu} aria-label="Main navigation" id="heltron-menu">
@@ -632,15 +648,6 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
           >
             Talk to Heltron <ArrowUpRight size={16} />
           </a>
-          <button
-            className="n-menu"
-            aria-label={menu ? "Close menu" : "Open menu"}
-            onClick={() => setMenu(!menu)}
-            aria-expanded={menu}
-            aria-controls="heltron-menu"
-          >
-            {menu ? <X /> : <Menu />}
-          </button>
         </header>
         <div
           className="n-art"
@@ -737,5 +744,11 @@ export default function HomeFinder({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="/experience/static.css" />
       </noscript>
     </div>
+  );
+  return (
+    <>
+      <EntryLoader root={root} progress={progress} ready={ready} failed={!!failed} />
+      {experience}
+    </>
   );
 }

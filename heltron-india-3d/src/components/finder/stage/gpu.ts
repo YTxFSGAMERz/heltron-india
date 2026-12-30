@@ -139,7 +139,7 @@ export function restoreSources(scene: THREE.Group) {
   });
   return saved.decoding;
 }
-export function loaders(renderer: THREE.WebGLRenderer) {
+export function loaders(renderer: THREE.WebGLRenderer, initialHouse?: Promise<ArrayBuffer>) {
   const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const inflight = new Map<string, Promise<GLTF>>();
   async function read(name: string): Promise<GLTF> {
@@ -147,7 +147,9 @@ export function loaders(renderer: THREE.WebGLRenderer) {
     if (existing) return existing;
     const path = "/models/" + name + ".glb";
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    const task = fetchDedupedBuffer(path).then((buf) => loader.parseAsync(buf, ""));
+    const source = name === "dusk_home_stage" ? initialHouse : undefined;
+    if (source) initialHouse = undefined;
+    const task = (source ?? fetchDedupedBuffer(path)).then((buf) => loader.parseAsync(buf, ""));
     inflight.set(name, task);
     try {
       return await task;

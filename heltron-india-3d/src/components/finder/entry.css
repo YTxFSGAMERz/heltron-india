@@ -1,0 +1,88 @@
+.entry-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  color: #f5f7fa;
+  background: radial-gradient(ellipse at center, #141b25, #080b10 65%);
+  transition: opacity 600ms ease;
+}
+@media (scripting: none) {
+  .entry-loader {
+    display: none;
+  }
+}
+@media (scripting: enabled) {
+  /* Lock the document without making body a second scroll container.
+     The sticky canvas must stay visible at a deep-linked chapter. */
+  html:has(.entry-loader[data-complete="false"]) body {
+    overflow: visible;
+  }
+  html:has(.entry-loader[data-complete="false"]) {
+    overflow: hidden;
+  }
+}
+.entry-loader[data-complete="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.entry-loader[data-complete="true"] .entry-back {
+  visibility: hidden;
+}
+.entry-back {
+  position: absolute;
+  top: 5vh;
+  left: 5vw;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.entry-content {
+  width: min(276px, 80vw);
+  text-align: center;
+}
+.entry-content img {
+  margin: auto;
+  filter: brightness(0) invert(1);
+}
+.entry-charge {
+  margin: 38px auto 14px;
+  height: 18px;
+  border: 1px solid #ff4856;
+  border-radius: 5px;
+  position: relative;
+  padding: 3px;
+}
+.entry-charge::after {
+  content: "";
+  position: absolute;
+  background: #ff4856;
+  width: 3px;
+  height: 8px;
+  top: 4px;
+  right: -5px;
+  border-radius: 0 2px 2px 0;
+}
+.entry-charge div {
+  background: #ef2135;
+  height: 100%;
+  border-radius: 2px;
+  transform-origin: left;
+  transition: transform 280ms ease-out;
+  box-shadow: 0 0 20px #ff23364d;
+}
+.entry-status {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #cbd1de;
+  font-variant-numeric: tabular-nums;
+}
+.entry-content button {
+  margin-top: 24px;
+  border: 1px solid #ffffff66;
+  padding: 8px 20px;
+  border-radius: var(--action-radius);
+}
