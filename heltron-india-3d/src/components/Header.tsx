@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { 
+  Box,
   Users, 
   Search, 
   User, 
@@ -33,6 +36,16 @@ import {
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
+function ExperienceLink() {
+  return (
+    <Link href="/experience" prefetch={false}
+      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#cf1024] px-3 py-2 text-[11px] font-bold text-white transition-colors hover:bg-[#ab0719] sm:px-4 sm:py-2.5 sm:text-[13px]">
+      <Box size={16} aria-hidden="true" />
+      Experience in 3D
+    </Link>
+  );
+}
+
 interface HeaderProps {
   onOpenPincodeModal: () => void;
   currentPincode: string;
@@ -42,14 +55,15 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const { totalItems, setIsCartDrawerOpen } = useCart();
+  const router = useRouter();
+  const { totalItems } = useCart();
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white font-sans">
       
       {/* 1. Desktop-Only Top Black Utility Strip */}
       <div className="hidden sm:flex bg-black text-white text-[11px] py-1.5 px-4 sm:px-12 items-center justify-between">
-        <div className="flex items-center gap-4 text-gray-300">
+        <div className="hidden xl:flex items-center gap-4 text-gray-300">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
             ISO 9001:2015 Certified Factory • Nelamangala, Bengaluru
@@ -98,16 +112,17 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
             className="flex items-center gap-1.5 bg-gray-50 active:bg-gray-100 border border-gray-200/80 px-2.5 py-1 rounded-full text-[11px] font-bold text-gray-800 transition active:scale-95"
           >
             <MapPin className="w-3 h-3 text-[#E31B23] shrink-0" />
-            <span className="truncate max-w-[170px]">Deliver to {currentPincode || "562130"}</span>
+            <span className="truncate max-w-[170px]"><span className="max-[370px]:sr-only">Deliver to </span>{currentPincode || "562130"}</span>
             <ChevronDown className="w-2.5 h-2.5 text-gray-400 shrink-0" />
           </button>
 
+          <ExperienceLink />
           <a
             href="tel:+917975319194"
             className="flex items-center gap-1 bg-red-50 text-[#E31B23] border border-red-100/80 px-2.5 py-1 rounded-full text-[11px] font-bold active:scale-95 transition"
           >
             <PhoneCall className="w-3 h-3 text-[#E31B23]" />
-            <span>Call Expert</span>
+            <span className="sr-only">Call Expert</span>
           </a>
         </div>
 
@@ -129,13 +144,13 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
             className="flex-1 min-w-0 mx-1 bg-gray-100/90 active:bg-gray-200/80 rounded-xl px-2.5 py-1.5 flex items-center gap-1.5 text-xs text-gray-400 cursor-pointer transition select-none overflow-hidden"
           >
             <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-            <span className="truncate text-[11px] text-gray-500 font-medium">Search 150Ah, Solar...</span>
+            <span className="truncate text-[11px] text-gray-600 font-medium">Search 150Ah, Solar...</span>
           </div>
 
           {/* Cart & Menu Actions */}
           <div className="flex items-center gap-1 shrink-0">
             <button
-              onClick={() => setIsCartDrawerOpen(true)}
+              onClick={() => router.push("/cart")}
               className="w-8 h-8 rounded-xl bg-gray-50 active:bg-gray-100 flex items-center justify-center text-gray-700 relative active:scale-90 transition"
               aria-label={`Shopping cart with ${totalItems} items`}
             >
@@ -160,7 +175,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
 
       {/* 3. Desktop Main Navigation Bar */}
       <div className="hidden sm:block border-b border-gray-100 bg-white relative">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 min-[1360px]:px-12 h-[68px] flex items-center justify-between">
           
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
@@ -173,7 +188,7 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-7 text-[13px] font-medium text-gray-800 h-full">
+          <nav className="hidden xl:flex items-center gap-4 text-[13px] font-medium text-gray-800 h-full">
             
             {/* 1. Tubular Batteries Mega Menu */}
             <div className="group/batteries h-full flex items-center">
@@ -185,14 +200,14 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover/batteries:text-heltron-red group-hover/batteries:rotate-180 group-focus-within/batteries:rotate-180 transition-transform duration-200" />
               </Link>
 
-              <div className="invisible opacity-0 translate-y-1 group-hover/batteries:visible group-hover/batteries:opacity-100 group-hover/batteries:translate-y-0 group-focus-within/batteries:visible group-focus-within/batteries:opacity-100 group-focus-within/batteries:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/batteries:pointer-events-auto group-focus-within/batteries:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
+              <div className="hidden group-hover/batteries:block group-hover/batteries:opacity-100 group-hover/batteries:translate-y-0 group-focus-within/batteries:block group-focus-within/batteries:opacity-100 group-focus-within/batteries:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/batteries:pointer-events-auto group-focus-within/batteries:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Visual Card (3 Cols) */}
                   <div className="col-span-3 bg-gradient-to-br from-red-500/10 via-red-50 to-rose-50 rounded-2xl p-5 border border-red-200 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="h-32 w-full rounded-xl overflow-hidden bg-white p-2 border border-red-200/60 shadow-sm flex items-center justify-center">
-                        <img
+                        <Image width={256} height={256}
                           src="/images/products/heltron-tubular-render.jpg"
                           alt="Heltron Tall Tubular Batteries"
                           className="w-full h-full object-contain"
@@ -354,14 +369,14 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover/solar:text-heltron-red group-hover/solar:rotate-180 group-focus-within/solar:rotate-180 transition-transform duration-200" />
               </Link>
 
-              <div className="invisible opacity-0 translate-y-1 group-hover/solar:visible group-hover/solar:opacity-100 group-hover/solar:translate-y-0 group-focus-within/solar:visible group-focus-within/solar:opacity-100 group-focus-within/solar:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/solar:pointer-events-auto group-focus-within/solar:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
+              <div className="hidden group-hover/solar:block group-hover/solar:opacity-100 group-hover/solar:translate-y-0 group-focus-within/solar:block group-focus-within/solar:opacity-100 group-focus-within/solar:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/solar:pointer-events-auto group-focus-within/solar:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Visual Card (3 Cols) */}
                   <div className="col-span-3 bg-gradient-to-br from-amber-500/10 via-amber-50 to-orange-50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-amber-200/60 shadow-sm flex items-center justify-center">
-                        <img
+                        <Image width={256} height={256}
                           src="/images/products/heltron-solar-c10.jpg"
                           alt="PM Surya Ghar Solar C10 Battery"
                           className="w-full h-full object-contain"
@@ -471,14 +486,14 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover/support:text-heltron-red group-hover/support:rotate-180 group-focus-within/support:rotate-180 transition-transform duration-200" />
               </Link>
 
-              <div className="invisible opacity-0 translate-y-1 group-hover/support:visible group-hover/support:opacity-100 group-hover/support:translate-y-0 group-focus-within/support:visible group-focus-within/support:opacity-100 group-focus-within/support:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/support:pointer-events-auto group-focus-within/support:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
+              <div className="hidden group-hover/support:block group-hover/support:opacity-100 group-hover/support:translate-y-0 group-focus-within/support:block group-focus-within/support:opacity-100 group-focus-within/support:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/support:pointer-events-auto group-focus-within/support:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured #HeltronCare Card (3 Cols) */}
                   <div className="col-span-3 bg-gradient-to-br from-blue-500/10 via-blue-50 to-indigo-50 rounded-2xl p-5 border border-blue-200 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="h-28 w-full rounded-xl overflow-hidden bg-white p-2 border border-blue-200/60 shadow-sm flex items-center justify-center">
-                        <img
+                        <Image width={256} height={256}
                           src="/images/badges/badge-iso.svg"
                           alt="ISO 9001:2015 Doorstep Warranty"
                           className="w-full h-full object-contain"
@@ -614,14 +629,14 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
                 <ChevronDown className="w-3.5 h-3.5 text-gray-400 group-hover/about:text-heltron-red group-hover/about:rotate-180 group-focus-within/about:rotate-180 transition-transform duration-200" />
               </Link>
 
-              <div className="invisible opacity-0 translate-y-1 group-hover/about:visible group-hover/about:opacity-100 group-hover/about:translate-y-0 group-focus-within/about:visible group-focus-within/about:opacity-100 group-focus-within/about:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/about:pointer-events-auto group-focus-within/about:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
+              <div className="hidden group-hover/about:block group-hover/about:opacity-100 group-hover/about:translate-y-0 group-focus-within/about:block group-focus-within/about:opacity-100 group-focus-within/about:translate-y-0 transition-all duration-200 ease-out pointer-events-none group-hover/about:pointer-events-auto group-focus-within/about:pointer-events-auto absolute top-full left-0 right-0 w-full bg-white border-b border-gray-200 shadow-2xl py-8 z-50 before:content-[''] before:absolute before:-top-5 before:left-0 before:right-0 before:h-5 before:bg-transparent">
                 <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-12 gap-8 text-xs">
                     
                   {/* Featured Plant Card (3 Cols) */}
                   <div className="col-span-3 bg-gradient-to-br from-emerald-500/10 via-emerald-50 to-teal-50 rounded-2xl p-5 border border-emerald-200 flex flex-col justify-between">
                     <div className="space-y-3">
                       <div className="h-28 w-full rounded-xl overflow-hidden bg-gray-900 border border-emerald-200/60 shadow-sm flex items-center justify-center">
-                        <img
+                        <Image width={256} height={256}
                           src="/images/corporate/nelamangala-automated-assembly.jpg"
                           alt="Nelamangala Mega Plant"
                           className="w-full h-full object-cover"
@@ -754,18 +769,9 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
           </nav>
 
           {/* Right Header Action Icons & CTA */}
-          <div className="flex items-center gap-2 sm:gap-4 md:gap-6">
+          <div className="flex items-center gap-2 sm:gap-4 min-[1360px]:gap-6">
             
-            {/* Heltron Red Theme Button: "Explore Batteries" (hidden on phone to prevent overflow) */}
-            <Link
-              href="/products"
-              className="hidden sm:inline-flex group bg-[#E31B23] hover:bg-[#C50014] text-white text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-2.5 rounded-xl transition-all duration-300 shadow-md shadow-red-950/25 items-center gap-2 hover:-translate-y-0.5"
-            >
-              <span>Explore Batteries</span>
-              <span className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                <ArrowRight className="w-2.5 h-2.5 text-white" />
-              </span>
-            </Link>
+            <ExperienceLink />
 
             {/* Search Icon */}
             <div className="relative">
@@ -811,9 +817,9 @@ export default function Header({ onOpenPincodeModal, currentPincode }: HeaderPro
               <User className="w-5 h-5" />
             </Link>
 
-            {/* Cart Drawer Trigger */}
+            {/* Shopping cart */}
             <button
-              onClick={() => setIsCartDrawerOpen(true)}
+              onClick={() => router.push("/cart")}
               className="p-2 text-gray-700 hover:text-heltron-red transition relative rounded-lg hover:bg-gray-100"
               title="Shopping Cart"
               aria-label={`Shopping Cart with ${totalItems} items`}

@@ -35,14 +35,14 @@ export default function SolarexTestimonials() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+          <span className="text-[#c51020] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Verified Customer Stories
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
             What Our Clients <span className="text-[#E31B23]">Say</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
-          <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed pt-2">
             Trusted by over 10,00,000 homes, hospitals, and commercial businesses across Karnataka and India.
           </p>
         </div>
@@ -74,14 +74,14 @@ export default function SolarexTestimonials() {
               {/* Author Info */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                 <div>
-                  <h4 className="text-sm font-bold text-[#253745] font-display flex items-center gap-1.5">
+                  <h3 className="text-sm font-bold text-[#253745] font-display flex items-center gap-1.5">
                     <span>{item.name}</span>
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#E31B23]" />
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-[#E31B23] font-medium">
                     {item.role}
                   </p>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[11px] text-gray-600">
                     {item.location}
                   </p>
                 </div>

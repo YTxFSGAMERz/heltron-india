@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState } from "react";
 import Link from "next/link";
 import { 
@@ -77,7 +78,7 @@ export default function SpineTechnologyVisualizer() {
         
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-heltron-red/10 border border-heltron-red/20 text-heltron-red text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-heltron-red/10 border border-heltron-red/20 text-heltron-red-dark text-xs font-black uppercase tracking-wider">
             <Cpu className="w-3.5 h-3.5 text-heltron-red" />
             <span>Nelamangala Quality R&D Lab</span>
           </div>
@@ -97,7 +98,7 @@ export default function SpineTechnologyVisualizer() {
             
             {/* Mobile Header Row */}
             <div className="flex items-center justify-between px-1 lg:hidden">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-600">
                 5-Stage Architecture
               </span>
               <span className="text-[10px] font-bold text-heltron-red bg-red-50 px-2 py-0.5 rounded-full border border-red-100">
@@ -130,7 +131,7 @@ export default function SpineTechnologyVisualizer() {
 
             {/* Desktop Vertical Layer Cards */}
             <div className="hidden lg:flex flex-col space-y-3">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-600 block">
                 Tap to inspect component:
               </span>
               {TECH_LAYERS.map((layer) => (
@@ -145,8 +146,8 @@ export default function SpineTechnologyVisualizer() {
                   }`}
                 >
                   <div className="space-y-0.5">
-                    <h4 className="text-sm font-bold block">{layer.name}</h4>
-                    <span className="text-[10px] text-gray-500 block">{layer.subtitle}</span>
+                    <h3 className="text-sm font-bold block">{layer.name}</h3>
+                    <span className="text-[10px] text-gray-600 block">{layer.subtitle}</span>
                   </div>
                   <ArrowRight className={`w-4 h-4 shrink-0 transition-transform ${
                     activeLayerId === layer.id ? "text-heltron-red translate-x-1" : "text-gray-300"
@@ -162,7 +163,7 @@ export default function SpineTechnologyVisualizer() {
             
             {/* 3D CAD Technical Cutaway Illustration */}
             <div className="w-full h-64 sm:h-72 rounded-2xl overflow-hidden bg-gray-950 border border-gray-800 shadow-inner">
-              <img
+              <Image width={768} height={768}
                 src="/images/technology/heltron-hadi-spine-cutaway.jpg"
                 alt="Heltron Tall Tubular Spine 3D Internal Architecture"
                 className="w-full h-full object-cover"
@@ -170,7 +171,7 @@ export default function SpineTechnologyVisualizer() {
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-heltron-red/10 text-heltron-red">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-heltron-red/10 text-heltron-red-dark">
                 Component Spotlight
               </span>
               <h3 className="text-xl sm:text-2xl font-black text-gray-950 font-display">
@@ -220,7 +221,7 @@ export default function SpineTechnologyVisualizer() {
             <h3 className="text-xl sm:text-2xl font-black text-gray-900 font-display">
               Technical Comparison: Why Generic Batteries Fail
             </h3>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-gray-600">
               Lab benchmark test data according to IS 13369 Indian Bureau of Standards protocols.
             </p>
           </div>
@@ -248,9 +249,9 @@ export default function SpineTechnologyVisualizer() {
                   <span className="text-xs font-bold text-gray-700">800 - 1,000 cycles</span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-400">
+                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Ordinary Flat Plate</span>
-                  <span className="text-xs text-gray-500">400 - 500 cycles</span>
+                  <span className="text-xs text-gray-600">400 - 500 cycles</span>
                 </div>
               </div>
             </div>
@@ -274,9 +275,9 @@ export default function SpineTechnologyVisualizer() {
                   <span className="text-xs font-medium">Standard Tubular</span>
                   <span className="text-xs font-bold text-gray-700">~3.8 Hours</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-400">
+                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Ordinary Flat Plate</span>
-                  <span className="text-xs text-gray-500">~2.5 Hours</span>
+                  <span className="text-xs text-gray-600">~2.5 Hours</span>
                 </div>
               </div>
             </div>
@@ -298,11 +299,11 @@ export default function SpineTechnologyVisualizer() {
                 </div>
                 <div className="p-2.5 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Standard Tubular</span>
-                  <span className="text-xs font-bold text-amber-600">Moderate Water Loss</span>
+                  <span className="text-xs font-bold text-amber-800">Moderate Water Loss</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-400">
+                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Ordinary Flat Plate</span>
-                  <span className="text-xs text-red-500 font-bold">Severe Grid Corrosion</span>
+                  <span className="text-xs text-red-700 font-bold">Severe Grid Corrosion</span>
                 </div>
               </div>
             </div>
@@ -326,9 +327,9 @@ export default function SpineTechnologyVisualizer() {
                   <span className="text-xs font-medium">Standard Tubular</span>
                   <span className="text-xs font-bold text-gray-700">Every 5–6 Months</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-400">
+                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Ordinary Flat Plate</span>
-                  <span className="text-xs text-gray-500">Every 2–3 Months</span>
+                  <span className="text-xs text-gray-600">Every 2–3 Months</span>
                 </div>
               </div>
             </div>
@@ -352,9 +353,9 @@ export default function SpineTechnologyVisualizer() {
                   <span className="text-xs font-medium">Standard Tubular</span>
                   <span className="text-xs font-bold text-gray-700">36 Months</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-400">
+                <div className="p-2.5 rounded-xl bg-gray-50/60 border border-gray-100 flex items-center justify-between text-gray-600">
                   <span className="text-xs font-medium">Ordinary Flat Plate</span>
-                  <span className="text-xs text-gray-500">12 - 24 Months</span>
+                  <span className="text-xs text-gray-600">12 - 24 Months</span>
                 </div>
               </div>
             </div>
@@ -366,7 +367,7 @@ export default function SpineTechnologyVisualizer() {
               <thead className="bg-[#FAFBFD] border-b border-gray-200 text-gray-700 uppercase font-black tracking-wider text-[10px]">
                 <tr>
                   <th className="p-4 sm:p-5">Performance Parameter</th>
-                  <th className="p-4 sm:p-5 text-gray-400">Ordinary Flat Plate</th>
+                  <th className="p-4 sm:p-5 text-gray-600">Ordinary Flat Plate</th>
                   <th className="p-4 sm:p-5 text-gray-600">Standard Tubular</th>
                   <th className="p-4 sm:p-5 bg-red-50 text-heltron-red font-bold">Heltron Spine Matrix</th>
                 </tr>
@@ -374,31 +375,31 @@ export default function SpineTechnologyVisualizer() {
               <tbody className="divide-y divide-gray-100 text-gray-700">
                 <tr>
                   <td className="p-4 sm:p-5 font-bold text-gray-900">Deep Discharge Cycle Life (@ 80% DoD)</td>
-                  <td className="p-4 sm:p-5 text-gray-500">400 - 500 cycles</td>
+                  <td className="p-4 sm:p-5 text-gray-600">400 - 500 cycles</td>
                   <td className="p-4 sm:p-5 text-gray-600">800 - 1000 cycles</td>
                   <td className="p-4 sm:p-5 bg-red-50/50 font-black text-heltron-red">1500+ Deep Cycles</td>
                 </tr>
                 <tr>
                   <td className="p-4 sm:p-5 font-bold text-gray-900">Continuous Backup Time (365W Household Load)</td>
-                  <td className="p-4 sm:p-5 text-gray-500">~2.5 Hours</td>
+                  <td className="p-4 sm:p-5 text-gray-600">~2.5 Hours</td>
                   <td className="p-4 sm:p-5 text-gray-600">~3.8 Hours</td>
                   <td className="p-4 sm:p-5 bg-red-50/50 font-black text-heltron-red">5.0 Uninterrupted Hours</td>
                 </tr>
                 <tr>
                   <td className="p-4 sm:p-5 font-bold text-gray-900">High Summer Heat Tolerance (45°C - 50°C)</td>
-                  <td className="p-4 sm:p-5 text-red-500">Severe Grid Corrosion</td>
-                  <td className="p-4 sm:p-5 text-amber-600">Moderate Water Loss</td>
+                  <td className="p-4 sm:p-5 text-red-700">Severe Grid Corrosion</td>
+                  <td className="p-4 sm:p-5 text-amber-800">Moderate Water Loss</td>
                   <td className="p-4 sm:p-5 bg-red-50/50 font-black text-emerald-700">99.98% Pure Lead Endurance</td>
                 </tr>
                 <tr>
                   <td className="p-4 sm:p-5 font-bold text-gray-900">Distilled Water Topping Frequency</td>
-                  <td className="p-4 sm:p-5 text-gray-500">Every 2–3 Months</td>
+                  <td className="p-4 sm:p-5 text-gray-600">Every 2–3 Months</td>
                   <td className="p-4 sm:p-5 text-gray-600">Every 5–6 Months</td>
                   <td className="p-4 sm:p-5 bg-red-50/50 font-black text-emerald-700">Once in 12–18 Months</td>
                 </tr>
                 <tr>
                   <td className="p-4 sm:p-5 font-bold text-gray-900">Doorstep Replacement Warranty</td>
-                  <td className="p-4 sm:p-5 text-gray-500">12 - 24 Months</td>
+                  <td className="p-4 sm:p-5 text-gray-600">12 - 24 Months</td>
                   <td className="p-4 sm:p-5 text-gray-600">36 Months</td>
                   <td className="p-4 sm:p-5 bg-red-50/50 font-black text-heltron-red">Up to 60 Months (#HeltronCare)</td>
                 </tr>

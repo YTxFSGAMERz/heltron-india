@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sun, Factory, BatteryCharging, Zap, ArrowUpRight } from "lucide-react";
@@ -48,14 +49,14 @@ export default function SolarexServicesSection() {
         
         {/* Section Header (Exact Solarex Header Format) */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+          <span className="text-[#c51020] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Our Core Solutions
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
             Engineered Power <span className="text-[#E31B23]">Solutions</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
-          <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed pt-2">
             Manufactured in our automated Nelamangala plant. Providing uninterrupted power backup across homes, commercial clinics, and industrial facilities.
           </p>
         </div>
@@ -71,7 +72,7 @@ export default function SolarexServicesSection() {
               >
                 {/* Photo Thumbnail */}
                 <div className="relative h-52 w-full overflow-hidden bg-gray-900">
-                  <img
+                  <Image width={480} height={480}
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -79,7 +80,7 @@ export default function SolarexServicesSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                   
                   {/* Floating Tag */}
-                  <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#253745] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
+                  <span className="absolute top-4 left-4 bg-white/90 text-[#253745] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
                     {service.tag}
                   </span>
 
@@ -95,7 +96,7 @@ export default function SolarexServicesSection() {
                     <h3 className="text-lg font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors font-display">
                       <Link href={service.link}>{service.title}</Link>
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed">
+                    <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
                       {service.description}
                     </p>
                   </div>
@@ -104,7 +105,7 @@ export default function SolarexServicesSection() {
                   <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                     <Link
                       href={service.link}
-                      className="text-xs font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors flex items-center gap-1.5"
+                      className="min-h-8 text-xs font-bold text-[#253745] group-hover:text-[#E31B23] transition-colors flex items-center gap-1.5"
                     >
                       <span>Explore Solution</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

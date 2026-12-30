@@ -36,14 +36,14 @@ export default function SolarexWorkingProcess() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+          <span className="text-[#c51020] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Seamless Setup Journey
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
             How It <span className="text-[#E31B23]">Works</span>
           </h2>
           <div className="w-14 h-1 bg-[#E31B23] mx-auto rounded-full" />
-          <p className="text-sm sm:text-base text-gray-500 leading-relaxed pt-2">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed pt-2">
             A hassle-free 4-step process from wattage load calculation to certified doorstep installation and uninterrupted home lighting.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function SolarexWorkingProcess() {
                   <h3 className="text-lg font-bold text-[#253745] font-display">
                     {step.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
                     {step.description}
                   </p>
                 </div>

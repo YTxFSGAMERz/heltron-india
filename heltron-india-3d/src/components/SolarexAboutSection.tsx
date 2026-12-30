@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sun, BatteryCharging, ShieldCheck, Award } from "lucide-react";
@@ -11,7 +12,7 @@ export default function SolarexAboutSection() {
           {/* Left Column: Photograph with Overlapping Experience Badge */}
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-              <img
+              <Image width={768} height={540} sizes="(max-width: 1024px) 100vw, 45vw"
                 src="/images/corporate/nelamangala-automated-assembly.jpg"
                 alt="Heltron Automated Battery Assembly Line in Nelamangala"
                 className="w-full h-[460px] sm:h-[540px] object-cover hover:scale-105 transition-transform duration-700"
@@ -27,7 +28,7 @@ export default function SolarexAboutSection() {
               <div className="text-sm sm:text-base font-bold leading-snug">
                 Years Of Battery <br className="hidden sm:inline" /> Excellence
               </div>
-              <p className="text-[11px] text-red-100 font-medium pt-1">
+              <p className="text-[11px] text-white font-medium pt-1">
                 ISO 9001:2015 Nelamangala Plant
               </p>
             </div>
@@ -37,7 +38,7 @@ export default function SolarexAboutSection() {
           <div className="lg:col-span-6 space-y-7">
             
             <div className="space-y-3">
-              <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest flex items-center gap-2">
+              <span className="text-[#c51020] font-bold text-xs sm:text-sm uppercase tracking-widest flex items-center gap-2">
                 <span className="w-6 h-0.5 bg-[#E31B23] inline-block" />
                 About Heltron Batteries India
               </span>
@@ -58,10 +59,10 @@ export default function SolarexAboutSection() {
                   <BatteryCharging className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-[#253745]">
+                  <h3 className="text-sm font-bold text-[#253745]">
                     Hadi 100-Bar Spine
-                  </h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  </h3>
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     Ultra-dense lead spines resisting internal grid corrosion for 1500+ cycles.
                   </p>
                 </div>
@@ -72,10 +73,10 @@ export default function SolarexAboutSection() {
                   <Award className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-[#253745]">
+                  <h3 className="text-sm font-bold text-[#253745]">
                     Ghar Ki Roshni
-                  </h4>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  </h3>
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     Bina Rukavat power with ceramic micro-porous float vent indicators.
                   </p>
                 </div>

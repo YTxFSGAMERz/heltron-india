@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import Link from "next/link";
 import { PhoneCall, ArrowRight, ShieldCheck, Battery, Zap } from "lucide-react";
@@ -8,7 +9,7 @@ export default function SolarexCallToAction() {
       
       {/* Background Photograph with Dark Vignette */}
       <div className="absolute inset-0 z-0">
-        <img
+        <Image width={1440} height={1440}
           src="/images/corporate/nelamangala-automated-assembly.jpg"
           alt="Heltron Automated Battery Manufacturing Plant Nelamangala"
           className="w-full h-full object-cover opacity-25"
@@ -47,7 +48,7 @@ export default function SolarexCallToAction() {
 
           <Link
             href="/products"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#1A2A36] text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/25 backdrop-blur-sm hover:-translate-y-0.5 text-center"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#1A2A36] text-sm sm:text-base font-bold px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/25 hover:-translate-y-0.5 text-center"
           >
             <span>Explore 150Ah, 200Ah &amp; 220Ah Tubulars</span>
           </Link>

@@ -81,7 +81,7 @@ export default function SolarexPricingPackages() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3 mb-16">
-          <span className="text-[#E31B23] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
+          <span className="text-[#c51020] font-bold text-xs sm:text-sm uppercase tracking-widest inline-block">
             Official Heltron Selection Guide
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#253745] font-display">
@@ -121,7 +121,7 @@ export default function SolarexPricingPackages() {
                       {pkg.capacity}
                     </span>
                     {!pkg.popular && (
-                      <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">
+                      <span className="text-[11px] font-bold text-gray-600 uppercase tracking-wide">
                         {pkg.badgeLabel}
                       </span>
                     )}
@@ -130,7 +130,7 @@ export default function SolarexPricingPackages() {
                   <h3 className="text-2xl font-bold text-[#253745] font-display pt-2">
                     {pkg.name}
                   </h3>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  <p className="text-xs text-gray-600 leading-relaxed">
                     {pkg.idealFor}
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function SolarexPricingPackages() {
                     <span className="text-3xl sm:text-4xl font-black text-[#253745] font-display">
                       {pkg.effectivePrice}
                     </span>
-                    <span className="text-xs text-gray-400 line-through">
+                    <span className="text-xs text-gray-600 line-through">
                       {pkg.originalPrice}
                     </span>
                   </div>
@@ -149,7 +149,7 @@ export default function SolarexPricingPackages() {
                     <ShieldCheck className="w-4 h-4 shrink-0 text-[#E31B23]" />
                     {pkg.warrantyTag}
                   </p>
-                  <p className="text-[11px] font-medium text-gray-500 mt-1">
+                  <p className="text-[11px] font-medium text-gray-600 mt-1">
                     {pkg.backupHours}
                   </p>
                 </div>

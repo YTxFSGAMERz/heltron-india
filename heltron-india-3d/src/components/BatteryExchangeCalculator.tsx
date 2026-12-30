@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState } from "react";
 import Link from "next/link";
 import { 
@@ -88,7 +89,7 @@ export default function BatteryExchangeCalculator() {
                         : "border-gray-200 bg-white hover:border-gray-300"
                     }`}
                   >
-                    <img
+                    <Image width={56} height={56}
                       src={opt.image}
                       alt={opt.label}
                       className="w-12 h-12 object-contain rounded-xl bg-gray-50 p-1 border border-gray-100 shrink-0"
@@ -97,11 +98,11 @@ export default function BatteryExchangeCalculator() {
                       <span className="text-xs font-bold text-gray-900 block truncate leading-snug">
                         {opt.label}
                       </span>
-                      <span className="text-[10px] text-gray-500 block">
+                      <span className="text-[10px] text-gray-600 block">
                         Est. Weight: {opt.weightEst}
                       </span>
                       <div className="mt-1 flex items-center justify-between pt-1 border-t border-gray-100">
-                        <span className="text-[9px] uppercase font-bold text-gray-400">Trade-in:</span>
+                        <span className="text-[9px] uppercase font-bold text-gray-600">Trade-in:</span>
                         <span className="text-xs font-black text-emerald-800">₹{opt.scrapValue.toLocaleString()}</span>
                       </div>
                     </div>
@@ -136,7 +137,7 @@ export default function BatteryExchangeCalculator() {
               <h3 className="text-3xl font-black text-emerald-800 font-display">
                 ₹{selectedScrap.scrapValue.toLocaleString()} OFF
               </h3>
-              <p className="text-[11px] text-gray-500">
+              <p className="text-[11px] text-gray-600">
                 Applied directly to your new purchase invoice upon doorstep delivery.
               </p>
             </div>
@@ -144,7 +145,7 @@ export default function BatteryExchangeCalculator() {
             {/* Applied Product Example */}
             <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3 text-xs">
               <div className="flex items-center gap-3">
-                <img
+                <Image width={56} height={56}
                   src={flagshipProduct.image}
                   alt={flagshipProduct.name}
                   className="w-14 h-14 object-contain rounded-lg bg-white border border-gray-200"
@@ -152,14 +153,14 @@ export default function BatteryExchangeCalculator() {
                 <div className="flex-1 min-w-0">
                   <span className="text-[9px] font-black uppercase text-heltron-red">Recommended Exchange Match</span>
                   <h4 className="font-bold text-gray-900 truncate">{flagshipProduct.name}</h4>
-                  <div className="text-[11px] text-gray-500">5-Hr Household Backup • 48M Warranty</div>
+                  <div className="text-[11px] text-gray-600">5-Hr Household Backup • 48M Warranty</div>
                 </div>
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-gray-200 text-xs">
                 <div className="flex justify-between text-gray-600">
                   <span>Regular Factory Price:</span>
-                  <span className="line-through text-gray-400">₹{flagshipProduct.sellingPrice.toLocaleString()}</span>
+                  <span className="line-through text-gray-600">₹{flagshipProduct.sellingPrice.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-emerald-700 font-bold">
                   <span>Old Battery Trade-in Bonus:</span>

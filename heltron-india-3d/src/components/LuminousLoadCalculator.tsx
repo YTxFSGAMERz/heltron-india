@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { 
@@ -123,7 +124,7 @@ export default function LuminousLoadCalculator() {
   }, [activeTab, subCategory]);
 
   return (
-    <section className="bg-[#7A8188] py-8 sm:py-16 px-3 sm:px-8 font-sans">
+    <section className="bg-[#535e68] py-8 sm:py-16 px-3 sm:px-8 font-sans">
       <div className="max-w-[1240px] mx-auto space-y-4">
         
         {/* Main 2-Panel Card (Exact Luminous Frame from luminous_calculator.png) */}
@@ -179,7 +180,7 @@ export default function LuminousLoadCalculator() {
                   className={`pb-2.5 transition relative shrink-0 ${
                     activeTab === tab.id
                       ? "text-[#0052CC] border-b-2 border-[#0052CC] font-bold"
-                      : "text-gray-500 hover:text-gray-900"
+                      : "text-gray-600 hover:text-gray-900"
                   }`}
                 >
                   {tab.label}
@@ -188,7 +189,7 @@ export default function LuminousLoadCalculator() {
             </div>
 
             {/* Subcategories Row: Lights | Home Appliances | Kitchen | Heavy | Accessories */}
-            <div className="flex items-center gap-3 sm:gap-5 text-[11px] font-medium text-gray-500 pt-0.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
+            <div className="flex items-center gap-3 sm:gap-5 text-[11px] font-medium text-gray-600 pt-0.5 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
               {[
                 { id: "all", label: "All" },
                 { id: "lights", label: "Lights" },
@@ -220,10 +221,10 @@ export default function LuminousLoadCalculator() {
                     }`}
                   >
                     <div>
-                      <h4 className="text-xs font-bold text-gray-900 truncate">
+                      <h3 className="text-xs font-bold text-gray-900 truncate">
                         {app.name}
-                      </h4>
-                      <span className="text-[10px] text-gray-500 font-medium">
+                      </h3>
+                      <span className="text-[10px] text-gray-600 font-medium">
                         {app.defaultWatts}W
                       </span>
                     </div>
@@ -267,7 +268,7 @@ export default function LuminousLoadCalculator() {
                 <div className="text-3xl sm:text-4xl font-black text-[#0052CC] font-display mt-1">
                   {totalRunningWatts} <span className="text-xl sm:text-2xl font-bold">Watts*</span>
                 </div>
-                <p className="text-[11px] text-gray-500 mt-2 leading-relaxed">
+                <p className="text-[11px] text-gray-600 mt-2 leading-relaxed">
                   Get product suggestions as per your required backup power. Choose your estimates below.
                 </p>
               </div>
@@ -280,7 +281,7 @@ export default function LuminousLoadCalculator() {
                 </div>
 
                 <input
-                  type="range"
+                  type="range" aria-label="Required backup hours"
                   min={1}
                   max={10}
                   step={1}
@@ -292,7 +293,7 @@ export default function LuminousLoadCalculator() {
                   className="w-full accent-[#0052CC] cursor-pointer"
                 />
 
-                <div className="flex justify-between text-[10px] text-gray-500 font-semibold">
+                <div className="flex justify-between text-[10px] text-gray-600 font-semibold">
                   <span>1 hr</span>
                   <span>10 hr</span>
                 </div>
@@ -335,13 +336,13 @@ export default function LuminousLoadCalculator() {
                 <h3 className="text-xl font-black text-gray-900 mt-1 font-display">
                   Recommended Heltron Power Combination
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-gray-600">
                   Estimated {formatRuntime(estimate.hours)} for {recommendedSizing.effectiveWatts} W at a steady load. Your goal is {backupHours} h.
                 </p>
               </div>
 
               <div className="text-right">
-                <span className="text-xs text-gray-400 line-through mr-2">
+                <span className="text-xs text-gray-600 line-through mr-2">
                   MRP ₹{(recommendedSizing.recInverter.mrp + recommendedSizing.recBattery.mrp * recommendedSizing.numBatteries).toLocaleString()}
                 </span>
                 <span className="text-2xl font-black text-heltron-red">
@@ -358,17 +359,17 @@ export default function LuminousLoadCalculator() {
               
               {/* Battery */}
               <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex items-center gap-4">
-                <img
+                <Image width={64} height={64}
                   src={recommendedSizing.recBattery.image}
                   alt={recommendedSizing.recBattery.name}
                   className="w-16 h-16 object-contain rounded-lg bg-white border border-gray-200"
                 />
                 <div className="flex-1 min-w-0">
                   <span className="text-[10px] uppercase font-bold text-[#0052CC]">Inverter Battery</span>
-                  <h4 className="text-xs font-bold text-gray-900 truncate">
+                  <h3 className="text-xs font-bold text-gray-900 truncate">
                     {recommendedSizing.numBatteries > 1 ? `${recommendedSizing.numBatteries}x ` : ""}
                     {recommendedSizing.recBattery.name}
-                  </h4>
+                  </h3>
                   <div className="text-xs font-black text-gray-900 mt-1">
                     ₹{(recommendedSizing.recBattery.sellingPrice * recommendedSizing.numBatteries).toLocaleString()}
                   </div>
@@ -377,16 +378,16 @@ export default function LuminousLoadCalculator() {
 
               {/* Inverter */}
               <div className="p-4 rounded-xl border border-gray-200 bg-gray-50 flex items-center gap-4">
-                <img
+                <Image width={64} height={64}
                   src={recommendedSizing.recInverter.image}
                   alt={recommendedSizing.recInverter.name}
                   className="w-16 h-16 object-contain rounded-lg bg-white border border-gray-200"
                 />
                 <div className="flex-1 min-w-0">
                   <span className="text-[10px] uppercase font-bold text-[#0052CC]">Pure Sine Wave UPS</span>
-                  <h4 className="text-xs font-bold text-gray-900 truncate">
+                  <h3 className="text-xs font-bold text-gray-900 truncate">
                     {recommendedSizing.recInverter.name}
-                  </h4>
+                  </h3>
                   <div className="text-xs font-black text-gray-900 mt-1">
                     ₹{recommendedSizing.recInverter.sellingPrice.toLocaleString()}
                   </div>

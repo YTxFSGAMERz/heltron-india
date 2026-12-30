@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin, Zap, ExternalLink } from "lucide-react";
@@ -93,7 +96,7 @@ export default function SolarexProjectsSection() {
               className="group relative rounded-xl overflow-hidden bg-gray-900 shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col justify-between min-h-[380px]"
             >
               {/* Background Photo */}
-              <img
+              <Image width={640} height={640}
                 src={project.image}
                 alt={project.title}
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-85"
@@ -105,7 +108,7 @@ export default function SolarexProjectsSection() {
                 <span className="bg-[#E31B23] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded shadow">
                   {project.category}
                 </span>
-                <span className="text-[11px] font-bold text-white bg-black/40 backdrop-blur-md px-2.5 py-1 rounded border border-white/20">
+                <span className="text-[11px] font-bold text-white bg-black/40 px-2.5 py-1 rounded border border-white/20">
                   {project.capacity}
                 </span>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { 
@@ -100,16 +101,17 @@ export default function LuminousHeroCarousel() {
         
         {/* Background Studio Visual Stage */}
         <div className="absolute inset-0 pointer-events-none">
-          <img
+          <Image fill sizes="100vw" loading="eager"
+            fetchPriority="high"
             src="/images/hero/heltron-hero-dark-stage.jpg"
             alt="Heltron Cinematic Stage"
-            className="w-full h-full object-cover object-center opacity-40 mix-blend-screen scale-100"
+            className="w-full h-full object-cover object-center opacity-40"
           />
           {/* Multi-Stop Depth Gradients */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A1118] via-[#0A1118]/85 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A1118] via-transparent to-[#0A1118]/70" />
           {/* Subtle Ambient Red Glow */}
-          <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[#E31B23]/15 rounded-full blur-[120px]" />
+          <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-[radial-gradient(closest-side,#e31b2326,transparent)]" />
         </div>
 
         {/* Hero Content Container */}
@@ -120,13 +122,13 @@ export default function LuminousHeroCarousel() {
             <div className="lg:col-span-7 space-y-4 sm:space-y-6">
               
               {/* Plant & Quality Badge */}
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-gray-200 max-w-full">
+              <div className="inline-flex items-center gap-2 bg-white/10 px-3 sm:px-3.5 py-1.5 rounded-full border border-white/15 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-gray-200 max-w-full">
                 <span className="w-2 h-2 rounded-full bg-[#E31B23] animate-pulse shrink-0" />
                 <span className="truncate">Heavy-Duty Tubular Batteries • Nelamangala Plant</span>
               </div>
 
               {/* Mobile Native 3-Way Segmented Selector (Zero Clipping, 100% Screen Responsive) */}
-              <div className="sm:hidden grid grid-cols-3 gap-1 p-1 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 w-full">
+              <div className="sm:hidden grid grid-cols-3 gap-1 p-1 bg-white/10 rounded-2xl border border-white/15 w-full">
                 {HERO_TIERS.map((t, idx) => {
                   const isCurrent = idx === currentIdx;
                   const shortWattage = idx === 0 ? "1500W+" : idx === 1 ? "800–1500W" : "< 800W";
@@ -167,7 +169,7 @@ export default function LuminousHeroCarousel() {
                   >
                     <span>{t.wattageRange}</span>
                     <span className={`text-[11px] px-1.5 py-0.5 rounded ${
-                      idx === currentIdx ? "bg-white/20 text-[#FFC107] font-black" : "text-gray-400"
+                      idx === currentIdx ? "bg-black/40 text-white font-black" : "text-gray-400"
                     }`}>
                       {t.capacityTag.split(" ")[0]}AH
                     </span>
@@ -205,7 +207,7 @@ export default function LuminousHeroCarousel() {
 
                 <Link
                   href="/load-calculator"
-                  className="group inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#0A1118] text-sm sm:text-[15px] font-bold px-6 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/20 backdrop-blur-sm hover:-translate-y-0.5 w-full sm:w-auto text-center"
+                  className="group inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white text-white hover:text-[#0A1118] text-sm sm:text-[15px] font-bold px-6 py-3.5 sm:py-4 rounded-xl transition-all duration-300 border border-white/20 hover:-translate-y-0.5 w-full sm:w-auto text-center"
                 >
                   <span>29-Appliance Load Sizer</span>
                   <ArrowUpRight className="w-4 h-4 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -234,7 +236,7 @@ export default function LuminousHeroCarousel() {
             <div className="lg:col-span-5 relative flex justify-center">
               
               {/* Product Showcase Card */}
-              <div className="relative w-full max-w-[460px] bg-gradient-to-b from-white/10 via-white/5 to-white/[0.02] border border-white/20 backdrop-blur-xl rounded-3xl p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5">
+              <div className="relative w-full max-w-[460px] bg-gradient-to-b from-white/10 via-white/5 to-white/[0.02] border border-white/20 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-4 sm:space-y-5">
                 
                 {/* Top Card Badge & Price Header */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -242,9 +244,9 @@ export default function LuminousHeroCarousel() {
                     <span className="text-[10px] font-black uppercase tracking-wider text-[#FFC107] bg-white/10 px-2.5 py-1 rounded-md inline-block">
                       {tier.wattageRange}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white pt-1">
+                    <h2 className="text-base sm:text-lg font-bold text-white pt-1">
                       {tier.capacityTag}
-                    </h3>
+                    </h2>
                   </div>
                   <div className="text-right">
                     <span className="text-xl sm:text-2xl font-black text-white font-mono block">
@@ -263,14 +265,14 @@ export default function LuminousHeroCarousel() {
                   
                   {/* Clean Studio Showcase Canvas */}
                   <div className="relative z-10 w-full h-full bg-white rounded-xl p-3 flex items-center justify-center shadow-md overflow-hidden">
-                    <img
+                    <Image width={360} height={360} sizes="(max-width: 400px) 70vw, 360px" loading="eager"
                       src={tier.image}
                       alt={tier.capacityTag}
                       className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
 
                     {/* Floating Spec Badge (Bottom Center) */}
-                    <div className="absolute bottom-2.5 inset-x-2.5 z-20 bg-[#1A2A36]/95 backdrop-blur-md rounded-lg py-1 px-2 border border-white/10 text-center shadow-sm">
+                    <div className="absolute bottom-2.5 inset-x-2.5 z-20 bg-[#1A2A36]/95 rounded-lg py-1 px-2 border border-white/10 text-center shadow-sm">
                       <span className="text-[11px] font-bold text-white tracking-wide">
                         ★ {tier.cycles} • 99.99% Electrolytic Lead
                       </span>
@@ -302,7 +304,7 @@ export default function LuminousHeroCarousel() {
                         }`}
                       >
                         <span className="block text-xs font-bold leading-none">{t.capacityTag.split(" ")[0]}</span>
-                        <span className="text-[9px] text-gray-300 block pt-0.5">{t.price}</span>
+                        <span className="text-[9px] text-white block pt-0.5">{t.price}</span>
                       </button>
                     ))}
                   </div>
@@ -321,8 +323,8 @@ export default function LuminousHeroCarousel() {
                 type="button"
                 onClick={() => setCurrentIdx(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIdx ? "w-8 bg-[#E31B23]" : "w-2.5 bg-white/30"
+                className={`h-6 border-y-[9px] border-transparent bg-clip-padding transition-all duration-300 ${
+                  idx === currentIdx ? "w-8 bg-[#E31B23]" : "w-6 bg-white/30"
                 }`}
               />
             ))}
@@ -335,12 +337,12 @@ export default function LuminousHeroCarousel() {
           <button
             onClick={() => setCurrentIdx((prev) => (prev - 1 + HERO_TIERS.length) % HERO_TIERS.length)}
             aria-label="Previous Tier"
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E31B23] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all hover:scale-105"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E31B23] text-white border border-white/20 flex items-center justify-center transition-all hover:scale-105"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           
-          <div className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-white text-xs font-mono border border-white/10">
+          <div className="px-3 py-1 bg-black/60 rounded-full text-white text-xs font-mono border border-white/10">
             <span className="font-bold text-[#E31B23]">0{tier.id}</span>
             <span className="text-gray-400"> / 0{HERO_TIERS.length}</span>
           </div>
@@ -348,7 +350,7 @@ export default function LuminousHeroCarousel() {
           <button
             onClick={() => setCurrentIdx((prev) => (prev + 1) % HERO_TIERS.length)}
             aria-label="Next Tier"
-            className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E31B23] text-white border border-white/20 backdrop-blur-md flex items-center justify-center transition-all hover:scale-105"
+            className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#E31B23] text-white border border-white/20 flex items-center justify-center transition-all hover:scale-105"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -367,9 +369,9 @@ export default function LuminousHeroCarousel() {
                 <BatteryCharging className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h2 className="text-base sm:text-lg font-bold text-[#253745] font-display">
                   150Ah, 200Ah &amp; 220Ah
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
                   Tailored power storage for 800W, 1500W, and 1500W+ household &amp; commercial inverter applications.
                 </p>
@@ -391,9 +393,9 @@ export default function LuminousHeroCarousel() {
                 <Zap className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h2 className="text-base sm:text-lg font-bold text-[#253745] font-display">
                   German Hadi Spine Matrix
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
                   100-bar high-pressure spine casting for 1800+ deep discharge cycles and exceptional summer heat tolerance.
                 </p>
@@ -415,9 +417,9 @@ export default function LuminousHeroCarousel() {
                 <ShieldCheck className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
               <div className="space-y-1.5 sm:space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-[#253745] font-display">
+                <h2 className="text-base sm:text-lg font-bold text-[#253745] font-display">
                   Toll-Free 1800-HELTRON
-                </h3>
+                </h2>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed">
                   Direct factory care with 24-48 hour doorstep replacement SLA and certified battery health diagnostics.
                 </p>

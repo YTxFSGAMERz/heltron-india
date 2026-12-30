@@ -2,13 +2,15 @@
 
 import React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { usePathname } from "next/navigation";
 import { Home, BatteryCharging, Calculator, ShoppingBag, Headphones } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  const { totalItems, setIsCartDrawerOpen } = useCart();
+  const router = useRouter();
+  const { totalItems } = useCart();
 
   const isHome = pathname === "/";
   const isBatteries = pathname.startsWith("/products") || pathname === "/inverters";
@@ -93,7 +95,7 @@ export default function MobileBottomNav() {
         {/* 5. Cart Tab (Drawer Trigger) */}
         <button
           type="button"
-          onClick={() => setIsCartDrawerOpen(true)}
+          onClick={() => router.push("/cart")}
           className="flex flex-col items-center justify-center py-1 transition-all duration-150 active:scale-90 text-gray-500 hover:text-[#E31B23] relative"
           aria-label={`Shopping cart with ${totalItems} items`}
         >

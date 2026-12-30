@@ -24,7 +24,7 @@ export default function Footer() {
         {/* Top Categorized Highlight Row (Exact Luminous Structure) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pb-6 border-b border-gray-200">
           <div>
-            <h4 className="font-bold text-sm text-gray-900 mb-2">Solar Solutions</h4>
+            <h2 className="font-bold text-sm text-gray-900 mb-2">Solar Solutions</h2>
             <div className="flex flex-wrap gap-6 text-gray-600">
               <Link href="/solar-solutions" className="hover:text-heltron-red hover:underline">
                 Home Solar
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-sm text-gray-900 mb-2">Energy Solutions</h4>
+            <h2 className="font-bold text-sm text-gray-900 mb-2">Energy Solutions</h2>
             <div className="flex flex-wrap gap-6 text-gray-600">
               <Link href="/inverters" className="hover:text-heltron-red hover:underline">
                 Home Energy &amp; Inverters
@@ -62,28 +62,28 @@ export default function Footer() {
           
           {/* Col 1: App Download & Helpline */}
           <div className="space-y-3">
-            <h5 className="font-bold text-gray-900 text-xs">Heltron Connect App</h5>
-            <p className="text-gray-500 text-[11px]">
+            <h2 className="font-bold text-gray-900 text-xs">Heltron Connect App</h2>
+            <p className="text-gray-600 text-[11px]">
               Monitor battery health and solar generation in real-time.
             </p>
             <div className="space-y-2 pt-1">
               <div className="bg-black text-white p-2 rounded-lg flex items-center gap-2 cursor-pointer hover:opacity-90">
                 <Smartphone className="w-5 h-5 text-gray-300 shrink-0" />
                 <div className="text-[10px]">
-                  <div className="text-[8px] text-gray-400 uppercase">Download on</div>
+                  <div className="text-[8px] text-gray-300 uppercase">Download on</div>
                   <div className="font-bold">App Store</div>
                 </div>
               </div>
               <div className="bg-black text-white p-2 rounded-lg flex items-center gap-2 cursor-pointer hover:opacity-90">
                 <Smartphone className="w-5 h-5 text-gray-300 shrink-0" />
                 <div className="text-[10px]">
-                  <div className="text-[8px] text-gray-400 uppercase">Get it on</div>
+                  <div className="text-[8px] text-gray-300 uppercase">Get it on</div>
                   <div className="font-bold">Google Play</div>
                 </div>
               </div>
             </div>
             <div className="pt-2">
-              <p className="text-[10px] text-gray-500 font-medium">Toll-Free 1800-HELTRON / Desk</p>
+              <p className="text-[10px] text-gray-600 font-medium">Toll-Free 1800-HELTRON / Desk</p>
               <a href="tel:+917975319194" className="font-bold text-[#0052CC] hover:text-heltron-red text-xs block mt-0.5">
                 +91 79753 19194
               </a>
@@ -92,7 +92,7 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">Quick Links</h5>
+            <h2 className="font-bold text-gray-900 text-xs mb-3">Quick Links</h2>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/media-room" className="hover:text-heltron-red hover:underline">Media Room</Link></li>
               <li><Link href="/careers" className="hover:text-heltron-red hover:underline">Careers</Link></li>
@@ -105,7 +105,7 @@ export default function Footer() {
 
           {/* Col 3: About Us */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">About Us</h5>
+            <h2 className="font-bold text-gray-900 text-xs mb-3">About Us</h2>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/about-us" className="hover:text-heltron-red hover:underline">Our Story</Link></li>
               <li><Link href="/about-us#manufacturing" className="hover:text-heltron-red hover:underline">Nelamangala Plant</Link></li>
@@ -117,7 +117,7 @@ export default function Footer() {
 
           {/* Col 4: Support */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">Support</h5>
+            <h2 className="font-bold text-gray-900 text-xs mb-3">Support</h2>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/support" className="hover:text-heltron-red hover:underline">Help &amp; Support</Link></li>
               <li><Link href="/support?tab=warranty" className="hover:text-heltron-red hover:underline">Register Warranty</Link></li>
@@ -130,7 +130,7 @@ export default function Footer() {
 
           {/* Col 5: Policies */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">Policies</h5>
+            <h2 className="font-bold text-gray-900 text-xs mb-3">Policies</h2>
             <ul className="space-y-2 text-gray-600">
               <li><Link href="/privacy-policy" className="hover:text-heltron-red hover:underline">Privacy Policy</Link></li>
               <li><Link href="/terms-and-conditions" className="hover:text-heltron-red hover:underline">Terms &amp; Conditions</Link></li>
@@ -142,7 +142,7 @@ export default function Footer() {
 
           {/* Col 6: Head Office & Manufacturing Plant */}
           <div className="space-y-2">
-            <h5 className="font-bold text-gray-900 text-xs mb-3">Head Office &amp; Plant</h5>
+            <h2 className="font-bold text-gray-900 text-xs mb-3">Head Office &amp; Plant</h2>
             <div className="space-y-1.5 text-gray-600">
               <p className="font-semibold text-gray-800">
                 Heltron Batteries India Pvt. Ltd.
@@ -161,8 +161,8 @@ export default function Footer() {
             </div>
 
             <div className="pt-3 border-t border-gray-200 mt-2">
-              <h6 className="font-bold text-gray-900 text-[11px]">Registered Office</h6>
-              <p className="text-gray-500 text-[10px] mt-0.5">
+              <h3 className="font-bold text-gray-900 text-[11px]">Registered Office</h3>
+              <p className="text-gray-600 text-[10px] mt-0.5">
                 No. 82, 10th Main, JP Nagar 2nd Phase, Bengaluru, Karnataka - 560078
               </p>
               <div className="pt-2">
@@ -187,7 +187,7 @@ export default function Footer() {
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Government Accreditations &amp; Quality Certifications</span>
               </span>
-              <p className="text-[11px] text-gray-500 mt-0.5">
+              <p className="text-[11px] text-gray-600 mt-0.5">
                 Manufactured under stringent Indian statutory standards and international quality benchmarks at Nelamangala, Bengaluru.
               </p>
             </div>
@@ -204,8 +204,8 @@ export default function Footer() {
                 <span className="text-xl">🇮🇳</span>
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">Make In India</h6>
-                <p className="text-[10px] text-gray-500 truncate">DPIIT Domestic Plant</p>
+                <h3 className="font-bold text-gray-900 text-xs truncate">Make In India</h3>
+                <p className="text-[10px] text-gray-600 truncate">DPIIT Domestic Plant</p>
               </div>
             </div>
 
@@ -215,8 +215,8 @@ export default function Footer() {
                 ISO
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">ISO 9001:2015</h6>
-                <p className="text-[10px] text-gray-500 truncate">ISO 14001:2015 EMS</p>
+                <h3 className="font-bold text-gray-900 text-xs truncate">ISO 9001:2015</h3>
+                <p className="text-[10px] text-gray-600 truncate">ISO 14001:2015 EMS</p>
               </div>
             </div>
 
@@ -226,19 +226,19 @@ export default function Footer() {
                 ISI
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">BIS IS 13369</h6>
-                <p className="text-[10px] text-gray-500 truncate">IS 16046 Standards</p>
+                <h3 className="font-bold text-gray-900 text-xs truncate">BIS IS 13369</h3>
+                <p className="text-[10px] text-gray-600 truncate">IS 16046 Standards</p>
               </div>
             </div>
 
             {/* 4. MNRE Approved */}
             <div className="bg-white rounded-xl p-3 border border-gray-200 shadow-xs hover:border-amber-500/60 hover:shadow-sm transition-all duration-200 flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-600 font-black text-xs group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0 text-amber-800 font-black text-xs group-hover:scale-105 transition-transform">
                 MNRE
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">MNRE Approved</h6>
-                <p className="text-[10px] text-gray-500 truncate">PM Surya Ghar Subsidy</p>
+                <h3 className="font-bold text-gray-900 text-xs truncate">MNRE Approved</h3>
+                <p className="text-[10px] text-gray-600 truncate">PM Surya Ghar Subsidy</p>
               </div>
             </div>
 
@@ -248,8 +248,8 @@ export default function Footer() {
                 EPR
               </div>
               <div className="min-w-0">
-                <h6 className="font-bold text-gray-900 text-xs truncate">CPCB EPR Certified</h6>
-                <p className="text-[10px] text-gray-500 truncate">Green Lead Recycling</p>
+                <h3 className="font-bold text-gray-900 text-xs truncate">CPCB EPR Certified</h3>
+                <p className="text-[10px] text-gray-600 truncate">Green Lead Recycling</p>
               </div>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Social & Copyright Bar */}
-        <div className="pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-[11px]">
+        <div className="pt-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-600 text-[11px]">
           
           {/* Social Links */}
           <div className="flex items-center gap-3">
